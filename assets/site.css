@@ -368,3 +368,12 @@ h1.with-ico .ico { width: 64px; height: 64px; border-radius: 8px; border-color: 
 /* In-game model picture at the top of the infobox. */
 .infobox .ib-pic { margin: 0; background: #0d0e10; border-bottom: 1px solid var(--line); }
 .infobox .ib-pic img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+/* Map previews, mode icons and badge icons from the game */
+.mapbox.shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mapfig { margin: 0 0 16px; }
+.mapfig figcaption { margin-top: 6px; }
+.mapshot { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--well); }
+.mode-ico { vertical-align: -0.2em; margin-right: 6px; opacity: 0.9; }
+h3.mode-h { display: flex; align-items: center; gap: 4px; }
+.badge .ic.ic-img { flex: 0 0 56px; width: 56px; height: 56px; padding: 0; border: 1px solid var(--line); object-fit: cover; background: #0c0d0b; }
+.badge.soon .ic.ic-img { border-color: var(--line); }
