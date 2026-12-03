@@ -1,5 +1,7 @@
 // Small enhancements. Every page works without this file; it adds toggles, filters and search.
 (function () {
+  const sn = document.querySelector('.side-nav');
+  if (sn && window.matchMedia('(max-width: 900px)').matches) sn.open = false;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const press = (btns, on) => btns.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
