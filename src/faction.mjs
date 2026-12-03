@@ -1,5 +1,6 @@
 import { esc, v, srcText, srcLink, cost, swapText, tile, tag, fmt } from './lib.mjs';
 import { banner, icon } from './lib.mjs';
+import { existsSync } from 'node:fs';
 const I = (m, k, x, n) => icon(m.id, k, x.id, n);
 
 // Which upgrade a unit needs (from the building upgrade tooltips).
@@ -44,10 +45,13 @@ export function researchMods(r, hpRes = {}) {
 }
 
 // Moves the key-facts block into a wiki-style infobox at the top of the side column.
-const infobox = (html, title) => {
+// In-game model picture for a unit or building, if we have one.
+export const artPath = (fid, kind, id) => { const p = `/assets/art/${kind}/${fid}/${id}.webp`; return existsSync('.' + p) ? p : ''; };
+const infobox = (html, title, pic = '') => {
   const m = html.match(/<section class="tiles"[^>]*>([\s\S]*?)<\/section>/);
   if (!m) return html;
-  const box = `<section class="infobox" aria-label="Key facts"><div class="ib-title">${esc(title)}</div>${m[1]}</section>`;
+  const img = pic ? `<figure class="ib-pic"><img src="${pic}" width="480" height="480" alt="${esc(title)} model in the game" decoding="async"></figure>` : '';
+  const box = `<section class="infobox" aria-label="Key facts"><div class="ib-title">${esc(title)}</div>${img}${m[1]}</section>`;
   html = html.replace(m[0], '');
   return html.includes('<aside class="side">') ? html.replace('<aside class="side">', `<aside class="side">${box}`) : html + box;
 };
@@ -174,7 +178,7 @@ ${x.about ? `<li>${esc(x.about)}</li>` : ''}
 ${isUnit ? `<li>Cost, hit points, Armour and members</li><li>Weapons and damage against each target type</li><li>Abilities${x.commander ? ', wargear and stratagems' : ''}</li><li>Where you build it and what it needs</li>` : `<li>Cost, hit points and Armour</li><li>The units it builds and the research it has</li><li>Its upgrade, if it has one</li>`}
 </ul></section>
 </div><aside class="side"></aside></div>
-<p class="small"><a href="${m.base}#${list}">All ${esc(m.adj)} ${list}</a></p>`, x.name);
+<p class="small"><a href="${m.base}#${list}">All ${esc(m.adj)} ${list}</a></p>`, x.name, artPath(m.id, list, x.id));
 }
 
 /* ---------- Faction page ---------- */
@@ -367,7 +371,7 @@ ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag in
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
 <div class="cols"><div class="main">${rcBox(m, u, rc)}${wargear}${bestBox}${extra}${simBox}</div>
-<aside class="side">${armourBox}${how}</aside></div>`, u.name);
+<aside class="side">${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id));
 }
 
 // Same markup is made in the browser by site.js when the loadout changes.
@@ -419,7 +423,7 @@ ${!units.length && !res.length ? '<section class="panel gap"><p class="muted" st
 ${up ? `<section class="panel accent" aria-labelledby="h-up"><h2 id="h-up" style="font-size:22px">Upgrade: ${esc(up.name)}</h2><p class="small" style="color:var(--text-2)">Unlocks ${esc(up.unlocks)}.</p><div class="mono">${esc(up.cost)}</div><div>${srcLink(up.src)}</div>${(() => { const nf = m.research.filter((r) => r.text.needs === up.name || (r.id === 'orbital-onslaught' && b.text.group === 'Production')); const un = m.units.filter((u) => m.needs[u.id] === b.id && u.built_at !== b.id); return nf.length || un.length ? `<p class="small" style="margin:10px 0 0"><strong>Needed for:</strong> ${[...un.map((u) => `<a href="${u.url}">${esc(u.name)}</a> (built at the ${esc(m.B[u.built_at].name)})`), ...nf.map((r) => `<a href="${r.url}">${esc(r.name)}</a>${r.id === 'orbital-onslaught' ? ' (needs two upgraded production buildings)' : ''}`)].join('; ')}.</p>` : ''; })()}</section>` : ''}
 ${v(sB.armour) != null ? `<section class="panel"><h2 style="font-size:22px">Armour ${v(sB.armour)} means</h2><p class="small" style="color:var(--text-2);margin:0">A weapon with AP 3 does ${Math.max(0, v(sB.armour) - 3) * 8}% less damage to it. <a href="/rules/#armour">How Armour works</a></p></section>` : ''}
 ${statusNote([b.cost && Object.keys(b.cost).length ? '' : 'build cost', sB.hp ? '' : 'HP and Armour'].filter(Boolean))}
-</aside></div>`, b.name);
+</aside></div>`, b.name, artPath(m.id, "buildings", b.id));
 }
 
 /* ---------- Research page ---------- */

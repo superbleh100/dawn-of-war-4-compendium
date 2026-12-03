@@ -364,3 +364,7 @@ h1.with-ico .ico { width: 64px; height: 64px; border-radius: 8px; border-color: 
 .rc-name { font-weight: 600; }
 .rc-table { width: 100%; }
 .rc-up { color: var(--brass); font-weight: 700; }
+
+/* In-game model picture at the top of the infobox. */
+.infobox .ib-pic { margin: 0; background: #0d0e10; border-bottom: 1px solid var(--line); }
+.infobox .ib-pic img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
