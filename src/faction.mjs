@@ -30,6 +30,19 @@ export const RESEARCH_APPLIES = {
   'lightning-deployment': '*',
 };
 
+// Number changes a research makes, read from its effect text. Text-only effects (Veterancy, capture speed) give none.
+export function researchMods(r, hpRes = {}) {
+  const t = r.text?.effect || '';
+  const n = (re) => { const x = t.match(re); return x ? +x[1] : 0; };
+  const o = {
+    dmg: /damage for/.test(t) && !/in cover/.test(t) ? n(/\+(\d+)% damage/) : 0,
+    armour: n(/\+(\d+) Armour(?! Pen)/), ap: n(/\+(\d+) Armour Penetration/), inv: n(/\+(\d+)% Invulnerable Save/),
+    cost: -n(/-(\d+)% production cost/), time: -n(/-(\d+)% production time/), upkeep: -n(/-(\d+)% Requisition upkeep/),
+    hpFlat: hpRes[r.id]?.[0] || 0, hpPct: hpRes[r.id]?.[1] || n(/\+(\d+)% maximum HP/),
+  };
+  return Object.fromEntries(Object.entries(o).filter(([, x]) => x));
+}
+
 // Moves the key-facts block into a wiki-style infobox at the top of the side column.
 const infobox = (html, title) => {
   const m = html.match(/<section class="tiles"[^>]*>([\s\S]*?)<\/section>/);
@@ -68,6 +81,73 @@ export function model(fd, content) {
   };
 }
 const inf = () => '';
+
+// Research calculator data for one unit. Units seen only after all research get base values calculated back.
+const STAT = [['hp', 'Hit points'], ['armour', 'Armour'], ['ap', 'Armour penetration'], ['inv', 'Invulnerable save', '%'], ['dmg', 'Weapon damage', '%'], ['req', 'Requisition'], ['pow', 'Power'], ['res', 'Dominion'], ['time', 'Build time', ' s'], ['upkeep', 'Upkeep', '/min']];
+const sumMods = (mods) => mods.reduce((t, x) => { for (const k in x) if (typeof x[k] === 'number') t[k] = (t[k] || 0) + x[k]; return t; }, {});
+const r1 = (x) => Math.round(x * 10) / 10;
+const isCombat = (x) => ['hpFlat', 'hpPct', 'armour', 'ap', 'inv', 'dmg'].some((k) => x[k]);
+export function applyMods(b, t) {
+  const p = (x, k) => (x == null ? null : r1(x * (1 + (t[k] || 0) / 100)));
+  return {
+    hp: b.hp == null ? null : Math.round((b.hp + (t.hpFlat || 0)) * (1 + (t.hpPct || 0) / 100)),
+    armour: b.armour == null ? null : b.armour + (t.armour || 0), ap: b.ap == null ? null : b.ap + (t.ap || 0),
+    inv: (b.inv || 0) + (t.inv || 0), dmg: 100 + (t.dmg || 0),
+    req: p(b.req, 'cost'), pow: p(b.pow, 'cost'), res: p(b.res, 'cost'), time: p(b.time, 'time'), upkeep: p(b.upkeep, 'upkeep'),
+  };
+}
+function calcData(m, u, res) {
+  const s = u.stats_base || {}, a = u.stats_after_all_research || {};
+  const rec = { hp: v(s.hp), armour: v(s.armour), ap: v(s.armour_penetration), inv: v(s.invulnerable_save_pct) || 0, req: v(u.cost?.requisition), pow: v(u.cost?.power), res: v(u.cost?.resource), time: v(u.cost?.time_s), upkeep: v(u.supply_per_min) };
+  if (!m.one && rec.req != null && rec.pow == null) rec.pow = 0;
+  const all = res.map((r) => ({ id: r.id, name: r.name, url: r.url, effect: r.text.effect || '', ...researchMods(r, m.hpRes) }));
+  const mods = all.filter((x) => Object.keys(x).length > 4);
+  const other = all.filter((x) => Object.keys(x).length <= 4);
+  let base = rec, f0 = 1;
+  if (u.onlyAfter) {
+    // Recorded values include all research: take each change back off.
+    // Costs and times look like base values (round numbers), so only combat stats are taken back.
+    const t = sumMods(mods.filter(isCombat));
+    base = { hp: rec.hp == null ? null : Math.round(rec.hp / (1 + (t.hpPct || 0) / 100) - (t.hpFlat || 0)), armour: rec.armour == null ? null : rec.armour - (t.armour || 0), ap: rec.ap == null ? null : rec.ap - (t.ap || 0), inv: rec.inv - (t.inv || 0), req: rec.req, pow: rec.pow, res: rec.res, time: rec.time, upkeep: rec.upkeep };
+    f0 = 1 + (t.dmg || 0) / 100;
+  }
+  const on = u.onlyAfter ? mods.filter(isCombat).map((x) => x.id) : [];
+  const seen = !u.onlyAfter && a.hp ? { hp: v(a.hp), armour: v(a.armour), ap: v(a.armour_penetration), inv: v(a.invulnerable_save_pct) } : null;
+  const now = applyMods(base, sumMods(mods.filter((x) => on.includes(x.id))));
+  return { base, mods, other, on, seen, now, f0, calc: !!u.onlyAfter };
+}
+
+// The calculator panel on a unit page.
+function rcBox(m, u, rc) {
+  if (!rc.mods.length && !rc.other.length) return '';
+  const t = sumMods(rc.mods);
+  const keys = STAT.filter(([k]) => {
+    if (rc.base[k] === null || rc.base[k] === undefined) return k === 'dmg' && t.dmg && u.wargear?.length;
+    if (k === 'hp') return t.hpFlat || t.hpPct;
+    return { armour: t.armour, ap: t.ap, inv: t.inv, dmg: t.dmg, req: t.cost, pow: t.cost, res: t.cost, time: t.time, upkeep: t.upkeep }[k];
+  });
+  const b0 = applyMods(rc.base, {});
+  const show = (k, x, suf = '') => (x == null ? '—' : k === 'dmg' ? `${x}%` : `${fmt(x)}${suf}`);
+  const rows = keys.map(([k, label, suf]) => `<tr><td>${label}</td><td class="n">${rc.calc && ['hp', 'armour', 'ap', 'inv'].includes(k) ? '≈ ' : ''}${show(k, b0[k], suf)}</td><td class="n" data-rk="${k}" data-b="${b0[k]}">${show(k, rc.now[k], suf)}</td>${rc.seen ? `<td class="n">${rc.seen[k] != null ? show(k, rc.seen[k], suf) : ''}</td>` : ''}</tr>`).join('');
+  const box = (x) => `<li><label class="rc-item"><input type="checkbox" value="${x.id}"${rc.on.includes(x.id) ? ' checked' : ''}>${I(m, 'r', x, 28)}<span><span class="rc-name">${esc(x.name)}</span><br><span class="muted small">${esc(x.effect)}</span></span></label></li>`;
+  const notes = [
+    rc.calc ? 'We saw this unit only after all research. Its base combat values (≈) are calculated back from the research text. Costs and times are shown as we saw them.' : '',
+    t.hpFlat && t.hpPct ? 'Hit points: we add the flat HP first, then the percent. The game does not say which comes first.' : '',
+    rc.seen ? 'In game = the value the game showed after all research. It can also include Veterancy, which we cannot calculate yet.' : '',
+    'Values are calculated from the research text. Two bonuses of one kind are added together.',
+  ].filter(Boolean);
+  const json = { base: rc.base, mods: rc.mods.map(({ id, name, url, effect, ...x }) => ({ id, ...x })), f0: rc.f0 };
+  return `<section class="panel rcalc" aria-labelledby="h-rc" data-rcalc>
+<h2 id="h-rc">Research calculator</h2>
+${rc.mods.length ? `<p class="small" style="color:var(--text-2);margin:0 0 10px">Tick research to see how it changes this unit. ${t.dmg && u.wargear?.length ? "The key facts box and the damage bars change too." : "The key facts box changes too."}</p>
+<div class="rc-btns" role="group" aria-label="Pick all or none"><button type="button" class="chip" data-rc-all="1">All research</button><button type="button" class="chip" data-rc-all="0">None</button></div>
+<ul class="plain rc-list">${rc.mods.map(box).join('')}</ul>
+${keys.length ? `<div class="table-wrap"><table class="rc-table"><thead><tr><th>Stat</th><th class="n">Base</th><th class="n">With research</th>${rc.seen ? '<th class="n">In game</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}
+<p class="small muted" style="margin:8px 0 0">${notes.join(' ')}</p>` : ''}
+${rc.other.length ? `<p class="small" style="margin:10px 0 0"><span class="muted">Also changes this unit, with no number to calculate:</span> ${rc.other.map((x) => `<a href="${x.url}">${esc(x.name)}</a>`).join(', ')}.</p>` : ''}
+<script type="application/json" data-rcalc-json>${JSON.stringify(json).replace(/</g, '\\u003c')}</script>
+</section>`;
+}
 
 const statusNote = (missing, soon = []) => { const left = (missing || []).filter((x) => !soon.some((s) => s.name === x)); return left.length ? `<p class="small muted">Coming soon: ${esc(left.join(', '))}.</p>` : ''; };
 const SOON = '<span class="soon">Coming soon</span>';
@@ -185,17 +265,20 @@ export function unitPage(m, u) {
   const b = m.B[u.built_at];
   const hasAfter = a.hp && v(a.hp) !== v(s.hp);
   const hpB = v(s.hp), hpA = v(a.hp);
-  const hpTile = `<div class="tile"><div class="l">Hit points</div><div class="v" data-sv data-b="${fmt(hpB)}" data-a="${fmt(hpA ?? hpB)}">${fmt(hpB)}</div><div class="s" data-sv data-b="${esc(srcText(s.hp))}" data-a="${esc(srcText(a.hp) || srcText(s.hp))}">${srcLink(srcText(s.hp))}</div></div>`;
+  const res = m.research.filter((r) => m.applies[r.id] === '*' || (m.applies[r.id] || []).includes(u.id));
+  const rc = calcData(m, u, res);
+  const K = (k, x) => (x == null ? null : `<span data-k="${k}">${fmt(x)}</span>`);
+  const now = rc.now;
   const tiles = [
-    m.one ? tile('Cost', v(u.cost?.resource) != null ? `${v(u.cost.resource)}<span class="small"> Dominion</span>` : null, srcText(u.cost?.resource)) : tile('Requisition', fmt(v(u.cost?.requisition)), srcText(u.cost?.requisition)),
-    m.one ? '' : tile('Power', v(u.cost?.power) != null ? fmt(v(u.cost.power)) : u.cost?.requisition ? '0' : null, srcText(u.cost?.power) || srcText(u.cost?.requisition)),
-    tile('Build time', v(u.cost?.time_s) != null ? `${v(u.cost.time_s)} s` : null, srcText(u.cost?.time_s)),
-    tile('Upkeep', v(u.supply_per_min) != null ? `${v(u.supply_per_min)}<span class="small"> ${m.one ? 'D' : 'R'}/min</span>` : null, srcText(u.supply_per_min)),
-    hpTile,
+    m.one ? tile('Cost', now.res != null ? `${K('res', now.res)}<span class="small"> Dominion</span>` : null, srcText(u.cost?.resource)) : tile('Requisition', K('req', now.req), srcText(u.cost?.requisition)),
+    m.one ? '' : tile('Power', now.pow != null ? K('pow', now.pow) : u.cost?.requisition ? '0' : null, srcText(u.cost?.power) || srcText(u.cost?.requisition)),
+    tile('Build time', now.time != null ? `${K('time', now.time)} s` : null, srcText(u.cost?.time_s)),
+    tile('Upkeep', now.upkeep != null ? `${K('upkeep', now.upkeep)}<span class="small"> ${m.one ? 'D' : 'R'}/min</span>` : null, srcText(u.supply_per_min)),
+    tile('Hit points', K('hp', now.hp), srcText(s.hp)),
     tile('Models', fmt(v(s.models)), srcText(s.models)),
-    tile('Armour', fmt(v(s.armour)), srcText(s.armour)),
-    tile('Armour pen.', fmt(v(s.armour_penetration)), srcText(s.armour_penetration)),
-    s.invulnerable_save_pct ? tile('Invuln. save', `${v(s.invulnerable_save_pct)}%`, srcText(s.invulnerable_save_pct)) : '',
+    tile('Armour', K('armour', now.armour), srcText(s.armour)),
+    tile('Armour pen.', K('ap', now.ap), srcText(s.armour_penetration)),
+    rc.base.inv || rc.mods.some((x) => x.inv) ? tile('Invuln. save', `${K('inv', now.inv)}%`, srcText(s.invulnerable_save_pct)) : '',
   ].join('');
 
   const wg = (u.wargear || []).filter((w) => w.damage);
@@ -204,14 +287,14 @@ export function unitPage(m, u) {
     swap: swapText(w.swap_cost), src: srcText(Object.values(w.damage)[0]),
     d: TYPES.map(([k]) => [v(w.damage[k]).min, v(w.damage[k]).max]),
   }));
-  const max = Math.max(1, ...wgData.flatMap((w) => w.d.map((x) => x[1])));
+  const max = Math.max(1, ...wgData.flatMap((w) => w.d.map((x) => x[1]))) * (1 + rc.mods.reduce((t, x) => t + (x.dmg || 0), 0) / 100) / rc.f0;
   const scale = Math.ceil(max / 50) * 50;
   const wargear = wgData.length ? `<section aria-labelledby="h-wg">
 <h2 id="h-wg">Wargear and damage</h2>
 <p class="small muted">Damage for one hit, as a range, against each target type. ${wgData.length > 1 ? 'Pick a loadout. The grey bar shows another loadout so you can compare.' : ''}</p>
 ${wgData.length > 1 ? `<div class="tabs" role="group" aria-label="Loadout" data-lo-tabs>${wgData.map((w, i) => `<button class="tab" type="button" aria-pressed="${i === 0}" data-lo="${i}">${esc(w.name)}</button>`).join('')}</div>
 ${wgData.length > 2 ? `<div class="filters" role="group" aria-label="Compare with" data-cmp-tabs><span class="small muted">Compare with</span>${wgData.map((w, i) => `<button class="chip" type="button" aria-pressed="${i === 1}" data-cmp="${i}"${i === 0 ? ' hidden' : ''}>${esc(w.name)}</button>`).join('')}</div>` : ''}` : ''}
-<div class="panel" data-wargear data-scale="${scale}">
+<div class="panel" data-wargear data-scale="${scale}" data-f0="${rc.f0}">
 ${renderLoadout(wgData, 0, wgData.length > 1 ? 1 : -1, scale)}
 </div>
 <script type="application/json" data-wargear-json>${JSON.stringify(wgData).replace(/</g, '\\u003c')}</script>
@@ -229,8 +312,6 @@ ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.
 <ul class="plain small">${[...new Set([1, Math.ceil(arm / 2), arm])].map((ap) => `<li>AP ${ap}: ${arm - ap > 0 ? `takes <strong>${(arm - ap) * 8}% less</strong> damage` : 'does <strong>full</strong> damage'}</li>`).join('')}</ul>
 <p class="small" style="margin:8px 0 0"><a href="/rules/#armour">Try the Armour calculator</a></p></section>` : '';
 
-  const res = m.research.filter((r) => m.applies[r.id] === '*' || (m.applies[r.id] || []).includes(u.id));
-  const resBox = res.length ? `<section class="panel" aria-labelledby="h-rs"><h2 id="h-rs" style="font-size:22px">Research that changes it</h2><ul class="plain small">${res.map((r) => `<li class="has-ico">${I(m, 'r', r, 28)}<span><a href="${r.url}">${esc(r.name)}</a><br><span class="muted">${esc(r.text.effect)}</span></span></li>`).join('')}</ul></section>` : '';
 
   const nu = needsUp(m, u.id);
   const up = nu?.up;
@@ -280,14 +361,13 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
 <h1 class="with-ico">${I(m, 'u', u, 64)}<span>${esc(u.name)}</span></h1>
 <p class="lead" style="margin:0">${esc(u.text.about || '')}</p>
 </div>
-${hasAfter ? `<div class="seg" role="group" aria-label="Hit points view" data-sv-toggle><span class="small muted" style="padding:0 8px;align-self:center">HP</span><button type="button" aria-pressed="true" data-mode="b">Base</button><button type="button" aria-pressed="false" data-mode="a">After all research</button></div>` : ''}
 </div>
 <section class="tiles" aria-label="Cost and core stats">${tiles}</section>
-${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The base values are coming soon.</span></p>' : ''}
+${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The research calculator shows the base values.</span></p>' : ''}
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
-<div class="cols"><div class="main">${wargear}${bestBox}${extra}${simBox}</div>
-<aside class="side">${armourBox}${resBox}${how}</aside></div>`, u.name);
+<div class="cols"><div class="main">${rcBox(m, u, rc)}${wargear}${bestBox}${extra}${simBox}</div>
+<aside class="side">${armourBox}${how}</aside></div>`, u.name);
 }
 
 // Same markup is made in the browser by site.js when the loadout changes.

@@ -45,6 +45,14 @@
   if (wg) {
     const W = JSON.parse($('[data-wargear-json]').textContent);
     const scale = +wg.dataset.scale;
+    const D0 = W.map((w) => w.d.map((x) => x.slice()));
+    // The research calculator sends a damage factor; recorded damage already holds f0.
+    const f0 = +wg.dataset.f0 || 1;
+    document.addEventListener('rcalc:dmg', (e) => {
+      const k = e.detail / f0;
+      W.forEach((w, n) => { w.d = D0[n].map(([a, b]) => [Math.round(a * k), Math.round(b * k)]); });
+      render();
+    });
     let i = 0, j = W.length > 1 ? 1 : -1;
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const T = ['Light', 'Heavy', 'Vehicle', 'Structure'];
@@ -57,8 +65,7 @@
         if (o) { const diff = Math.round((a + b) / 2 - (o.d[k][0] + o.d[k][1]) / 2); delta = `<span class="delta ${diff >= 0 ? 'up' : 'down'}" title="Change in the middle value against ${esc(o.name)}">${diff >= 0 ? '+' : '−'}${Math.abs(diff)}</span>`; }
         return `<div class="dmg-row"><div class="t">${label}</div><div class="track" role="img" aria-label="${label}: ${a} to ${b}">${o ? `<div class="obar" style="left:${pct(o.d[k][0])}%;width:${pct(o.d[k][1] - o.d[k][0])}%"></div>` : ''}<div class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></div></div><div class="r">${a}–${b}${delta}</div></div>`;
       }).join('');
-      const code = (c.src.match(/^(V\d|T)/) || [''])[0];
-      wg.innerHTML = `<h3>${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">Name not shown · likely ${esc(c.likely)}</span>` : ''}</h3>${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}<div class="dmg">${rows}</div><div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div><p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale} · Source <a class="src" href="/sources/#${code}">${esc(c.src)}</a></p>`;
+      wg.innerHTML = `<h3>${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">Name not shown · likely ${esc(c.likely)}</span>` : ''}</h3>${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}<div class="dmg">${rows}</div><div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div><p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale}</p>`;
     };
     const lo = $$('[data-lo]'), cmp = $$('[data-cmp]');
     const sync = () => {
@@ -68,6 +75,40 @@
     };
     lo.forEach((b, k) => b.addEventListener('click', () => { i = k; if (j === i) j = W.findIndex((_, x) => x !== i); sync(); }));
     cmp.forEach((b, k) => b.addEventListener('click', () => { j = k; sync(); }));
+  }
+
+  // Research calculator on unit pages.
+  const rc = $('[data-rcalc]');
+  if (rc) {
+    const C = JSON.parse($('[data-rcalc-json]', rc).textContent);
+    const boxes = $$('input[type=checkbox]', rc);
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const fmt = (x) => (x >= 10000 ? x.toLocaleString('en-US') : String(x));
+    const calc = () => {
+      const on = boxes.filter((b) => b.checked).map((b) => b.value);
+      const t = {};
+      C.mods.filter((x) => on.includes(x.id)).forEach((x) => { for (const k in x) if (typeof x[k] === 'number') t[k] = (t[k] || 0) + x[k]; });
+      const b = C.base, p = (x, k) => (x == null ? null : r1(x * (1 + (t[k] || 0) / 100)));
+      const now = {
+        hp: b.hp == null ? null : Math.round((b.hp + (t.hpFlat || 0)) * (1 + (t.hpPct || 0) / 100)),
+        armour: b.armour == null ? null : b.armour + (t.armour || 0), ap: b.ap == null ? null : b.ap + (t.ap || 0),
+        inv: (b.inv || 0) + (t.inv || 0), dmg: 100 + (t.dmg || 0),
+        req: p(b.req, 'cost'), pow: p(b.pow, 'cost'), res: p(b.res, 'cost'), time: p(b.time, 'time'), upkeep: p(b.upkeep, 'upkeep'),
+      };
+      $$('[data-k]').forEach((el) => { const x = now[el.dataset.k]; if (x != null) { el.textContent = fmt(x); const b0 = applyBase(el.dataset.k); el.classList.toggle('rc-up', b0 != null && String(x) !== b0); } });
+      $$('[data-rk]', rc).forEach((el) => {
+        const k = el.dataset.rk, x = now[k];
+        el.textContent = x == null ? '—' : k === 'dmg' || k === 'inv' ? `${x}%` : k === 'time' ? `${fmt(x)} s` : k === 'upkeep' ? `${fmt(x)}/min` : fmt(x);
+        el.classList.toggle('rc-up', String(x) !== el.dataset.b);
+      });
+      document.dispatchEvent(new CustomEvent('rcalc:dmg', { detail: now.dmg / 100 }));
+    };
+    const base0 = {};
+    $$('[data-rk]', rc).forEach((el) => { base0[el.dataset.rk] = el.dataset.b; });
+    const applyBase = (k) => (k in base0 ? base0[k] : null);
+    boxes.forEach((b) => b.addEventListener('change', calc));
+    $$('[data-rc-all]', rc).forEach((btn) => btn.addEventListener('click', () => { boxes.forEach((b) => { b.checked = btn.dataset.rcAll === '1'; }); calc(); }));
+    calc();
   }
 
   // Sortable tables.
