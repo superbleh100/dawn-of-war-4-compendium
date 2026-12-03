@@ -1,0 +1,38 @@
+MIT License
+
+Copyright (c) 2026 DoW IV Compendium contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+What this license covers, and what it does not
+
+1. Code (build scripts, src/, scripts/, workers/, assets/site.css, assets/site.js):
+   MIT License, above.
+2. Text we wrote ourselves (explanations, rules summaries, page wording):
+   Creative Commons Attribution 4.0 (CC BY 4.0),
+   https://creativecommons.org/licenses/by/4.0/ . Credit "DoW IV Compendium".
+3. Game data (unit names, stats, costs, descriptions and other facts from
+   Warhammer 40,000: Dawn of War IV): NOT licensed by us. We do not own it and
+   claim no rights in it. It belongs to its owners (Games Workshop, KING Art
+   Games, Deep Silver / PLAION). Reuse it at your own risk.
+4. Art, logos, screenshots, trademarks (assets/art, assets/icons, logo files):
+   NOT licensed by us. They belong to their owners. Warhammer 40,000 and
+   Dawn of War are trademarks of Games Workshop.
+5. Fonts (assets/fonts): SIL Open Font License 1.1, see the license files there.
