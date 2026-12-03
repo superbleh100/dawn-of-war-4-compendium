@@ -130,9 +130,9 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li class="has-ico">${
     const locked = m.units.filter((u) => m.needs[u.id] === b.id);
     const resUp = up ? m.research.filter((r) => r.text.needs === up.name) : [];
     const list = (us, rs) => (us.length || rs.length ? `<div class="chips">${us.map((u) => chip(u, 'u')).join('')}${rs.map((r) => chip(r, 'r')).join('')}</div>` : '<span class="small muted">Makes no units or research</span>');
-    return `<div class="tt-lane"><div class="tt-node"><a href="${b.url}" class="has-ico">${I(m, 'b', b, 36)}<strong>${esc(b.name)}</strong></a><span class="small muted">${esc(cost(b.cost) || (b.id === m.start ? 'You start with it' : 'Cost coming soon'))}</span></div>
+    return `<div class="tt-lane${up ? '' : ' no-up'}"><div class="tt-node"><a href="${b.url}" class="has-ico">${I(m, 'b', b, 36)}<strong>${esc(b.name)}</strong></a><span class="small muted">${esc(cost(b.cost) || (b.id === m.start ? 'You start with it' : 'Cost coming soon'))}</span></div>
 <div class="tt-out">${list(made, resNow)}</div>
-${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="small muted">Upgrade · ${esc(up.cost)}</span></div><div class="tt-out">${!locked.length && !resUp.length ? `<span class="small" style="color:var(--text-2)">${esc(up.unlocks)}</span>` : list(locked.map((u) => (u.built_at === b.id ? u : { ...u, name: `${u.name} (at the ${m.B[u.built_at].name})` })), resUp)}</div>` : '<div class="tt-node none" aria-hidden="true"></div><div></div>'}</div>`;
+${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="small muted">Upgrade · ${esc(up.cost)}</span></div><div class="tt-out">${!locked.length && !resUp.length ? `<span class="small" style="color:var(--text-2)">${esc(up.unlocks)}</span>` : list(locked.map((u) => (u.built_at === b.id ? u : { ...u, name: `${u.name} (at the ${m.B[u.built_at].name})` })), resUp)}</div>` : ''}</div>`;
   }).join('');
   const tree = `<section class="section" id="tech" aria-labelledby="h-t"><h2 id="h-t">Tech tree</h2>
 <p class="small muted">Each row is one building${m.sm ? '. Left: what it makes straight away. Right: what its upgrade unlocks.' : ', with the units and research it has.'} <span class="tt-key"><i class="u"></i>Unit</span> <span class="tt-key"><i class="r"></i>Research</span></p>
