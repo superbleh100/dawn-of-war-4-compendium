@@ -12,7 +12,8 @@ const content = read('data/content.json');
 const maps = read('data/maps.json').maps;
 const m = model(sm, content);
 const orks = model(read('data/orks.json'), content);
-const facs = [m, orks];
+const necrons = model(read('data/necrons.json'), content);
+const facs = [m, orks, necrons];
 
 rmSync(OUT, { recursive: true, force: true });
 const pages = [];
@@ -23,8 +24,8 @@ const page = (path, opts) => {
   pages.push(path);
 };
 
-page('/', { title: 'DoW IV Compendium: Dawn of War IV units, stats and maps', desc: 'Fan-made reference for Dawn of War IV: every Space Marine and Ork unit, weapon, building and research, all 33 maps, badges and rules. Each number shows its source.', nav: '', body: homePage(facs, content, maps) });
-page('/factions/', { title: 'Factions', desc: 'The 4 factions of Dawn of War IV: Space Marines and Orks (stats), Necrons and Adeptus Mechanicus (names so far).', nav: 'factions', body: factionsPage(facs, content) });
+page('/', { title: 'DoW IV Compendium: Dawn of War IV units, stats and maps', desc: 'Fan-made reference for Dawn of War IV: every Space Marine, Ork and Necron unit, weapon, building and research, all 33 maps, badges and rules. Each number shows its source.', nav: '', body: homePage(facs, content, maps) });
+page('/factions/', { title: 'Factions', desc: 'The 4 factions of Dawn of War IV: Space Marines, Orks and Necrons (stats), Adeptus Mechanicus (names so far).', nav: 'factions', body: factionsPage(facs, content) });
 for (const f of facs) {
   page(f.base, { title: f.name, desc: `${f.adj} buildings, units, research and stratagems in Dawn of War IV, with costs, HP, Armour and sources.`, nav: 'factions', body: factionPage(f, content) });
   for (const u of f.units) page(u.url, { title: `${u.name} (${f.name})`, desc: `${u.name}: cost, HP, Armour, weapon loadouts and damage, abilities and research. Dawn of War IV.`, nav: 'factions', body: unitPage(f, u) });

@@ -36,6 +36,18 @@
       "file": "Orks-All-Buildings-Upgrades.mp4",
       "length": "5:36",
       "what": "A skirmish match. Every building, unit costs, research, stratagems. Early clips show some base unit stats."
+    },
+    "N1": {
+      "title": "Necron units",
+      "file": "Necrons-Units.mp4",
+      "length": "3:58",
+      "what": "Every Necron unit selected late in a match, after research: stats, damage per target type, wargear, abilities and the Chronomancer's stratagems."
+    },
+    "N2": {
+      "title": "Necron buildings, production and research",
+      "file": "Necrons-Buildings-Upgrades.mp4",
+      "length": "4:31",
+      "what": "A skirmish match from the start. Every building, the Tomb Citadel levels, unit costs, research and base stats for some units."
     }
   },
   "faction": {

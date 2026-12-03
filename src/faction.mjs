@@ -44,6 +44,8 @@ export function model(fd, content) {
     id: f.id, name: f.name, adj: f.adj, base, faction: f, sm, start: f.start,
     needs: sm ? NEEDS_UPGRADE : f.needs || {}, applies: sm ? RESEARCH_APPLIES : f.applies || {},
     infantry: sm ? INFANTRY : f.infantry || [], hpRes: sm ? HP_RESEARCH : f.hp_research || {},
+    one: !!f.currency, c1: (x) => (f.currency ? v(x?.cost?.resource) : v(x?.cost?.requisition)), c2: (x) => (f.currency ? v(x?.supply_per_min) : v(x?.cost?.power) ?? (v(x?.cost?.requisition) != null ? 0 : null)),
+    h1: f.currency ? 'Cost ◎' : 'Req.', h2: f.currency ? 'Upkeep' : 'Power',
     units, buildings, research, U: byId(units), B: byId(buildings), R: byId(research),
   };
 }
@@ -72,7 +74,7 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li><a href="${r.url}"
     const s = u.stats_base || {};
     const b = m.B[u.built_at];
     const cell = (x, sort) => (x == null ? `<td class="n muted" data-v="">—</td>` : `<td class="n" data-v="${sort ?? x}">${fmt(x)}</td>`);
-    return `<tr><td><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}${u.built_inferred ? ' <span class="muted" title="Our inference">(inf.)</span>' : ''}` : '<span class="muted">Not recorded</span>'}</td>${cell(v(u.cost?.requisition))}${cell(v(u.cost?.power) ?? (v(u.cost?.requisition) != null ? 0 : null))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}<td>${srcLink(srcText(s.hp))}</td></tr>`;
+    return `<tr><td><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}${u.built_inferred ? ' <span class="muted" title="Our inference">(inf.)</span>' : ''}` : '<span class="muted">Not recorded</span>'}</td>${cell(m.c1(u))}${cell(m.c2(u))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}<td>${srcLink(srcText(s.hp))}</td></tr>`;
   });
   // Tech tree: one lane per building. Building → what it makes now → its upgrade → what the upgrade unlocks.
   const chip = (x, kind) => `<a href="${x.url}" class="tt-${kind}">${esc(x.name)}</a>`;
@@ -101,7 +103,7 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
 ${tree}
 <section class="section" id="buildings" aria-labelledby="h-b">
 <h2 id="h-b">Buildings</h2>
-<p class="small muted">Each building, what it makes${m.sm ? ', its upgrade' : ''} and its research. ★ = ${m.sm ? 'needs an upgrade first (see the unit or research page)' : 'needs Waaagh! first'}.</p>
+<p class="small muted">Each building, what it makes${m.sm ? ', its upgrade' : ''} and its research. ★ = ${m.sm ? 'needs an upgrade first (see the unit or research page)' : esc(m.faction.star_note || 'needs Waaagh! first')}.</p>
 ${groups.map((g) => `<div class="bgroup"><h3>${g}</h3><div class="grid" style="--min:330px">${m.buildings.filter((b) => b.text.group === g).map(bcard).join('')}</div></div>`).join('')}
 ${statusNote(m.faction.not_recorded_buildings)}
 </section>
@@ -110,7 +112,7 @@ ${statusNote(m.faction.not_recorded_buildings)}
 <h2 id="h-u">Units</h2>
 <p class="small muted">${m.sm ? 'Base stats, before research.' : `${esc(m.faction.stats_note || '')} † = after all research.`} Click a column to sort. — = not recorded yet.</p>
 <div class="table-wrap"><table data-sort>
-<thead><tr><th aria-sort="none"><button type="button">Unit</button></th><th aria-sort="none"><button type="button">Role</button></th><th aria-sort="none"><button type="button">Built at</button></th><th class="n" aria-sort="none"><button type="button">Req.</button></th><th class="n" aria-sort="none"><button type="button">Power</button></th><th class="n" aria-sort="none"><button type="button">HP</button></th><th class="n" aria-sort="none"><button type="button">Models</button></th><th class="n" aria-sort="none"><button type="button">Armour</button></th><th class="n" aria-sort="none"><button type="button">AP</button></th><th>Source</th></tr></thead>
+<thead><tr><th aria-sort="none"><button type="button">Unit</button></th><th aria-sort="none"><button type="button">Role</button></th><th aria-sort="none"><button type="button">Built at</button></th><th class="n" aria-sort="none"><button type="button">${m.h1}</button></th><th class="n" aria-sort="none"><button type="button">${m.h2}</button></th><th class="n" aria-sort="none"><button type="button">HP</button></th><th class="n" aria-sort="none"><button type="button">Models</button></th><th class="n" aria-sort="none"><button type="button">Armour</button></th><th class="n" aria-sort="none"><button type="button">AP</button></th><th>Source</th></tr></thead>
 <tbody>${rows.join('')}</tbody></table></div>
 ${statusNote(m.faction.not_recorded_units)}
 </section>
@@ -138,10 +140,10 @@ export function unitPage(m, u) {
   const hpB = v(s.hp), hpA = v(a.hp);
   const hpTile = `<div class="tile"><div class="l">Hit points</div><div class="v" data-sv data-b="${fmt(hpB)}" data-a="${fmt(hpA ?? hpB)}">${fmt(hpB)}</div><div class="s" data-sv data-b="${esc(srcText(s.hp))}" data-a="${esc(srcText(a.hp) || srcText(s.hp))}">${srcLink(srcText(s.hp))}</div></div>`;
   const tiles = [
-    tile('Requisition', fmt(v(u.cost?.requisition)), srcText(u.cost?.requisition)),
-    tile('Power', v(u.cost?.power) != null ? fmt(v(u.cost.power)) : u.cost?.requisition ? '0' : null, srcText(u.cost?.power) || srcText(u.cost?.requisition)),
+    m.one ? tile('Cost', v(u.cost?.resource) != null ? `${v(u.cost.resource)}<span class="small"> ◎</span>` : null, srcText(u.cost?.resource)) : tile('Requisition', fmt(v(u.cost?.requisition)), srcText(u.cost?.requisition)),
+    m.one ? '' : tile('Power', v(u.cost?.power) != null ? fmt(v(u.cost.power)) : u.cost?.requisition ? '0' : null, srcText(u.cost?.power) || srcText(u.cost?.requisition)),
     tile('Build time', v(u.cost?.time_s) != null ? `${v(u.cost.time_s)} s` : null, srcText(u.cost?.time_s)),
-    tile('Upkeep', v(u.supply_per_min) != null ? `${v(u.supply_per_min)}<span class="small"> R/min</span>` : null, srcText(u.supply_per_min)),
+    tile('Upkeep', v(u.supply_per_min) != null ? `${v(u.supply_per_min)}<span class="small"> ${m.one ? '◎' : 'R'}/min</span>` : null, srcText(u.supply_per_min)),
     hpTile,
     tile('Models', fmt(v(s.models)), srcText(s.models)),
     tile('Armour', fmt(v(s.armour)), srcText(s.armour)),
@@ -223,7 +225,7 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
   const sim = m.units.filter((x) => isInf(x) === isInf(u));
   const sc = (x) => (x == null ? '<td class="n muted" data-v="">—</td>' : `<td class="n" data-v="${x}">${fmt(x)}</td>`);
   const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
-  const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base not recorded yet)' : ''}. Click a column to sort.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th('Req.', 1)}${th('Power', 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(v(x.cost?.requisition))}${sc(v(x.cost?.power) ?? (v(x.cost?.requisition) != null ? 0 : null))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
+  const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base not recorded yet)' : ''}. Click a column to sort.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th(m.h1, 1)}${th(m.h2, 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(m.c1(x))}${sc(m.c2(x))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
 
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
@@ -235,7 +237,7 @@ ${hasAfter ? `<div class="seg" role="group" aria-label="Hit points view" data-sv
 </div>
 <section class="tiles" aria-label="Cost and core stats">${tiles}</section>
 ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below were read after all research. The base values are not recorded yet.</span></p>' : ''}
-<p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Not recorded yet: speed, weapon range and sight range${u.cost?.requisition ? '' : ', build cost'}.</p>
+<p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Not recorded yet: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
 <div class="cols"><div class="main">${wargear}${bestBox}${extra}${simBox}</div>
 <aside class="side">${armourBox}${resBox}${how}</aside></div>`;
@@ -275,14 +277,14 @@ export function buildingPage(m, b) {
 <div class="title-row"><div><div class="eyebrow">Building · ${esc(b.text.group || b.role)}</div><h1>${esc(b.name)}</h1><p class="lead" style="margin:0">${esc(b.text.about || '')}</p></div>
 ${sU ? `<div class="seg" role="group" aria-label="Building level" data-sv-toggle><button type="button" aria-pressed="true" data-mode="b">Base</button><button type="button" aria-pressed="false" data-mode="a">Upgraded</button></div>` : ''}</div>
 <section class="tiles" aria-label="Cost and core stats">
-${tile('Requisition', fmt(v(b.cost?.requisition)), srcText(b.cost?.requisition))}
-${tile('Power', v(b.cost?.power) != null ? fmt(v(b.cost.power)) : b.cost?.requisition ? '0' : null, srcText(b.cost?.power) || srcText(b.cost?.requisition))}
+${m.one ? tile('Cost', v(b.cost?.resource) != null ? `${v(b.cost.resource)}<span class="small"> ◎</span>` : null, srcText(b.cost?.resource)) : tile('Requisition', fmt(v(b.cost?.requisition)), srcText(b.cost?.requisition))}
+${m.one ? '' : tile('Power', v(b.cost?.power) != null ? fmt(v(b.cost.power)) : b.cost?.requisition ? '0' : null, srcText(b.cost?.power) || srcText(b.cost?.requisition))}
 ${svTile('Hit points', v(sB.hp), sU ? v(sU.hp) : null, srcText(sB.hp), sU ? srcText(sU.hp) : '')}
 ${svTile('Armour', v(sB.armour), sU ? v(sU.armour) : null, srcText(sB.armour), '')}
 </section>
 <div class="cols"><div class="main">
-${units.length ? `<section aria-labelledby="h-bu"><h2 id="h-bu">Units it builds</h2><div class="table-wrap"><table><thead><tr><th>Unit</th><th>Needs</th><th class="n">HP</th><th class="n">Armour</th><th class="n">Req.</th><th class="n">Power</th></tr></thead><tbody>
-${units.map((u) => `<tr${m.needs[u.id] ? ' class="locked" data-locked' : ''}><td><a href="${u.url}">${esc(u.name)}</a></td><td style="color:var(--text-2)">${(() => { const nu = needsUp(m, u.id); return nu ? `${esc(nu.up.name)}${nu.b.id !== b.id ? ` <span class="muted">(at the <a href="${nu.b.url}">${esc(nu.b.name)}</a>)</span>` : ''}` : 'Nothing'; })()}</td>${cell(v(u.stats_base?.hp))}${cell(v(u.stats_base?.armour))}${cell(v(u.cost?.requisition))}${cell(v(u.cost?.power) ?? (v(u.cost?.requisition) != null ? 0 : null))}</tr>`).join('')}
+${units.length ? `<section aria-labelledby="h-bu"><h2 id="h-bu">Units it builds</h2><div class="table-wrap"><table><thead><tr><th>Unit</th><th>Needs</th><th class="n">HP</th><th class="n">Armour</th><th class="n">${m.h1}</th><th class="n">${m.h2}</th></tr></thead><tbody>
+${units.map((u) => `<tr${m.needs[u.id] ? ' class="locked" data-locked' : ''}><td><a href="${u.url}">${esc(u.name)}</a></td><td style="color:var(--text-2)">${(() => { const nu = needsUp(m, u.id); return nu ? `${esc(nu.up.name)}${nu.b.id !== b.id ? ` <span class="muted">(at the <a href="${nu.b.url}">${esc(nu.b.name)}</a>)</span>` : ''}` : 'Nothing'; })()}</td>${cell(v(u.stats_base?.hp))}${cell(v(u.stats_base?.armour))}${cell(m.c1(u))}${cell(m.c2(u))}</tr>`).join('')}
 </tbody></table></div>${b.text.builds_more ? `<p class="small muted">It also builds ${esc(b.text.builds_more)}.</p>` : ''}</section>` : ''}
 ${res.length ? `<section aria-labelledby="h-br"><h2 id="h-br">Research here</h2><div class="grid" style="--min:240px">${res.map((r) => `<a class="card" href="${r.url}"><h3>${esc(r.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 8px">${esc(r.text.effect)}</p><div class="meta">${v(r.time_s)} s · ${esc(r.text.src)}</div></a>`).join('')}</div></section>` : ''}
 ${!units.length && !res.length ? '<section class="panel gap"><p class="muted" style="margin:0">This building makes no units and has no research that we recorded.</p></section>' : ''}

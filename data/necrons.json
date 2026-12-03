@@ -1,0 +1,4052 @@
+{
+ "schema_version": 1,
+ "faction": {
+  "id": "necrons",
+  "name": "Necrons",
+  "adj": "Necron",
+  "start": null,
+  "about": "An army of undying machines. Necrons pay for everything with one resource, build on a spreading Power Matrix, bring lost units back at Resurrection Galleries, and unlock units by upgrading the Tomb Citadel.",
+  "currency": "one resource",
+  "commanders": [
+   {
+    "id": "chronomancer",
+    "name": "Chronomancer",
+    "recorded": true
+   }
+  ],
+  "stratagems": [
+   {
+    "key": "F1",
+    "name": "Remastered Efficiency",
+    "about": "For a time, buildings are made faster and Resurrection Galleries bring units back faster. Costs 6 Command Points.",
+    "time": 200,
+    "src": "N1 0:05"
+   },
+   {
+    "key": "F2",
+    "name": "Translocation Science",
+    "about": "Teleports any of your units in range to a target spot. Costs 5 Command Points.",
+    "time": 240,
+    "src": "N1 0:06"
+   },
+   {
+    "key": "F3",
+    "name": "Gravity Pulse",
+    "about": "A gravity pulse at a target area. Heavy area damage over time to everything in range. Costs 9 Command Points.",
+    "time": 200,
+    "src": "N1 0:08"
+   }
+  ],
+  "stratagem_note": "With the Chronomancer. Time is the hourglass value in the tooltip. Command Points come from combat, from taking and holding Resource Points, and from making units and buildings (N2 4:23).",
+  "not_recorded_units": [
+   "other Commanders",
+   "cost of Deathmarks and Triarch Stalker"
+  ],
+  "not_recorded_buildings": [
+   "HP and Armour of Convergence of Dominion, Sentry Pylon and Gauss Pylon",
+   "the fourth research at the Tomb Citadel"
+  ],
+  "stats_note": "Most Necron unit stats were read late in a match, after research. For Necron Warriors and Canoptek Scarabs we also saw the base value. Costs are in the one Necron resource (◎). Production times are as shown in game.",
+  "star_note": "needs a Tomb Citadel level first",
+  "infantry": [
+   "chronomancer",
+   "necron-warriors",
+   "immortals",
+   "deathmarks",
+   "lychguards",
+   "canoptek-scarabs",
+   "canoptek-spyder",
+   "canoptek-wraiths",
+   "skorpekh-destroyers",
+   "lokhust-heavy-destroyer"
+  ],
+  "needs": {},
+  "applies": {
+   "engrammatic-imprinting": [
+    "necron-warriors"
+   ],
+   "superior-necrodermis": [
+    "chronomancer",
+    "necron-warriors",
+    "immortals",
+    "deathmarks",
+    "lychguards",
+    "triarch-stalker",
+    "monolith",
+    "ctan-shard-of-the-void-dragon",
+    "canoptek-scarabs",
+    "canoptek-spyder",
+    "canoptek-wraiths",
+    "canoptek-doomstalker",
+    "skorpekh-destroyers",
+    "lokhust-heavy-destroyer"
+   ],
+   "nanoassembly-protocols": [
+    "canoptek-scarabs",
+    "canoptek-spyder",
+    "canoptek-wraiths",
+    "canoptek-doomstalker"
+   ],
+   "unyielding-armaments": [
+    "canoptek-spyder",
+    "triarch-stalker",
+    "canoptek-doomstalker",
+    "monolith"
+   ],
+   "accelerated-wakening": [
+    "canoptek-scarabs",
+    "canoptek-spyder",
+    "canoptek-wraiths",
+    "canoptek-doomstalker"
+   ],
+   "undying-legions": [
+    "chronomancer",
+    "necron-warriors",
+    "immortals",
+    "deathmarks",
+    "lychguards",
+    "triarch-stalker",
+    "canoptek-scarabs",
+    "canoptek-spyder",
+    "canoptek-wraiths",
+    "canoptek-doomstalker",
+    "skorpekh-destroyers",
+    "lokhust-heavy-destroyer"
+   ],
+   "relentless-onslaught": [
+    "skorpekh-destroyers",
+    "lokhust-heavy-destroyer"
+   ],
+   "oblivions-call": [
+    "skorpekh-destroyers",
+    "lokhust-heavy-destroyer"
+   ]
+  },
+  "hp_research": {}
+ },
+ "patch": "1.0.3",
+ "units": [
+  {
+   "id": "chronomancer",
+   "name": "Chronomancer",
+   "role": "Commander",
+   "built_at": "tomb-citadel",
+   "cost": {
+    "resource": {
+     "value": 45,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:04",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 29.8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:04",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 4,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "2:04",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "chronomancer-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 83,
+        "max": 117
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 109,
+        "max": 117
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 85,
+        "max": 109
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 60,
+        "max": 82
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "The Necron Commander. Bends time: fights at range and slows or disrupts enemy units. 40% invulnerable save.",
+    "src": "N1 0:01",
+    "abilities": [
+     {
+      "name": "Channel Aeonstave",
+      "about": "Damages a target enemy and slows it down. Aeonstave attacks ignore the invulnerable save.",
+      "src": "N1 0:11"
+     },
+     {
+      "name": "Metalodermal Tesla Weave",
+      "about": "A burst of lightning around the Commander. Area damage. Costs 15, 20 s.",
+      "src": "N1 0:13"
+     },
+     {
+      "name": "Chronometron",
+      "about": "Freezes time around the Commander: blocks ranged attacks coming in and slows every unit except the Commander and its attached unit. Costs 20, 20 s.",
+      "src": "N1 0:15"
+     },
+     {
+      "name": "Dimensional Sanctum",
+      "about": "Teleports to a target spot in range. Costs 15, 20 s.",
+      "src": "N1 0:17"
+     },
+     {
+      "name": "Canoptek Vault Protocols",
+      "about": "Brings a Canoptek unit to a target spot. Its Veterancy decides which unit. Costs 30, 25 s.",
+      "src": "N1 0:19"
+     }
+    ],
+    "passives": [
+     {
+      "name": "Photonic Transubjector",
+      "about": "When it would be knocked out, the Commander becomes invulnerable for a time and regains HP faster.",
+      "cost": "10, 30 s",
+      "src": "N1 0:14"
+     },
+     {
+      "name": "Autodivinator",
+      "about": "More Command Point gain, and a better invulnerable save for the Commander and its attached unit.",
+      "cost": "15, 20 s",
+      "src": "N1 0:16"
+     },
+     {
+      "name": "Cynosure of Eradication",
+      "about": "Units deal more damage while they stand on the Power Matrix.",
+      "cost": "15, 20 s",
+      "src": "N1 0:20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "necron-warriors",
+   "name": "Necron Warriors",
+   "role": "All-Purpose Infantry",
+   "built_at": "tomb-citadel",
+   "cost": {
+    "resource": {
+     "value": 12,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:04",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 14.9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:04",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 1,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "2:04",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 2100,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:11",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:11",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:11",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:11",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2100,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "warriors-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 90,
+        "max": 100
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:58",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 70,
+        "max": 90
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:58",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 40,
+        "max": 70
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:58",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 40,
+        "max": 70
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:58",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "gauss-reapers",
+     "name": "Gauss Reapers",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "resource": {
+       "value": 7,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "The whole unit gets weapons with more damage and more AP",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 100,
+        "max": 110
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 90,
+        "max": 100
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 70,
+        "max": 90
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 60,
+        "max": 70
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Slow, steady line infantry. Good at long range against every target.",
+    "src": "N1 1:57",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Undying Legions I",
+      "about": "Adds 5 more members. Needs Tomb Citadel II.",
+      "cost": "4, 10 s",
+      "src": "N1 2:06"
+     },
+     {
+      "name": "Undying Legions II",
+      "about": "Adds 5 more members. Needs Tomb Citadel III.",
+      "cost": "4, 10 s",
+      "src": "N1 3:12"
+     }
+    ]
+   }
+  },
+  {
+   "id": "immortals",
+   "name": "Immortals",
+   "role": "All-Purpose Infantry",
+   "built_at": "tomb-citadel",
+   "cost": {
+    "resource": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "1:04",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 14.9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "1:04",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 2,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "1:04",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:41",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:41",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:41",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:41",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "immortals-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 95,
+        "max": 105
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 85,
+        "max": 90
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 55,
+        "max": 85
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 40,
+        "max": 65
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "tesla-carbines",
+     "name": "Tesla Carbines",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "resource": {
+       "value": 8,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:45",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:45",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "The whole unit gets weapons that are very good against infantry and weak against vehicles",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 110,
+        "max": 135
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:45",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 55,
+        "max": 95
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:45",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 15,
+        "max": 55
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:45",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 10,
+        "max": 40
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:45",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Tougher, faster infantry. Good at range against every target. Needs Tomb Citadel II.",
+    "src": "N1 2:41",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Undying Legions I",
+      "about": "Adds 2 more members. Needs Tomb Citadel III.",
+      "cost": "5, 10 s",
+      "src": "N1 2:47"
+     }
+    ]
+   }
+  },
+  {
+   "id": "deathmarks",
+   "name": "Deathmarks",
+   "role": "Sniper Infantry",
+   "built_at": "tomb-citadel",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:31",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:31",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:31",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:31",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "deathmarks-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 215,
+        "max": 225
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:32",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 175,
+        "max": 210
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:32",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 50,
+        "max": 80
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:32",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 45,
+        "max": 85
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:32",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Snipers. Very good against infantry at long range, and they can teleport.",
+    "src": "N1 2:31",
+    "abilities": [
+     {
+      "name": "Translocation",
+      "about": "Teleports to a target spot in range.",
+      "src": "N1 2:34"
+     }
+    ],
+    "passives": []
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "lychguards",
+   "name": "Lychguards",
+   "role": "Elite Infantry",
+   "built_at": "tomb-citadel",
+   "cost": {
+    "resource": {
+     "value": 50,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 24.8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 6,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "2:08",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2750,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "lychguards-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 200,
+        "max": 200
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:52",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 140,
+        "max": 200
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:52",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 60,
+        "max": 100
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:52",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 45,
+        "max": 100
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:52",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Tough elite melee infantry, good against every target. Needs Tomb Citadel III.",
+    "src": "N2 2:08",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Undying Legions I",
+      "about": "Adds 2 more members. Needs Tomb Citadel III.",
+      "cost": "5, 10 s",
+      "src": "N1 2:56"
+     }
+    ]
+   }
+  },
+  {
+   "id": "triarch-stalker",
+   "name": "Triarch Stalker",
+   "role": "All-Purpose Walker",
+   "built_at": "tomb-citadel",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 3000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "heat-ray",
+     "name": "Heat Ray (Dispersed)",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Good against infantry at short range. Switch to Focused for armour at medium range",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 50,
+        "max": 210
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 45,
+        "max": 234
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 34,
+        "max": 213
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 56,
+        "max": 134
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "twin-heavy-gauss-cannon",
+     "name": "Twin Heavy Gauss Cannon",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "resource": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Very good against armour, low rate of fire",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 84,
+        "max": 135
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 140,
+        "max": 191
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 136,
+        "max": 136
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 86,
+        "max": 86
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A fast walker, good against every target. Its heat ray switches between a wide short-range beam and a focused medium-range beam.",
+    "src": "N1 0:50",
+    "abilities": [
+     {
+      "name": "Switch Weapon Profile",
+      "about": "Switches the heat ray between Dispersed (very good against infantry, short range) and Focused (good against armour, medium range).",
+      "src": "N1 1:00"
+     }
+    ],
+    "passives": []
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "monolith",
+   "name": "Monolith",
+   "role": "Super-Heavy Construct",
+   "built_at": "tomb-citadel",
+   "cost": {
+    "resource": {
+     "value": 120,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:17",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 44.7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:17",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 12,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "3:17",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 7000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:42",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:42",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:42",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:42",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "monolith-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 35,
+        "max": 63
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 63,
+        "max": 104
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 131,
+        "max": 131
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 92,
+        "max": 92
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A huge flying fortress. Very tough, very good at range, and a point where Reserve units can deploy. Needs Tomb Citadel IV.",
+    "src": "N1 0:42",
+    "abilities": [
+     {
+      "name": "Translocation",
+      "about": "Teleports to a target spot in range.",
+      "src": "N1 0:46"
+     }
+    ],
+    "passives": []
+   }
+  },
+  {
+   "id": "ctan-shard-of-the-void-dragon",
+   "name": "C'tan Shard of the Void Dragon",
+   "role": "Flying Monster",
+   "built_at": "tomb-citadel",
+   "cost": {
+    "resource": {
+     "value": 150,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 39.8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 15,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "2:09",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 10000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:26",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:26",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:26",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "0:26",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "ctan-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 218,
+        "max": 334
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:29",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 267,
+        "max": 375
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:29",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 417,
+        "max": 538
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:29",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 166,
+        "max": 208
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "0:29",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A flying god-shard. Very good against every target, especially vehicles, and it flies over most obstacles. Build limit 1. Needs Tomb Citadel IV.",
+    "src": "N2 2:09",
+    "abilities": [
+     {
+      "name": "Spear of the Void Dragon",
+      "about": "Fires a bolt at a target enemy. Heavy area damage.",
+      "src": "N1 0:33"
+     },
+     {
+      "name": "Hyperphasic Recall",
+      "about": "Becomes invulnerable and cannot move for a time, then goes back to the Reserve. It can then deploy anywhere you can see.",
+      "src": "N1 0:35"
+     },
+     {
+      "name": "Matter Absorption",
+      "about": "Cannot move. Damages all vehicles in range and regains HP from the damage it deals.",
+      "src": "N1 0:36"
+     }
+    ],
+    "passives": []
+   }
+  },
+  {
+   "id": "canoptek-scarabs",
+   "name": "Canoptek Scarabs",
+   "role": "Light Constructs",
+   "built_at": "canoptek-foundry",
+   "cost": {
+    "resource": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 9.9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 1,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "3:22",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 1050,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:15",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:15",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:15",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:15",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1050,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "3:00",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "3:00",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "3:00",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "3:00",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "scarabs-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 24,
+        "max": 30
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "3:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 12,
+        "max": 18
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "3:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 3,
+        "max": 12
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "3:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 3,
+        "max": 15
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "3:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Very fast, cheap melee swarms with low HP.",
+    "src": "N1 3:00",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Undying Legions I",
+      "about": "Adds 1 more member. Needs Tomb Citadel II.",
+      "cost": "2, 10 s",
+      "src": "N1 3:04"
+     }
+    ]
+   }
+  },
+  {
+   "id": "canoptek-spyder",
+   "name": "Canoptek Spyder",
+   "role": "Utility Construct",
+   "built_at": "canoptek-foundry",
+   "cost": {
+    "resource": {
+     "value": 25,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:27",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 24.8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:27",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 3,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "3:27",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:46",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:46",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:46",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:46",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "spyder-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 129,
+        "max": 129
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:47",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 72,
+        "max": 110
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:47",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 17,
+        "max": 37
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:47",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 13,
+        "max": 39
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:47",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "combat-protocols",
+     "name": "Combat Protocols",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "resource": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:49",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:49",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Gives the Spyder a ranged attack",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 155,
+        "max": 158
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:49",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 87,
+        "max": 132
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:49",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 34,
+        "max": 52
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:49",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 18,
+        "max": 55
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:49",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A builder construct. It can turn itself into a Tomb Pylon and is fair in melee, but has low HP.",
+    "src": "N1 1:46",
+    "abilities": [
+     {
+      "name": "Swarm Fabrication",
+      "about": "Makes a Canoptek Scarabs unit next to the Spyder. Costs 15, 25 s.",
+      "src": "N1 1:51"
+     },
+     {
+      "name": "Construct Tomb Pylon",
+      "about": "Builds a Tomb Pylon at a target spot. The Spyder is used up.",
+      "src": "N1 1:52"
+     }
+    ],
+    "passives": []
+   }
+  },
+  {
+   "id": "canoptek-wraiths",
+   "name": "Canoptek Wraiths",
+   "role": "Melee Constructs",
+   "built_at": "canoptek-foundry",
+   "cost": {
+    "resource": {
+     "value": 55,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "1:20",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 29.8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "1:20",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 6,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "1:20",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2400,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "2:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "wraiths-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 171,
+        "max": 171
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:14",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 171,
+        "max": 171
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:14",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 147,
+        "max": 171
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:14",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 75,
+        "max": 87
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:14",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "transdimensional-beamer",
+     "name": "Transdimensional Beamer",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "resource": {
+       "value": 7,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:22",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:22",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets a ranged weapon, good against heavy armour",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 194,
+        "max": 236
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:22",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 199,
+        "max": 238
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:22",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 182,
+        "max": 257
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:22",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 95,
+        "max": 142
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:22",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "particle-caster",
+     "name": "Particle Caster",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "resource": {
+       "value": 3,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets a ranged weapon, good against light armour",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 211,
+        "max": 220
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 207,
+        "max": 219
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 178,
+        "max": 228
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 102,
+        "max": 127
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Melee constructs that phase through obstacles. Good against every target. 40% invulnerable save. Needs Tomb Citadel II.",
+    "src": "N2 1:20",
+    "abilities": [
+     {
+      "name": "Hyperphasing",
+      "about": "Becomes invulnerable and moves to a target spot in range, through obstacles.",
+      "src": "N1 2:20"
+     }
+    ],
+    "passives": [
+     {
+      "name": "Undying Legions I",
+      "about": "Adds 1 more member. Needs Tomb Citadel III.",
+      "cost": "15, 10 s",
+      "src": "N1 2:27"
+     }
+    ]
+   }
+  },
+  {
+   "id": "canoptek-doomstalker",
+   "name": "Canoptek Doomstalker",
+   "role": "Anti-Armour Construct",
+   "built_at": "canoptek-foundry",
+   "cost": {
+    "resource": {
+     "value": 110,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 39.8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 8,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "3:33",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 4000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "doomstalker-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 75,
+        "max": 163
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 112,
+        "max": 170
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 202,
+        "max": 202
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 99,
+        "max": 99
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A slow, long-range gun walker that is very good against vehicles. Needs Tomb Citadel IV.",
+    "src": "N2 3:33",
+    "abilities": [],
+    "passives": []
+   }
+  },
+  {
+   "id": "skorpekh-destroyers",
+   "name": "Skorpekh Destroyers",
+   "role": "Melee Infantry",
+   "built_at": "destroyer-crypt",
+   "cost": {
+    "resource": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 39.8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 4,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "3:13",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2550,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:32",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:32",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:32",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:32",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "skorpekh-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 129,
+        "max": 129
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:33",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 129,
+        "max": 129
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:33",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 90,
+        "max": 129
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:33",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 48,
+        "max": 66
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:33",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "hyperphase-reap-blade",
+     "name": "Hyperphase Reap-Blade",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "resource": {
+       "value": 4,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:37",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:37",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets a blade with more melee damage",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 109,
+        "max": 113
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:37",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 121,
+        "max": 162
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:37",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 122,
+        "max": 148
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:37",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 58,
+        "max": 70
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:37",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Fast, very strong melee infantry, good against every target.",
+    "src": "N1 1:32",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Undying Legions I",
+      "about": "Adds 1 more member. Needs Tomb Citadel III or IV.",
+      "cost": "8, 15 s",
+      "src": "N1 1:38"
+     },
+     {
+      "name": "Undying Legions II",
+      "about": "Adds 2 more members. Needs Tomb Citadel IV.",
+      "cost": "14, 15 s",
+      "src": "N1 1:40"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lokhust-heavy-destroyer",
+   "name": "Lokhust Heavy Destroyer",
+   "role": "Elite Infantry",
+   "built_at": "destroyer-crypt",
+   "cost": {
+    "resource": {
+     "value": 60,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 39.8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 6,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "3:13",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "1:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "enmitic-exterminator",
+     "name": "Enmitic Exterminator",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Very good against light armour, good against heavy armour, high rate of fire",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 65,
+        "max": 137
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:15",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 85,
+        "max": 123
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:15",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 65,
+        "max": 78
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:15",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 42,
+        "max": 46
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:15",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "gauss-destructor",
+     "name": "Gauss Destructor",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "resource": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Very good against vehicles, low rate of fire",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 35,
+        "max": 45
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 42,
+        "max": 148
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 288,
+        "max": 291
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 202,
+        "max": 206
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Necrons-Units.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A slow, long-range heavy gunner, good against every target. Needs Tomb Citadel III.",
+    "src": "N2 3:13",
+    "abilities": [],
+    "passives": []
+   }
+  }
+ ],
+ "buildings": [
+  {
+   "id": "tomb-citadel",
+   "name": "Tomb Citadel",
+   "role": "Headquarters",
+   "cost": {},
+   "text": {
+    "group": "Headquarters",
+    "about": "Your headquarters. It makes most units, and units that enter it can deploy again. Upgrade it three times (II, III, IV) to unlock more. HP and Armour rise with each level: 8 000 / 7, 10 500 / 8, 13 000 / 9, 16 000 / 10. Build limit 1.",
+    "src": "N2 0:02",
+    "upgrade": {
+     "name": "Tomb Citadel II, III and IV",
+     "cost": "II: 15, 20 s · III: 55, 20 s · IV: 80, 20 s",
+     "unlocks": "more units, buildings and research, and more HP each time; level IV makes 2 units at once",
+     "src": "N2 1:13"
+    }
+   },
+   "stats_base": {
+    "hp": {
+     "value": 8000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "0:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "0:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "stats_upgraded": {
+    "hp": {
+     "value": 16000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:16",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:16",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "canoptek-foundry",
+   "name": "Canoptek Foundry",
+   "role": "Production",
+   "cost": {
+    "resource": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:18",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Production",
+    "about": "Makes Canoptek units, with research for them. Spreads the Power Matrix. Must be built on the Power Matrix.",
+    "src": "N2 0:06"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 2500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "1:17",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "1:17",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "destroyer-crypt",
+   "name": "Destroyer Crypt",
+   "role": "Production",
+   "cost": {
+    "resource": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Production",
+    "about": "Makes Destroyer units, with research for them. Spreads the Power Matrix. Must be built on the Power Matrix. Needs Tomb Citadel II.",
+    "src": "N2 2:24"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 3500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "3:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "resurrection-gallery",
+   "name": "Resurrection Gallery",
+   "role": "Utility",
+   "cost": {
+    "resource": {
+     "value": 25,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "0:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Utility",
+    "about": "Brings back a unit type you choose when you lose one, one unit at a time. Must be built on the Power Matrix.",
+    "src": "N2 0:10"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 2500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "1:27",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "1:27",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "convergence-of-dominion",
+   "name": "Convergence of Dominion",
+   "role": "Utility",
+   "cost": {
+    "resource": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:17",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Utility",
+    "about": "A cheap building that spreads the Power Matrix. Must be built on the Power Matrix. Low HP.",
+    "src": "N2 2:17"
+   }
+  },
+  {
+   "id": "tomb-pylon",
+   "name": "Tomb Pylon",
+   "role": "Utility",
+   "cost": {},
+   "text": {
+    "group": "Utility",
+    "about": "Made by a Canoptek Spyder. A point where Reserve units can deploy, and it spreads the Power Matrix.",
+    "src": "N1 3:14"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 2500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "3:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Units.mp4",
+       "time": "3:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "sentry-pylon",
+   "name": "Sentry Pylon",
+   "role": "Defence",
+   "cost": {
+    "resource": {
+     "value": 50,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "0:12",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "A gun tower, good against every target. Can be built anywhere you can see, and can teleport. Needs Tomb Citadel II.",
+    "src": "N2 0:12"
+   }
+  },
+  {
+   "id": "gauss-pylon",
+   "name": "Gauss Pylon",
+   "role": "Defence",
+   "cost": {
+    "resource": {
+     "value": 120,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Necrons-Buildings-Upgrades.mp4",
+       "time": "2:28",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "A heavy gun tower, very good against every target. Spreads the Power Matrix. Must be built on the Power Matrix. Needs Tomb Citadel III.",
+    "src": "N2 2:28"
+   }
+  }
+ ],
+ "research": [
+  {
+   "id": "engrammatic-imprinting",
+   "name": "Engrammatic Imprinting",
+   "building": "tomb-citadel",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "0:51",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+25% damage for Necron Warriors.",
+    "needs": "",
+    "src": "N2 0:51"
+   }
+  },
+  {
+   "id": "relentless-expansion",
+   "name": "Relentless Expansion",
+   "building": "tomb-citadel",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "2:01",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+50% range that the Power Matrix can spread from buildings.",
+    "needs": "Tomb Citadel II",
+    "src": "N2 2:01"
+   }
+  },
+  {
+   "id": "superior-necrodermis",
+   "name": "Superior Necrodermis",
+   "building": "tomb-citadel",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "2:01",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "-25% area damage taken by all units.",
+    "needs": "Tomb Citadel II",
+    "src": "N2 2:01"
+   }
+  },
+  {
+   "id": "nanoassembly-protocols",
+   "name": "Nanoassembly Protocols",
+   "building": "canoptek-foundry",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "1:23",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+2 Armour for units from Canoptek Foundries.",
+    "needs": "Tomb Citadel II",
+    "src": "N2 1:23"
+   }
+  },
+  {
+   "id": "unyielding-armaments",
+   "name": "Unyielding Armaments",
+   "building": "canoptek-foundry",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "1:24",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Faster HP regain out of combat for Canoptek Spyder, Triarch Stalker, Canoptek Doomstalker and Monolith.",
+    "needs": "Tomb Citadel II",
+    "src": "N2 1:24"
+   }
+  },
+  {
+   "id": "accelerated-wakening",
+   "name": "Accelerated Wakening",
+   "building": "canoptek-foundry",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "1:25",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "-25% production time for units from Canoptek Foundries.",
+    "needs": "Tomb Citadel II",
+    "src": "N2 1:25"
+   }
+  },
+  {
+   "id": "rapid-reanimation",
+   "name": "Rapid Reanimation",
+   "building": "resurrection-gallery",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "1:29",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+60% resurrection speed bonus at Resurrection Galleries when you lose a unit of the type being resurrected.",
+    "needs": "Tomb Citadel II",
+    "src": "N2 1:29"
+   }
+  },
+  {
+   "id": "undying-legions",
+   "name": "Undying Legions",
+   "building": "resurrection-gallery",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "1:30",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "All resurrected and new units start at Veterancy 1, except the Monolith and the C'tan Shard.",
+    "needs": "Tomb Citadel II",
+    "src": "N2 1:30"
+   }
+  },
+  {
+   "id": "relentless-onslaught",
+   "name": "Relentless Onslaught",
+   "building": "destroyer-crypt",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "3:07",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Faster HP regain in melee for Skorpekh Destroyers and Lokhust Heavy Destroyers.",
+    "needs": "Tomb Citadel II",
+    "src": "N2 3:07"
+   }
+  },
+  {
+   "id": "oblivions-call",
+   "name": "Oblivion's Call",
+   "building": "destroyer-crypt",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Necrons-Buildings-Upgrades.mp4",
+      "time": "3:09",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "-25% production time for units from Destroyer Crypts.",
+    "needs": "Tomb Citadel II",
+    "src": "N2 3:09"
+   }
+  }
+ ]
+}
