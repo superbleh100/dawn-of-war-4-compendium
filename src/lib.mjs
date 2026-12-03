@@ -67,3 +67,32 @@ export const icon = (fid, kind, id, size = 28, cls = '') => {
   const p = `/assets/icons/${fid}/${kind}-${id}.webp`;
   return existsSync('.' + p) ? `<img class="ico ico-${kind}${cls ? ' ' + cls : ''}" src="${p}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">` : '';
 };
+
+/* ---------- Game-style tooltips ----------
+   Our own drawn icons (not game art) in one SVG sprite, used with gi(name). */
+export const giSprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="gi-req" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#3b120d" stroke="#e0673f" stroke-width="1.5"/><path fill="#f08a5d" d="M12 5.2l1.2 2.1 2.4-.6.4 2.4 2.3.9-1 2.2 1 2.2-2.3.9-.4 2.4-2.4-.6L12 18.8l-1.2-2.1-2.4.6-.4-2.4-2.3-.9 1-2.2-1-2.2 2.3-.9.4-2.4 2.4.6z"/><circle cx="12" cy="12" r="2.6" fill="#3b120d"/></symbol>
+<symbol id="gi-pow" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#0f2350" stroke="#4f8fff" stroke-width="1.5"/><path fill="#9cc2ff" d="M13.4 4.5L7.5 13h3.6l-1.3 6.5 6.2-8.8h-3.7z"/></symbol>
+<symbol id="gi-res" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#0e2e1c" stroke="#3fcf7a" stroke-width="1.5"/><path fill="#8ff0b4" d="M12 5l5 7-5 7-5-7z"/><path fill="#0e2e1c" d="M12 9l2.2 3-2.2 3-2.2-3z"/></symbol>
+<symbol id="gi-cp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#3a0c10" stroke="#e0404a" stroke-width="1.5"/><path fill="#ff7a80" d="M12 5.5l1.9 4 4.4.5-3.3 3 .9 4.4L12 15.2l-3.9 2.2.9-4.4-3.3-3 4.4-.5z"/></symbol>
+<symbol id="gi-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#1c1d21" stroke="#8d887c" stroke-width="1.5"/><path fill="none" stroke="#e4dfd2" stroke-width="1.4" d="M8 6h8M8 18h8M9.2 6c0 3.4 5.6 3.8 5.6 6s-5.6 2.6-5.6 6M14.8 6c0 3.4-5.6 3.8-5.6 6s5.6 2.6 5.6 6"/><path fill="#e4dfd2" d="M10.2 17.2c.5-1.4 3.1-1.4 3.6 0z"/></symbol>
+<symbol id="gi-light" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.6" fill="currentColor"/><path fill="currentColor" d="M8.5 9h7l-1 6h-1.3l-.7 6h-1l-.7-6H9.5z"/></symbol>
+<symbol id="gi-heavy" viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.5" fill="currentColor"/><path fill="currentColor" d="M4.5 8.5h15l-1.5 4h-2.5l-.8 3.5H14l-.6 5h-2.8l-.6-5H9.3l-.8-3.5H6z"/></symbol>
+<symbol id="gi-vehicle" viewBox="0 0 24 24"><path fill="currentColor" d="M3 13.5h18v3.5H3zM6 10h9l2 3.5H5zM13 9.2h7.5v1.4H13z"/><circle cx="6.5" cy="18.3" r="1.6" fill="currentColor"/><circle cx="12" cy="18.3" r="1.6" fill="currentColor"/><circle cx="17.5" cy="18.3" r="1.6" fill="currentColor"/></symbol>
+<symbol id="gi-structure" viewBox="0 0 24 24"><path fill="currentColor" d="M3 21V11l3-2v-3h2v1.7L12 5l4 2.7V6h2v3l3 2v10h-6.5v-5h-5v5z"/></symbol>
+</defs></svg>`;
+export const gi = (name, label = '') => `<svg class="gi gi-${name}" width="20" height="20"${label ? ` role="img" aria-label="${label}"` : ' aria-hidden="true"'}><use href="#gi-${name}"/></svg>`;
+
+const GC = { R: ['req', 'Requisition'], P: ['pow', 'Power'], D: ['res', 'Faction resource'], CP: ['cp', 'Command Points'], s: ['time', 'Time in seconds'] };
+// "50 R, 20 P, 10 s" or "100 R · 15 s" -> a row of cost icons, as in the game.
+export const costRow = (str, lead = '') => {
+  const items = [...String(str || '').matchAll(/(\d[\d.,]*)\s*(CP|R|P|D|s)\b/g)].map(([, n, u]) => {
+    const [k, label] = GC[u];
+    const val = u === 's' ? Number(n).toFixed(1) : n;
+    return `<span class="gc" title="${label}">${gi(k, label)}<b>${val}</b></span>`;
+  });
+  return items.length ? `<div class="gt-cost">${lead ? `<span class="gt-lead">${esc(lead)}</span>` : ''}${items.join('')}</div>` : '';
+};
+
+// One game-style tooltip card.
+export const gtCard = ({ title, kind = '', desc = '', body = '', cost = '', key = '' }) => `<div class="gt">${key ? `<span class="gt-key">${esc(key)}</span>` : ''}<div class="gt-h">${esc(title)}</div><div class="gt-b">${kind ? `<div class="gt-k">${esc(kind)}</div>` : ''}${desc ? `<p class="gt-d">${esc(desc)}</p>` : ''}${body}</div>${cost}</div>`;

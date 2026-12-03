@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { esc } from './lib.mjs';
+import { esc, giSprite } from './lib.mjs';
 
 // A short hash of each file, added to its link, so browsers fetch the new file after each update.
 const ver = (f) => createHash('sha1').update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
@@ -44,6 +44,7 @@ export const layout = ({ title, desc, nav, body, path = '/' }) => `<!doctype htm
 <script src="/assets/site.js?v=${JS_V}" defer></script>
 </head>
 <body>
+${body.includes('#gi-') ? giSprite : ''}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="in">
 <a class="brand" href="/"><img class="brand-logo" src="/assets/logo-96.webp" width="32" height="32" alt=""><span>DoW IV Compendium</span></a>
