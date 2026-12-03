@@ -24,6 +24,18 @@
       "file": "DoW4-Overview.mp4",
       "length": "4:16",
       "what": "Every menu screen: Painter, Badges, Skirmish maps and settings, Last Stand, Multiplayer."
+    },
+    "O1": {
+      "title": "Ork units after all research",
+      "file": "Ork-Units-Upgraded.mp4",
+      "length": "3:04",
+      "what": "Every Ork unit selected after all research: stats, damage per target type, wargear and abilities."
+    },
+    "O2": {
+      "title": "Ork buildings, production and research",
+      "file": "Orks-All-Buildings-Upgrades.mp4",
+      "length": "5:36",
+      "what": "A skirmish match. Every building, unit costs, research, stratagems. Early clips show some base unit stats."
     }
   },
   "faction": {

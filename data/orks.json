@@ -1,0 +1,4692 @@
+{
+ "schema_version": 1,
+ "faction": {
+  "id": "orks",
+  "name": "Orks",
+  "adj": "Ork",
+  "start": null,
+  "about": "A loud, numerous army. Cheap mobs of Boyz, crude vehicles and huge walkers. Waaagh! builds up as you fight and build; many units, buildings and research need it.",
+  "commanders": [
+   {
+    "id": "warboss",
+    "name": "Warboss",
+    "recorded": true
+   },
+   {
+    "id": "beastboss",
+    "name": "Beastboss",
+    "recorded": false
+   }
+  ],
+  "stratagems": [
+   {
+    "key": "F1",
+    "name": "Dakka! Dakka! Dakka!",
+    "about": "For a time, units in range deal more ranged damage and gain XP faster.",
+    "time": 240,
+    "src": "O1 2:21"
+   },
+   {
+    "key": "F2",
+    "name": "Rok Drop",
+    "about": "Drops a rock from orbit on a target area. Area damage, and it brings random Ork units.",
+    "time": 220,
+    "src": "O2 5:03"
+   },
+   {
+    "key": "F3",
+    "name": "Bomb Squig Stampede",
+    "about": "Releases many Bomb Squigs that you do not control at a target area. Needs Waaagh!.",
+    "time": 300,
+    "src": "O2 3:03"
+   },
+   {
+    "key": "F4",
+    "name": "Unleash Da Waaagh!",
+    "about": "For a time, all units and buildings attack faster and deal more damage. Stronger near Waaagh! Banners.",
+    "time": 360,
+    "src": "O1 2:24"
+   }
+  ],
+  "stratagem_note": "With the Warboss. The F-key order of Rok Drop and Bomb Squig Stampede is our inference. Times are the hourglass value in the tooltip.",
+  "not_recorded_units": [
+   "Nob",
+   "Beastboss",
+   "Beastboss on Squigosaur",
+   "Buzzsnap",
+   "build cost of Gretchin, Meganobz, Squighog Boyz, Deffkoptas and Deff Dread"
+  ],
+  "not_recorded_buildings": [
+   "Listenin' Shack",
+   "HP and Armour of most buildings",
+   "research at the Scrap 'Eap"
+  ],
+  "stats_note": "Most Ork units were recorded after all research. Where we also saw the base value, the page shows both.",
+  "infantry": [
+   "warboss",
+   "gretchin",
+   "mekboy",
+   "shoota-boyz",
+   "slugga-boyz",
+   "stormboyz",
+   "flash-gitz",
+   "meganobz",
+   "beast-snagga-boyz",
+   "squighog-boyz",
+   "wurrboy",
+   "deffkoptas"
+  ],
+  "needs": {},
+  "applies": {
+   "more-dakka": [
+    "shoota-boyz",
+    "flash-gitz"
+   ],
+   "ded-ard": [
+    "slugga-boyz",
+    "stormboyz"
+   ],
+   "skarboyz": [
+    "slugga-boyz",
+    "shoota-boyz"
+   ],
+   "extra-teef": [
+    "flash-gitz",
+    "meganobz"
+   ],
+   "get-stuck-in": [
+    "shoota-boyz",
+    "slugga-boyz",
+    "stormboyz",
+    "flash-gitz",
+    "meganobz"
+   ],
+   "arder-armour": [
+    "warboss",
+    "gretchin",
+    "mekboy",
+    "shoota-boyz",
+    "slugga-boyz",
+    "stormboyz",
+    "flash-gitz",
+    "beast-snagga-boyz",
+    "wurrboy"
+   ],
+   "orky-outriderz": [
+    "squighog-boyz"
+   ],
+   "monster-hunterz": [
+    "beast-snagga-boyz",
+    "squighog-boyz"
+   ],
+   "beast-snagga-teef": [
+    "bomb-squig-horde",
+    "beast-snagga-boyz",
+    "squighog-boyz",
+    "wurrboy"
+   ],
+   "extra-gubbinz": [
+    "deffkoptas",
+    "deff-dread",
+    "gunwagon",
+    "gorkanaut"
+   ],
+   "ard-case": [
+    "gunwagon"
+   ],
+   "da-green-tide": "*"
+  },
+  "hp_research": {
+   "ard-case": [
+    0,
+    30
+   ]
+  }
+ },
+ "patch": "1.0.3",
+ "units": [
+  {
+   "id": "warboss",
+   "name": "Warboss",
+   "role": "Commander",
+   "built_at": "mega-bossbunka",
+   "cost": {
+    "requisition": {
+     "value": 400,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "3:45",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 30,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "3:45",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 30,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "3:45",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 30,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "3:45",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 3500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:16",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:16",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:16",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:16",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "warboss-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 193,
+        "max": 193
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:18",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 165,
+        "max": 179
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:18",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 121,
+        "max": 158
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:18",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 85,
+        "max": 136
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:18",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "eat-dakka",
+     "name": "Eat Dakka!",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 200,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:31",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 40,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:31",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:31",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Fires a hail of bullets at a target area",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 242,
+        "max": 242
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:31",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 182,
+        "max": 193
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:31",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 134,
+        "max": 189
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:31",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 96,
+        "max": 142
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:31",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "The Ork Commander. A tough brawler that fights well at any range and can teleport back to base.",
+    "src": "O1 0:00",
+    "abilities": [
+     {
+      "name": "I'm Outta 'Ere",
+      "about": "Sets off explosives around the Warboss, then teleports it to a random building you own.",
+      "src": "O1 2:26"
+     }
+    ],
+    "passives": [
+     {
+      "name": "Kunnin' but Brutal",
+      "about": "The Warboss and the unit it joins deal more damage to enemies that retreat.",
+      "cost": "200 R, 10 P, 15 s",
+      "src": "O1 2:39"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "gretchin",
+   "name": "Gretchin",
+   "role": "Utility Infantry",
+   "built_at": "mega-bossbunka",
+   "cost": {},
+   "stats_base": {
+    "hp": {
+     "value": 600,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [],
+   "text": {
+    "about": "Small, cheap helpers. They repair, but are weak in a fight.",
+    "src": "O2 1:06",
+    "abilities": [],
+    "passives": []
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "mekboy",
+   "name": "Mekboy",
+   "role": "Utility Infantry",
+   "built_at": "mega-bossbunka",
+   "cost": {
+    "requisition": {
+     "value": 100,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "3:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "3:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "3:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 14,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "3:14",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:03",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:03",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:03",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:03",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "mekboy-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 70,
+        "max": 89
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:16",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 68,
+        "max": 84
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:16",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 42,
+        "max": 68
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:16",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 30,
+        "max": 56
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:16",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A mechanic who repairs vehicles and buildings quickly and fights at short range.",
+    "src": "O1 1:03",
+    "abilities": [
+     {
+      "name": "Mekaniak Repair",
+      "about": "Repairs a vehicle or building over time. Not while retreating or in melee.",
+      "src": "O1 1:06"
+     }
+    ],
+    "passives": []
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "shoota-boyz",
+   "name": "Shoota Boyz",
+   "role": "Light Infantry",
+   "built_at": "boyz-fort",
+   "cost": {
+    "requisition": {
+     "value": 160,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:23",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:23",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 28,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:23",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 1200,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:11",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:11",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:11",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:11",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1320,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 2,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "shoota-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 60,
+        "max": 70
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 30,
+        "max": 50
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 10,
+        "max": 30
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 10,
+        "max": 30
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "big-shoota",
+     "name": "Big Shoota",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 30,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets a heavier gun with a high rate of fire",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 66,
+        "max": 76
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 35,
+        "max": 57
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 14,
+        "max": 35
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 13,
+        "max": 35
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "shoota-boss-nob",
+     "name": "Boss Nob",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:19",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:19",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:19",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Adds a leader with more damage and a stikkbomb throw. Needs Veterancy 1",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 103,
+        "max": 133
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:19",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 70,
+        "max": 102
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:19",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 33,
+        "max": 65
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:19",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 22,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:19",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Cheap ranged infantry in large mobs. Good against infantry. Free when Waaagh! is at its maximum.",
+    "src": "O2 0:23",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Mobbin' Up II",
+      "about": "Adds 4 more members. Needs Veterancy 6.",
+      "cost": "50 R, 10 s",
+      "src": "O1 0:23"
+     }
+    ]
+   }
+  },
+  {
+   "id": "slugga-boyz",
+   "name": "Slugga Boyz",
+   "role": "Melee Infantry",
+   "built_at": "boyz-fort",
+   "cost": {
+    "requisition": {
+     "value": 160,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 28,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:22",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1540,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "slugga-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 70,
+        "max": 100
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:51",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 40,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:51",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 10,
+        "max": 40
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:51",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 10,
+        "max": 40
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:51",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "burna",
+     "name": "Burna",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 30,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets a flamer. Ignores cover and hits units in buildings",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 124,
+        "max": 209
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 57,
+        "max": 106
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 12,
+        "max": 42
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 12,
+        "max": 49
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "throw-stikkbomb",
+     "name": "Throw Stikkbomb",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Area attack that ignores cover. Needs Veterancy 1",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 113,
+        "max": 163
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 80,
+        "max": 112
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 33,
+        "max": 75
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 22,
+        "max": 75
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Cheap melee infantry in large mobs. Good against infantry. Free when Waaagh! is at its maximum.",
+    "src": "O2 0:22",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Boss Nob",
+      "about": "Adds a leader with more damage and the stikkbomb throw. Needs Veterancy 1.",
+      "cost": "10 R, 5 P, 10 s",
+      "src": "O1 0:55"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stormboyz",
+   "name": "Stormboyz",
+   "role": "Jump Infantry",
+   "built_at": "boyz-fort",
+   "cost": {
+    "requisition": {
+     "value": 210,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:23",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:23",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:23",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 30,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:23",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 2500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 2,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "stormboyz-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 110,
+        "max": 110
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 60,
+        "max": 90
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 40,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 30,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Melee infantry with rocket packs. They can jump over walls and cliffs.",
+    "src": "O2 0:23",
+    "abilities": [
+     {
+      "name": "Rokkit Jump",
+      "about": "Jumps to a target spot over obstacles and deals damage where it lands.",
+      "src": "O1 2:07"
+     }
+    ],
+    "passives": [
+     {
+      "name": "Mobbin' Up I",
+      "about": "Adds 5 more members. Needs Veterancy 3.",
+      "cost": "50 R, 10 s",
+      "src": "O1 2:11"
+     }
+    ]
+   }
+  },
+  {
+   "id": "flash-gitz",
+   "name": "Flash Gitz",
+   "role": "Anti-Armour Infantry",
+   "built_at": "boyz-fort",
+   "cost": {
+    "requisition": {
+     "value": 250,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:28",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 25,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:28",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:28",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 36,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:28",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:26",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:26",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:26",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:26",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "gitz-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 100,
+        "max": 100
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 90,
+        "max": 95
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 115,
+        "max": 140
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 85,
+        "max": 100
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Ranged infantry that is very good against vehicles, but weak in melee.",
+    "src": "O2 0:28",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Mobbin' Up II",
+      "about": "Adds 3 more members. Needs Veterancy 6.",
+      "cost": "250 R, 10 s",
+      "src": "O1 0:33"
+     }
+    ]
+   }
+  },
+  {
+   "id": "meganobz",
+   "name": "Meganobz",
+   "role": "Elite Infantry",
+   "built_at": "boyz-fort",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 4800,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:18",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:18",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:18",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:18",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "meganobz-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 249,
+        "max": 249
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:20",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 222,
+        "max": 249
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:20",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 174,
+        "max": 222
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:20",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 123,
+        "max": 174
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:20",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "kombi-skorcha",
+     "name": "Kombi-Skorcha",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 50,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good against infantry. Ignores cover and hits units in buildings",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 273,
+        "max": 306
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 238,
+        "max": 273
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 185,
+        "max": 224
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 132,
+        "max": 172
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:24",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "kombi-rokkit",
+     "name": "Kombi-Rokkit Launcha",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 60,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 3,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good against vehicles. Area damage",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 260,
+        "max": 273
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 244,
+        "max": 270
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 208,
+        "max": 259
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 130,
+        "max": 174
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Very tough elite infantry in heavy armour. Good at any range against every target.",
+    "src": "O1 1:18",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Mobbin' Up I",
+      "about": "Adds 1 more member. Needs Veterancy 3.",
+      "cost": "100 R, 10 P, 10 s",
+      "src": "O1 1:30"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "bomb-squig-horde",
+   "name": "Bomb Squig Horde",
+   "role": "Explosive Beasts",
+   "built_at": "beast-snagga-hut",
+   "cost": {
+    "requisition": {
+     "value": 50,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 25,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 20,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:51",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 600,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:03",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:03",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 2,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:03",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 0,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:03",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "squig-default",
+     "name": "Explosion",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 45,
+        "max": 65
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 65,
+        "max": 125
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 65,
+        "max": 130
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 75,
+        "max": 95
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Fast beasts that explode when they touch the enemy. Area damage.",
+    "src": "O2 0:51",
+    "abilities": [],
+    "passives": []
+   }
+  },
+  {
+   "id": "beast-snagga-boyz",
+   "name": "Beast Snagga Boyz",
+   "role": "All-Purpose Infantry",
+   "built_at": "beast-snagga-hut",
+   "cost": {
+    "requisition": {
+     "value": 150,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:54",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:54",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:54",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 28,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:54",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 3000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:29",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:29",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:29",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 2,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:29",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 3000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:43",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:43",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:43",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:43",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "bsb-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 110,
+        "max": 130
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 60,
+        "max": 90
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 20,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 20,
+        "max": 50
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "thump-gun",
+     "name": "Thump Gun",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets a gun that is good against heavy armour and vehicles",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 138,
+        "max": 177
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 110,
+        "max": 148
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 58,
+        "max": 113
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 46,
+        "max": 87
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Tough melee infantry. Good against infantry.",
+    "src": "O2 0:54",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Mobbin' Up II",
+      "about": "Adds 5 more members. Needs Veterancy 6.",
+      "cost": "70 R, 10 s",
+      "src": "O1 1:51"
+     }
+    ]
+   }
+  },
+  {
+   "id": "squighog-boyz",
+   "name": "Squighog Boyz",
+   "role": "Melee Infantry",
+   "built_at": "beast-snagga-hut",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:38",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:38",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 2,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:38",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "0:38",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "squighog-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 120,
+        "max": 141
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 60,
+        "max": 99
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 18,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 15,
+        "max": 72
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "0:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Fast riders on war beasts. Strong in melee, and they throw explosives.",
+    "src": "O1 0:38",
+    "abilities": [
+     {
+      "name": "Stikka Throw",
+      "about": "Throws explosives at a target. Area damage.",
+      "src": "O1 0:46"
+     }
+    ],
+    "passives": [
+     {
+      "name": "Mobbin' Up I",
+      "about": "Adds 1 more member. Needs Veterancy 3.",
+      "cost": "90 R, 5 P, 10 s",
+      "src": "O1 0:43"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "wurrboy",
+   "name": "Wurrboy",
+   "role": "Psyker Infantry",
+   "built_at": "beast-snagga-hut",
+   "cost": {
+    "requisition": {
+     "value": 200,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 30,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 25,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 30,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:57",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1700,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "wurrboy-default",
+     "name": "Default attack",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 89,
+        "max": 119
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 89,
+        "max": 109
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 55,
+        "max": 76
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 43,
+        "max": 76
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:10",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A psychic Ork. Strong ranged psychic attacks, good against every target.",
+    "src": "O2 0:57",
+    "abilities": [
+     {
+      "name": "Bitin' Jawz",
+      "about": "A psychic attack on a target area.",
+      "src": "O1 1:09"
+     }
+    ],
+    "passives": []
+   }
+  },
+  {
+   "id": "deffkoptas",
+   "name": "Deffkoptas",
+   "role": "Flying Infantry",
+   "built_at": "scrap-eap",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2100,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:57",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "koptas-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 102,
+        "max": 186
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:58",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 90,
+        "max": 144
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:58",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 27,
+        "max": 39
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:58",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 21,
+        "max": 30
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:58",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Flying raiders that pass over most obstacles. Good against vehicles at range.",
+    "src": "O1 2:57",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Mobbin' Up I",
+      "about": "Adds 1 more member. Needs Veterancy 3.",
+      "cost": "80 R, 5 P, 10 s",
+      "src": "O1 3:02"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "deff-dread",
+   "name": "Deff Dread",
+   "role": "All-Purpose Walker",
+   "built_at": "scrap-eap",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 4000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:54",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:54",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:54",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:54",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "dread-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 219,
+        "max": 219
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 179,
+        "max": 179
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 126,
+        "max": 164
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 131,
+        "max": 154
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "rokkit-launchas",
+     "name": "Rokkit Launchas",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 50,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:00",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:00",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:00",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good against vehicles. Area damage, low accuracy",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 156,
+        "max": 187
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:00",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 189,
+        "max": 202
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:00",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 125,
+        "max": 176
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:00",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 73,
+        "max": 85
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:00",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A walker that fights at every range and is good against infantry.",
+    "src": "O1 1:54",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Kustom Mega-Blastas",
+      "about": "Weapon swap: strong at short range against every target, low accuracy. Damage not shown.",
+      "cost": "70 R, 20 s",
+      "src": "O1 1:57"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "gunwagon",
+   "name": "Gunwagon",
+   "role": "All-Purpose Vehicle",
+   "built_at": "scrap-eap",
+   "cost": {
+    "requisition": {
+     "value": 500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "5:29",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 50,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "5:29",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 25,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "5:29",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 60,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "5:29",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 8450,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:34",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:34",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:34",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "1:34",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "gunwagon-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 69,
+        "max": 146
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:36",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 89,
+        "max": 115
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:36",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 72,
+        "max": 82
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:36",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 51,
+        "max": 58
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:36",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "zzap-gun",
+     "name": "Zzap Gun",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 90,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Very good against vehicles, low rate of fire",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 55,
+        "max": 120
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 56,
+        "max": 137
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 179,
+        "max": 235
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 126,
+        "max": 178
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A heavy battle vehicle. Good at range against every target. It repairs itself out of combat.",
+    "src": "O2 5:29",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Automatic Repairs",
+      "about": "Regains HP over time out of combat. It cannot reinforce.",
+      "cost": "Always on",
+      "src": "O1 1:37"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "gorkanaut",
+   "name": "Gorkanaut",
+   "role": "Super-Heavy Walker",
+   "built_at": "mekboy-workshop",
+   "cost": {
+    "requisition": {
+     "value": 1000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:18",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 120,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:18",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 13000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:45",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:45",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:45",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ork-Units-Upgraded.mp4",
+       "time": "2:45",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "gork-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 322,
+        "max": 399
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 287,
+        "max": 322
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 238,
+        "max": 266
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 162,
+        "max": 182
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A giant walker with very high HP. Very strong against every target. You place it from the build menu like a building.",
+    "src": "O2 0:18",
+    "abilities": [
+     {
+      "name": "Superfuelled Boiler",
+      "about": "Charges to a target spot, damaging and knocking down enemies it hits.",
+      "src": "O1 2:49"
+     }
+    ],
+    "passives": []
+   },
+   "built_inferred": true
+  }
+ ],
+ "buildings": [
+  {
+   "id": "mega-bossbunka",
+   "name": "Mega Bossbunka",
+   "role": "Headquarters",
+   "cost": {
+    "requisition": {
+     "value": 300,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Headquarters",
+    "about": "Your headquarters. It makes basic infantry and Commanders and has mounted guns.",
+    "src": "O2 0:02"
+   }
+  },
+  {
+   "id": "boyz-fort",
+   "name": "Boyz Fort",
+   "role": "Production",
+   "cost": {
+    "requisition": {
+     "value": 150,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Production",
+    "about": "Makes your infantry mobs, with research for them. Armed with a Big Shoota.",
+    "src": "O2 0:01"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 2700,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:20",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:20",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "beast-snagga-hut",
+   "name": "Beast Snagga Hut",
+   "role": "Production",
+   "cost": {
+    "requisition": {
+     "value": 100,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:07",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:07",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Production",
+    "about": "Makes Beast Snagga units, with research for them. Armed with a Big Shoota.",
+    "src": "O2 1:07"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 3000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "scrap-eap",
+   "name": "Scrap 'Eap",
+   "role": "Production",
+   "cost": {
+    "requisition": {
+     "value": 200,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 35,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Production",
+    "about": "Makes your vehicles. Armed with Big Shootas. Needs Waaagh! to build.",
+    "src": "O2 0:08"
+   }
+  },
+  {
+   "id": "mekboy-workshop",
+   "name": "Mekboy Workshop",
+   "role": "Utility",
+   "cost": {
+    "requisition": {
+     "value": 150,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 35,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Utility",
+    "about": "Gives research. Armed with Big Shootas and a Kustom Mega-blasta. Needs Waaagh! to build.",
+    "src": "O2 0:10"
+   }
+  },
+  {
+   "id": "waaagh-banner",
+   "name": "Waaagh! Banner",
+   "role": "Defence",
+   "cost": {
+    "requisition": {
+     "value": 70,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "A cheap banner that raises your Waaagh! when built. Armed with a Big Shoota, low HP.",
+    "src": "O2 1:14"
+   }
+  },
+  {
+   "id": "cuvva",
+   "name": "Cuvva",
+   "role": "Defence",
+   "cost": {
+    "requisition": {
+     "value": 50,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "0:12",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "Cover that cuts ranged damage to units inside it. Weak to melee and to attacks from the side.",
+    "src": "O2 0:12"
+   }
+  },
+  {
+   "id": "mek-gun",
+   "name": "Mek Gun",
+   "role": "Defence",
+   "cost": {
+    "requisition": {
+     "value": 400,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 35,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "1:13",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "A tough gun emplacement with area damage, good against every target. Needs Waaagh! to build.",
+    "src": "O2 1:13"
+   }
+  },
+  {
+   "id": "bomb-squig-pen",
+   "name": "Bomb Squig Pen",
+   "role": "Defence",
+   "cost": {
+    "requisition": {
+     "value": 250,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "2:43",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Orks-All-Buildings-Upgrades.mp4",
+       "time": "2:43",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "Sends out Bomb Squigs. Good against vehicles, with a long recharge.",
+    "src": "O2 2:43"
+   }
+  }
+ ],
+ "research": [
+  {
+   "id": "more-dakka",
+   "name": "More Dakka!",
+   "building": "boyz-fort",
+   "time_s": {
+    "value": 90,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:33",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+25% damage for Shoota Boyz and Flash Gitz.",
+    "needs": "",
+    "src": "O2 0:33"
+   }
+  },
+  {
+   "id": "ded-ard",
+   "name": "Ded 'Ard",
+   "building": "boyz-fort",
+   "time_s": {
+    "value": 90,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:27",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+2 Armour for Slugga Boyz and Stormboyz.",
+    "needs": "",
+    "src": "O2 0:27"
+   }
+  },
+  {
+   "id": "skarboyz",
+   "name": "Skarboyz",
+   "building": "boyz-fort",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:22",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "New Slugga Boyz and Shoota Boyz start at Veterancy 1.",
+    "needs": "Waaagh!",
+    "src": "O2 0:22"
+   }
+  },
+  {
+   "id": "extra-teef",
+   "name": "Extra Teef",
+   "building": "boyz-fort",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:36",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "-25% production cost for Flash Gitz and Meganobz.",
+    "needs": "Waaagh!",
+    "src": "O2 0:36"
+   }
+  },
+  {
+   "id": "get-stuck-in",
+   "name": "Get Stuck In!",
+   "building": "boyz-fort",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:39",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "-35% production time for units from Boyz Forts.",
+    "needs": "Waaagh!",
+    "src": "O2 0:39"
+   }
+  },
+  {
+   "id": "arder-armour",
+   "name": "'Arder Armour",
+   "building": "beast-snagga-hut",
+   "time_s": {
+    "value": 90,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "1:00",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+1 Armour for all Ork infantry, except Squighog Boyz, Meganobz and Deffkoptas.",
+    "needs": "",
+    "src": "O2 1:00"
+   }
+  },
+  {
+   "id": "orky-outriderz",
+   "name": "Orky Outriderz",
+   "building": "beast-snagga-hut",
+   "time_s": {
+    "value": 90,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:58",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+150% capture speed for Squighog Boyz.",
+    "needs": "",
+    "src": "O2 0:58"
+   }
+  },
+  {
+   "id": "monster-hunterz",
+   "name": "Monster Hunterz",
+   "building": "beast-snagga-hut",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "1:04",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+4 Armour Penetration for Beast Snagga Boyz and Squighog Boyz.",
+    "needs": "Waaagh!",
+    "src": "O2 1:04"
+   }
+  },
+  {
+   "id": "beast-snagga-teef",
+   "name": "Beast Snagga Teef",
+   "building": "beast-snagga-hut",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "0:51",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "-25% production cost for units from Beast Snagga Huts.",
+    "needs": "Waaagh!",
+    "src": "O2 0:51"
+   }
+  },
+  {
+   "id": "loadsa-scrap",
+   "name": "Loadsa Scrap!",
+   "building": "mekboy-workshop",
+   "time_s": {
+    "value": 90,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "3:21",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "-20% build cost for all buildings, except the Gorkanaut.",
+    "needs": "",
+    "src": "O2 3:21"
+   },
+   "building_inferred": true
+  },
+  {
+   "id": "extra-gubbinz",
+   "name": "Extra Gubbinz",
+   "building": "mekboy-workshop",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "3:22",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+2 Armour for Deffkoptas, Deff Dread, Gunwagon and Gorkanaut.",
+    "needs": "",
+    "src": "O2 3:22"
+   },
+   "building_inferred": true
+  },
+  {
+   "id": "ard-case",
+   "name": "'Ard Case",
+   "building": "mekboy-workshop",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "3:23",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+30% maximum HP for Gunwagons.",
+    "needs": "",
+    "src": "O2 3:23"
+   },
+   "building_inferred": true
+  },
+  {
+   "id": "dakka-storm",
+   "name": "Dakka Storm",
+   "building": "mekboy-workshop",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "3:28",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+10% damage for all buildings.",
+    "needs": "",
+    "src": "O2 3:28"
+   },
+   "building_inferred": true
+  },
+  {
+   "id": "da-green-tide",
+   "name": "Da Green Tide",
+   "building": "mekboy-workshop",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Orks-All-Buildings-Upgrades.mp4",
+      "time": "3:33",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "-15% production time for all units.",
+    "needs": "",
+    "src": "O2 3:33"
+   },
+   "building_inferred": true
+  }
+ ]
+}

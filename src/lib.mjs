@@ -11,6 +11,8 @@ const VIDEO_CODE = {
   'SM-Building-Enhancements.mp4': 'V2',
   'SM-Units-Post-Upgrades.mp4': 'V3',
   'DoW4-Overview.mp4': 'T',
+  'Ork-Units-Upgraded.mp4': 'O1',
+  'Orks-All-Buildings-Upgrades.mp4': 'O2',
 };
 export const srcText = (x) => {
   if (!isSourced(x)) return '';
@@ -20,8 +22,8 @@ export const srcText = (x) => {
 // Link a source string such as "V1 2:22, V3 1:15" to the sources page.
 export const srcLink = (text) => {
   if (!text) return '';
-  const code = (text.match(/^(V\d|T)\b/) || [])[1] || '';
-  const NAMES = { V1: 'Space Marine units and weapons recording', V2: 'Space Marine research recording', V3: 'Space Marine units after research recording', T: 'Game tour recording' };
+  const code = (text.match(/^([A-Z]\d|T)\b/) || [])[1] || '';
+  const NAMES = { V1: 'Space Marine units and weapons recording', V2: 'Space Marine research recording', V3: 'Space Marine units after research recording', T: 'Game tour recording', O1: 'Ork units after research recording', O2: 'Ork buildings, production and research recording' };
   return `<a class="src" href="/sources/${code ? '#' + code : ''}" title="Source: ${NAMES[code] || 'recording'}, at the time shown">${esc(text)}</a>`;
 };
 

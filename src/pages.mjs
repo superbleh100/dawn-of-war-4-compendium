@@ -1,47 +1,54 @@
 import { esc, srcLink, fmt, v, srcText } from './lib.mjs';
 import { searchBox, PATCH } from './layout.mjs';
 
-export function factionsPage(m, content) {
-  const sm = `<a class="card fhub live" href="/factions/space-marines/"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 style="margin:0">Space Marines</h2><span class="tag" style="color:var(--good);border-color:rgba(127,209,139,0.4)">Ready</span></div>
-<p class="small" style="color:var(--text-2);margin:8px 0">Stats from in-game tooltips for ${m.units.length} units, ${m.buildings.length} buildings, ${m.research.length} research, every weapon swap, each number with its source.</p>
-<p class="small" style="margin:0"><strong>Units:</strong> ${m.units.map((u) => esc(u.name)).join(', ')}</p></a>`;
-  const other = content.other_factions.map((f) => `<section class="card fhub" aria-labelledby="h-${f.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 id="h-${f.id}" style="margin:0">${esc(f.name)}</h2><span class="tag">Stats coming later</span></div>
+export function factionsPage(facs, content) {
+  const ready = '<span class="tag" style="color:var(--good);border-color:rgba(127,209,139,0.4)">Ready</span>';
+  const live = facs.map((m) => `<a class="card fhub live" href="${m.base}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 style="margin:0">${esc(m.name)}</h2>${ready}</div>
+<p class="small" style="color:var(--text-2);margin:8px 0">Stats from in-game tooltips for ${m.units.length} units, ${m.buildings.length} buildings and ${m.research.length} research, each number with its source.${m.sm ? ' Every weapon swap, with base and after-research stats.' : ' Most unit stats were read after all research.'}</p>
+<p class="small" style="margin:0"><strong>Units:</strong> ${m.units.map((u) => esc(u.name)).join(', ')}</p></a>`).join('');
+  const liveIds = facs.map((m) => m.id);
+  const rest = content.other_factions.filter((f) => !liveIds.includes(f.id));
+  const other = rest.map((f) => `<section class="card fhub" aria-labelledby="h-${f.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 id="h-${f.id}" style="margin:0">${esc(f.name)}</h2><span class="tag">Stats coming later</span></div>
 <p class="small" style="color:var(--text-2);margin:8px 0">We have the names of its ${f.units.length} units and ${f.buildings.length} buildings. Stats come when we record them. ${srcLink(f.src)}</p>
 <details><summary class="small">${f.units.length} units</summary><p class="small" style="margin:6px 0 0">${f.units.map(esc).join(', ')}</p></details>
 <details><summary class="small">${f.buildings.length} buildings</summary><p class="small" style="margin:6px 0 0">${f.buildings.map(esc).join(', ')}</p></details></section>`).join('');
+  const names = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Factions</nav>
 <h1>Factions</h1>
-<p class="lead">Dawn of War IV has 4 factions. The Space Marines have stats now, read from in-game tooltips; a few values are not recorded yet. The Orks, Necrons and Adeptus Mechanicus come next.</p>
-<div class="grid" style="--min:420px">${sm}${other}</div>`;
+<p class="lead">Dawn of War IV has 4 factions. ${names(facs.map((m) => `The ${m.name}`.replace('The ', facs[0] === m ? 'The ' : 'the ')))} have stats now, read from in-game tooltips; some values are not recorded yet.${rest.length ? ` ${names(rest.map((f) => (rest[0] === f ? 'The ' : 'the ') + f.name))} come${rest.length > 1 ? '' : 's'} next.` : ''}</p>
+<div class="grid" style="--min:420px">${live}${other}</div>`;
 }
 
-export function homePage(m, content, maps) {
-  const fac = [{ name: 'Space Marines', live: true, url: '/factions/space-marines/', about: `${m.units.length} units, ${m.buildings.length} buildings, ${m.research.length} research, with every weapon swap.` },
-    ...content.other_factions.map((f) => ({ name: f.name, live: false, url: '/factions/#h-' + f.id, about: `Stats coming later. ${f.units.length} unit and ${f.buildings.length} building names so far.` }))];
+export function homePage(facs, content, maps) {
+  const liveIds = facs.map((f) => f.id);
+  const all = facs.flatMap((f) => f.units.map((u) => ({ ...u, fac: f })));
+  const m = { units: all.filter((u) => !u.onlyAfter) };
+  const fac = [...facs.map((f) => ({ name: f.name, live: true, url: f.base, about: `${f.units.length} units, ${f.buildings.length} buildings, ${f.research.length} research.` })),
+    ...content.other_factions.filter((f) => !liveIds.includes(f.id)).map((f) => ({ name: f.name, live: false, url: '/factions/#h-' + f.id, about: `Stats coming later. ${f.units.length} unit and ${f.buildings.length} building names so far.` }))];
   const withV = (k) => m.units.filter((u) => v(k(u)) != null);
   const top = (k, dir) => withV(k).reduce((p, u) => ((dir * v(k(u))) > (dir * v(k(p))) ? u : p));
-  const hiAp = top((u) => u.stats_base?.armour_penetration, 1), hiHp = top((u) => u.stats_base?.hp, 1), lowR = top((u) => u.cost?.requisition, -1), hiArm = top((u) => u.stats_base?.armour, 1);
-  const lowAll = withV((u) => u.cost?.requisition).filter((u) => v(u.cost.requisition) === v(lowR.cost.requisition));
+  const hiAp = top((u) => u.stats_base?.armour_penetration, 1), hiHp = top((u) => u.stats_base?.hp, 1), lowR = all.filter((u) => v(u.cost?.requisition) != null).reduce((p, u) => (v(u.cost.requisition) < v(p.cost.requisition) ? u : p)), hiArm = top((u) => u.stats_base?.armour, 1);
+  const lowAll = all.filter((u) => v(u.cost?.requisition) != null).filter((u) => v(u.cost.requisition) === v(lowR.cost.requisition));
   const stat = (l, u, val, src) => `<a class="tile" href="${u.url}" style="text-decoration:none;color:inherit"><div class="l">${l}</div><div class="v">${val}</div><div class="s">${esc(u.name)} · ${esc(src)}</div></a>`;
-  const strip = `<section class="tiles" aria-label="Space Marine records">${stat('Highest AP', hiAp, v(hiAp.stats_base.armour_penetration), srcText(hiAp.stats_base.armour_penetration))}${stat('Most HP', hiHp, fmt(v(hiHp.stats_base.hp)), srcText(hiHp.stats_base.hp))}${stat('Most Armour', hiArm, v(hiArm.stats_base.armour), srcText(hiArm.stats_base.armour))}${stat(lowAll.length > 1 ? 'Cheapest units' : 'Cheapest unit', { ...lowR, name: lowAll.map((u) => u.name).join(', ') }, fmt(v(lowR.cost.requisition)) + ' R', srcText(lowR.cost.requisition))}</section>`;
+  const strip = `<section class="tiles" aria-label="Records, base stats">${stat('Highest AP', hiAp, v(hiAp.stats_base.armour_penetration), srcText(hiAp.stats_base.armour_penetration))}${stat('Most HP', hiHp, fmt(v(hiHp.stats_base.hp)), srcText(hiHp.stats_base.hp))}${stat('Most Armour', hiArm, v(hiArm.stats_base.armour), srcText(hiArm.stats_base.armour))}${stat(lowAll.length > 1 ? 'Cheapest units' : 'Cheapest unit', { ...lowR, name: lowAll.map((u) => u.name).join(', ') }, fmt(v(lowR.cost.requisition)) + ' R', srcText(lowR.cost.requisition))}</section>`;
   return `<section style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between;margin:12px 0 36px">
 <div style="flex:1 1 520px">
 <div class="eyebrow">Fan reference for Dawn of War IV</div>
-<h1 style="font-size:clamp(42px,7vw,64px);line-height:0.95;margin:6px 0 12px;text-wrap:balance">The Space Marines, number by number</h1>
-<p class="lead">Every Space Marine unit, weapon, building and research, plus all ${maps.length} Skirmish maps and the rules. Every number shows where we read it, so you can check it yourself. Other factions come later.</p>
+<h1 style="font-size:clamp(42px,7vw,64px);line-height:0.95;margin:6px 0 12px;text-wrap:balance">Dawn of War IV, number by number</h1>
+<p class="lead">Every ${facs.map((f) => f.adj).join(' and ')} unit, weapon, building and research, plus all ${maps.length} Skirmish maps and the rules. Every number shows where we read it, so you can check it yourself. More factions come later.</p>
 ${searchBox(true)}
 <p class="small" style="margin:12px 0 0;color:var(--text-2)">How we work: every number is read by eye from in-game tooltips in screen recordings, and links to the recording and the time. No datamining. <a href="/sources/">Our sources</a></p>
-<p class="small muted" style="margin-top:6px">Try: <a href="/factions/space-marines/units/redemptor-dreadnought/">Redemptor Dreadnought</a> · <a href="/factions/space-marines/units/captain/">Captain</a> · <a href="/factions/space-marines/buildings/armoury/">Armoury</a> · <a href="/maps/">Maps</a></p>
+<p class="small muted" style="margin-top:6px">Try: <a href="/factions/space-marines/units/redemptor-dreadnought/">Redemptor Dreadnought</a> · <a href="/factions/orks/units/gorkanaut/">Gorkanaut</a> · <a href="/factions/space-marines/buildings/armoury/">Armoury</a> · <a href="/maps/">Maps</a></p>
 </div>
 </section>
 ${strip}
 ${(() => {
   const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
   const td = (x) => (x == null ? '<td class="n muted" data-v="">—</td>' : `<td class="n" data-v="${x}">${fmt(x)}</td>`);
-  const rows = m.units.map((u) => { const st = u.stats_base || {}; const r = v(u.cost?.requisition); return `<tr><td><a href="${u.url}">${esc(u.name)}</a></td><td style="color:var(--text-2)">${esc(u.role)}</td>${td(r)}${td(v(u.cost?.power) ?? (r != null ? 0 : null))}${td(v(st.hp))}${td(v(st.models))}${td(v(st.armour))}${td(v(st.armour_penetration))}<td>${srcLink(srcText(st.hp))}</td></tr>`; }).join('');
-  return `<section class="section" aria-labelledby="h-ro"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px"><h2 id="h-ro">Space Marine units</h2><a class="small" href="/factions/space-marines/">Buildings, research and tech tree</a></div>
-<p class="small muted">Base stats, before research. Click a column to sort. — = not recorded yet.</p>
-<div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th('Role')}${th('Req.', 1)}${th('Power', 1)}${th('HP', 1)}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1)}<th>Stats source</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+  const rows = all.map((u) => { const st = u.stats_base || {}; const r = v(u.cost?.requisition); return `<tr data-fac="${u.fac.id}"><td><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.fac.name)}</td><td style="color:var(--text-2)">${esc(u.role)}</td>${td(r)}${td(v(u.cost?.power) ?? (r != null ? 0 : null))}${td(v(st.hp))}${td(v(st.models))}${td(v(st.armour))}${td(v(st.armour_penetration))}<td>${srcLink(srcText(st.hp))}</td></tr>`; }).join('');
+  return `<section class="section" aria-labelledby="h-ro"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px"><h2 id="h-ro">All units</h2><span class="small">${facs.map((f) => `<a href="${f.base}">${esc(f.name)}: tech tree and buildings</a>`).join(' · ')}</span></div>
+<p class="small muted">Base stats, before research. † = only the after-research stats are recorded so far. Click a column to sort. — = not recorded yet.</p>
+<div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th('Faction')}${th('Role')}${th('Req.', 1)}${th('Power', 1)}${th('HP', 1)}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1)}<th>Stats source</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 })()}
 <section class="section" aria-labelledby="h-f"><h2 id="h-f">Factions</h2><div class="grid" style="--min:250px">
 ${fac.map((f) => `<a class="fcard ${f.live ? 'live' : 'soon'}" href="${f.url}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="n">${esc(f.name)}</span><span class="tag${f.live ? '' : ''}" style="${f.live ? 'color:var(--good);border-color:rgba(127,209,139,0.4)' : ''}">${f.live ? 'Ready' : 'Coming later'}</span></div><p class="small" style="margin:6px 0 0;color:var(--text-2)">${esc(f.about)}</p></a>`).join('')}
@@ -154,8 +161,8 @@ ${B.groups.map((g) => g.id === 'space-marines' ? `<section role="tabpanel" id="b
     : `<section role="tabpanel" id="bp-${g.id}" aria-labelledby="bt-${g.id}" hidden><p class="small muted">We have the names of these ${g.count} badges. ${g.id === 'general' ? 'We will add their goals in our own words soon.' : `We will add their goals in our own words with the ${esc(g.name)} pages.`}</p><div class="grid" style="--min:240px">${(g.names || []).map((n) => `<div class="card badge soon"><div class="ic" aria-hidden="true">${init(n)}</div><div><strong>${esc(n)}</strong><p class="small muted" style="margin:2px 0 0">Goal not written yet</p></div></div>`).join('')}</div><p class="small muted" style="margin-top:14px">Source: Badges screen ${srcLink(B.source || 'T')}.</p></section>`).join('')}`;
 }
 
-export function rulesPage(content, m) {
-  const units = m.units.filter((u) => v(u.stats_base?.armour) != null);
+export function rulesPage(content, facs) {
+  const units = facs.flatMap((f) => f.units.map((u) => ({ ...u, name: `${u.name} (${f.adj}${u.onlyAfter ? ', after research' : ''})` }))).filter((u) => v(u.stats_base?.armour) != null);
   const id = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-');
   return `<h1>Rules and glossary</h1>
 <p class="lead">How combat works, in plain words, and what each term on this site means.</p>

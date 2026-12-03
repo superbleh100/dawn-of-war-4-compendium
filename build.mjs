@@ -11,6 +11,8 @@ const sm = read('data/space-marines.json');
 const content = read('data/content.json');
 const maps = read('data/maps.json').maps;
 const m = model(sm, content);
+const orks = model(read('data/orks.json'), content);
+const facs = [m, orks];
 
 rmSync(OUT, { recursive: true, force: true });
 const pages = [];
@@ -21,31 +23,36 @@ const page = (path, opts) => {
   pages.push(path);
 };
 
-page('/', { title: 'DoW IV Compendium: Dawn of War IV units, stats and maps', desc: 'Fan-made reference for Dawn of War IV: every Space Marine unit, weapon, building and research, all 33 maps, badges and rules. Each number shows its source.', nav: '', body: homePage(m, content, maps) });
-page('/factions/', { title: 'Factions', desc: 'The 4 factions of Dawn of War IV: Space Marines (full stats), Orks, Necrons and Adeptus Mechanicus (names so far).', nav: 'factions', body: factionsPage(m, content) });
-page('/factions/space-marines/', { title: 'Space Marines', desc: 'Space Marine buildings, units, research and stratagems in Dawn of War IV, with costs, HP, Armour and sources.', nav: 'factions', body: factionPage(m, content) });
-for (const u of m.units) page(u.url, { title: `${u.name} (Space Marines)`, desc: `${u.name}: cost, HP, Armour, every weapon loadout and its damage, abilities and research. Dawn of War IV.`, nav: 'factions', body: unitPage(m, u) });
-for (const b of m.buildings) page(b.url, { title: `${b.name} (Space Marines building)`, desc: `${b.name}: cost, HP, Armour, units it builds, its upgrade and research. Dawn of War IV.`, nav: 'factions', body: buildingPage(m, b) });
-for (const r of m.research) page(r.url, { title: `${r.name} (Space Marines research)`, desc: `${r.name}: ${r.text.effect || ''}`, nav: 'factions', body: researchPage(m, r) });
+page('/', { title: 'DoW IV Compendium: Dawn of War IV units, stats and maps', desc: 'Fan-made reference for Dawn of War IV: every Space Marine and Ork unit, weapon, building and research, all 33 maps, badges and rules. Each number shows its source.', nav: '', body: homePage(facs, content, maps) });
+page('/factions/', { title: 'Factions', desc: 'The 4 factions of Dawn of War IV: Space Marines and Orks (stats), Necrons and Adeptus Mechanicus (names so far).', nav: 'factions', body: factionsPage(facs, content) });
+for (const f of facs) {
+  page(f.base, { title: f.name, desc: `${f.adj} buildings, units, research and stratagems in Dawn of War IV, with costs, HP, Armour and sources.`, nav: 'factions', body: factionPage(f, content) });
+  for (const u of f.units) page(u.url, { title: `${u.name} (${f.name})`, desc: `${u.name}: cost, HP, Armour, weapon loadouts and damage, abilities and research. Dawn of War IV.`, nav: 'factions', body: unitPage(f, u) });
+  for (const b of f.buildings) page(b.url, { title: `${b.name} (${f.name} building)`, desc: `${b.name}: cost, HP, Armour, units it builds and research. Dawn of War IV.`, nav: 'factions', body: buildingPage(f, b) });
+  for (const r of f.research) page(r.url, { title: `${r.name} (${f.name} research)`, desc: `${r.name}: ${r.text.effect || ''}`, nav: 'factions', body: researchPage(f, r) });
+}
 page('/modes/', { title: 'Game modes', desc: 'Campaign, Skirmish, Last Stand and Multiplayer in Dawn of War IV: settings, match types and resources.', nav: 'modes', body: modesPage(content, maps) });
 page('/maps/', { title: 'Maps', desc: `All ${maps.length} Dawn of War IV Skirmish maps with layout drawings, start positions, match type and player count.`, nav: 'maps', body: mapsPage(maps) });
 for (const mp of maps) page(`/maps/${mp.id}/`, { title: `${mp.name} (map)`, desc: `${mp.name}: ${mp.type} map for ${mp.players} players. Layout drawing and start positions.`, nav: 'maps', body: mapPage(mp, maps) });
 page('/badges/', { title: 'Badges', desc: 'Dawn of War IV badges: what each one asks, which mode it needs, and tips.', nav: 'badges', body: badgesPage(content) });
-page('/rules/', { title: 'Rules and glossary', desc: 'How Armour, AP, target types, wargear and Reserve work in Dawn of War IV. With an Armour calculator.', nav: 'rules', body: rulesPage(content, m) });
+page('/rules/', { title: 'Rules and glossary', desc: 'How Armour, AP, target types, wargear and Reserve work in Dawn of War IV. With an Armour calculator.', nav: 'rules', body: rulesPage(content, facs) });
 page('/sources/', { title: 'Sources', desc: 'How the DoW IV Compendium gets its numbers.', nav: '', body: sourcesPage(content) });
 page('/404.html', { title: 'Page not found', desc: 'Page not found.', nav: '', body: notFound() });
 
 // Search index: name, kind, url, extra words.
 const index = [
-  ...m.units.map((u) => ({ n: u.name, k: 'Unit', u: u.url, x: [u.role, ...(u.wargear || []).map((w) => w.name)].join(' ') })),
-  ...m.units.flatMap((u) => (u.wargear || []).filter((w) => !/guess/i.test(w.name)).map((w) => ({ n: w.name, k: `Weapon · ${u.name}`, u: u.url, x: '' }))),
-  ...m.buildings.map((b) => ({ n: b.name, k: 'Building', u: b.url, x: b.role })),
-  ...m.research.map((r) => ({ n: r.name, k: 'Research', u: r.url, x: r.text.effect || '' })),
+  ...facs.flatMap((f) => [
+    { n: f.name, k: 'Faction', u: f.base, x: 'tech tree buildings units research' },
+    ...f.units.map((u) => ({ n: u.name, k: `Unit · ${f.name}`, u: u.url, x: [u.role, ...(u.wargear || []).map((w) => w.name)].join(' ') })),
+    ...f.units.flatMap((u) => (u.wargear || []).filter((w) => !/guess|default weapons/i.test(w.name)).map((w) => ({ n: w.name, k: `Weapon · ${u.name}`, u: u.url, x: '' }))),
+    ...f.buildings.map((b) => ({ n: b.name, k: `Building · ${f.name}`, u: b.url, x: b.role })),
+    ...f.research.map((r) => ({ n: r.name, k: `Research · ${f.name}`, u: r.url, x: r.text.effect || '' })),
+  ]),
   ...maps.map((mp) => ({ n: mp.name, k: `Map · ${mp.type}`, u: `/maps/${mp.id}/`, x: '' })),
   ...content.rules.map((t) => ({ n: t.term, k: 'Rule', u: `/rules/#${t.term.toLowerCase().replace(/[^a-z]+/g, '-')}`, x: t.abbr })),
   ...content.modes.map((md) => ({ n: md.name, k: 'Game mode', u: `/modes/#${md.id}`, x: '' })),
   { n: 'Factions', k: 'Page', u: '/factions/', x: 'orks necrons adeptus mechanicus space marines' },
-  ...content.other_factions.map((f) => ({ n: f.name, k: 'Faction · stats later', u: '/factions/#h-' + f.id, x: [...f.units, ...f.buildings].join(' ') })),
+  ...content.other_factions.filter((f) => !facs.some((x) => x.id === f.id)).map((f) => ({ n: f.name, k: 'Faction · stats later', u: '/factions/#h-' + f.id, x: [...f.units, ...f.buildings].join(' ') })),
   { n: 'Badges', k: 'Page', u: '/badges/', x: 'achievements' },
   { n: 'Sources', k: 'Page', u: '/sources/', x: 'patch version' },
 ];
