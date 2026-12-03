@@ -351,8 +351,38 @@
       "about": "Units deal more damage while they stand on the Power Matrix.",
       "cost": "15, 20 s",
       "src": "N1 0:20"
+     },
+     {
+      "name": "Reanimation Crypts",
+      "about": "Less resurrection time for all Resurrection Galleries.",
+      "src": "N1 0:22",
+      "cost": "10, 15 s"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "fixed": [
+      "Channel Aeonstave"
+     ],
+     "columns": [
+      [
+       "Chronometron",
+       "Photonic Transubjector",
+       "Metalodermal Tesla Weave"
+      ],
+      [
+       "Autodivinator",
+       "Dimensional Sanctum"
+      ],
+      [
+       "Reanimation Crypts",
+       "Cynosure of Eradication",
+       "Canoptek Vault Protocols"
+      ]
+     ],
+     "loadouts": [
+      "chronomancer-default"
+     ]
+    }
    }
   },
   {
@@ -682,7 +712,23 @@
       "cost": "4, 10 s",
       "src": "N1 3:12"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "w:gauss-reapers"
+      ],
+      [
+       "Undying Legions I"
+      ],
+      [
+       "Undying Legions II"
+      ]
+     ],
+     "loadouts": [
+      "warriors-default"
+     ]
+    }
    }
   },
   {
@@ -955,8 +1001,29 @@
       "about": "Adds 2 more members. Needs Tomb Citadel III.",
       "cost": "5, 10 s",
       "src": "N1 2:47"
+     },
+     {
+      "name": "Undying Legions II",
+      "about": "Adds more members.",
+      "src": "N1 2:48"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "w:tesla-carbines"
+      ],
+      [
+       "Undying Legions I"
+      ],
+      [
+       "Undying Legions II"
+      ]
+     ],
+     "loadouts": [
+      "immortals-default"
+     ]
+    }
    }
   },
   {
@@ -1276,8 +1343,26 @@
       "about": "Adds 2 more members. Needs Tomb Citadel III.",
       "cost": "5, 10 s",
       "src": "N1 2:56"
+     },
+     {
+      "name": "Undying Legions II",
+      "about": "Adds more members.",
+      "src": "N1 2:56"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "Undying Legions I"
+      ],
+      [
+       "Undying Legions II"
+      ]
+     ],
+     "loadouts": [
+      "lychguards-default"
+     ]
+    }
    }
   },
   {
@@ -1513,7 +1598,16 @@
       "src": "N1 1:00"
      }
     ],
-    "passives": []
+    "passives": [],
+    "wargear_layout": {
+     "loadouts": [
+      "twin-heavy-gauss-cannon",
+      "heat-ray"
+     ],
+     "grants": {
+      "heat-ray": "Switch Weapon Profile"
+     }
+    }
    },
    "built_inferred": true
   },
@@ -2108,8 +2202,26 @@
       "about": "Adds 1 more member. Needs Tomb Citadel II.",
       "cost": "2, 10 s",
       "src": "N1 3:04"
+     },
+     {
+      "name": "Undying Legions II",
+      "about": "Adds more members.",
+      "src": "N1 3:05"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "Undying Legions I"
+      ],
+      [
+       "Undying Legions II"
+      ]
+     ],
+     "loadouts": [
+      "scarabs-default"
+     ]
+    }
    }
   },
   {
@@ -2387,7 +2499,23 @@
       "src": "N1 1:52"
      }
     ],
-    "passives": []
+    "passives": [],
+    "wargear_layout": {
+     "fixed": [
+      "Construct Tomb Pylon"
+     ],
+     "columns": [
+      [
+       "w:combat-protocols"
+      ],
+      [
+       "Swarm Fabrication"
+      ]
+     ],
+     "loadouts": [
+      "spyder-default"
+     ]
+    }
    }
   },
   {
@@ -2774,7 +2902,27 @@
       "cost": "15, 10 s",
       "src": "N1 2:27"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "fixed": [
+      "Hyperphasing"
+     ],
+     "columns": [
+      {
+       "items": [
+        "w:particle-caster",
+        "w:transdimensional-beamer"
+       ],
+       "n": 3
+      },
+      [
+       "Undying Legions I"
+      ]
+     ],
+     "loadouts": [
+      "wraiths-default"
+     ]
+    }
    }
   },
   {
@@ -3226,7 +3374,23 @@
       "cost": "14, 15 s",
       "src": "N1 1:40"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "w:hyperphase-reap-blade"
+      ],
+      [
+       "Undying Legions I"
+      ],
+      [
+       "Undying Legions II"
+      ]
+     ],
+     "loadouts": [
+      "skorpekh-default"
+     ]
+    }
    }
   },
   {
@@ -3493,7 +3657,13 @@
     "about": "A slow, long-range heavy gunner, good against every target. Needs Tomb Citadel III.",
     "src": "N2 3:13",
     "abilities": [],
-    "passives": []
+    "passives": [],
+    "wargear_layout": {
+     "loadouts": [
+      "gauss-destructor",
+      "enmitic-exterminator"
+     ]
+    }
    }
   }
  ],

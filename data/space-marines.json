@@ -1512,6 +1512,315 @@
      "default": true,
      "swap_cost": {},
      "note": "Area damage, ignores cover"
+    },
+    {
+     "id": "stalker-bolt-rifles",
+     "name": "Stalker Bolt Rifles",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 90,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Swaps weaponry for the unit. More range",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 190,
+        "max": 215
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 115,
+        "max": 170
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 80,
+        "max": 135
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 50,
+        "max": 125
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:44",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "power-sword-hand-flamer",
+     "name": "Power Sword/Hand Flamer",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 30,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Upgrades weaponry for a member",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 209,
+        "max": 288
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 104,
+        "max": 181
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 59,
+        "max": 117
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 33,
+        "max": 107
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "auxiliary-grenade-launcher",
+     "name": "Auxiliary Grenade Launcher",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 30,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Upgrades weaponry for a member. Area damage",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 183,
+        "max": 270
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 96,
+        "max": 163
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 50,
+        "max": 103
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 29,
+        "max": 100
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "2:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
     }
    ]
   },
@@ -1701,7 +2010,7 @@
        "confidence": "FACT"
       }
      },
-     "note": "More HP; grants Jump Pack Assault",
+     "note": "More HP; grants Jump Pack Assault. Grants Jump Pack Assault",
      "damage": {
       "light": {
        "value": {
@@ -1758,6 +2067,220 @@
         {
          "video": "SM-Building-Research-Units-Weapons.mp4",
          "time": "3:04",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "power-sword-hand-flamer",
+     "name": "Power Sword/Hand Flamer",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Upgrades weaponry for a member",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 220,
+        "max": 285
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 105,
+        "max": 185
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 32,
+        "max": 97
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 19,
+        "max": 85
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "thunder-hammer-plasma-pistol",
+     "name": "Thunder Hammer/Plasma Pistol",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 30,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Upgrades weaponry for a member. Grants Supercharge Plasma Pistol",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 190,
+        "max": 233
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 128,
+        "max": 193
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 56,
+        "max": 124
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 31,
+        "max": 97
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:08",
          "method": "in-game tooltip"
         }
        ],
@@ -3474,6 +3997,101 @@
         {
          "video": "SM-Building-Research-Units-Weapons.mp4",
          "time": "3:48",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "heavy-flamer",
+     "name": "Heavy Flamer",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 70,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Swaps weaponry for a member. Good against infantry",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 547,
+        "max": 613
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 442,
+        "max": 508
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 300,
+        "max": 329
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 197,
+        "max": 244
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Building-Research-Units-Weapons.mp4",
+         "time": "3:46",
          "method": "in-game tooltip"
         }
        ],

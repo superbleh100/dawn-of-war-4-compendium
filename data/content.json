@@ -252,7 +252,29 @@
           "about": "Area attacks that ignore cover.",
           "src": "V1 2:53"
         }
-      ]
+      ],
+      "passives": [],
+      "wargear_layout": {
+        "fixed": [
+          "Frag and Krak Grenades"
+        ],
+        "columns": [
+          [
+            "w:stalker-bolt-rifles",
+            "w:auto-bolt-rifles"
+          ],
+          [
+            "w:power-sword-hand-flamer",
+            "w:supercharge-plasma-pistol"
+          ],
+          [
+            "w:auxiliary-grenade-launcher"
+          ]
+        ],
+        "loadouts": [
+          "bolt-rifles"
+        ]
+      }
     },
     "assault-intercessor-squad": {
       "about": "Close-combat infantry. Jump Packs make them tougher and let them leap into the fight.",
@@ -262,12 +284,53 @@
           "name": "Jump Pack Assault",
           "about": "A leap attack. Needs Jump Packs.",
           "src": "V1 3:04"
+        },
+        {
+          "name": "Supercharge Plasma Pistol",
+          "about": "Supercharges the plasma pistol for a stronger shot.",
+          "src": "V1 3:08"
         }
-      ]
+      ],
+      "passives": [],
+      "wargear_layout": {
+        "columns": [
+          [
+            "w:jump-packs"
+          ],
+          [
+            "w:power-sword-hand-flamer",
+            "w:thunder-hammer-plasma-pistol"
+          ]
+        ],
+        "loadouts": [
+          "chainswords"
+        ],
+        "colGrants": {
+          "jump-packs": "Jump Pack Assault",
+          "thunder-hammer-plasma-pistol": "Supercharge Plasma Pistol"
+        }
+      }
     },
     "infiltrator-squad": {
       "about": "Fast, light infantry that stays hidden at range. Good for scouting and capturing points.",
-      "src": "V1 1:00, 2:26"
+      "src": "V1 1:00, 2:26",
+      "abilities": [],
+      "passives": [
+        {
+          "name": "Stealth",
+          "about": "Equipment. Hidden from enemies at a distance.",
+          "src": "V1 3:12",
+          "cost": "Always on"
+        }
+      ],
+      "wargear_layout": {
+        "fixed": [
+          "Stealth"
+        ],
+        "loadouts": [
+          "default"
+        ]
+      }
     },
     "outrider-squad": {
       "about": "Very fast melee bikes. Their building: coming soon.",
@@ -275,11 +338,44 @@
     },
     "eliminator-squad": {
       "about": "Snipers that stay hidden at range. They cannot fire while moving.",
-      "src": "V1 3:18"
+      "src": "V1 3:18",
+      "abilities": [],
+      "passives": [
+        {
+          "name": "Stealth",
+          "about": "Equipment. Hidden from enemies at a distance.",
+          "src": "V1 3:19",
+          "cost": "Always on"
+        }
+      ],
+      "wargear_layout": {
+        "fixed": [
+          "Stealth"
+        ],
+        "columns": [
+          [
+            "w:las-fusils"
+          ],
+          [
+            "w:instigator-bolt-carbine"
+          ]
+        ],
+        "loadouts": [
+          "bolt-sniper-rifles"
+        ]
+      }
     },
     "invictor-tactical-warsuit": {
       "about": "A walker that burns infantry with area damage, or fights at long range with autocannons.",
-      "src": "V1 3:36"
+      "src": "V1 3:36",
+      "abilities": [],
+      "passives": [],
+      "wargear_layout": {
+        "loadouts": [
+          "twin-ironhail-autocannon",
+          "incendium-cannon"
+        ]
+      }
     },
     "bladeguard-veteran-squad": {
       "about": "Tough close-combat veterans with a 50% Invulnerable Save.",
@@ -287,11 +383,36 @@
     },
     "eradicator-squad": {
       "about": "Infantry that kills vehicles and heavy targets with melta weapons.",
-      "src": "V2 0:06, V1 3:09"
+      "src": "V2 0:06, V1 3:09",
+      "abilities": [],
+      "passives": [],
+      "wargear_layout": {
+        "columns": [
+          [
+            "w:heavy-melta-rifles"
+          ]
+        ],
+        "loadouts": [
+          "melta-rifles"
+        ]
+      }
     },
     "terminator-squad": {
       "about": "Elite, very tough and slow infantry. They can deploy from Reserve.",
-      "src": "V1 3:46"
+      "src": "V1 3:46",
+      "abilities": [],
+      "passives": [],
+      "wargear_layout": {
+        "columns": [
+          [
+            "w:heavy-flamer",
+            "w:assault-cannon"
+          ]
+        ],
+        "loadouts": [
+          "storm-bolters"
+        ]
+      }
     },
     "redemptor-dreadnought": {
       "about": "An all-round walker that does solid damage to every target type and can fire grenades. Swap to the Anti-Armour pattern to hunt vehicles.",
@@ -307,11 +428,30 @@
           "about": "An area attack. Needs the Anti-Armour Pattern.",
           "src": "V1 4:36"
         }
-      ]
+      ],
+      "passives": [],
+      "wargear_layout": {
+        "loadouts": [
+          "anti-armour-pattern",
+          "anti-infantry-pattern"
+        ],
+        "grants": {
+          "anti-armour-pattern": "Supercharge Macro Plasma Incinerator",
+          "anti-infantry-pattern": "Fragstorm Grenade Barrage"
+        }
+      }
     },
     "gladiator-reaper": {
       "about": "A vehicle that shreds infantry. The Valiant pattern turns it into an anti-armour tank.",
-      "src": "V1 3:52"
+      "src": "V1 3:52",
+      "abilities": [],
+      "passives": [],
+      "wargear_layout": {
+        "loadouts": [
+          "valiant-pattern",
+          "reaper-pattern"
+        ]
+      }
     },
     "repulsor-executioner": {
       "about": "The super-heavy tank. Very high HP and Armour 10.",
@@ -327,7 +467,20 @@
           "about": "An area attack.",
           "src": "V1 4:35"
         }
-      ]
+      ],
+      "passives": [],
+      "wargear_layout": {
+        "loadouts": [
+          "heavy-laser-destroyer",
+          "macro-plasma-incinerator"
+        ],
+        "grants": {
+          "macro-plasma-incinerator": "Supercharge"
+        },
+        "fixed": [
+          "Fragstorm Grenade Barrage"
+        ]
+      }
     },
     "chief-librarian": {
       "about": "A powerful psyker who fights at range and makes nearby allies stronger. Choosing him as your Commander gives the Precognition stratagem.",
