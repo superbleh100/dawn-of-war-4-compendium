@@ -10,12 +10,12 @@ import { searchBox, PATCH } from './layout.mjs';
 
 export function factionsPage(facs, content) {
   const ready = '<span class="tag" style="color:var(--good);border-color:rgba(127,209,139,0.4)">Ready</span>';
-  const live = facs.map((m) => `<a class="card fhub live" href="${m.base}"><img class="card-img" src="/assets/art/faction-${m.id}-sm.webp" alt="" loading="lazy"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 style="margin:0">${esc(m.name)}</h2>${ready}</div>
+  const live = facs.map((m) => `<a class="card fhub live" data-fac="${m.id}" href="${m.base}"><img class="card-img" src="/assets/art/faction-${m.id}-sm.webp" alt="" loading="lazy"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 style="margin:0">${esc(m.name)}</h2>${ready}</div>
 <p class="small" style="color:var(--text-2);margin:8px 0">Stats for ${m.units.length} units, ${m.buildings.length} buildings and ${m.research.length} research.${m.sm ? ' Every weapon swap, with base and after-research stats.' : ' Most unit stats are after all research.'}</p>
 <p class="small" style="margin:0"><strong>Units:</strong> ${m.units.map((u) => esc(u.name)).join(', ')}</p></a>`).join('');
   const liveIds = facs.map((m) => m.id);
   const rest = content.other_factions.filter((f) => !liveIds.includes(f.id));
-  const other = rest.map((f) => `<section class="card fhub" aria-labelledby="h-${f.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 id="h-${f.id}" style="margin:0">${esc(f.name)}</h2><span class="tag">Stats coming later</span></div>
+  const other = rest.map((f) => `<section class="card fhub" data-fac="${f.id}" aria-labelledby="h-${f.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 id="h-${f.id}" style="margin:0">${esc(f.name)}</h2><span class="tag">Stats coming later</span></div>
 <p class="small" style="color:var(--text-2);margin:8px 0">We have the names of its ${f.units.length} units and ${f.buildings.length} buildings. Stats come when we record them. ${srcLink(f.src)}</p>
 <details><summary class="small">${f.units.length} units</summary><p class="small" style="margin:6px 0 0">${f.units.map(esc).join(', ')}</p></details>
 <details><summary class="small">${f.buildings.length} buildings</summary><p class="small" style="margin:6px 0 0">${f.buildings.map(esc).join(', ')}</p></details></section>`).join('');
@@ -39,7 +39,7 @@ export function homePage(facs, content, maps) {
   const rec = (l, u, val, src) => `<li><b>${l}:</b> <a href="${u.url}">${esc(u.name)}</a>, ${val} ${srcLink(src)}</li>`;
   const records = `<ul>${rec('Highest AP', hiAp, v(hiAp.stats_base.armour_penetration), srcText(hiAp.stats_base.armour_penetration))}${rec('Most HP', hiHp, fmt(v(hiHp.stats_base.hp)), srcText(hiHp.stats_base.hp))}${rec('Most Armour', hiArm, v(hiArm.stats_base.armour), srcText(hiArm.stats_base.armour))}<li><b>${lowAll.length > 1 ? 'Cheapest units' : 'Cheapest unit'}:</b> ${lowAll.map((u) => `<a href="${u.url}">${esc(u.name)}</a>`).join(', ')}, ${fmt(v(lowR.cost.requisition))} Requisition ${srcLink(srcText(lowR.cost.requisition))}</li></ul>`;
   const n = (k) => facs.reduce((t, f) => t + f[k].length, 0);
-  const facRows = facs.map((f) => `<li><a class="fac-name" href="${f.base}">${esc(f.name)}</a><span class="chips"><a href="${f.base}#units">${f.units.length} units</a> <a href="${f.base}#buildings">${f.buildings.length} buildings</a> <a href="${f.base}#research">${f.research.length} research</a> <a href="${f.base}#tech">Tech tree</a></span></li>`).join('');
+  const facRows = facs.map((f) => `<li data-fac="${f.id}"><a class="fac-name" href="${f.base}">${esc(f.name)}</a><span class="chips"><a href="${f.base}#units">${f.units.length} units</a> <a href="${f.base}#buildings">${f.buildings.length} buildings</a> <a href="${f.base}#research">${f.research.length} research</a> <a href="${f.base}#tech">Tech tree</a></span></li>`).join('');
   const box = (id, title, inner) => `<section class="portal" aria-labelledby="${id}"><h2 id="${id}">${title}</h2><div class="portal-body">${inner}</div></section>`;
   const th = (l, nn) => `<th${nn ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
   const td = (x) => (x == null ? '<td class="n muted" data-v="">—</td>' : `<td class="n" data-v="${x}">${fmt(x)}</td>`);

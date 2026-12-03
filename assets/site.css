@@ -11,6 +11,7 @@
   --line: #3a3429; --line-2: #4c4535;
   --text: #e8e1d1; --text-2: #c2b8a4; --text-3: #938a77;
   --brass: #d6ad5c; --brass-2: #f0cd84; --good: #8fc98a; --bad: #e08a7a; --blood: #5a2620;
+  --fac-space-marines: #d94a63; --fac-necrons: #3fc7c0; --fac-orks: #8fca4a; --fac-adeptus-mechanicus: #ef8a3c;
   --head: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
   --mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -180,6 +181,13 @@ ol.steps li + li { margin-top: 4px; }
 .fcard { display: block; padding: 12px 14px; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); }
 .fcard .n { font-family: var(--head); font-size: 20px; font-weight: 600; }
 .fhub h2 { border: 0; margin: 0; padding: 0; }
+/* Faction marker: a 5px stripe in the faction color (DESIGN.md). Never used for text. */
+[data-fac="space-marines"] { --fac: var(--fac-space-marines); }
+[data-fac="necrons"] { --fac: var(--fac-necrons); }
+[data-fac="orks"] { --fac: var(--fac-orks); }
+[data-fac="adeptus-mechanicus"] { --fac: var(--fac-adeptus-mechanicus); }
+.fhub[data-fac] { border-left: 5px solid var(--fac); }
+ul.fac-list li[data-fac] { border-left: 5px solid var(--fac); padding-left: 10px; }
 .ok { color: var(--good); }
 
 /* Maps */
