@@ -1,0 +1,179 @@
+---
+version: alpha
+name: DoW IV Compendium
+description: Dark wiki look for a Dawn of War IV fan reference. Worn parchment text on soot-dark pages, brass links, blood-red title bars, square corners. One color per faction.
+colors:
+  bg: "#14120e"
+  page: "#1d1a15"
+  panel: "#221f19"
+  panel-2: "#1a1813"
+  well: "#12100c"
+  line: "#3a3429"
+  line-2: "#4c4535"
+  text: "#e8e1d1"
+  text-2: "#c2b8a4"
+  text-3: "#938a77"
+  brass: "#d6ad5c"
+  brass-2: "#f0cd84"
+  blood: "#5a2620"
+  on-blood: "#f3e6cf"
+  good: "#8fc98a"
+  bad: "#e08a7a"
+  faction:
+    space-marines: "#d94a63"
+    necrons: "#3fc7c0"
+    orks: "#8fca4a"
+    adeptus-mechanicus: "#ef8a3c"
+  light:
+    bg: "#f4efe4"
+    page: "#fbf8f1"
+    panel: "#efe8d9"
+    panel-2: "#f7f2e7"
+    well: "#ebe3d1"
+    line: "#d6ccb6"
+    line-2: "#b9ad93"
+    text: "#211d16"
+    text-2: "#4a4233"
+    text-3: "#6b604c"
+    brass: "#7d5a12"
+    brass-2: "#5e430c"
+    good: "#2f6b2a"
+    bad: "#a33a2a"
+    blood: "#7a2a22"
+    on-blood: "#fbf3ea"
+    faction:
+      space-marines: "#b8324c"
+      necrons: "#1f8783"
+      orks: "#4d8420"
+      adeptus-mechanicus: "#b85a1a"
+typography:
+  h1:
+    fontFamily: Source Serif 4
+    fontSize: 34px
+    fontWeight: 600
+    lineHeight: 1.2
+  h2:
+    fontFamily: Source Serif 4
+    fontSize: 23px
+    fontWeight: 600
+    lineHeight: 1.2
+  h3:
+    fontFamily: Source Serif 4
+    fontSize: 17px
+    fontWeight: 700
+    lineHeight: 1.2
+  body:
+    fontFamily: Source Sans 3
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.55
+    fontFeature: '"tnum" 1'
+  body-doc:
+    fontFamily: Source Sans 3
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 1.55
+  small:
+    fontFamily: Source Sans 3
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.45
+rounded:
+  none: 0px
+  sm: 2px
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  xxl: 32px
+components:
+  link:
+    color: "{colors.brass}"
+    hoverColor: "{colors.brass-2}"
+  infobox-title:
+    background: "{colors.blood}"
+    color: "{colors.on-blood}"
+    font: "{typography.h3}"
+  panel:
+    background: "{colors.panel}"
+    border: "1px solid {colors.line}"
+    radius: "{rounded.sm}"
+  button-pressed:
+    background: "{colors.brass}"
+    color: "{colors.bg}"
+  faction-marker:
+    width: 5px
+    color: "{colors.faction.*}"
+---
+
+# DoW IV Compendium design system
+
+This file is the one source for the look of everything in this project: the site, claude.ai pages, slide decks, diagrams, charts and documents. Read it before any visual work. When a value here and a value somewhere else disagree, this file wins, and the other place gets fixed.
+
+A browsable copy for claude.ai pages, decks and mockups is the Design System page "DoW IV Compendium" (https://claude.ai/artifact/AMt8NqTwijXDqZKofzmXWa). It mirrors this file.
+
+The site's live tokens are in `assets/site.css` (`:root`). They match the dark colors above. Faction colors are not in the CSS yet.
+
+## Feel
+
+The site looks like a well-kept fan wiki for a grim war game: dark soot pages, parchment text, brass links, blood-red title bars. It is a reference tool, so it is dense, calm and exact. It is not a marketing page.
+
+## Colors
+
+Dark is the main theme. The light set (`colors.light`) is for documents, print and readers who ask for light mode.
+
+- **Text** on page is 13.3:1, **text-2** 8.8:1, **text-3** 5.1:1. All pass WCAG AA (4.5:1) for body text.
+- **Brass** is for links, the focus ring and pressed buttons. Do not use it for large fills.
+- **Blood** is for title bars (infobox titles, the header's bottom rule). Text on it uses **on-blood**.
+- **Good** and **bad** mark stat changes. They always come with a sign and an arrow (▲ +10, ▼ −5), because color must never carry meaning alone.
+
+### Faction colors
+
+| Faction | Token | Hex |
+|---|---|---|
+| Space Marines | `faction.space-marines` | #d94a63 |
+| Necrons | `faction.necrons` | #3fc7c0 |
+| Orks | `faction.orks` | #8fca4a |
+| Adeptus Mechanicus | `faction.adeptus-mechanicus` | #ef8a3c |
+
+Use faction colors only as markers: a 5px stripe beside a faction name, a tab underline, or a series in a chart. Never use them for body text or large backgrounds. Any two faction colors are at least 15 apart on the OKLab scale (about 10 reads as clearly different), so all four stay distinct in one chart. The light theme has its own darker faction set (`colors.light.faction`), at least 3.5:1 on light panels and at least 10.7 apart. Orks green is close to **good**, so **good** always keeps its ▲.
+
+## Typography
+
+- **Source Serif 4** (600 to 700) for headings, page names, unit names and big numbers.
+- **Source Sans 3** for body text, tables and numbers. Turn on tabular figures (`font-variant-numeric: tabular-nums`) so stat columns line up.
+- Both are free Google Fonts. Fallbacks: Georgia for the serif, Segoe UI or system-ui for the sans.
+- Site body text is 15px. Documents and claude.ai pages use 16px. Nothing goes below 13px, except 11px source notes and map marker numbers.
+
+## Shape and spacing
+
+- Square corners: 0px or 2px. Two exceptions: game icons keep 8px corners like the game, and map markers are round.
+- Borders are 1px, in **line** or **line-2**. Headings h1 and h2 get a 1px rule below them.
+- Spacing steps: 4, 8, 12, 16, 24, 32px.
+- No drop shadows on page content. Floating layers (hover card, search results, game icons in a title) get one dark shadow so they sit above the page.
+
+## Rules (what keeps it from looking machine-made)
+
+1. No uppercase or letter-spaced labels. Labels are in sentence case.
+2. No pill buttons, no rounded cards, no soft glows, no gradients.
+3. No slogan headlines. A heading names the thing or states the point.
+4. Every number has a unit or a clear label.
+5. Tables have borders on every cell, like a wiki table.
+6. Game art and logos: only public press-kit art and the game logo. Never copy Games Workshop or Deep Silver text.
+7. Every page says: "Fan-made, not associated with Games Workshop, Deep Silver or KING Art."
+
+## Components
+
+- **Infobox**: right-hand box. Blood title bar in serif, then label and value rows split by 1px lines.
+- **Left menu**: plain links in text-2. The current page has a 2px brass left border.
+- **Segmented buttons**: square, joined by 1px lines. The pressed one is brass with bg-colored text.
+- **Game tooltip panel**: the dark in-game style panel (well color, line-2 border) for ability and unit tooltips.
+- **Faction marker**: 5px stripe in the faction color on the left edge of a faction row or card.
+
+## Diagrams and charts
+
+- Diagrams use the page color as ground, text and text-3 for labels, line-2 for boxes, brass for arrows, and blood for the one box that matters most. Serif for titles, sans for labels.
+- Charts use the faction colors for faction series. For a single series, use brass. Gridlines in line. Label lines directly instead of using a legend where possible.
+- In the light theme, swap to the `colors.light` set.
