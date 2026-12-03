@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { layout } from './src/layout.mjs';
 import { banner, v } from './src/lib.mjs';
 import { model, factionPage, unitPage, buildingPage, researchPage, soonPage, artPath } from './src/faction.mjs';
+import { buildAsk } from './src/ask.mjs';
 import { factionsPage, homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, notFound } from './src/pages.mjs';
 
 const OUT = 'dist';
@@ -66,6 +67,9 @@ const index = [
   { n: 'About', k: 'Page', u: '/about/', x: 'patch version art credits' },
 ];
 writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(index));
+
+// Text and word index for the "Ask the site" chat.
+buildAsk(OUT, pages);
 
 // Hover cards: url -> short facts, used by site.js when a link is hovered.
 const ico = (fid, k, id) => { const p = `/assets/icons/${fid}/${k}-${id}.webp`; return existsSync('.' + p) ? p : ''; };

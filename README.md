@@ -31,3 +31,19 @@ npm run serve   # open http://localhost:8080
 - Each number keeps its source (video and time) and game version.
 - No copied art, logos or text from Games Workshop or Deep Silver.
 - The game version is shown once, in the footer.
+
+## Ask the site (chat)
+
+A side chat ("Ask the site" button, bottom right) answers questions from the site's own pages.
+
+- `src/ask.mjs` (run by the build) writes `dist/ask/index.json`, a word index, and `dist/ask/d/<n>.txt`, the plain text of each page.
+- `assets/ask.js` finds the best 6 pages for a question in the browser (plus Rules and glossary), then calls `/api/ask`.
+- `functions/api/ask.js` is a Cloudflare Pages Function. It reads those pages from the site, sends them with the question to the Claude API, and streams the answer back. The browser picks page numbers only, never text, so the endpoint can not be used as a free general chatbot.
+
+The chat is off until the key is set. While it is off, the panel lists the matching pages.
+
+To switch it on (Cloudflare dashboard > the Pages project > Settings > Variables and secrets, for Production):
+
+1. `ANTHROPIC_API_KEY` (secret): a key from https://platform.claude.com. Set a monthly spend limit there first.
+2. `ASK_MODEL` (optional): default `claude-opus-5-5`. `claude-haiku-5-5` costs about 40 times less per question.
+3. Optional rate limit binding named `ASK_LIMIT`. Without it, each server allows 8 questions per minute per visitor.

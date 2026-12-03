@@ -4,7 +4,7 @@ import { esc } from './lib.mjs';
 
 // A short hash of each file, added to its link, so browsers fetch the new file after each update.
 const ver = (f) => createHash('sha1').update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
-const CSS_V = ver('site.css'), JS_V = ver('site.js');
+const CSS_V = ver('site.css'), JS_V = ver('site.js'), ASK_CSS_V = ver('ask.css'), ASK_JS_V = ver('ask.js');
 
 export const PATCH = { name: 'Hotfix Update 1.0.3', short: '1.0.3' };
 
@@ -42,6 +42,8 @@ export const layout = ({ title, desc, nav, body, path = '/' }) => `<!doctype htm
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
 <script src="/assets/site.js?v=${JS_V}" defer></script>
+<link rel="stylesheet" href="/assets/ask.css?v=${ASK_CSS_V}">
+<script src="/assets/ask.js?v=${ASK_JS_V}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

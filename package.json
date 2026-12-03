@@ -8,5 +8,10 @@
     "check": "node build.mjs && node scripts/check.mjs",
     "serve": "node scripts/serve.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
 }
