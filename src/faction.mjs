@@ -222,7 +222,7 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
   }).join('');
   const tree = `<section class="section" id="tech" aria-labelledby="h-t"><h2 id="h-t">Tech tree</h2>
 <p class="small muted">Each row is one building${m.sm ? '. Left: what it makes straight away. Right: what its upgrade unlocks.' : ', with the units and research it has.'} <span class="tt-key"><i class="u"></i>Unit</span> <span class="tt-key"><i class="r"></i>Research</span></p>
-<div class="tt" role="list">${lanes}</div></section>`;
+<div class="tt">${lanes}</div></section>`;
   const cmd = m.commanders;
   const cmdLink = (c) => `<a href="${m.base}units/${c.id}/">${esc(c.name)}</a>`;
   const body = `${banner(`faction-${m.id}`, `${m.name} army in battle`)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/factions/">Factions</a> / ${esc(m.name)}</nav>

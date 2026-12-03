@@ -1,10 +1,10 @@
 // Builds the static site into dist/. No packages needed: run `node build.mjs`.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { layout } from './src/layout.mjs';
+import { layout, SITE_URL } from './src/layout.mjs';
 import { banner, v } from './src/lib.mjs';
 import { model, factionPage, unitPage, buildingPage, researchPage, soonPage, artPath } from './src/faction.mjs';
-import { factionsPage, homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, notFound } from './src/pages.mjs';
+import { factionsPage, homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, notFound } from './src/pages.mjs';
 
 const OUT = 'dist';
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -44,6 +44,7 @@ for (const mp of maps) page(`/maps/${mp.id}/`, { title: `${mp.name} (map)`, desc
 page('/badges/', { title: 'Badges', desc: 'Dawn of War IV badges: what each one asks, which mode it needs, and tips.', nav: 'badges', body: badgesPage(content) });
 page('/rules/', { title: 'Rules and glossary', desc: 'How Armour, AP, target types, wargear and Reserve work in Dawn of War IV. With an Armour calculator.', nav: 'rules', body: rulesPage(content, facs) });
 page('/about/', { title: 'About', desc: 'About the DoW IV Compendium: a fan-made, non-profit Dawn of War IV reference.', nav: '', body: aboutPage(facs, maps) });
+page('/privacy/', { title: 'Privacy', desc: 'Privacy at the DoW IV Compendium: no cookies, no ads, no tracking.', nav: '', body: privacyPage() });
 page('/404.html', { title: 'Page not found', desc: 'Page not found.', nav: '', body: notFound() });
 
 // Search index: name, kind, url, extra words.
@@ -85,7 +86,39 @@ for (const mp of maps) hover[`/maps/${mp.id}/`] = { n: mp.name, k: 'Map', img: e
 writeFileSync(join(OUT, 'hover.json'), JSON.stringify(hover));
 
 cpSync('assets', join(OUT, 'assets'), { recursive: true });
-writeFileSync(join(OUT, '_headers'), '/assets/*\n  Cache-Control: public, max-age=3600\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+// Security and cache headers for Cloudflare Pages. CSS and JS links carry ?v=hash, so they can be cached for a year.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' https://static.cloudflareinsights.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+writeFileSync(join(OUT, '_headers'), `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: ${CSP}
+/assets/site.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/site.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/art/*
+  Cache-Control: public, max-age=86400
+/assets/icons/*
+  Cache-Control: public, max-age=86400
+`);
 writeFileSync(join(OUT, '_redirects'), '/sources/ /about/ 301\n');
-writeFileSync(join(OUT, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).join('\n') + '\n');
+const listed = pages.filter((p) => !p.endsWith('.html'));
+writeFileSync(join(OUT, 'sitemap.txt'), listed.map((p) => SITE_URL + p).join('\n') + '\n');
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `<url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log(`Built ${pages.length} pages into ${OUT}/`);
