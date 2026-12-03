@@ -21,7 +21,8 @@ export const srcText = (x) => {
 export const srcLink = (text) => {
   if (!text) return '';
   const code = (text.match(/^(V\d|T)\b/) || [])[1] || '';
-  return `<a class="src" href="/sources/${code ? '#' + code : ''}" title="Where this was read: video and time">${esc(text)}</a>`;
+  const NAMES = { V1: 'Space Marine units and weapons recording', V2: 'Space Marine research recording', V3: 'Space Marine units after research recording', T: 'Game tour recording' };
+  return `<a class="src" href="/sources/${code ? '#' + code : ''}" title="Source: ${NAMES[code] || 'recording'}, at the time shown">${esc(text)}</a>`;
 };
 
 export const fmt = (n) => (n === null || n === undefined || n === '' ? null : typeof n === 'number' ? n.toLocaleString('en-US').replace(/,/g, ' ') : String(n));

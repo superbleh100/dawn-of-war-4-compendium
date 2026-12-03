@@ -26,27 +26,31 @@ export function homePage(m, content, maps) {
   return `<section style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between;margin:12px 0 36px">
 <div style="flex:1 1 520px">
 <div class="eyebrow">Fan reference for Dawn of War IV</div>
-<h1 style="font-size:clamp(42px,7vw,64px);line-height:0.95;margin:6px 0 12px">The Space Marines, number by number</h1>
+<h1 style="font-size:clamp(42px,7vw,64px);line-height:0.95;margin:6px 0 12px;text-wrap:balance">The Space Marines, number by number</h1>
 <p class="lead">Every Space Marine unit, weapon, building and research, plus all ${maps.length} maps and the rules. Every number shows where we read it, so you can check it yourself. Other factions come later.</p>
 ${searchBox(true)}
-<p class="small muted" style="margin-top:12px">Try: <a href="/factions/space-marines/units/redemptor-dreadnought/">Redemptor Dreadnought</a> · <a href="/factions/space-marines/units/captain/">Captain</a> · <a href="/factions/space-marines/buildings/armoury/">Armoury</a> · <a href="/maps/">Maps</a></p>
+<p class="small" style="margin:12px 0 0;color:var(--text-2)">How we work: every number is read by eye from in-game tooltips in screen recordings, and links to the recording and the time. No datamining. <a href="/sources/">Our sources</a></p>
+<p class="small muted" style="margin-top:6px">Try: <a href="/factions/space-marines/units/redemptor-dreadnought/">Redemptor Dreadnought</a> · <a href="/factions/space-marines/units/captain/">Captain</a> · <a href="/factions/space-marines/buildings/armoury/">Armoury</a> · <a href="/maps/">Maps</a></p>
 </div>
-<aside class="panel" style="flex:0 1 320px"><div class="small muted" style="text-transform:uppercase;letter-spacing:0.08em">How we work</div><p style="margin:6px 0 0;color:var(--text-2)">We read every number by eye from in-game tooltips in screen recordings of the game. Each number links to the recording and the time. We do not datamine and we do not copy other fan sites.</p><p class="small" style="margin:8px 0 0"><a href="/sources/">Our sources</a></p></aside>
 </section>
 ${strip}
+${(() => {
+  const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
+  const td = (x) => (x == null ? '<td class="n muted" data-v="">—</td>' : `<td class="n" data-v="${x}">${fmt(x)}</td>`);
+  const rows = m.units.map((u) => { const st = u.stats_base || {}; const r = v(u.cost?.requisition); return `<tr><td><a href="${u.url}">${esc(u.name)}</a></td><td style="color:var(--text-2)">${esc(u.role)}</td>${td(r)}${td(v(u.cost?.power) ?? (r != null ? 0 : null))}${td(v(st.hp))}${td(v(st.models))}${td(v(st.armour))}${td(v(st.armour_penetration))}<td>${srcLink(srcText(st.hp))}</td></tr>`; }).join('');
+  return `<section class="section" aria-labelledby="h-ro"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px"><h2 id="h-ro">Space Marine units</h2><a class="small" href="/factions/space-marines/">Buildings, research and tech tree</a></div>
+<p class="small muted">Base stats, before research. Click a column to sort. — = not recorded yet.</p>
+<div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th('Role')}${th('Req.', 1)}${th('Power', 1)}${th('HP', 1)}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1)}<th>Source</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+})()}
 <section class="section" aria-labelledby="h-f"><h2 id="h-f">Factions</h2><div class="grid" style="--min:250px">
 ${fac.map((f) => `<a class="fcard ${f.live ? 'live' : 'soon'}" href="${f.url}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="n">${esc(f.name)}</span><span class="tag${f.live ? '' : ''}" style="${f.live ? 'color:var(--good);border-color:rgba(127,209,139,0.4)' : ''}">${f.live ? 'Ready' : 'Coming later'}</span></div><p class="small" style="margin:6px 0 0;color:var(--text-2)">${esc(f.about)}</p></a>`).join('')}
 </div></section>
-<div class="cols"><div class="main">
-<section aria-labelledby="h-m"><h2 id="h-m">Ways to play</h2><div class="grid" style="--min:240px">
-${content.modes.map((md) => `<a class="card" href="/modes/#${md.id}"><h3>${esc(md.name)}</h3><p class="small" style="margin:0;color:var(--text-2)">${esc(md.about)}</p></a>`).join('')}
-<a class="card" href="/maps/"><h3>${maps.length} maps</h3><p class="small" style="margin:0;color:var(--text-2)">Layout drawings with start positions, for 2, 4 and 6 players.</p></a>
+<div class="cols"><div class="main"><section aria-labelledby="h-st"><h2 id="h-st">New to the game?</h2><div class="grid" style="--min:220px;margin-top:10px">
+<div class="panel"><a href="/rules/#armour"><strong>How Armour works</strong></a><div class="small" style="color:var(--text-2)">Each point of Armour above the attacker's AP cuts damage by 8%.</div></div>
+<div class="panel"><a href="/rules/#target-types"><strong>The four target types</strong></a><div class="small" style="color:var(--text-2)">Every weapon has a damage range against Light, Heavy, Vehicle and Structure.</div></div>
+<div class="panel"><a href="/modes/#resources"><strong>Resources</strong></a><div class="small" style="color:var(--text-2)">Requisition and Power pay for almost everything.</div></div>
 </div></section></div>
-<aside class="side"><section aria-labelledby="h-st"><h2 id="h-st">New to the game?</h2><ol class="plain" style="display:flex;flex-direction:column;gap:10px;padding:0;margin:0;list-style:none">
-<li class="panel"><a href="/rules/#armour"><strong>How Armour works</strong></a><div class="small" style="color:var(--text-2)">Each point of Armour above the attacker's AP cuts damage by 8%.</div></li>
-<li class="panel"><a href="/rules/#target-types"><strong>The four target types</strong></a><div class="small" style="color:var(--text-2)">Every weapon has a damage range against Light, Heavy, Vehicle and Structure.</div></li>
-<li class="panel"><a href="/modes/#resources"><strong>Resources</strong></a><div class="small" style="color:var(--text-2)">Requisition and Power pay for almost everything.</div></li>
-</ol></section></aside></div>`;
+<aside class="side"><section aria-labelledby="h-m"><h2 id="h-m">Ways to play</h2><div class="chips" style="margin-top:10px">${content.modes.map((md) => `<a href="/modes/#${md.id}">${esc(md.name)}</a>`).join('')}<a href="/maps/">All ${maps.length} maps</a><a href="/modes/#match-types">Match types</a></div></section></aside></div>`;
 }
 
 const TEAM = { 2: '1v1', 4: '2v2', 6: '3v3' };
@@ -59,19 +63,19 @@ const compass = (x, y) => {
 export function modesPage(content, maps) {
   const byType = (t) => maps.filter((x) => x.type === t).sort((a, b) => a.name.localeCompare(b.name));
   const link = (md, item) => {
-    if (md.id === 'multiplayer' && /^\dv\d$/.test(item)) return `<a class="pill" href="/maps/?players=${+item[0] * 2}" style="text-decoration:none;color:inherit">${esc(item)} · ${+item[0] * 2}-player maps</a>`;
-    if (item === 'The Crucible of Blood') return `<span class="pill">${esc(item)} (Last Stand only)</span>`;
-    return `<span class="pill">${esc(item)}</span>`;
+    if (md.id === 'multiplayer' && /^\dv\d$/.test(item)) return `<li>${esc(item)}: <a href="/maps/?players=${+item[0] * 2}">${+item[0] * 2}-player maps</a></li>`;
+    if (item === 'The Crucible of Blood') return `<li>${esc(item)} (Last Stand only)</li>`;
+    return `<li>${esc(item)}</li>`;
   };
   return `<h1>Game modes</h1>
 <p class="lead">Four ways to play, and four types of match. Jump to: ${content.modes.map((md) => `<a href="#${md.id}">${esc(md.name)}</a>`).join(' · ')} · <a href="#match-types">Match types</a> · <a href="#resources">Resources</a></p>
 ${content.modes.map((md) => `<section class="panel section" id="${md.id}" aria-labelledby="h-${md.id}"><div class="cols"><div class="main" style="gap:4px">
 <h2 id="h-${md.id}" style="font-size:32px">${esc(md.name)}</h2><p style="color:var(--text-2)">${esc(md.about)}</p>
-${md.groups.map((g) => `<h3 style="font:500 13px var(--body);color:var(--text-3);text-transform:uppercase;letter-spacing:0.08em;margin:10px 0 8px">${esc(g.title)}</h3><div>${g.items.map((x) => link(md, x)).join('')}</div>`).join('')}
+${md.groups.map((g) => `<h3 style="font:500 13px var(--body);color:var(--text-3);text-transform:uppercase;letter-spacing:0.08em;margin:10px 0 8px">${esc(g.title)}</h3><ul class="modelist small">${g.items.map((x) => link(md, x)).join('')}</ul>`).join('')}
 ${md.id === 'multiplayer' ? '<p class="small muted" style="margin-top:6px">Team size to map size (2, 4 and 6 start positions) is our inference.</p>' : ''}
 </div><div class="side" style="border-left:1px solid var(--line);padding-left:22px;gap:10px"><div><div class="small muted" style="text-transform:uppercase;letter-spacing:0.08em">Source</div><div class="small" style="color:var(--text-2)">${esc(md.src)}</div></div><div><div class="small muted" style="text-transform:uppercase;letter-spacing:0.08em">Not recorded yet</div><div class="small" style="color:var(--text-2)">${esc(md.gap)}</div></div></div></div></section>`).join('')}
 <section class="section" id="match-types" aria-labelledby="h-mt"><h2 id="h-mt">Match types: how you win</h2><div class="grid" style="--min:260px">
-${content.match_types.map((t) => `<div class="card"><h3>${esc(t.name)}</h3><p class="small" style="margin:0 0 8px;color:var(--text-2)">${esc(t.about)}</p><div class="meta" style="margin-bottom:8px">${esc(t.label)}</div><a class="small" href="/maps/?type=${encodeURIComponent(t.name)}">${byType(t.name).length} maps</a>: <span class="small" style="color:var(--text-2)">${byType(t.name).map((x) => `<a href="/maps/${x.id}/" style="color:inherit">${esc(x.name)}</a>`).join(', ')}</span></div>`).join('')}
+${content.match_types.map((t) => `<div class="card"><h3>${esc(t.name)}</h3><p class="small" style="margin:0 0 8px;color:var(--text-2)">${esc(t.about)}</p>${t.label !== 'Not recorded yet' ? `<div class="meta" style="margin-bottom:8px">${esc(t.label)}</div>` : ''}<div class="mt-thumbs">${byType(t.name).slice(0, 6).map((x) => `<a href="/maps/${x.id}/" title="${esc(x.name)}">${mapSvg(x, false)}<span>${esc(x.name)}</span></a>`).join('')}</div><a class="small" href="/maps/?type=${encodeURIComponent(t.name)}">All ${byType(t.name).length} ${esc(t.name)} maps</a></div>`).join('')}
 </div></section>
 <section class="section" id="resources" aria-labelledby="h-rs"><h2 id="h-rs">Resources</h2><div class="table-wrap"><table><thead><tr><th>Resource</th><th>Used by</th><th>What we know</th><th>Source</th></tr></thead><tbody>
 ${content.resources.map((r) => `<tr><td><strong>${esc(r.name)}</strong></td><td style="color:var(--text-2)">${esc(r.who)}</td><td style="color:var(--text-2)">${esc(r.about)}</td><td>${srcLink(r.src)}</td></tr>`).join('')}
@@ -93,7 +97,7 @@ export function mapsPage(maps) {
 <button class="chip" type="button" data-f="players" data-val="" aria-pressed="true">Any size</button>${[2, 4, 6].map((p) => `<button class="chip" type="button" data-f="players" data-val="${p}" aria-pressed="false">${p} players (${TEAM[p]})</button>`).join('')}
 <span class="small muted" data-f-count aria-live="polite">${maps.length} of ${maps.length}</span>
 </div>
-<div class="grid" style="--min:180px" data-f-list="maps">
+<div class="grid maps-grid" style="--min:180px" data-f-list="maps">
 ${sorted.map((mp) => { const tw = twin(mp, maps); return `<a class="mcard" href="/maps/${mp.id}/" data-name="${esc(mp.name.toLowerCase())}" data-type="${mp.type}" data-players="${mp.players}">${mapSvg(mp, false)}<div class="t"><div style="font-weight:600">${esc(mp.name)}</div><div class="small muted">${mp.type} · ${mp.players} players · ${TEAM[mp.players]}</div>${tw ? `<div class="small" style="color:var(--brass);margin-top:2px">Same layout as ${esc(tw.name)}</div>` : ''}</div></a>`; }).join('')}
 </div>
 <section class="panel" style="margin-top:20px"><h2 style="font-size:22px">Maps that share a layout</h2><p class="small" style="color:var(--text-2)">${pairs.length} pairs (${pairs.length * 2} maps) use the same layout with a different match type:</p><ul class="plain small">${pairs.map(([a, b]) => `<li><a href="/maps/${a.id}/">${esc(a.name)}</a> (${a.type}) = <a href="/maps/${b.id}/">${esc(b.name)}</a> (${b.type})</li>`).join('')}</ul></section>
@@ -107,7 +111,11 @@ export function mapPage(mp, maps) {
   const sorted = [...maps].sort((a, b) => a.name.localeCompare(b.name));
   const i = sorted.findIndex((x) => x.id === mp.id);
   const prev = sorted[(i - 1 + sorted.length) % sorted.length], next = sorted[(i + 1) % sorted.length];
-  const alike = maps.filter((x) => x.id !== mp.id && x.players === mp.players && x !== tw).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 4);
+  const alike = maps.filter((x) => x.id !== mp.id && x.players === mp.players && x !== tw).sort((a, b) => (b.type === mp.type) - (a.type === mp.type) || a.name.localeCompare(b.name)).slice(0, 4);
+  const dist = (p, q) => Math.hypot(p[1] - q[1], p[2] - q[2]);
+  const near = (p) => mp.starts.filter((q) => q !== p).reduce((a, q) => (dist(p, q) < dist(p, a) ? q : a));
+  const far = (p) => mp.starts.filter((q) => q !== p).reduce((a, q) => (dist(p, q) > dist(p, a) ? q : a));
+  const diag = Math.hypot(262, 266);
   const starts = [...mp.starts].sort((a, b) => a[0].localeCompare(b[0]));
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/maps/">Maps</a> / ${esc(mp.name)}</nav>
 <div class="title-row"><div><div class="eyebrow">${mp.type} · ${mp.players} players · ${TEAM[mp.players]}</div><h1>${esc(mp.name)}</h1></div>
@@ -118,13 +126,13 @@ export function mapPage(mp, maps) {
 <dt>Players</dt><dd>${mp.players} (${TEAM[mp.players]}, our inference)</dd>
 <dt>Biome</dt><dd class="muted">Not recorded yet</dd>
 <dt>Same layout as</dt><dd>${tw ? `<a href="/maps/${tw.id}/">${esc(tw.name)}</a> (${tw.type})` : 'No other map we have seen'}</dd>
-<dt>Source</dt><dd>${srcLink(`T ${mp.time}`)} = tour video at ${mp.time}, Skirmish map preview</dd>
+<dt>Source</dt><dd>Skirmish map preview in the game tour recording, at ${mp.time} ${srcLink(`T ${mp.time}`)}</dd>
 </dl></section>
-<section class="panel"><h2 style="font-size:22px">Start positions</h2><ul class="plain small">${starts.map(([l, x, y]) => `<li><span class="mono" style="color:var(--brass)">${l}</span> · ${compass(x, y)}</li>`).join('')}</ul></section>
+<section class="panel"><h2 style="font-size:22px">Start positions</h2><div class="table-wrap"><table><thead><tr><th>Start</th><th>Where</th><th>Nearest</th><th>Farthest</th></tr></thead><tbody>${starts.map((p) => { const n = near(p), f = far(p); return `<tr><td class="mono" style="color:var(--brass)">${p[0]}</td><td>${compass(p[1], p[2])}</td><td>${n[0]} <span class="muted">${Math.round((dist(p, n) / diag) * 100)}%</span></td><td>${f[0]} <span class="muted">${Math.round((dist(p, f) / diag) * 100)}%</span></td></tr>`; }).join('')}</tbody></table></div><p class="small muted" style="margin:8px 0 0">Distance is measured on our drawing, as a percent of the map's corner-to-corner length. The game does not show which starts are allies.</p></section>
 <section class="panel"><h2 style="font-size:22px">About the drawing</h2><p class="small" style="color:var(--text-2);margin:0">We traced this from the small map preview, so small details can differ from the real map. Start letters are where the game puts them.</p></section>
 </aside></div>
 ${tw ? `<section class="section" style="margin-top:28px"><h2>Same layout, other match type</h2><div class="grid" style="--min:180px;max-width:420px"><a class="mcard" href="/maps/${tw.id}/">${mapSvg(tw, false)}<div class="t"><div style="font-weight:600">${esc(tw.name)}</div><div class="small muted">${tw.type} · ${tw.players} players</div></div></a></div></section>` : ''}
-${alike.length ? `<section class="section" style="margin-top:28px"><h2>Other ${mp.players}-player maps</h2><div class="grid" style="--min:180px">${alike.map((x) => `<a class="mcard" href="/maps/${x.id}/">${mapSvg(x, false)}<div class="t"><div style="font-weight:600">${esc(x.name)}</div><div class="small muted">${x.type} · ${x.players} players</div></div></a>`).join('')}</div><p class="small" style="margin-top:8px"><a href="/maps/?players=${mp.players}">All ${mp.players}-player maps</a></p></section>` : ''}`;
+${alike.length ? `<section class="section" style="margin-top:28px"><h2>Similar maps</h2><p class="small muted">${mp.players} players, ${esc(mp.type)} first.</p><div class="grid" style="--min:180px">${alike.map((x) => `<a class="mcard" href="/maps/${x.id}/">${mapSvg(x, false)}<div class="t"><div style="font-weight:600">${esc(x.name)}</div><div class="small muted">${x.type} · ${x.players} players</div></div></a>`).join('')}</div><p class="small" style="margin-top:8px"><a href="/maps/?players=${mp.players}">All ${mp.players}-player maps</a></p></section>` : ''}`;
 }
 
 export function badgesPage(content) {

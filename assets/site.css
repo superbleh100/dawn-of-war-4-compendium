@@ -228,3 +228,11 @@ td.n { white-space: nowrap; }
   .tt-node.none { display: none; }
   .tt-out { padding: 8px 0 4px; }
 }
+
+.modelist { columns: 2 200px; column-gap: 24px; margin: 0; padding-left: 18px; color: var(--text-2); }
+.modelist li { break-inside: avoid; margin-bottom: 3px; }
+@media (max-width: 640px) { .grid.maps-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+.mt-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
+.mt-thumbs a { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: var(--text-2); font-size: 11px; line-height: 1.2; }
+.mt-thumbs svg { width: 100%; height: auto; }

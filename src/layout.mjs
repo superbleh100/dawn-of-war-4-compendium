@@ -46,7 +46,7 @@ ${path === '/' ? '<span></span>' : searchBox(false)}
 ${body}
 </main>
 <footer class="site-foot"><div class="in">
-<span>Game version: <strong>${PATCH.name}</strong>. All numbers are from this version. <a href="/sources/">How we get our numbers</a></span>
+<span>Game version: <strong>${PATCH.name}</strong>. All numbers are from this version. Source marks such as <span class="mono">V1 2:22</span> give the recording and the time. <a href="/sources/">How we get our numbers</a></span>
 <span>Fan-made and non-profit. Not affiliated with Games Workshop, KING Art or Deep Silver.</span>
 </div></footer>
 </body>
