@@ -1,9 +1,9 @@
 // Builds the static site into dist/. No packages needed: run `node build.mjs`.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout } from './src/layout.mjs';
-import { banner } from './src/lib.mjs';
-import { model, factionPage, unitPage, buildingPage, researchPage, soonPage } from './src/faction.mjs';
+import { banner, v } from './src/lib.mjs';
+import { model, factionPage, unitPage, buildingPage, researchPage, soonPage, artPath } from './src/faction.mjs';
 import { factionsPage, homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, notFound } from './src/pages.mjs';
 
 const OUT = 'dist';
@@ -66,6 +66,23 @@ const index = [
   { n: 'About', k: 'Page', u: '/about/', x: 'patch version art credits' },
 ];
 writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(index));
+
+// Hover cards: url -> short facts, used by site.js when a link is hovered.
+const ico = (fid, k, id) => { const p = `/assets/icons/${fid}/${k}-${id}.webp`; return existsSync('.' + p) ? p : ''; };
+const num = (x) => (x == null ? null : x >= 10000 ? x.toLocaleString('en-US') : String(x));
+const short = (t, n = 160) => (!t ? '' : t.length > n ? t.slice(0, t.lastIndexOf(' ', n)) + '…' : t);
+const costOf = (f, x) => (f.one ? (v(x.cost?.resource) != null ? `${v(x.cost.resource)} Dominion` : null) : v(x.cost?.requisition) != null ? `${v(x.cost.requisition)} R${v(x.cost?.power) ? ` · ${v(x.cost.power)} P` : ''}` : null);
+const facts = (rows) => rows.filter(([, val]) => val != null && val !== '');
+const hover = {};
+for (const f of facs) {
+  hover[f.base] = { n: f.name, k: 'Faction', img: `/assets/art/faction-${f.id}-sm.webp`, wide: 1, f: [['Units', String(f.units.length)], ['Buildings', String(f.buildings.length)], ['Research', String(f.research.length)]], d: short(f.faction.about || content.faction?.about) };
+  for (const u of f.units) { const s = u.stats_base || {}; hover[u.url] = { n: u.name, k: `${u.role} · ${f.name}`, img: artPath(f.id, 'units', u.id) || ico(f.id, 'u', u.id), f: facts([['Cost', costOf(f, u)], ['Hit points', num(v(s.hp))], ['Armour', num(v(s.armour))], ['Armour pen.', num(v(s.armour_penetration))], ['Members', num(v(s.models))], ['Built at', f.B[u.built_at]?.name]]), d: short(u.text.about), note: u.onlyAfter ? 'Stats after all research' : '' }; }
+  for (const b of f.buildings) { const s = b.stats_base || {}; hover[b.url] = { n: b.name, k: `${b.role || 'Building'} · ${f.name}`, img: artPath(f.id, 'buildings', b.id) || ico(f.id, 'b', b.id), f: facts([['Cost', costOf(f, b)], ['Hit points', num(v(s.hp))], ['Armour', num(v(s.armour))], ['Builds', ((n) => n ? n + (n === 1 ? ' unit' : ' units') : '')(f.units.filter((u) => u.built_at === b.id).length)], ['Research', ((n) => n ? String(n) : '')(f.research.filter((r) => r.building === b.id).length)]]), d: short(b.text.about) }; }
+  for (const r of f.research) hover[r.url] = { n: r.name, k: `Research · ${f.B[r.building]?.name || f.name}`, img: ico(f.id, 'r', r.id), icon: 1, f: facts([['Time', v(r.time_s) != null ? `${v(r.time_s)} s` : null], ['Needs', r.text.needs]]), d: short(r.text.effect, 200) };
+  for (const x of [...f.soonUnits, ...f.soonBuildings]) hover[x.url] = { n: x.name, k: `${x.role && x.role !== 'Not known yet' ? x.role : f.soonUnits.includes(x) ? 'Unit' : 'Building'} · ${f.name}`, img: artPath(f.id, f.soonUnits.includes(x) ? 'units' : 'buildings', x.id), f: [], d: 'Data coming soon.' };
+}
+for (const mp of maps) hover[`/maps/${mp.id}/`] = { n: mp.name, k: 'Map', img: existsSync(`./assets/art/maps/${mp.id}.webp`) ? `/assets/art/maps/${mp.id}.webp` : '', f: [['Match type', mp.type], ['Players', String(mp.players)]], d: '' };
+writeFileSync(join(OUT, 'hover.json'), JSON.stringify(hover));
 
 cpSync('assets', join(OUT, 'assets'), { recursive: true });
 writeFileSync(join(OUT, '_headers'), '/assets/*\n  Cache-Control: public, max-age=3600\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');

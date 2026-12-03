@@ -214,4 +214,35 @@
     });
     document.addEventListener('click', (e) => { if (!box.contains(e.target)) close(); });
   });
+
+  // Hover cards for links to units, buildings, research, factions and maps.
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let H = null, loading = null, card = null, timer = 0, cur = null;
+    const load = () => loading || (loading = fetch('/hover.json').then((r) => r.json()).then((j) => { H = j; }).catch(() => { H = {}; }));
+    const escH = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const keyOf = (a) => { try { const u = new URL(a.href, location.href); return u.origin === location.origin ? u.pathname : null; } catch (e) { return null; } };
+    const hide = () => { clearTimeout(timer); cur = null; if (card) card.hidden = true; };
+    const show = (a, d) => {
+      if (!card) { card = document.createElement('div'); card.className = 'hovercard'; card.setAttribute('role', 'tooltip'); document.body.appendChild(card); }
+      const img = d.img ? `<img class="hc-img${d.icon ? ' hc-icon' : ''}${d.wide ? ' hc-wide' : ''}" src="${d.img}" alt="" width="${d.icon ? 48 : 96}" height="${d.icon ? 48 : 96}">` : '';
+      card.innerHTML = `<div class="hc-top">${img}<div><div class="hc-n">${escH(d.n)}</div><div class="hc-k">${escH(d.k)}</div></div></div>${d.f.length ? `<dl class="hc-f">${d.f.map(([l, x]) => `<dt>${escH(l)}</dt><dd>${escH(x)}</dd>`).join('')}</dl>` : ''}${d.d ? `<p class="hc-d">${escH(d.d)}</p>` : ''}${d.note ? `<p class="hc-note">${escH(d.note)}</p>` : ''}`;
+      card.hidden = false;
+      const r = a.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight;
+      let x = r.left + window.scrollX, y = r.bottom + window.scrollY + 8;
+      x = Math.max(window.scrollX + 8, Math.min(x, window.scrollX + document.documentElement.clientWidth - cw - 8));
+      if (r.bottom + ch + 16 > window.innerHeight && r.top - ch - 8 > 0) y = r.top + window.scrollY - ch - 8;
+      card.style.left = `${x}px`; card.style.top = `${y}px`;
+    };
+    document.addEventListener('mouseover', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a === cur || a.closest('.hovercard')) return;
+      const k = keyOf(a);
+      if (!k || k === location.pathname) { hide(); return; }
+      cur = a; clearTimeout(timer);
+      timer = setTimeout(() => load().then(() => { if (cur === a && H[k]) show(a, H[k]); }), 250);
+    });
+    document.addEventListener('mouseout', (e) => { const a = e.target.closest && e.target.closest('a[href]'); if (a && a === cur && !a.contains(e.relatedTarget)) hide(); });
+    document.addEventListener('scroll', hide, { passive: true });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  }
 })();
