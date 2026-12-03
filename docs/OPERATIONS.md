@@ -8,8 +8,8 @@ How the live site is built, deployed, checked and rolled back. Keep this file sh
 | --- | --- |
 | Code and data | This GitHub repository. `main` is the live version. |
 | Checks | GitHub Actions workflow `check` (`.github/workflows/check.yml`) on every pull request. |
-| Hosting | Cloudflare Pages project `dawn-of-war-4-compendium`. Production branch `main`. Build command `npm run check` (to set in the dashboard; it was `npm run build`), output `dist`. |
-| Address | https://dawn-of-war-4-compendium.pages.dev (change `SITE_URL` in `src/layout.mjs` when the site gets its own domain). |
+| Hosting | Cloudflare Pages project `dawn-of-war-4-compendium`. Production branch `main`. Build command `npm run check`, output `dist`. |
+| Address | https://dow4compendium.com (domain on Cloudflare Registrar, auto-renew on). `www` and the old `dawn-of-war-4-compendium.pages.dev` address redirect to it. `SITE_URL` in `src/layout.mjs` holds it. |
 | Headers | Written by `build.mjs` into `dist/_headers`: security headers (CSP, frame, permissions) and cache times. |
 
 ## Make a change
@@ -29,8 +29,8 @@ Use this when a deploy breaks the site.
 
 ## Check the live site
 
-- `curl -sI https://dawn-of-war-4-compendium.pages.dev/` shows the security headers.
-- `https://dawn-of-war-4-compendium.pages.dev/robots.txt` and `/sitemap.xml` exist.
+- `curl -sI https://dow4compendium.com/` shows the security headers.
+- `https://dow4compendium.com/robots.txt` and `/sitemap.xml` exist.
 
 ## Local commands
 

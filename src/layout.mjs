@@ -9,7 +9,7 @@ const CSS_V = ver('site.css'), JS_V = ver('site.js');
 export const PATCH = { name: 'Hotfix Update 1.0.3', short: '1.0.3' };
 
 // The public address of the site. Change it here (or set SITE_URL) when the site gets its own domain.
-export const SITE_URL = (process.env.SITE_URL || 'https://dawn-of-war-4-compendium.pages.dev').replace(/\/$/, '');
+export const SITE_URL = (process.env.SITE_URL || 'https://dow4compendium.com').replace(/\/$/, '');
 // The required notice. scripts/check.mjs fails any page without it.
 export const NOTICE = 'Fan-made, not associated with Games Workshop, Deep Silver or KING Art.';
 const SHARE_IMG = '/assets/art/battle-sm-orks.webp';
