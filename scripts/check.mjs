@@ -11,12 +11,13 @@ for (const f of files) {
   const html = readFileSync(f, 'utf8');
   for (const [, href] of html.matchAll(/href="(\/[^"]*)"/g)) { links++; if (!exists(href)) errors.push(`${f}: broken link ${href}`); }
   srcs += (html.match(/class="src"/g) || []).length;
+  if (/class="src"/.test(html)) errors.push(`${f}: source mark shown (rule: no source marks on the site)`);
   if (!html.includes('Game version: <strong>Hotfix Update 1.0.3</strong>')) errors.push(`${f}: footer patch line missing`);
   const main = html.split('<main')[1].split('</main>')[0];
-  if (/1\.0\.3|Hotfix/.test(main) && !f.includes('sources')) errors.push(`${f}: patch shown in page body (rule: footer only)`);
+  if (/1\.0\.3|Hotfix/.test(main)) errors.push(`${f}: patch shown in page body (rule: footer only)`);
   if (!/<h1[ >]/.test(main)) errors.push(`${f}: no h1`);
   if (/Blood Ravens/.test(html)) errors.push(`${f}: says Blood Ravens`);
 }
-console.log(`${files.length} pages, ${links} internal links, ${srcs} source marks, ${errors.length} problems`);
+console.log(`${files.length} pages, ${links} internal links, ${srcs} source marks (should be 0), ${errors.length} problems`);
 errors.slice(0, 40).forEach((e) => console.log('  ' + e));
 process.exit(errors.length ? 1 : 0);

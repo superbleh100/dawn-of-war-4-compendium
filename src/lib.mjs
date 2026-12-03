@@ -24,12 +24,8 @@ export const srcText = (x) => {
 };
 
 // Link a source string such as "V1 2:22, V3 1:15" to the sources page.
-export const srcLink = (text) => {
-  if (!text) return '';
-  const code = (text.match(/^([A-Z]\d|T)\b/) || [])[1] || '';
-  const NAMES = { V1: 'Space Marine units and weapons recording', V2: 'Space Marine research recording', V3: 'Space Marine units after research recording', T: 'Game tour recording', O1: 'Ork units after research recording', O2: 'Ork buildings, production and research recording', N1: 'Necron units recording', N2: 'Necron buildings, production and research recording', A1: 'Ad Mech units recording', A2: 'Ad Mech buildings, production and research recording' };
-  return `<a class="src" href="/sources/${code ? '#' + code : ''}" title="Source: ${NAMES[code] || 'recording'}, at the time shown">${esc(text)}</a>`;
-};
+// Source marks are kept in the data files only, not shown on the site.
+export const srcLink = () => '';
 
 export const fmt = (n) => (n === null || n === undefined || n === '' ? null : typeof n === 'number' ? n.toLocaleString('en-US').replace(/,/g, ' ') : String(n));
 
@@ -55,9 +51,12 @@ export const swapText = (c) => {
 export const firstSrc = (...xs) => xs.map(srcText).find(Boolean) || '';
 
 export const tile = (label, value, src, extra = '') => `<div class="tile"><div class="l">${esc(label)}</div>${
-  value == null ? '<div class="v na">Not recorded yet</div>' : `<div class="v">${value}${extra}</div>`
+  value == null ? '<div class="v na"><span class="soon">Coming soon</span></div>' : `<div class="v">${value}${extra}</div>`
 }<div class="s">${value == null ? '&nbsp;' : srcLink(src)}</div></div>`;
 
-export const tag = (conf) => (conf === 'GUESS' ? ' <span class="tag guess" title="Our guess, not read on screen">Guess</span>' : conf === 'INFERENCE' ? ' <span class="tag inf" title="Worked out from what we saw">Inference</span>' : '');
+export const tag = () => '';
 
 export const slug = (s) => s.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Wide art banner at the top of a page. Art: official Dawn of War IV press kit.
+export const banner = (name, alt, kind = '') => `<figure class="banner${kind ? ' ' + kind : ''}"><img src="/assets/art/${name}.webp" srcset="/assets/art/${name}-sm.webp 640w, /assets/art/${name}.webp 1920w" sizes="(max-width: 700px) 100vw, 1100px" alt="${alt}"${kind === 'strip' ? ' loading="lazy"' : ''} decoding="async"></figure>`;

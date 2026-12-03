@@ -168,7 +168,7 @@ faction = {
         {'key': 'F3', 'name': 'Rad-Bombardment', 'about': 'Bombards and irradiates a target area: area damage over time. Costs 9 Command Points.', 'time': 360, 'src': 'A1 1:02'},
         {'key': 'F4', 'name': 'Cog-Bound Alliance', 'about': 'Drops a Knight Castellan at a target spot, with area damage as it lands. Needs Network Strength 9. Costs 22 Command Points.', 'time': 300, 'src': 'A1 1:03'},
     ],
-    'stratagem_note': 'With the Skitarii Marshal. Time is the hourglass value in the tooltip.',
+    'stratagem_note': 'With the Skitarii Marshal.',
     'not_recorded_units': ['other Commanders', 'build cost of Ruststalkers, Ironstrider, Kastelans and Kataphrons', 'base stats of most units'],
     'not_recorded_buildings': ['HP and Armour of the Cogitator Relay, Emanatus Field Generator and Void Shield Generator', 'research Electromartyrs, Sanctified Electromartyrs, Greater Maniple Expansion and Battle Servitor Production'],
     'stats_note': 'Most Ad Mech unit stats were read late in a match, at Network Strength X, after research. Many costs were read at a high Network Strength, so they include a discount; each unit page says which.',
