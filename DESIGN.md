@@ -119,7 +119,7 @@ This file is the one source for the look of everything in this project: the site
 
 A browsable copy for claude.ai pages, decks and mockups is the Design System page "DoW IV Compendium" (https://claude.ai/artifact/AMt8NqTwijXDqZKofzmXWa). It mirrors this file.
 
-The site's live tokens are in `assets/site.css` (`:root`). They match the dark colors above. Faction colors are not in the CSS yet.
+The site's live tokens are in `assets/site.css` (`:root`). They match the dark colors above, with faction colors as `--fac-*`.
 
 ## Feel
 
