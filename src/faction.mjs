@@ -1,4 +1,4 @@
-import { esc, v, srcText, srcLink, cost, swapText, tile, tag, fmt, gi, costRow, gtCard } from './lib.mjs';
+import { esc, v, srcText, srcLink, cost, swapText, tile, tag, fmt } from './lib.mjs';
 import { banner, icon } from './lib.mjs';
 import { existsSync } from 'node:fs';
 const I = (m, k, x, n) => icon(m.id, k, x.id, n);
@@ -298,30 +298,22 @@ export function unitPage(m, u) {
   const wargear = wgData.length ? `<section aria-labelledby="h-wg">
 <h2 id="h-wg">Wargear and damage</h2>
 <p class="small muted">Damage for one hit, as a range, against each target type. ${wgData.length > 1 ? 'Pick a loadout. The grey bar shows another loadout so you can compare.' : ''}</p>
-${wgData.length > 1 ? `<div class="tabs lo-slots" role="group" aria-label="Loadout" data-lo-tabs>${wgData.map((w, i) => `<button class="tab" type="button" aria-pressed="${i === 0}" data-lo="${i}">${esc(w.name)}</button>`).join('')}</div>
+${wgData.length > 1 ? `<div class="tabs" role="group" aria-label="Loadout" data-lo-tabs>${wgData.map((w, i) => `<button class="tab" type="button" aria-pressed="${i === 0}" data-lo="${i}">${esc(w.name)}</button>`).join('')}</div>
 ${wgData.length > 2 ? `<div class="filters" role="group" aria-label="Compare with" data-cmp-tabs><span class="small muted">Compare with</span>${wgData.map((w, i) => `<button class="chip" type="button" aria-pressed="${i === 1}" data-cmp="${i}"${i === 0 ? ' hidden' : ''}>${esc(w.name)}</button>`).join('')}</div>` : ''}` : ''}
-<div class="wg-box" data-wargear data-scale="${scale}" data-f0="${rc.f0}">
+<div class="panel" data-wargear data-scale="${scale}" data-f0="${rc.f0}">
 ${renderLoadout(wgData, 0, wgData.length > 1 ? 1 : -1, scale)}
 </div>
 <script type="application/json" data-wargear-json>${JSON.stringify(wgData).replace(/</g, '\\u003c')}</script>
 </section>` : `<section class="panel gap"><h2>Wargear and damage</h2><p class="muted" style="margin:0">Coming soon.</p></section>`;
 
   const passives = u.text.passives || [], abil = u.text.abilities || [];
-  const abCard = (p, kind) => {
-    let about = p.about || '', k = kind, c = p.cost || '', lead = '';
-    if (/^Equipment\.\s*/.test(about)) { k = 'Equipment'; about = about.replace(/^Equipment\.\s*/, ''); }
-    const un = about.match(/\s*Costs ([^.]*?) to unlock\.?/);
-    if (un) { about = about.replace(un[0], '').trim(); c = un[1]; lead = 'Unlock'; }
-    const row = costRow(c, lead) || (c ? `<div class="gt-cost"><span class="gt-lead">${esc(c)}</span></div>` : '');
-    return gtCard({ title: p.name, kind: k, desc: about, cost: row });
-  };
-  const extra = passives.length || abil.length ? `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2><div class="gt-grid">
-${abil.map((p) => abCard(p, 'Ability')).join('')}
-${passives.map((p) => abCard(p, 'Passive upgrade')).join('')}
+  const extra = passives.length || abil.length ? `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2><div class="grid" style="--min:240px">
+${passives.map((p) => `<div class="card"><div class="meta">Passive upgrade</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${esc(p.cost)}</div></div>`).join('')}
+${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${srcLink(p.src)}</div></div>`).join('')}
 </div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon.</p></section>` : '';
 
   const st = stratsFor(m, u.id);
-  const stBox = st.length ? `<section aria-labelledby="h-st"><h2 id="h-st">Stratagems</h2><p class="small muted">Choosing the ${esc(u.name)} as your Commander gives these three stratagems. You pay for them with Command Points (CP).</p><div class="gt-grid">${st.map((x) => gtCard({ title: x.name, kind: 'Stratagem', desc: x.about, key: x.key, cost: costRow(`${x.cp} CP ${x.time} s`) })).join('')}</div></section>` : '';
+  const stBox = st.length ? `<section aria-labelledby="h-st"><h2 id="h-st">Stratagems</h2><p class="small muted">Choosing the ${esc(u.name)} as your Commander gives these three stratagems. You pay for them with Command Points (CP).</p><div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">CP</th><th class="n">Cooldown</th></tr></thead><tbody>${st.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${x.cp}</td><td class="n">${x.time} s</td></tr>`).join('')}</tbody></table></div></section>` : '';
   const arm = v(s.armour);
   const armourBox = arm != null ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar" style="font-size:22px">Armour ${arm} means</h2>
 <p class="small" style="color:var(--text-2)">Each point of Armour above the attacker's AP cuts damage by 8%. Attacks against it:</p>
@@ -387,7 +379,6 @@ ${hpBox}
 }
 
 // Same markup is made in the browser by site.js when the loadout changes.
-const TI = ['light', 'heavy', 'vehicle', 'structure'];
 export function renderLoadout(W, i, j, scale) {
   const c = W[i], o = j >= 0 ? W[j] : null;
   const pct = (x) => ((x / scale) * 100).toFixed(1);
@@ -396,14 +387,15 @@ export function renderLoadout(W, i, j, scale) {
     let delta = '';
     if (o) {
       const diff = Math.round((a + b) / 2 - (o.d[k][0] + o.d[k][1]) / 2);
-      delta = diff === 0 ? '<span class="delta eq">=</span>' : `<span class="delta ${diff > 0 ? 'up' : 'down'}" title="Change in the middle value against ${esc(o.name)}">${diff > 0 ? '▲' : '▼'}${Math.abs(diff)}</span>`;
+      delta = `<span class="delta ${diff >= 0 ? 'up' : 'down'}" title="Change in the middle value against ${esc(o.name)}">${diff >= 0 ? '+' : '−'}${Math.abs(diff)}</span>`;
     }
-    return `<div class="dmg-row">${gi(TI[k])}<div class="t">${label}</div><div class="track" role="img" aria-label="${label}: ${a} to ${b}">${o ? `<div class="obar" style="left:${pct(o.d[k][0])}%;width:${pct(o.d[k][1] - o.d[k][0])}%"></div>` : ''}<div class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></div></div><div class="r">${a}–${b}</div><div class="dl">${delta}</div></div>`;
+    return `<div class="dmg-row"><div class="t">${label}</div><div class="track" role="img" aria-label="${label}: ${a} to ${b}">${o ? `<div class="obar" style="left:${pct(o.d[k][0])}%;width:${pct(o.d[k][1] - o.d[k][0])}%"></div>` : ''}<div class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></div></div><div class="r">${a}–${b}${delta}</div></div>`;
   }).join('');
-  const kind = c.def ? 'Default loadout' : 'Weapon loadout';
-  const foot = c.def ? '' : c.swap ? costRow(c.swap, 'Swap') : '<div class="gt-cost"><span class="gt-lead">Swap cost: coming soon</span></div>';
-  return `<div class="gt gt-wide"><div class="gt-h">${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">likely ${esc(c.likely)}</span>` : ''}</div><div class="gt-b"><div class="gt-k">${kind}</div>${c.note ? `<p class="gt-d">${esc(c.note)}.</p>` : ''}<div class="dmg">${rows}</div></div>${foot}</div>
-<div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)}</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (compare)</span><span><b class="up">▲</b> <b class="down">▼</b> change in the middle value</span>` : ''}<span>Scale 0–${scale}</span></div>`;
+  return `<h3>${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">Name not shown · likely ${esc(c.likely)}</span>` : ''}</h3>
+${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}
+<div class="dmg">${rows}</div>
+<div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div>
+<p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale}</p>`;
 }
 
 /* ---------- Building page ---------- */

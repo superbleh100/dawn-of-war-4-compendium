@@ -57,23 +57,15 @@
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const T = ['Light', 'Heavy', 'Vehicle', 'Structure'];
     const pct = (x) => ((x / scale) * 100).toFixed(1);
-    const TI = ['light', 'heavy', 'vehicle', 'structure'];
-    const gi = (n, l = '') => `<svg class="gi gi-${n}" width="20" height="20"${l ? ` role="img" aria-label="${l}"` : ' aria-hidden="true"'}><use href="#gi-${n}"/></svg>`;
-    const GC = { R: ['req', 'Requisition'], P: ['pow', 'Power'], D: ['res', 'Faction resource'], CP: ['cp', 'Command Points'], s: ['time', 'Time in seconds'] };
-    const costRow = (str, lead) => {
-      const items = [...String(str || '').matchAll(/(\d[\d.,]*)\s*(CP|R|P|D|s)\b/g)].map(([, n, u]) => `<span class="gc" title="${GC[u][1]}">${gi(GC[u][0], GC[u][1])}<b>${u === 's' ? Number(n).toFixed(1) : n}</b></span>`);
-      return items.length ? `<div class="gt-cost">${lead ? `<span class="gt-lead">${esc(lead)}</span>` : ''}${items.join('')}</div>` : '';
-    };
     const render = () => {
       const c = W[i], o = j >= 0 ? W[j] : null;
       const rows = T.map((label, k) => {
         const [a, b] = c.d[k];
         let delta = '';
-        if (o) { const diff = Math.round((a + b) / 2 - (o.d[k][0] + o.d[k][1]) / 2); delta = diff === 0 ? '<span class="delta eq">=</span>' : `<span class="delta ${diff > 0 ? 'up' : 'down'}" title="Change in the middle value against ${esc(o.name)}">${diff > 0 ? '▲' : '▼'}${Math.abs(diff)}</span>`; }
-        return `<div class="dmg-row">${gi(TI[k])}<div class="t">${label}</div><div class="track" role="img" aria-label="${label}: ${a} to ${b}">${o ? `<div class="obar" style="left:${pct(o.d[k][0])}%;width:${pct(o.d[k][1] - o.d[k][0])}%"></div>` : ''}<div class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></div></div><div class="r">${a}–${b}</div><div class="dl">${delta}</div></div>`;
+        if (o) { const diff = Math.round((a + b) / 2 - (o.d[k][0] + o.d[k][1]) / 2); delta = `<span class="delta ${diff >= 0 ? 'up' : 'down'}" title="Change in the middle value against ${esc(o.name)}">${diff >= 0 ? '+' : '−'}${Math.abs(diff)}</span>`; }
+        return `<div class="dmg-row"><div class="t">${label}</div><div class="track" role="img" aria-label="${label}: ${a} to ${b}">${o ? `<div class="obar" style="left:${pct(o.d[k][0])}%;width:${pct(o.d[k][1] - o.d[k][0])}%"></div>` : ''}<div class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></div></div><div class="r">${a}–${b}${delta}</div></div>`;
       }).join('');
-      const foot = c.def ? '' : c.swap ? costRow(c.swap, 'Swap') : '<div class="gt-cost"><span class="gt-lead">Swap cost: coming soon</span></div>';
-      wg.innerHTML = `<div class="gt gt-wide"><div class="gt-h">${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">likely ${esc(c.likely)}</span>` : ''}</div><div class="gt-b"><div class="gt-k">${c.def ? 'Default loadout' : 'Weapon loadout'}</div>${c.note ? `<p class="gt-d">${esc(c.note)}.</p>` : ''}<div class="dmg">${rows}</div></div>${foot}</div><div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)}</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (compare)</span><span><b class="up">▲</b> <b class="down">▼</b> change in the middle value</span>` : ''}<span>Scale 0–${scale}</span></div>`;
+      wg.innerHTML = `<h3>${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">Name not shown · likely ${esc(c.likely)}</span>` : ''}</h3>${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}<div class="dmg">${rows}</div><div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div><p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale}</p>`;
     };
     const lo = $$('[data-lo]'), cmp = $$('[data-cmp]');
     const sync = () => {
