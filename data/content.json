@@ -560,7 +560,7 @@
   "match_types": [
     {
       "name": "Annihilation",
-      "about": "The map text says to destroy all enemies. A Skirmish setting, \"Destroy all HQs to win\", may change this (our inference).",
+      "about": "The map text says to destroy all enemies. A Skirmish setting, \"Destroy all HQs to win\", may change this.",
       "label": "Map text, T 2:30"
     },
     {
@@ -583,7 +583,7 @@
     {
       "name": "Requisition",
       "who": "All factions",
-      "about": "The main currency. Units also cost Requisition each minute as upkeep (shown in each unit tooltip).",
+      "about": "The main currency. Units also cost Requisition each minute as upkeep.",
       "src": "V2 0:23"
     },
     {

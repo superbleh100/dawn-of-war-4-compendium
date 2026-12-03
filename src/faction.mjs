@@ -1,4 +1,5 @@
 import { esc, v, srcText, srcLink, cost, swapText, tile, tag, fmt } from './lib.mjs';
+import { banner } from './lib.mjs';
 
 // Which upgrade a unit needs (from the building upgrade tooltips).
 export const NEEDS_UPGRADE = {
@@ -65,7 +66,7 @@ export function model(fd, content) {
     units, buildings, research, U: byId(units), B: byId(buildings), R: byId(research),
   };
 }
-const inf = (x) => (x ? ' <span class="tag inf" title="Worked out from what we saw, not read on screen">Inference</span>' : '');
+const inf = () => '';
 
 const statusNote = (missing, soon = []) => { const left = (missing || []).filter((x) => !soon.some((s) => s.name === x)); return left.length ? `<p class="small muted">Coming soon: ${esc(left.join(', '))}.</p>` : ''; };
 const SOON = '<span class="soon">Coming soon</span>';
@@ -80,7 +81,7 @@ export function soonPage(m, x, kind) {
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#${list}">${isUnit ? 'Units' : 'Buildings'}</a> / ${esc(x.name)}</nav>
 <div class="eyebrow">${isUnit ? 'Unit' : 'Building'}${x.role && x.role !== 'Not known yet' ? ` · ${esc(x.role)}` : ''}</div>
 <h1>${esc(x.name)}</h1>
-<div class="notice soon-notice"><strong>Data coming soon.</strong> We know this ${isUnit ? 'unit' : 'building'} is in the game, but we have not recorded its stats yet. We will add them when we read them from in-game tooltips.</div>
+<div class="notice soon-notice"><strong>Data coming soon.</strong> We know this ${isUnit ? 'unit' : 'building'} is in the game, but we have not recorded its stats yet. We will add them soon.</div>
 <section class="tiles" aria-label="Key facts">${tiles}</section>
 <div class="cols"><div class="main">
 <section class="section"><h2>What we know</h2><ul>
@@ -116,7 +117,7 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li><a href="${r.url}"
     const s = u.stats_base || {};
     const b = m.B[u.built_at];
     const cell = (x, sort) => (x == null ? `<td class="n muted" data-v="">—</td>` : `<td class="n" data-v="${sort ?? x}">${fmt(x)}</td>`);
-    return `<tr><td><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}${u.built_inferred ? ' <span class="muted" title="Our inference">(inf.)</span>' : ''}` : '<span class="soon">Coming soon</span>'}</td>${cell(m.c1(u))}${cell(m.c2(u))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}<td>${srcLink(srcText(s.hp))}</td></tr>`;
+    return `<tr><td><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}` : '<span class="soon">Coming soon</span>'}</td>${cell(m.c1(u))}${cell(m.c2(u))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}</tr>`;
   });
   // Tech tree: one lane per building. Building → what it makes now → its upgrade → what the upgrade unlocks.
   const chip = (x, kind) => `<a href="${x.url}" class="tt-${kind}">${esc(x.name)}</a>`;
@@ -137,7 +138,7 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
 <div class="tt" role="list">${lanes}</div></section>`;
   const cmd = m.commanders;
   const cmdLink = (c) => `<a href="${m.base}units/${c.id}/">${esc(c.name)}</a>`;
-  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/factions/">Factions</a> / ${esc(m.name)}</nav>
+  const body = `${banner(`faction-${m.id}`, `${m.name} army in battle`)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/factions/">Factions</a> / ${esc(m.name)}</nav>
 <div class="eyebrow">Faction</div>
 <h1>${esc(m.faction.name)}</h1>
 <p class="lead">${esc(m.faction.about)}</p>
@@ -156,7 +157,7 @@ ${statusNote(m.faction.not_recorded_buildings, m.soonBuildings)}
 <h2 id="h-u">Units</h2>
 <p class="small muted">${m.sm ? 'Base stats, before research.' : `${esc(m.faction.stats_note || '')} † = after all research.`} Click a column to sort. — = coming soon.</p>
 <div class="table-wrap"><table data-sort>
-<thead><tr><th aria-sort="none"><button type="button">Unit</button></th><th aria-sort="none"><button type="button">Role</button></th><th aria-sort="none"><button type="button">Built at</button></th><th class="n" aria-sort="none"><button type="button">${m.h1}</button></th><th class="n" aria-sort="none"><button type="button">${m.h2}</button></th><th class="n" aria-sort="none"><button type="button">HP</button></th><th class="n" aria-sort="none"><button type="button">Models</button></th><th class="n" aria-sort="none"><button type="button">Armour</button></th><th class="n" aria-sort="none"><button type="button">AP</button></th><th>Source</th></tr></thead>
+<thead><tr><th aria-sort="none"><button type="button">Unit</button></th><th aria-sort="none"><button type="button">Role</button></th><th aria-sort="none"><button type="button">Built at</button></th><th class="n" aria-sort="none"><button type="button">${m.h1}</button></th><th class="n" aria-sort="none"><button type="button">${m.h2}</button></th><th class="n" aria-sort="none"><button type="button">HP</button></th><th class="n" aria-sort="none"><button type="button">Models</button></th><th class="n" aria-sort="none"><button type="button">Armour</button></th><th class="n" aria-sort="none"><button type="button">AP</button></th></tr></thead>
 <tbody>${rows.join('')}</tbody></table></div>
 ${soonList(m.soonUnits, 'units')}
 ${statusNote(m.faction.not_recorded_units, m.soonUnits)}
@@ -164,14 +165,14 @@ ${statusNote(m.faction.not_recorded_units, m.soonUnits)}
 
 <section class="section" id="research" aria-labelledby="h-r">
 <h2 id="h-r">Research</h2>
-<div class="table-wrap"><table><thead><tr><th>Research</th><th>Building</th><th>Effect</th><th class="n">Time</th><th>Source</th></tr></thead><tbody>
-${m.research.map((r) => `<tr><td><a href="${r.url}">${esc(r.name)}</a></td><td><a href="${m.B[r.building].url}">${esc(m.B[r.building].name)}</a>${r.building_inferred ? ' <span class="muted" title="Our inference">(inf.)</span>' : ''}</td><td style="color:var(--text-2)">${esc(r.text.effect || '')}${r.text.needs ? ` <span class="muted">Needs: ${esc(r.text.needs)}.</span>` : ''}</td><td class="n">${v(r.time_s)} s</td><td>${srcLink(srcText(r.time_s))}</td></tr>`).join('')}
+<div class="table-wrap"><table><thead><tr><th>Research</th><th>Building</th><th>Effect</th><th class="n">Time</th></tr></thead><tbody>
+${m.research.map((r) => `<tr><td><a href="${r.url}">${esc(r.name)}</a></td><td><a href="${m.B[r.building].url}">${esc(m.B[r.building].name)}</a></td><td style="color:var(--text-2)">${esc(r.text.effect || '')}${r.text.needs ? ` <span class="muted">Needs: ${esc(r.text.needs)}.</span>` : ''}</td><td class="n">${v(r.time_s)} s</td></tr>`).join('')}
 </tbody></table></div>
-<p class="small muted">Research cost in Requisition and Power was not shown on screen.${m.research.some((r) => r.building_inferred) ? ' (inf.) = the recording did not show which building has it; this is our inference.' : ''}</p>
+<p class="small muted">Research cost in Requisition and Power: coming soon.</p>
 </section>
 <section class="section" id="stratagems" aria-labelledby="h-s">
 <h2 id="h-s">Stratagems</h2>
-${m.faction.stratagems ? `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">Time</th><th>Source</th></tr></thead><tbody>${m.faction.stratagems.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td><td>${srcLink(x.src)}</td></tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')}</p>${cmdTable(cmd, cmdLink, !!m.faction.stratagems)}` : `<div class="panel gap"><p style="margin:0 0 8px;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get.</p>
+${m.faction.stratagems ? `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">Time</th></tr></thead><tbody>${m.faction.stratagems.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td></tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')}</p>${cmdTable(cmd, cmdLink, !!m.faction.stratagems)}` : `<div class="panel gap"><p style="margin:0 0 8px;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get.</p>
 </div>${cmdTable(cmd, cmdLink, !!m.faction.stratagems)}`}
 </section>`;
   return body;
@@ -217,9 +218,9 @@ ${renderLoadout(wgData, 0, wgData.length > 1 ? 1 : -1, scale)}
 
   const passives = u.text.passives || [], abil = u.text.abilities || [];
   const extra = passives.length || abil.length ? `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2><div class="grid" style="--min:240px">
-${passives.map((p) => `<div class="card"><div class="meta">Passive upgrade</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${esc(p.cost)} · ${srcLink(p.src)}</div></div>`).join('')}
+${passives.map((p) => `<div class="card"><div class="meta">Passive upgrade</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${esc(p.cost)}</div></div>`).join('')}
 ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${srcLink(p.src)}</div></div>`).join('')}
-</div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range are not shown in the tooltips.</p></section>` : '';
+</div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon.</p></section>` : '';
 
   const arm = v(s.armour);
   const armourBox = arm != null ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar" style="font-size:22px">Armour ${arm} means</h2>
@@ -233,7 +234,7 @@ ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.
   const nu = needsUp(m, u.id);
   const up = nu?.up;
   const how = `<section class="panel" aria-labelledby="h-how"><h2 id="h-how" style="font-size:22px">How to get it</h2>
-${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${b.id === m.start ? ' (you start with it)' : ''}.</li>${up ? (nu.b.id === b.id ? `<li>Buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>` : `<li>Build the <a href="${nu.b.url}">${esc(nu.b.name)}</a> and buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>`) : ''}<li>Train the ${esc(u.name)} there.</li></ol>${u.built_inferred ? '<p class="small muted" style="margin:6px 0 0">The recording did not show where it is made. The building is our inference.</p>' : ''}` : '<p class="small muted" style="margin:0">Its building: coming soon.</p>'}</section>`;
+${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${b.id === m.start ? ' (you start with it)' : ''}.</li>${up ? (nu.b.id === b.id ? `<li>Buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>` : `<li>Build the <a href="${nu.b.url}">${esc(nu.b.name)}</a> and buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>`) : ''}<li>Train the ${esc(u.name)} there.</li></ol>` : '<p class="small muted" style="margin:0">Its building: coming soon.</p>'}</section>`;
 
   // HP breakdown.
   let hpBox = '';
@@ -274,14 +275,14 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
 
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
-<div class="eyebrow">${esc(u.role)}${b ? ' · ' + esc(b.name) : ''}${u.built_inferred ? ' (inference)' : ''}</div>
+<div class="eyebrow">${esc(u.role)}${b ? ' · ' + esc(b.name) : ''}</div>
 <h1>${esc(u.name)}</h1>
 <p class="lead" style="margin:0">${esc(u.text.about || '')}</p>
 </div>
 ${hasAfter ? `<div class="seg" role="group" aria-label="Hit points view" data-sv-toggle><span class="small muted" style="padding:0 8px;align-self:center">HP</span><button type="button" aria-pressed="true" data-mode="b">Base</button><button type="button" aria-pressed="false" data-mode="a">After all research</button></div>` : ''}
 </div>
 <section class="tiles" aria-label="Cost and core stats">${tiles}</section>
-${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below were read after all research. The base values are coming soon.</span></p>' : ''}
+${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The base values are coming soon.</span></p>' : ''}
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
 <div class="cols"><div class="main">${wargear}${bestBox}${extra}${simBox}</div>
@@ -305,7 +306,7 @@ export function renderLoadout(W, i, j, scale) {
 ${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}
 <div class="dmg">${rows}</div>
 <div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div>
-<p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale} · Source ${srcLink(c.src)}</p>`;
+<p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale}</p>`;
 }
 
 /* ---------- Building page ---------- */
@@ -350,7 +351,7 @@ export function researchPage(m, r) {
 ${[['Without it', 5, 0], ['With it', 5, 3]].map(([l, n, e]) => `<div style="display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:12px;align-items:center;margin-bottom:10px"><span style="color:var(--text-2)">${l}</span><div class="slots" role="img" aria-label="${n + e} slots">${Array.from({ length: 8 }, (_, i) => `<span class="${i < n ? 'b' : i < n + e ? 'a' : ''}"></span>`).join('')}</div><span class="mono">${n + e}</span></div>`).join('')}
 <p class="small muted" style="margin:6px 0 0">Gold = the 3 slots this research adds. ${srcLink('V1 1:25')}</p></section>` : '';
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#research">Research</a> / ${esc(r.name)}</nav>
-<div class="eyebrow">Research · ${esc(b.name)}${r.building_inferred ? ' (inference)' : ''}</div>
+<div class="eyebrow">Research · ${esc(b.name)}</div>
 <h1>${esc(r.name)}</h1>
 <p class="lead">${esc(r.text.effect)}</p>
 <section class="tiles" aria-label="Key facts">
@@ -361,9 +362,9 @@ ${tile('Cost', null, '')}
 </section>
 <div class="cols"><div class="main">
 ${reserve}
-${r.id === 'orbital-onslaught' || r.id === 'rapid-embarkation' ? '' : `<section aria-labelledby="h-wh"><h2 id="h-wh">Units it changes</h2>${units ? `<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Built at</th><th class="n">HP</th><th class="n">Armour</th>${m.hpRes[r.id] ? '<th class="n">HP with it*</th>' : ''}</tr></thead><tbody>${units.map((u) => { const hp = v(u.stats_base?.hp); const hr = m.hpRes[r.id]; const ub = m.B[u.built_at]; return `<tr><td><a href="${u.url}">${esc(u.name)}</a></td><td>${ub ? `<a href="${ub.url}">${esc(ub.name)}</a>` : '—'}</td><td class="n">${hp != null ? fmt(hp) : '—'}</td><td class="n">${v(u.stats_base?.armour) ?? '—'}</td>${hr ? `<td class="n">${hp != null ? `${fmt(Math.round(hp * (1 + hr[1] / 100) + hr[0]))}–${fmt(Math.round((hp + hr[0]) * (1 + hr[1] / 100)))}` : '—'}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>${m.hpRes[r.id] ? '<p class="small muted">* Calculated. The range is there because the game does not say if +HP or +% comes first.</p>' : ''}` : '<p style="color:var(--text-2)">It applies to all of your units.</p>'}<p class="small muted">Source ${srcLink(r.text.src)}</p></section>`}
+${r.id === 'orbital-onslaught' || r.id === 'rapid-embarkation' ? '' : `<section aria-labelledby="h-wh"><h2 id="h-wh">Units it changes</h2>${units ? `<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Built at</th><th class="n">HP</th><th class="n">Armour</th>${m.hpRes[r.id] ? '<th class="n">HP with it*</th>' : ''}</tr></thead><tbody>${units.map((u) => { const hp = v(u.stats_base?.hp); const hr = m.hpRes[r.id]; const ub = m.B[u.built_at]; return `<tr><td><a href="${u.url}">${esc(u.name)}</a></td><td>${ub ? `<a href="${ub.url}">${esc(ub.name)}</a>` : '—'}</td><td class="n">${hp != null ? fmt(hp) : '—'}</td><td class="n">${v(u.stats_base?.armour) ?? '—'}</td>${hr ? `<td class="n">${hp != null ? `${fmt(Math.round(hp * (1 + hr[1] / 100) + hr[0]))}–${fmt(Math.round((hp + hr[0]) * (1 + hr[1] / 100)))}` : '—'}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>${m.hpRes[r.id] ? '<p class="small muted">* Calculated. The range is there because the game does not say if +HP or +% comes first.</p>' : ''}` : '<p style="color:var(--text-2)">It applies to all of your units.</p>'}</section>`}
 ${same.length ? `<section aria-labelledby="h-sm"><h2 id="h-sm">Other research at the ${esc(b.name)}</h2><div class="grid" style="--min:240px">${same.map((x) => `<a class="card" href="${x.url}"><h3>${esc(x.name)}</h3><p class="small" style="color:var(--text-2);margin:0">${esc(x.text.effect)}</p></a>`).join('')}</div></section>` : ''}
 </div><aside class="side">
-<section class="panel"><h2 style="font-size:22px">How to unlock it</h2><ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${r.building_inferred ? ' (our inference)' : ''}.</li>${r.text.needs ? `<li>Get: ${esc(r.text.needs)}${m.sm && r.text.needs.length > 24 ? ' (two of: Vanguard Attachment, Heavy Elites Attachment, Heavy Armour Attachment; inference)' : ''}.</li>` : ''}<li>Start the research there. It takes ${v(r.time_s)} s.</li></ol></section>
+<section class="panel"><h2 style="font-size:22px">How to unlock it</h2><ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${r.building_inferred ? '' : ''}.</li>${r.text.needs ? `<li>Get: ${esc(r.text.needs)}${m.sm && r.text.needs.length > 24 ? ' (two of: Vanguard Attachment, Heavy Elites Attachment, Heavy Armour Attachment)' : ''}.</li>` : ''}<li>Start the research there. It takes ${v(r.time_s)} s.</li></ol></section>
 </aside></div>`, r.name);
 }

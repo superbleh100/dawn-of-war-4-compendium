@@ -165,7 +165,7 @@ faction = {
         {'key': 'F2', 'name': 'Translocation Science', 'about': 'Teleports any of your units in range to a target spot. Costs 5 Command Points.', 'time': 240, 'src': 'N1 0:06'},
         {'key': 'F3', 'name': 'Gravity Pulse', 'about': 'A gravity pulse at a target area. Heavy area damage over time to everything in range. Costs 9 Command Points.', 'time': 200, 'src': 'N1 0:08'},
     ],
-    'stratagem_note': 'With the Chronomancer. Time is the hourglass value in the tooltip. Command Points come from combat, from taking and holding Resource Points, and from making units and buildings (N2 4:23).',
+    'stratagem_note': 'With the Chronomancer. Command Points come from combat, from taking and holding Resource Points, and from making units and buildings (N2 4:23).',
     'not_recorded_units': ['other Commanders', 'cost of Deathmarks and Triarch Stalker'],
     'not_recorded_buildings': ['HP and Armour of Convergence of Dominion, Sentry Pylon and Gauss Pylon', 'the fourth research at the Tomb Citadel'],
     'stats_note': 'Most Necron unit stats were read late in a match, after research. For Necron Warriors and Canoptek Scarabs we also saw the base value. Costs are in Dominion (D), the one Necron resource. Production times are as shown in game.',

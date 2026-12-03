@@ -58,7 +58,7 @@ ${SIDE_FACTIONS.map(([id, label]) => `<a href="/factions/${id}/"${path === `/fac
 <h2>Reference</h2>
 ${NAV.filter(([id]) => id !== 'factions').map(([id, label, href]) => `<a href="${href}"${path === href ? ' aria-current="page"' : path.startsWith(href) ? ' class="on"' : ''}>${label}</a>`).join('')}
 <h2>About</h2>
-<a href="/sources/"${path === '/sources/' ? ' aria-current="page"' : ''}>Sources</a>
+<a href="/about/"${path === '/about/' ? ' aria-current="page"' : ''}>About this site</a>
 </nav>
 </details>
 <main id="main">
@@ -66,8 +66,8 @@ ${body}
 </main>
 </div>
 <footer class="site-foot"><div class="in">
-<p>Game version: <strong>${PATCH.name}</strong>. All numbers are from this version. Source marks such as <span class="src">V1 2:22</span> give the recording and the time (V = Space Marine recordings, O = Ork, N = Necron, A = Ad Mech, T = game tour). <a href="/sources/">How we get our numbers</a></p>
-<p>Fan-made and non-profit. Not affiliated with Games Workshop, KING Art or Deep Silver.</p>
+<p>Game version: <strong>${PATCH.name}</strong>. Fan-made and non-profit. Not affiliated with Games Workshop, KING Art Games, Deep Silver or PLAION. <a href="/about/">About this site</a></p>
+<p>Art and screenshots: official Dawn of War IV press kit. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop.</p>
 </div></footer>
 </body>
 </html>

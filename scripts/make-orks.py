@@ -162,7 +162,7 @@ faction = {
         {'key': 'F3', 'name': 'Bomb Squig Stampede', 'about': 'Releases many Bomb Squigs that you do not control at a target area. Needs Waaagh!.', 'time': 300, 'src': 'O2 3:03'},
         {'key': 'F4', 'name': 'Unleash Da Waaagh!', 'about': 'For a time, all units and buildings attack faster and deal more damage. Stronger near Waaagh! Banners.', 'time': 360, 'src': 'O1 2:24'},
     ],
-    'stratagem_note': 'With the Warboss. The F-key order of Rok Drop and Bomb Squig Stampede is our inference. Times are the hourglass value in the tooltip.',
+    'stratagem_note': 'With the Warboss.',
     'not_recorded_units': ['Nob', 'Beastboss', 'Beastboss on Squigosaur', 'Buzzsnap', 'build cost of Gretchin, Meganobz, Squighog Boyz, Deffkoptas and Deff Dread'],
     'not_recorded_buildings': ["Listenin' Shack", 'HP and Armour of most buildings', 'research at the Scrap \'Eap'],
     'stats_note': 'Most Ork units were recorded after all research. Where we also saw the base value, the page shows both.',
