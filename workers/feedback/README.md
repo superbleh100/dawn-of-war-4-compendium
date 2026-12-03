@@ -16,5 +16,8 @@ Spam gets the same "Report sent" page as a real report, so bots learn nothing.
 2. Workers & Pages > Create > Import a repository: this repo, root directory `workers/feedback`, production branch `main`. Workers Builds then deploys on every push to main.
 3. Worker > Settings > Variables and secrets: add the secret `FEEDBACK_TO` = the owner's verified Email Routing destination address. Never put it in this repo.
 
+## Deploys
+Workers Builds deploys this Worker on each push to the production branch (`main`). Only this folder is used.
+
 ## Test
 `node scripts/test-feedback.mjs` (runs inside `npm run check`).
