@@ -1,0 +1,899 @@
+{
+  "_note": "Editorial text in our own words. Numbers here carry a source code: V1, V2, V3 = Space Marine recordings, T = tour video. See sources.",
+  "sources": {
+    "V1": {
+      "title": "Space Marine buildings, research, units and weapons",
+      "file": "SM-Building-Research-Units-Weapons.mp4",
+      "length": "5:09",
+      "what": "A skirmish match. Every unit and building selected, every weapon swap shown."
+    },
+    "V2": {
+      "title": "Space Marine building research",
+      "file": "SM-Building-Enhancements.mp4",
+      "length": "0:49",
+      "what": "Research tooltips and production costs."
+    },
+    "V3": {
+      "title": "Space Marine units after all research",
+      "file": "SM-Units-Post-Upgrades.mp4",
+      "length": "1:28",
+      "what": "Unit stats after every research was done."
+    },
+    "T": {
+      "title": "Game tour",
+      "file": "DoW4-Overview.mp4",
+      "length": "4:16",
+      "what": "Every menu screen: Painter, Badges, Skirmish maps and settings, Last Stand, Multiplayer."
+    },
+    "O1": {
+      "title": "Ork units after all research",
+      "file": "Ork-Units-Upgraded.mp4",
+      "length": "3:04",
+      "what": "Every Ork unit selected after all research: stats, damage per target type, wargear and abilities."
+    },
+    "O2": {
+      "title": "Ork buildings, production and research",
+      "file": "Orks-All-Buildings-Upgrades.mp4",
+      "length": "5:36",
+      "what": "A skirmish match. Every building, unit costs, research, stratagems. Early clips show some base unit stats."
+    },
+    "N1": {
+      "title": "Necron units",
+      "file": "Necrons-Units.mp4",
+      "length": "3:58",
+      "what": "Every Necron unit selected late in a match, after research: stats, damage per target type, wargear, abilities and the Chronomancer's stratagems."
+    },
+    "N2": {
+      "title": "Necron buildings, production and research",
+      "file": "Necrons-Buildings-Upgrades.mp4",
+      "length": "4:31",
+      "what": "A skirmish match from the start. Every building, the Tomb Citadel levels, unit costs, research and base stats for some units."
+    },
+    "A1": {
+      "title": "Ad Mech units",
+      "file": "Ad-Mech-Units.mp4",
+      "length": "2:34",
+      "what": "Every Ad Mech unit selected late in a match, at Network Strength X: stats, damage per target type, wargear, abilities and the Marshal's stratagems."
+    },
+    "A2": {
+      "title": "Ad Mech buildings, production and research",
+      "file": "Ad-Mech-Buildings-Upgrades.mp4",
+      "length": "4:52",
+      "what": "A skirmish match from the start. Every building, unit costs as Network Strength rises, and research."
+    }
+  },
+  "faction": {
+    "id": "space-marines",
+    "name": "Space Marines",
+    "about": "A small army of tough, expensive soldiers. Most squads have few members, high Armour and a choice of weapons. You can swap weapons in the field, call units down from orbit and pick a Commander that decides your stratagems.",
+    "commanders": [
+      {
+        "id": "captain",
+        "name": "Captain",
+        "recorded": true
+      },
+      {
+        "id": "chief-librarian",
+        "name": "Chief Librarian",
+        "recorded": false
+      },
+      {
+        "id": "company-master",
+        "name": "Company Master",
+        "recorded": false
+      },
+      {
+        "id": "chaplain",
+        "name": "Chaplain",
+        "recorded": false
+      }
+    ],
+    "not_recorded_units": [
+      "Chief Librarian",
+      "Company Master",
+      "Chaplain",
+      "Thunderhawk",
+      "Drop Pod"
+    ],
+    "not_recorded_buildings": [
+      "Auspex Shrine"
+    ]
+  },
+  "units": {
+    "captain": {
+      "about": "A long-range marksman who stays hidden at a distance. Choosing him as your Commander also decides your stratagems. He has three weapon loadouts and passive upgrades you buy during the match.",
+      "src": "V2 0:23, V3 1:15",
+      "passives": [
+        {
+          "name": "Master of Deceit",
+          "about": "Gives Stealth to the squad he is attached to.",
+          "cost": "50 R, 20 P, 10 s",
+          "src": "V3 0:11"
+        },
+        {
+          "name": "Strategic Expertise",
+          "about": "More Command Points, and more damage for all your units.",
+          "cost": "150 R, 10 s",
+          "src": "V3 0:16"
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Special Issue Ammunition",
+          "about": "A signature shot. Needs the Bolt Sniper Rifle.",
+          "src": "V3 0:05"
+        }
+      ]
+    },
+    "intercessor-squad": {
+      "about": "Your all-round line infantry. Good against other infantry, and able to throw grenades.",
+      "src": "V1 2:10",
+      "abilities": [
+        {
+          "name": "Frag and Krak Grenades",
+          "about": "Area attacks that ignore cover.",
+          "src": "V1 2:53"
+        }
+      ]
+    },
+    "assault-intercessor-squad": {
+      "about": "Close-combat infantry. Jump Packs make them tougher and let them leap into the fight.",
+      "src": "V1 3:03",
+      "abilities": [
+        {
+          "name": "Jump Pack Assault",
+          "about": "A leap attack. Needs Jump Packs.",
+          "src": "V1 3:04"
+        }
+      ]
+    },
+    "infiltrator-squad": {
+      "about": "Fast, light infantry that stays hidden at range. Good for scouting and capturing points.",
+      "src": "V1 1:00, 2:26"
+    },
+    "outrider-squad": {
+      "about": "Very fast melee bikes. Their building was not recorded yet.",
+      "src": "V1 2:59"
+    },
+    "eliminator-squad": {
+      "about": "Snipers that stay hidden at range. They cannot fire while moving.",
+      "src": "V1 3:18"
+    },
+    "invictor-tactical-warsuit": {
+      "about": "A walker that burns infantry with area damage, or fights at long range with autocannons.",
+      "src": "V1 3:36"
+    },
+    "bladeguard-veteran-squad": {
+      "about": "Tough close-combat veterans with a 50% Invulnerable Save.",
+      "src": "V1 2:02, 3:14"
+    },
+    "eradicator-squad": {
+      "about": "Infantry that kills vehicles and heavy targets with melta weapons.",
+      "src": "V2 0:06, V1 3:09"
+    },
+    "terminator-squad": {
+      "about": "Elite, very tough and slow infantry. They can deploy from Reserve.",
+      "src": "V1 3:46"
+    },
+    "redemptor-dreadnought": {
+      "about": "An all-round walker that does solid damage to every target type and can fire grenades. Swap to the Anti-Armour pattern to hunt vehicles.",
+      "src": "V1 2:22, 3:26",
+      "abilities": [
+        {
+          "name": "Fragstorm Grenade Barrage",
+          "about": "An area attack. Needs the Anti-Infantry Pattern.",
+          "src": "V1 4:01"
+        },
+        {
+          "name": "Supercharge Macro Plasma Incinerator",
+          "about": "An area attack. Needs the Anti-Armour Pattern.",
+          "src": "V1 4:36"
+        }
+      ]
+    },
+    "gladiator-reaper": {
+      "about": "A vehicle that shreds infantry. The Valiant pattern turns it into an anti-armour tank.",
+      "src": "V1 3:52"
+    },
+    "repulsor-executioner": {
+      "about": "The super-heavy tank. Very high HP and Armour 10.",
+      "src": "V1 4:31",
+      "abilities": [
+        {
+          "name": "Supercharge",
+          "about": "An area attack. Needs the Macro Plasma Incinerator.",
+          "src": "V1 4:36"
+        },
+        {
+          "name": "Fragstorm Grenade Barrage",
+          "about": "An area attack.",
+          "src": "V1 4:35"
+        }
+      ]
+    }
+  },
+  "buildings": {
+    "chapter-keep": {
+      "group": "Headquarters",
+      "about": "Your main base. It builds your Commander and makes nearby buildings build faster. You start the match with it.",
+      "builds_more": "1 more unit that we did not record",
+      "src": "V1 0:02, 0:16"
+    },
+    "chapel-barracks": {
+      "group": "Production",
+      "about": "Your infantry building. Upgrade it to unlock snipers, a walker and more research.",
+      "src": "V1 0:19, 2:07",
+      "upgrade": {
+        "name": "Vanguard Attachment",
+        "unlocks": "Eliminator Squad, Invictor Tactical Warsuit and more research",
+        "cost": "200 R, 10 P, 10 s",
+        "src": "V1 1:52"
+      }
+    },
+    "sanctum": {
+      "group": "Production",
+      "about": "Your veteran building. Upgrade it for Terminators. Its upgrade also unlocks the Redemptor Dreadnought, which is built at the Armoury.",
+      "src": "V1 0:22, 2:00",
+      "upgrade": {
+        "name": "Heavy Elites Attachment",
+        "unlocks": "Terminator Squad, Redemptor Dreadnought and more research",
+        "cost": "250 R, 30 P, 10 s",
+        "src": "V1 1:49"
+      }
+    },
+    "armoury": {
+      "group": "Production",
+      "about": "Your vehicle factory. It builds the Redemptor Dreadnought once the Sanctum has its Heavy Elites Attachment. Upgrade the Armoury itself to unlock the heavier vehicles.",
+      "builds_more": "1 more unit that we have not recorded yet",
+      "src": "V1 0:07, 2:17",
+      "upgrade": {
+        "name": "Heavy Armour Attachment",
+        "unlocks": "Gladiator Reaper, Repulsor Executioner and more research",
+        "cost": "350 R, 40 P, 20 s",
+        "src": "V1 1:54"
+      }
+    },
+    "strategium": {
+      "group": "Utility",
+      "about": "A research-only building. Its research improves Reserve, deployment and the Thunderhawk Relay.",
+      "src": "V1 1:22"
+    },
+    "thunderhawk-relay": {
+      "group": "Utility",
+      "about": "Units inside it can be moved to another place on the map. It needs vision of the target and has a set number of seats.",
+      "src": "V1 0:41"
+    },
+    "tarantula-turret": {
+      "group": "Defence",
+      "about": "A defence turret. It fires fast and is strong against infantry, but it is fragile.",
+      "src": "V1 0:30"
+    },
+    "hammerfall-bunker": {
+      "group": "Defence",
+      "about": "A tough defence bunker that is fast to build and strong against all targets.",
+      "src": "V1 1:30",
+      "upgrade": {
+        "name": "Heavy Flamer Arrays",
+        "unlocks": "a flamer weapon for the bunker: better against infantry, shorter range",
+        "cost": "100 R, 15 s",
+        "src": "V1 1:30"
+      }
+    }
+  },
+  "research": {
+    "take-and-hold": {
+      "effect": "All infantry capture points twice as fast (+100% capture speed).",
+      "needs": "",
+      "src": "V1 1:40"
+    },
+    "terrifying-efficiency": {
+      "effect": "+15% damage for units from the Sanctum.",
+      "needs": "Heavy Elites Attachment",
+      "src": "V1 0:51"
+    },
+    "fury-of-the-first-company": {
+      "effect": "Terminators build and deploy from Reserve in half the time (-50%).",
+      "needs": "",
+      "src": "V2 0:11"
+    },
+    "reinforced-bulwarks": {
+      "effect": "+1000 HP and +10% HP for vehicles and Auspex Shrines.",
+      "needs": "",
+      "src": "V1 1:42"
+    },
+    "armoured-wrath": {
+      "effect": "Units from the Armoury start at Veterancy 1.",
+      "needs": "",
+      "src": "V1 2:24"
+    },
+    "armoured-spearhead": {
+      "effect": "+15% Invulnerable Save for the Redemptor, Gladiator and Repulsor.",
+      "needs": "",
+      "src": "V2 0:33"
+    },
+    "lightning-deployment": {
+      "effect": "Units deploy 25% faster from Reserve and the Thunderhawk. No extra deploy time far from the Keep.",
+      "needs": "",
+      "src": "V1 1:24, V2 0:40"
+    },
+    "orbital-onslaught": {
+      "effect": "+3 Reserve slots (5 becomes 8).",
+      "needs": "Two upgraded production buildings",
+      "src": "V1 1:25"
+    },
+    "not-one-backwards-step": {
+      "effect": "All units take 15% less melee damage.",
+      "needs": "",
+      "src": "V2 0:38"
+    },
+    "rapid-embarkation": {
+      "effect": "+1 seat in the Thunderhawk Relay.",
+      "needs": "",
+      "src": "V2 0:42"
+    }
+  },
+  "rules": [
+    {
+      "term": "Requisition",
+      "abbr": "R",
+      "def": "The main currency. It pays for buildings, units and upkeep.",
+      "ex": "An Intercessor Squad costs 400 R.",
+      "ex_src": "V1 2:10"
+    },
+    {
+      "term": "Power",
+      "abbr": "P",
+      "def": "The second currency, for stronger units, upgrades and weapon swaps.",
+      "ex": "A Redemptor Dreadnought costs 55 P.",
+      "ex_src": "V1 2:22"
+    },
+    {
+      "term": "Upkeep",
+      "abbr": "R/min",
+      "def": "Requisition you pay each minute for each unit you keep.",
+      "ex": "Captain: 28 R per minute.",
+      "ex_src": "V2 0:23"
+    },
+    {
+      "term": "Hit points",
+      "abbr": "HP",
+      "def": "How much damage a unit or building can take.",
+      "ex": "Redemptor Dreadnought: 5500 HP.",
+      "ex_src": "V1 3:26"
+    },
+    {
+      "term": "Armour",
+      "abbr": "Arm",
+      "def": "Each point of Armour above the attacker's AP cuts the damage taken by 8%.",
+      "ex": "Armoury: Armour 8.",
+      "src": "V1 4:47",
+      "ex_src": "V1 1:11"
+    },
+    {
+      "term": "Armour Penetration",
+      "abbr": "AP",
+      "def": "Beats Armour. When AP is equal to or higher than the target's Armour, the attack does full damage.",
+      "ex": "Redemptor Dreadnought: AP 9.",
+      "src": "V3 0:41",
+      "ex_src": "V1 3:26"
+    },
+    {
+      "term": "Invulnerable Save",
+      "abbr": "Inv",
+      "def": "A chance to ignore damage, shown as a percent.",
+      "ex": "Bladeguard Veteran Squad: 50%.",
+      "ex_src": "V1 3:14"
+    },
+    {
+      "term": "Target types",
+      "abbr": "",
+      "def": "Each weapon shows a damage range against four kinds of target: Light, Heavy, Vehicle and Structure.",
+      "ex": "A sniper rifle does most damage to Light targets.",
+      "src": "V1 2:45"
+    },
+    {
+      "term": "Member count",
+      "abbr": "",
+      "def": "Squads lose members as they take damage. Fewer members deal less damage and heal less. Reinforce the squad to refill it.",
+      "ex": "An Intercessor Squad has 5 members.",
+      "src": "V3 0:29",
+      "ex_src": "V1 2:44"
+    },
+    {
+      "term": "Wargear",
+      "abbr": "",
+      "def": "A swap of a unit's weapons. It takes 15 s (20 s for the Repulsor). Going back to the first weapon costs Requisition only.",
+      "ex": "Redemptor: Anti-Infantry or Anti-Armour pattern.",
+      "src": "V1 3:55"
+    },
+    {
+      "term": "Retreat",
+      "abbr": "",
+      "def": "The unit runs back to your nearest production building.",
+      "ex": "Use it to save a hurt squad.",
+      "src": "V1 4:46"
+    },
+    {
+      "term": "Reserve",
+      "abbr": "",
+      "def": "Units held off the map that you can call down. 5 slots, or 8 with Orbital Onslaught.",
+      "ex": "Terminators can deploy from Reserve.",
+      "src": "V1 1:25"
+    },
+    {
+      "term": "Stratagem",
+      "abbr": "",
+      "def": "A strong one-off power on keys F1 to F3. Your Commander decides which stratagems you get.",
+      "ex": "The Captain's stratagems are not recorded yet."
+    },
+    {
+      "term": "Command Points",
+      "abbr": "CP",
+      "def": "Points that pay for stratagems.",
+      "ex": "Strategic Expertise gives the Captain more Command Points."
+    },
+    {
+      "term": "Veterancy",
+      "abbr": "",
+      "def": "Units get stronger as they gain experience.",
+      "ex": "Armoured Wrath starts Armoury units at Veterancy 1."
+    }
+  ],
+  "modes": [
+    {
+      "id": "campaign",
+      "name": "Campaign",
+      "about": "The story, played alone, one mission at a time. Each faction has its own missions.",
+      "groups": [
+        {
+          "title": "Missions seen on badges",
+          "items": [
+            "Cold Front",
+            "Frozen Dominion",
+            "Tundra Raid",
+            "Grand Engagement"
+          ]
+        }
+      ],
+      "src": "T, Badges screen",
+      "gap": "The Campaign screen: mission list, story and difficulty."
+    },
+    {
+      "id": "skirmish",
+      "name": "Skirmish",
+      "about": "A custom match against AI players. You choose the map, the teams, the AI difficulty and many rules.",
+      "groups": [
+        {
+          "title": "General settings",
+          "items": [
+            "Commanders",
+            "Population cap",
+            "Unit supply cost",
+            "Unit lost refund",
+            "Unit XP gain",
+            "Research speed",
+            "Capture speed",
+            "Time limit",
+            "Destroy all HQs to win"
+          ]
+        },
+        {
+          "title": "Economy settings",
+          "items": [
+            "Starting Requisition",
+            "Requisition income",
+            "Starting Power",
+            "Power income",
+            "Starting Waaagh!",
+            "Waaagh! growth",
+            "Starting Dominion",
+            "Dominion income"
+          ]
+        },
+        {
+          "title": "Setting values",
+          "items": [
+            "None",
+            "Low",
+            "Medium",
+            "High"
+          ]
+        }
+      ],
+      "src": "T 2:22, Skirmish Settings screen",
+      "gap": "The Combat settings (names cut off on screen) and default values."
+    },
+    {
+      "id": "last-stand",
+      "name": "Last Stand",
+      "about": "Hold out against waves with one commander. Your commander gains XP between matches, and you fill gear slots.",
+      "groups": [
+        {
+          "title": "Commanders",
+          "items": [
+            "Captain",
+            "Chaplain",
+            "Warboss",
+            "Chronomancer",
+            "Technoarcheologist"
+          ]
+        },
+        {
+          "title": "Gear slots",
+          "items": [
+            "Weaponry",
+            "Armour",
+            "Wargear",
+            "Command items",
+            "Companion units (up to 10)"
+          ]
+        },
+        {
+          "title": "Map",
+          "items": [
+            "The Crucible of Blood"
+          ]
+        }
+      ],
+      "src": "T, Last Stand Loadout screen",
+      "gap": "Gear items, XP needed for each level, and wave details."
+    },
+    {
+      "id": "multiplayer",
+      "name": "Multiplayer",
+      "about": "Play against other people, in custom lobbies or in the ranked queue.",
+      "groups": [
+        {
+          "title": "Team sizes",
+          "items": [
+            "1v1",
+            "2v2",
+            "3v3",
+            "Free for all"
+          ]
+        }
+      ],
+      "src": "T, Matchmaking screen",
+      "gap": "Ranked rules and the map pool for each team size."
+    }
+  ],
+  "match_types": [
+    {
+      "name": "Annihilation",
+      "about": "The map text says to destroy all enemies. A Skirmish setting, \"Destroy all HQs to win\", may change this (our inference).",
+      "label": "Map text, T 2:30"
+    },
+    {
+      "name": "Domination",
+      "about": "Name seen in the Skirmish map filter. The rules are not recorded yet.",
+      "label": "Not recorded yet"
+    },
+    {
+      "name": "Maelstrom",
+      "about": "Name seen in the Skirmish map filter. The rules are not recorded yet.",
+      "label": "Not recorded yet"
+    },
+    {
+      "name": "Defence",
+      "about": "Name seen in the Skirmish map filter. The rules are not recorded yet.",
+      "label": "Not recorded yet"
+    }
+  ],
+  "resources": [
+    {
+      "name": "Requisition",
+      "who": "All factions",
+      "about": "The main currency. Units also cost Requisition each minute as upkeep (shown in each unit tooltip).",
+      "src": "V2 0:23"
+    },
+    {
+      "name": "Power",
+      "who": "All factions",
+      "about": "The second currency, for stronger units, upgrades and research.",
+      "src": "V2 0:23"
+    },
+    {
+      "name": "Waaagh!",
+      "who": "Not known yet",
+      "about": "Has a start value and a growth rate in the Skirmish settings.",
+      "src": "T 2:22"
+    },
+    {
+      "name": "Dominion",
+      "who": "Not known yet",
+      "about": "Has a start value and an income rate in the Skirmish settings.",
+      "src": "T 2:22"
+    }
+  ],
+  "badges": {
+    "groups": [
+      {
+        "id": "general",
+        "name": "General",
+        "count": 27,
+        "names": [
+          "War Is Eternal",
+          "Power Overwhelming",
+          "The Means Of War",
+          "Every Strength Leveraged",
+          "Foe Slayer",
+          "Muster The Army",
+          "There Is Only War",
+          "Return To Kronus",
+          "A Personal Touch",
+          "A New War Beckons",
+          "A Decisive Victory",
+          "Abominable Intelligence",
+          "We Shall Never Relent",
+          "Know No Fear",
+          "Praise The Motive Force",
+          "No Expense Spared",
+          "Lightning Assault",
+          "Vanguard Detachment",
+          "Expanded Strike Force",
+          "Hard-Won Vitality",
+          "Ruthless Efficiency",
+          "Heroic Resilience",
+          "Survivalist",
+          "No Mercy, No Respite",
+          "Capture And Control",
+          "Foul Reflections",
+          "Armed And Armoured"
+        ]
+      },
+      {
+        "id": "space-marines",
+        "name": "Space Marines",
+        "count": 13
+      },
+      {
+        "id": "orks",
+        "name": "Orks",
+        "count": 13,
+        "names": [
+          "Da New Boss Is 'Ere!",
+          "Armed To Da Teef",
+          "Speed Kultist",
+          "Da 'Ead 'Unter",
+          "Da Biggest Waaagh!",
+          "All Mobbed Up!",
+          "Show 'Em What Real Orks Can Do!",
+          "Where D'ya Fink Yer Goin'?",
+          "Told Ya Dey Was Rubbish!",
+          "Da Bigga Stompa",
+          "A Lesson In Humility",
+          "Crash Fasta!",
+          "Muscle And Mayhem"
+        ]
+      },
+      {
+        "id": "necrons",
+        "name": "Necrons",
+        "count": 14,
+        "names": [
+          "A World In Darkness",
+          "Uncontested Property",
+          "Terrifying Advance",
+          "Ceaseless Destruction",
+          "A Great Dynasty",
+          "Deathless Legions",
+          "Death Defeated",
+          "The Relentless March",
+          "Unassailable From The Outset",
+          "More Hindrance Than Help",
+          "Ancient Grudge",
+          "Creeping Barrage",
+          "Dominion Reclaimed",
+          "Shattered Edifices"
+        ]
+      },
+      {
+        "id": "adeptus-mechanicus",
+        "name": "Adeptus Mechanicus",
+        "count": 12,
+        "names": [
+          "Unearthed And Unleashed",
+          "Rad Saturated",
+          "The Machine Protects",
+          "Noospheric Augmentation",
+          "Battlefield Reconnaissance",
+          "Expert Explorator Cohort",
+          "Combat Resource Optimisation",
+          "No Failure Accepted",
+          "Disdain For The Flesh",
+          "All Is One Within The Machine",
+          "Prognostication Of Victory",
+          "Daisy Chain"
+        ]
+      }
+    ],
+    "space-marines": [
+      {
+        "name": "Victory At All Cost",
+        "mode": "Campaign",
+        "goal": "Finish the Space Marine campaign.",
+        "tip": ""
+      },
+      {
+        "name": "No Threat Too Great",
+        "mode": "Campaign",
+        "goal": "In Grand Engagement, beat the C'tan Shard in under 25 minutes.",
+        "tip": "Bring weapons that are good against vehicles and heavy targets, such as Eradicators."
+      },
+      {
+        "name": "Deep Strike",
+        "mode": "Any",
+        "goal": "Call down 30 Drop Pods.",
+        "tip": ""
+      },
+      {
+        "name": "Deadly Precision",
+        "mode": "Any",
+        "goal": "Get 25 kills with the Captain's Special Issue Ammunition.",
+        "tip": "Equip the Bolt Sniper Rifle to unlock the ability."
+      },
+      {
+        "name": "Airborne Insertion",
+        "mode": "Any",
+        "goal": "Move 30 units with the Thunderhawk Relay.",
+        "tip": "Rapid Embarkation adds one more seat."
+      },
+      {
+        "name": "Death From Above",
+        "mode": "Any",
+        "goal": "Kill an enemy with a Drop Pod as it lands.",
+        "tip": ""
+      },
+      {
+        "name": "Vile Constructs Laid Low",
+        "mode": "Campaign",
+        "goal": "In Cold Front, destroy 5 Doomstalkers.",
+        "tip": ""
+      },
+      {
+        "name": "Courage Of The Emperor",
+        "mode": "Campaign",
+        "goal": "In Frozen Dominion, complete the solar harvester goal.",
+        "tip": ""
+      },
+      {
+        "name": "Mechanized Assault",
+        "mode": "Campaign",
+        "goal": "Win Tundra Raid without making more infantry.",
+        "tip": "Build from the Armoury instead."
+      },
+      {
+        "name": "Clash Of Titans",
+        "mode": "Any",
+        "goal": "Destroy a Deff Dread with a Redemptor Dreadnought.",
+        "tip": "The Redemptor has AP 9, the highest AP we have recorded."
+      },
+      {
+        "name": "No Ground Yielded",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Win as Space Marines without using Retreat.",
+        "tip": ""
+      },
+      {
+        "name": "Sufficient Strength",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Win without upgrading any production building.",
+        "tip": "You cannot research Orbital Onslaught this way."
+      },
+      {
+        "name": "Between Hammer And Anvil",
+        "mode": "Any",
+        "goal": "Kill an enemy with a Hammerfall Bunker as it lands.",
+        "tip": ""
+      }
+    ],
+    "source": "T 1:38–2:16"
+  },
+  "other_factions": [
+    {
+      "id": "orks",
+      "name": "Orks",
+      "units": [
+        "Slugga/Shoota Boy",
+        "Nob",
+        "Gretchin",
+        "Stormboy",
+        "Flash Git",
+        "Meganob",
+        "Bomb Squig",
+        "Beast Snagga Boy",
+        "Squighog Boy",
+        "Wurrboy",
+        "Mekboy",
+        "Deffkopta",
+        "Deff Dread",
+        "Gunwagon",
+        "Gorkanaut",
+        "Beastboss",
+        "Beastboss on Squigosaur",
+        "Warboss",
+        "Buzzsnap"
+      ],
+      "buildings": [
+        "Mega Bossbunka",
+        "Listenin' Shack",
+        "Boyz Fort",
+        "Beast Snagga Hut",
+        "Scrap 'Eap",
+        "Mekboy Workshop",
+        "Waaagh! Banner",
+        "Mek Gun",
+        "Bomb Squig Pen"
+      ],
+      "src": "T"
+    },
+    {
+      "id": "necrons",
+      "name": "Necrons",
+      "units": [
+        "Necron Warrior",
+        "Immortal",
+        "Deathmark",
+        "Triarch Stalker",
+        "Lychguard",
+        "Canoptek Spyder",
+        "Canoptek Wraith",
+        "Canoptek Doomstalker",
+        "Skorpekh Destroyer",
+        "Lokhust Heavy Destroyer",
+        "Monolith",
+        "C'tan Shard of the Void Dragon",
+        "Chronomancer",
+        "Skorpekh Lord"
+      ],
+      "buildings": [
+        "Tomb Citadel",
+        "Protocol Relay",
+        "Convergence of Dominion",
+        "Canoptek Foundry",
+        "Destroyer Crypt",
+        "Tomb Pylon",
+        "Resurrection Gallery",
+        "Sentry Pylon",
+        "Gauss Pylon"
+      ],
+      "src": "T"
+    },
+    {
+      "id": "adeptus-mechanicus",
+      "name": "Adeptus Mechanicus",
+      "units": [
+        "Skitarii Ranger",
+        "Skitarii Ranger Alpha",
+        "Skitarii Vanguard",
+        "Skitarii Vanguard Alpha",
+        "Sicarian Ruststalker",
+        "Sicarian Ruststalker Princeps",
+        "Ironstrider Ballistarius",
+        "Cybernetica Datasmith",
+        "Kataphron Breacher",
+        "Kataphron Destroyer",
+        "Corpuscarii Electro-Priest",
+        "Kastelan Robot",
+        "Onager Dunecrawler",
+        "Skorpius Disintegrator",
+        "Knight Castellan",
+        "Technoarcheologist",
+        "Skitarii Marshal"
+      ],
+      "buildings": [
+        "Dominus Forgeshrine",
+        "Sensorium",
+        "War Cohort Altar",
+        "Omnissian Cult",
+        "War Cohort Armoury",
+        "Cogitator Relay",
+        "Cognis Weapon Platform",
+        "Void Shield Generator",
+        "Emanatus Field Generator",
+        "Drop Keep"
+      ],
+      "src": "T"
+    }
+  ]
+}
