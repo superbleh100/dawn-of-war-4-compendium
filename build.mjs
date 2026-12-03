@@ -119,6 +119,9 @@ writeFileSync(join(OUT, '_headers'), `/*
   Cache-Control: public, max-age=86400
 `);
 writeFileSync(join(OUT, '_redirects'), '/sources/ /about/ 301\n');
+// security.txt (RFC 9116): where to report a security problem. Expires one year after each build.
+mkdirSync(join(OUT, '.well-known'), { recursive: true });
+writeFileSync(join(OUT, '.well-known', 'security.txt'), `Contact: mailto:feedback@dow4compendium.com\nExpires: ${new Date(Date.now() + 365 * 864e5).toISOString().slice(0, 10)}T00:00:00.000Z\nPreferred-Languages: en\nCanonical: ${SITE_URL}/.well-known/security.txt\n`);
 const listed = pages.filter((p) => !p.endsWith('.html') && p !== '/report/sent/');
 writeFileSync(join(OUT, 'sitemap.txt'), listed.map((p) => SITE_URL + p).join('\n') + '\n');
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `<url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`);

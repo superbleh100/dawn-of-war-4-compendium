@@ -1,0 +1,41 @@
+# Patch watch: opens a GitHub issue when the game's Steam news posts a patch,
+# hotfix, update or balance note, so the site's numbers can be checked.
+# Steam app 2272360 = Warhammer 40,000: Dawn of War IV.
+name: patch-watch
+on:
+  schedule:
+    - cron: '17 13 * * *'   # daily, 13:17 UTC (8:17 AM Eastern)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      APPID: '2272360'
+      SINCE: '2026-12-04'   # ignore news before this date (the site already covers Hotfix 1.0.3)
+    steps:
+      - name: Look for new patch notes
+        run: |
+          set -euo pipefail
+          since=$(date -d "$SINCE" +%s)
+          curl -sS --retry 3 --max-time 30 \
+            "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=$APPID&count=30&maxlength=400&feeds=steam_community_announcements" \
+            -o news.json
+          jq -c --argjson since "$since" '.appnews.newsitems[]
+            | select(.date >= $since)
+            | select(.title | test("patch|hotfix|update|balance"; "i"))' news.json > hits.jsonl || true
+          echo "Matching posts: $(wc -l < hits.jsonl)"
+          gh label create patch-watch --color d6ad5c --description "Game patch to check against the site" -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+          while read -r item; do
+            gid=$(jq -r .gid <<<"$item"); title=$(jq -r .title <<<"$item")
+            url=$(jq -r .url <<<"$item"); when=$(date -u -d @"$(jq -r .date <<<"$item")" +%Y-%m-%d)
+            if gh issue list -R "$GITHUB_REPOSITORY" --label patch-watch --state all --search "$gid in:body" --json number -q '.[0].number' | grep -q .; then
+              echo "Already filed: $title"; continue
+            fi
+            body=$(printf 'Steam posted: **%s** (%s)\n\n%s\n\nTo do:\n- [ ] Read the patch notes.\n- [ ] Update changed numbers in `data/*.json`.\n- [ ] Update `PATCH` in `src/layout.mjs` if the game version changed.\n- [ ] See `docs/DATA-UPDATES.md`.\n\nSteam news id: %s' "$title" "$when" "$url" "$gid")
+            gh issue create -R "$GITHUB_REPOSITORY" --label patch-watch --title "Game patch: $title" --body "$body"
+          done < hits.jsonl
