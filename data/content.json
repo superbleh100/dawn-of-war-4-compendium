@@ -682,15 +682,108 @@
   "other_factions": [
     {
       "id": "orks",
-      "name": "Orks"
+      "name": "Orks",
+      "units": [
+        "Slugga/Shoota Boy",
+        "Nob",
+        "Gretchin",
+        "Stormboy",
+        "Flash Git",
+        "Meganob",
+        "Bomb Squig",
+        "Beast Snagga Boy",
+        "Squighog Boy",
+        "Wurrboy",
+        "Mekboy",
+        "Deffkopta",
+        "Deff Dread",
+        "Gunwagon",
+        "Gorkanaut",
+        "Beastboss",
+        "Beastboss on Squigosaur",
+        "Warboss",
+        "Buzzsnap"
+      ],
+      "buildings": [
+        "Mega Bossbunka",
+        "Listenin' Shack",
+        "Boyz Fort",
+        "Beast Snagga Hut",
+        "Scrap 'Eap",
+        "Mekboy Workshop",
+        "Waaagh! Banner",
+        "Mek Gun",
+        "Bomb Squig Pen"
+      ],
+      "src": "T"
     },
     {
       "id": "necrons",
-      "name": "Necrons"
+      "name": "Necrons",
+      "units": [
+        "Necron Warrior",
+        "Immortal",
+        "Deathmark",
+        "Triarch Stalker",
+        "Lychguard",
+        "Canoptek Spyder",
+        "Canoptek Wraith",
+        "Canoptek Doomstalker",
+        "Skorpekh Destroyer",
+        "Lokhust Heavy Destroyer",
+        "Monolith",
+        "C'tan Shard of the Void Dragon",
+        "Chronomancer",
+        "Skorpekh Lord"
+      ],
+      "buildings": [
+        "Tomb Citadel",
+        "Protocol Relay",
+        "Convergence of Dominion",
+        "Canoptek Foundry",
+        "Destroyer Crypt",
+        "Tomb Pylon",
+        "Resurrection Gallery",
+        "Sentry Pylon",
+        "Gauss Pylon"
+      ],
+      "src": "T"
     },
     {
       "id": "adeptus-mechanicus",
-      "name": "Adeptus Mechanicus"
+      "name": "Adeptus Mechanicus",
+      "units": [
+        "Skitarii Ranger",
+        "Skitarii Ranger Alpha",
+        "Skitarii Vanguard",
+        "Skitarii Vanguard Alpha",
+        "Sicarian Ruststalker",
+        "Sicarian Ruststalker Princeps",
+        "Ironstrider Ballistarius",
+        "Cybernetica Datasmith",
+        "Kataphron Breacher",
+        "Kataphron Destroyer",
+        "Corpuscarii Electro-Priest",
+        "Kastelan Robot",
+        "Onager Dunecrawler",
+        "Skorpius Disintegrator",
+        "Knight Castellan",
+        "Technoarcheologist",
+        "Skitarii Marshal"
+      ],
+      "buildings": [
+        "Dominus Forgeshrine",
+        "Sensorium",
+        "War Cohort Altar",
+        "Omnissian Cult",
+        "War Cohort Armoury",
+        "Cogitator Relay",
+        "Cognis Weapon Platform",
+        "Void Shield Generator",
+        "Emanatus Field Generator",
+        "Drop Keep"
+      ],
+      "src": "T"
     }
   ]
 }

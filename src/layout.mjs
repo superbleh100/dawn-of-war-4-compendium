@@ -3,7 +3,7 @@ import { esc } from './lib.mjs';
 export const PATCH = { name: 'Hotfix Update 1.0.3', short: '1.0.3' };
 
 const NAV = [
-  ['factions', 'Factions', '/factions/space-marines/'],
+  ['factions', 'Factions', '/factions/'],
   ['modes', 'Game modes', '/modes/'],
   ['maps', 'Maps', '/maps/'],
   ['badges', 'Badges', '/badges/'],

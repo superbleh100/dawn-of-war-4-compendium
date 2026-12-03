@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs'
 import { dirname, join } from 'node:path';
 import { layout } from './src/layout.mjs';
 import { model, factionPage, unitPage, buildingPage, researchPage } from './src/faction.mjs';
-import { homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, sourcesPage, notFound } from './src/pages.mjs';
+import { factionsPage, homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, sourcesPage, notFound } from './src/pages.mjs';
 
 const OUT = 'dist';
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -22,6 +22,7 @@ const page = (path, opts) => {
 };
 
 page('/', { title: 'DoW IV Compendium: Dawn of War IV units, stats and maps', desc: 'Fan-made reference for Dawn of War IV: every Space Marine unit, weapon, building and research, all 33 maps, badges and rules. Each number shows its source.', nav: '', body: homePage(m, content, maps) });
+page('/factions/', { title: 'Factions', desc: 'The 4 factions of Dawn of War IV: Space Marines (full stats), Orks, Necrons and Adeptus Mechanicus (names so far).', nav: 'factions', body: factionsPage(m, content) });
 page('/factions/space-marines/', { title: 'Space Marines', desc: 'Space Marine buildings, units, research and stratagems in Dawn of War IV, with costs, HP, Armour and sources.', nav: 'factions', body: factionPage(m, content) });
 for (const u of m.units) page(u.url, { title: `${u.name} (Space Marines)`, desc: `${u.name}: cost, HP, Armour, every weapon loadout and its damage, abilities and research. Dawn of War IV.`, nav: 'factions', body: unitPage(m, u) });
 for (const b of m.buildings) page(b.url, { title: `${b.name} (Space Marines building)`, desc: `${b.name}: cost, HP, Armour, units it builds, its upgrade and research. Dawn of War IV.`, nav: 'factions', body: buildingPage(m, b) });
@@ -43,6 +44,8 @@ const index = [
   ...maps.map((mp) => ({ n: mp.name, k: `Map · ${mp.type}`, u: `/maps/${mp.id}/`, x: '' })),
   ...content.rules.map((t) => ({ n: t.term, k: 'Rule', u: `/rules/#${t.term.toLowerCase().replace(/[^a-z]+/g, '-')}`, x: t.abbr })),
   ...content.modes.map((md) => ({ n: md.name, k: 'Game mode', u: `/modes/#${md.id}`, x: '' })),
+  { n: 'Factions', k: 'Page', u: '/factions/', x: 'orks necrons adeptus mechanicus space marines' },
+  ...content.other_factions.map((f) => ({ n: f.name, k: 'Faction · stats later', u: '/factions/#h-' + f.id, x: [...f.units, ...f.buildings].join(' ') })),
   { n: 'Badges', k: 'Page', u: '/badges/', x: 'achievements' },
   { n: 'Sources', k: 'Page', u: '/sources/', x: 'patch version' },
 ];

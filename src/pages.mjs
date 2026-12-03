@@ -1,9 +1,23 @@
 import { esc, srcLink, fmt, v, srcText } from './lib.mjs';
 import { searchBox, PATCH } from './layout.mjs';
 
+export function factionsPage(m, content) {
+  const sm = `<a class="card fhub live" href="/factions/space-marines/"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 style="margin:0">Space Marines</h2><span class="tag" style="color:var(--good);border-color:rgba(127,209,139,0.4)">Ready</span></div>
+<p class="small" style="color:var(--text-2);margin:8px 0">Full stats: ${m.units.length} units, ${m.buildings.length} buildings, ${m.research.length} research, every weapon swap, each number with its source.</p>
+<p class="small" style="margin:0"><strong>Units:</strong> ${m.units.map((u) => esc(u.name)).join(', ')}</p></a>`;
+  const other = content.other_factions.map((f) => `<section class="card fhub" aria-labelledby="h-${f.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 id="h-${f.id}" style="margin:0">${esc(f.name)}</h2><span class="tag">Stats coming later</span></div>
+<p class="small" style="color:var(--text-2);margin:8px 0">We have the names of its ${f.units.length} units and ${f.buildings.length} buildings. Stats come when we record them. ${srcLink(f.src)}</p>
+<details><summary class="small">${f.units.length} units</summary><p class="small" style="margin:6px 0 0">${f.units.map(esc).join(', ')}</p></details>
+<details><summary class="small">${f.buildings.length} buildings</summary><p class="small" style="margin:6px 0 0">${f.buildings.map(esc).join(', ')}</p></details></section>`).join('');
+  return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Factions</nav>
+<h1>Factions</h1>
+<p class="lead">Dawn of War IV has 4 factions. The Space Marines have full stats now. The Orks, Necrons and Adeptus Mechanicus come next.</p>
+<div class="grid" style="--min:420px">${sm}${other}</div>`;
+}
+
 export function homePage(m, content, maps) {
   const fac = [{ name: 'Space Marines', live: true, url: '/factions/space-marines/', about: `${m.units.length} units, ${m.buildings.length} buildings, ${m.research.length} research, with every weapon swap.` },
-    ...content.other_factions.map((f) => ({ name: f.name, live: false, url: '', about: 'Coming later. We have the unit and building names but no stats yet.' }))];
+    ...content.other_factions.map((f) => ({ name: f.name, live: false, url: '/factions/#h-' + f.id, about: `Stats coming later. ${f.units.length} unit and ${f.buildings.length} building names so far.` }))];
   const withV = (k) => m.units.filter((u) => v(k(u)) != null);
   const top = (k, dir) => withV(k).reduce((p, u) => ((dir * v(k(u))) > (dir * v(k(p))) ? u : p));
   const hiAp = top((u) => u.stats_base?.armour_penetration, 1), hiHp = top((u) => u.stats_base?.hp, 1), lowR = top((u) => u.cost?.requisition, -1), hiArm = top((u) => u.stats_base?.armour, 1);
@@ -21,7 +35,7 @@ ${searchBox(true)}
 </section>
 ${strip}
 <section class="section" aria-labelledby="h-f"><h2 id="h-f">Factions</h2><div class="grid" style="--min:250px">
-${fac.map((f) => `${f.live ? `<a class="fcard live" href="${f.url}">` : '<div class="fcard soon">'}<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="n">${esc(f.name)}</span><span class="tag${f.live ? '' : ''}" style="${f.live ? 'color:var(--good);border-color:rgba(127,209,139,0.4)' : ''}">${f.live ? 'Ready' : 'Coming later'}</span></div><p class="small" style="margin:6px 0 0;color:var(--text-2)">${esc(f.about)}</p>${f.live ? '</a>' : '</div>'}`).join('')}
+${fac.map((f) => `<a class="fcard ${f.live ? 'live' : 'soon'}" href="${f.url}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span class="n">${esc(f.name)}</span><span class="tag${f.live ? '' : ''}" style="${f.live ? 'color:var(--good);border-color:rgba(127,209,139,0.4)' : ''}">${f.live ? 'Ready' : 'Coming later'}</span></div><p class="small" style="margin:6px 0 0;color:var(--text-2)">${esc(f.about)}</p></a>`).join('')}
 </div></section>
 <div class="cols"><div class="main">
 <section aria-labelledby="h-m"><h2 id="h-m">Ways to play</h2><div class="grid" style="--min:240px">

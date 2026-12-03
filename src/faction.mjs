@@ -64,7 +64,7 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li><a href="${r.url}"
     return `<tr><td><a href="${u.url}">${esc(u.name)}</a></td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${NEEDS_UPGRADE[u.id] ? ' ★' : ''}` : '<span class="muted">Not recorded</span>'}</td>${cell(v(u.cost?.requisition))}${cell(v(u.cost?.power))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}<td>${srcLink(srcText(s.hp))}</td></tr>`;
   });
   const cmd = content.faction.commanders;
-  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Factions</nav>
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/factions/">Factions</a> / Space Marines</nav>
 <div class="eyebrow">Faction</div>
 <h1>${esc(content.faction.name)}</h1>
 <p class="lead">${esc(content.faction.about)}</p>
