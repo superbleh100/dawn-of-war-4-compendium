@@ -787,7 +787,411 @@
         "tip": ""
       }
     ],
-    "source": "T 1:38–2:16"
+    "source": "T 1:38–2:16",
+    "general": [
+      {
+        "name": "War Is Eternal",
+        "mode": "Campaign",
+        "goal": "Finish every main campaign.",
+        "tip": ""
+      },
+      {
+        "name": "Power Overwhelming",
+        "mode": "Any",
+        "goal": "Gather 100,000 Power over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "The Means Of War",
+        "mode": "Any",
+        "goal": "Gather 625,000 Requisition over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "Every Strength Leveraged",
+        "mode": "Any",
+        "goal": "Use 400 Command Points over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "Foe Slayer",
+        "mode": "Any",
+        "goal": "Kill 3,500 enemy units over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "Muster The Army",
+        "mode": "Any",
+        "goal": "Build 850 units over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "There Is Only War",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Win 25 Skirmish or Multiplayer matches.",
+        "tip": ""
+      },
+      {
+        "name": "Return To Kronus",
+        "mode": "Any",
+        "goal": "Start Dawn of War IV for the first time.",
+        "tip": ""
+      },
+      {
+        "name": "A Personal Touch",
+        "mode": "Any",
+        "goal": "Make your own colour scheme in the Painter.",
+        "tip": ""
+      },
+      {
+        "name": "A New War Beckons",
+        "mode": "Campaign",
+        "goal": "Finish the Prologue.",
+        "tip": ""
+      },
+      {
+        "name": "A Decisive Victory",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Win 10 matches in under 10 minutes each.",
+        "tip": ""
+      },
+      {
+        "name": "Abominable Intelligence",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Beat an AI on the hardest setting in a 1v1 Skirmish.",
+        "tip": ""
+      },
+      {
+        "name": "We Shall Never Relent",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Win a Skirmish where your team has fewer players than the enemy team.",
+        "tip": ""
+      },
+      {
+        "name": "Know No Fear",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Win a match after at least one of your allies is knocked out.",
+        "tip": ""
+      },
+      {
+        "name": "Praise The Motive Force",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Use 5,000 Power or more in one match.",
+        "tip": ""
+      },
+      {
+        "name": "No Expense Spared",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Use 50,000 Requisition or more in one match.",
+        "tip": ""
+      },
+      {
+        "name": "Lightning Assault",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Win a match in under 5 minutes.",
+        "tip": ""
+      },
+      {
+        "name": "Vanguard Detachment",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Win a match where you build only your Commander and up to 3 units of one type.",
+        "tip": ""
+      },
+      {
+        "name": "Expanded Strike Force",
+        "mode": "Last Stand",
+        "goal": "Use 150 or more Deployment Points.",
+        "tip": ""
+      },
+      {
+        "name": "Hard-Won Vitality",
+        "mode": "Last Stand",
+        "goal": "Pick up 45 Medicae Supplies over all your Last Stand games.",
+        "tip": ""
+      },
+      {
+        "name": "Ruthless Efficiency",
+        "mode": "Last Stand",
+        "goal": "Survive 80 waves with a multiplier of 20 or more, over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "Heroic Resilience",
+        "mode": "Last Stand",
+        "goal": "Survive 12 waves and keep every Commander on their feet.",
+        "tip": ""
+      },
+      {
+        "name": "Survivalist",
+        "mode": "Last Stand",
+        "goal": "Win a Last Stand game with only 1 Commander.",
+        "tip": ""
+      },
+      {
+        "name": "No Mercy, No Respite",
+        "mode": "Last Stand",
+        "goal": "Survive 150 waves over all your Last Stand games.",
+        "tip": ""
+      },
+      {
+        "name": "Capture And Control",
+        "mode": "Last Stand",
+        "goal": "Take every Strategic Location in Wave 1 and hold all of them.",
+        "tip": ""
+      },
+      {
+        "name": "Foul Reflections",
+        "mode": "Last Stand",
+        "goal": "Kill each Commander's doppelganger.",
+        "tip": ""
+      },
+      {
+        "name": "Armed And Armoured",
+        "mode": "Last Stand",
+        "goal": "Unlock all gear for a Commander, or take a Commander to the top level.",
+        "tip": ""
+      }
+    ],
+    "orks": [
+      {
+        "name": "Da New Boss Is 'Ere!",
+        "mode": "Campaign",
+        "goal": "Finish the Ork campaign.",
+        "tip": ""
+      },
+      {
+        "name": "Armed To Da Teef",
+        "mode": "Any",
+        "goal": "Do 125,000 damage with Ork buildings over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "Speed Kultist",
+        "mode": "Campaign",
+        "goal": "Finish the mission Da Race in under 20 minutes.",
+        "tip": ""
+      },
+      {
+        "name": "Da 'Ead 'Unter",
+        "mode": "Any",
+        "goal": "Do 3,750 damage with the Warboss's abilities.",
+        "tip": ""
+      },
+      {
+        "name": "Da Biggest Waaagh!",
+        "mode": "Any",
+        "goal": "Fill the Waaagh! bar to the top 15 times.",
+        "tip": ""
+      },
+      {
+        "name": "All Mobbed Up!",
+        "mode": "Any",
+        "goal": "Grow a Slugga Boyz, Shoota Boyz or Beast Snagga Boyz unit to its largest size.",
+        "tip": ""
+      },
+      {
+        "name": "Show 'Em What Real Orks Can Do!",
+        "mode": "Campaign",
+        "goal": "Finish the mission Too Many Bosses and lose no units.",
+        "tip": ""
+      },
+      {
+        "name": "Where D'ya Fink Yer Goin'?",
+        "mode": "Campaign",
+        "goal": "Finish the mission Huntin' Humies and let no Astra Militarum unit get away.",
+        "tip": ""
+      },
+      {
+        "name": "Told Ya Dey Was Rubbish!",
+        "mode": "Campaign",
+        "goal": "In the mission Rok Hunt, beat the enemy patrol before you reach the second rok.",
+        "tip": ""
+      },
+      {
+        "name": "Da Bigga Stompa",
+        "mode": "Any",
+        "goal": "Use a Gorkanaut to destroy an enemy Gorkanaut.",
+        "tip": ""
+      },
+      {
+        "name": "A Lesson In Humility",
+        "mode": "Any",
+        "goal": "Take down an enemy Commander with Gretchin.",
+        "tip": ""
+      },
+      {
+        "name": "Crash Fasta!",
+        "mode": "Any",
+        "goal": "Kill 4 enemy units with one Rok Drop Stratagem.",
+        "tip": ""
+      },
+      {
+        "name": "Muscle And Mayhem",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Start the Waaagh! 5 times in one match.",
+        "tip": ""
+      }
+    ],
+    "necrons": [
+      {
+        "name": "A World In Darkness",
+        "mode": "Campaign",
+        "goal": "Finish the Necron campaign.",
+        "tip": ""
+      },
+      {
+        "name": "Uncontested Property",
+        "mode": "Campaign",
+        "goal": "Finish the mission Light Eater with 3 or fewer Transdimensional Caches lost.",
+        "tip": ""
+      },
+      {
+        "name": "Terrifying Advance",
+        "mode": "Any",
+        "goal": "Teleport 100 Necron units over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "Ceaseless Destruction",
+        "mode": "Any",
+        "goal": "Kill 5 enemy units with one use of the Skorpekh Lord's Eternal Madness.",
+        "tip": ""
+      },
+      {
+        "name": "A Great Dynasty",
+        "mode": "Any",
+        "goal": "Spread the Power Matrix over 5,000 m² in total.",
+        "tip": ""
+      },
+      {
+        "name": "Deathless Legions",
+        "mode": "Any",
+        "goal": "Bring back 100 units with a Resurrection Gallery over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "Death Defeated",
+        "mode": "Any",
+        "goal": "Bring a Necron unit from 1% HP back to full HP.",
+        "tip": ""
+      },
+      {
+        "name": "The Relentless March",
+        "mode": "Campaign",
+        "goal": "In the mission Awakening, save the tomb complex under attack before you destroy the Astra Militarum base.",
+        "tip": ""
+      },
+      {
+        "name": "Unassailable From The Outset",
+        "mode": "Campaign",
+        "goal": "Finish the mission Reanimated without building more Sentry Pylons.",
+        "tip": ""
+      },
+      {
+        "name": "More Hindrance Than Help",
+        "mode": "Campaign",
+        "goal": "In the mission Transference, destroy the Ork base before you destroy any gate.",
+        "tip": ""
+      },
+      {
+        "name": "Ancient Grudge",
+        "mode": "Any",
+        "goal": "Use the C'tan Shard of the Void Dragon to destroy an enemy Monolith.",
+        "tip": ""
+      },
+      {
+        "name": "Creeping Barrage",
+        "mode": "Any",
+        "goal": "Destroy an armed enemy defence with Sentry Pylons or Gauss Pylons.",
+        "tip": ""
+      },
+      {
+        "name": "Dominion Reclaimed",
+        "mode": "Any",
+        "goal": "Spread the Power Matrix over a whole map.",
+        "tip": ""
+      },
+      {
+        "name": "Shattered Edifices",
+        "mode": "Last Stand",
+        "goal": "Reach Wave 8 and let no Convergence of Dominion finish building.",
+        "tip": ""
+      }
+    ],
+    "adeptus-mechanicus": [
+      {
+        "name": "Unearthed And Unleashed",
+        "mode": "Campaign",
+        "goal": "Finish the Adeptus Mechanicus campaign.",
+        "tip": ""
+      },
+      {
+        "name": "Rad Saturated",
+        "mode": "Any",
+        "goal": "Do 150,000 damage with the Rad-Bombardment Stratagem over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "The Machine Protects",
+        "mode": "Any",
+        "goal": "Build 25 Emanatus Field Generators or Void Shield Generators over all your games.",
+        "tip": ""
+      },
+      {
+        "name": "Noospheric Augmentation",
+        "mode": "Any",
+        "goal": "Take the Noosphere Network to full strength 8 times.",
+        "tip": ""
+      },
+      {
+        "name": "Battlefield Reconnaissance",
+        "mode": "Any",
+        "goal": "Use the Technoarcheologist's Infoslave Skull 15 times.",
+        "tip": ""
+      },
+      {
+        "name": "Expert Explorator Cohort",
+        "mode": "Campaign",
+        "goal": "Finish the mission The Signal and lose no units.",
+        "tip": ""
+      },
+      {
+        "name": "Combat Resource Optimisation",
+        "mode": "Campaign",
+        "goal": "Finish the mission Forward Base Fabrication and lose no units.",
+        "tip": ""
+      },
+      {
+        "name": "No Failure Accepted",
+        "mode": "Campaign",
+        "goal": "Finish the mission Lock and Key and lose no strategic location you took.",
+        "tip": ""
+      },
+      {
+        "name": "Disdain For The Flesh",
+        "mode": "Campaign",
+        "goal": "In the mission Hive City Counterattack, get back the empty Rogal Dorn Battle Tanks before you help any Astra Militarum.",
+        "tip": ""
+      },
+      {
+        "name": "All Is One Within The Machine",
+        "mode": "Skirmish or Multiplayer",
+        "goal": "Link every Resource Point on the map to the Noosphere Network.",
+        "tip": ""
+      },
+      {
+        "name": "Prognostication Of Victory",
+        "mode": "Any",
+        "goal": "Kill an enemy unit with a Drop Keep as it lands.",
+        "tip": ""
+      },
+      {
+        "name": "Daisy Chain",
+        "mode": "Any",
+        "goal": "Link 10 Cogitator Relays, each one joined to no more than two others.",
+        "tip": ""
+      }
+    ]
   },
   "other_factions": [
     {
