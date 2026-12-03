@@ -78,6 +78,11 @@ typography:
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.45
+  mono:
+    fontFamily: ui-monospace
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.45
 rounded:
   none: 0px
   sm: 2px
@@ -174,6 +179,15 @@ Use faction colors only as markers: a 5px stripe beside a faction name, a tab un
 
 ## Diagrams and charts
 
-- Diagrams use the page color as ground, text and text-3 for labels, line-2 for boxes, brass for arrows, and blood for the one box that matters most. Serif for titles, sans for labels.
-- Charts use the faction colors for faction series. For a single series, use brass. Gridlines in line. Label lines directly instead of using a legend where possible.
-- In the light theme, swap to the `colors.light` set.
+### Diagrams (diagram-design skill)
+
+- The skill uses the profile `dow4`. The repo's `.diagram-design` file selects it, and `design/diagram-design-dow4.md` holds it.
+- The profile lives on each machine at `~/.diagram-design/profiles/dow4.md`. Before the first diagram in a new session or on a new computer, copy `design/diagram-design-dow4.md` there if it is missing. If this file's colors change, update both copies.
+- Ground is page, ink is text, boxes use line-2. The focal box (one or two per diagram) is brass. Blood is for link arrows. Labels are in sentence case, never uppercase or letter-spaced.
+- The skill's multi-series palette is the faction colors, in this order: Space Marines, Necrons, Orks, Adeptus Mechanicus, then text-3.
+
+### Charts (dataviz skill)
+
+- Use the colors in this file, not the dataviz skill's default palette (its `references/palette.md`).
+- Faction series use the faction colors. A single series uses brass. Gridlines in line. Label lines directly instead of using a legend where possible.
+- In the light theme, use the `colors.light` set, including `colors.light.faction`.
