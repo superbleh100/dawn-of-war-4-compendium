@@ -1,0 +1,4736 @@
+{
+ "schema_version": 1,
+ "faction": {
+  "id": "adeptus-mechanicus",
+  "name": "Adeptus Mechanicus",
+  "adj": "Ad Mech",
+  "start": null,
+  "about": "Tech-priests and their cyborg soldiers. Every building makes the Noosphere Network stronger. Higher Network Strength unlocks units and research, makes units cheaper, and adds damage (+15% at Network Strength X).",
+  "commanders": [
+   {
+    "id": "skitarii-marshal",
+    "name": "Skitarii Marshal",
+    "recorded": true
+   }
+  ],
+  "stratagems": [
+   {
+    "key": "F1",
+    "name": "Rapid Fortification Assembly",
+    "about": "Drops a Cognis Weapon Platform and a Kataphron Breachers unit at a target spot. Costs 6 Command Points.",
+    "time": 240,
+    "src": "A1 0:59"
+   },
+   {
+    "key": "F2",
+    "name": "Shroudpsalm",
+    "about": "For a time, units near a target spot take less damage. Costs 3 Command Points. Its full time was not shown.",
+    "time": "—",
+    "src": "A1 1:01"
+   },
+   {
+    "key": "F3",
+    "name": "Rad-Bombardment",
+    "about": "Bombards and irradiates a target area: area damage over time. Costs 9 Command Points.",
+    "time": 360,
+    "src": "A1 1:02"
+   },
+   {
+    "key": "F4",
+    "name": "Cog-Bound Alliance",
+    "about": "Drops a Knight Castellan at a target spot, with area damage as it lands. Needs Network Strength 9. Costs 22 Command Points.",
+    "time": 300,
+    "src": "A1 1:03"
+   }
+  ],
+  "stratagem_note": "With the Skitarii Marshal. Time is the hourglass value in the tooltip.",
+  "not_recorded_units": [
+   "other Commanders",
+   "build cost of Ruststalkers, Ironstrider, Kastelans and Kataphrons",
+   "base stats of most units"
+  ],
+  "not_recorded_buildings": [
+   "HP and Armour of the Cogitator Relay, Emanatus Field Generator and Void Shield Generator",
+   "research Electromartyrs, Sanctified Electromartyrs, Greater Maniple Expansion and Battle Servitor Production"
+  ],
+  "stats_note": "Most Ad Mech unit stats were read late in a match, at Network Strength X, after research. Many costs were read at a high Network Strength, so they include a discount; each unit page says which.",
+  "star_note": "needs a Network Strength level first",
+  "infantry": [
+   "skitarii-marshal",
+   "cybernetica-datasmith",
+   "skitarii-rangers",
+   "skitarii-vanguards",
+   "sicarian-ruststalkers",
+   "corpuscarii-electro-priests",
+   "kataphron-breachers",
+   "kataphron-destroyers",
+   "kastelan-robot-maniple"
+  ],
+  "needs": {},
+  "applies": {
+   "battle-codifier-i": [
+    "cybernetica-datasmith"
+   ],
+   "battle-codifier-ii": [
+    "cybernetica-datasmith"
+   ],
+   "autosermon-of-deployment": "*",
+   "inloaded-lethality": [
+    "skitarii-rangers",
+    "skitarii-vanguards",
+    "sicarian-ruststalkers",
+    "ironstrider-ballistarius",
+    "onager-dunecrawler",
+    "skorpius-disintegrator"
+   ],
+   "battle-maniple-mobilisation": [
+    "skitarii-rangers",
+    "skitarii-vanguards"
+   ],
+   "sicarian-cohort-expansion": [
+    "sicarian-ruststalkers"
+   ],
+   "bulwark-imperative": "*",
+   "hardened-machine-spirit": [
+    "ironstrider-ballistarius"
+   ],
+   "autosavant-spirits": [
+    "ironstrider-ballistarius",
+    "onager-dunecrawler",
+    "skorpius-disintegrator",
+    "knight-castellan"
+   ],
+   "auto-divinatory-targeting": [
+    "onager-dunecrawler",
+    "skorpius-disintegrator"
+   ],
+   "canticles-of-battle": [
+    "cybernetica-datasmith",
+    "corpuscarii-electro-priests",
+    "kastelan-robot-maniple",
+    "kataphron-breachers",
+    "kataphron-destroyers"
+   ],
+   "enhanced-bionics": [
+    "cybernetica-datasmith",
+    "corpuscarii-electro-priests",
+    "kastelan-robot-maniple",
+    "kataphron-breachers",
+    "kataphron-destroyers"
+   ],
+   "maniple-expansion": [
+    "kastelan-robot-maniple"
+   ]
+  },
+  "hp_research": {
+   "hardened-machine-spirit": [
+    0,
+    30
+   ]
+  }
+ },
+ "patch": "1.0.3",
+ "units": [
+  {
+   "id": "skitarii-marshal",
+   "name": "Skitarii Marshal",
+   "role": "Commander",
+   "built_at": "dominus-forgeshrine",
+   "cost": {
+    "requisition": {
+     "value": 370,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:32",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 30,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:32",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 30,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:32",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 30,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "0:32",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1970,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "marshal-default",
+     "name": "Radium Serpenta / Control Stave",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 28,
+        "max": 38
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 21,
+        "max": 32
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 17,
+        "max": 25
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 12,
+        "max": 23
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "taser-goad",
+     "name": "Taser Goad / Phosphor Blast Pistol",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 100,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:11",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:11",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "More damage than the default, good against infantry",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 45,
+        "max": 58
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:11",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 33,
+        "max": 46
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:11",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 24,
+        "max": 36
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:11",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 17,
+        "max": 31
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:11",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "arc-rifle",
+     "name": "Arc Rifle",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 120,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:12",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:12",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:12",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good at range against most targets, high rate of fire",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 73,
+        "max": 106
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:12",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 49,
+        "max": 80
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:12",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 25,
+        "max": 53
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:12",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 18,
+        "max": 56
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:12",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "The Ad Mech Commander. A frontline leader who comes with Skitarii guards (3 members) and makes nearby units stronger.",
+    "src": "A2 0:32",
+    "abilities": [
+     {
+      "name": "Control Edict",
+      "about": "For a time, a target unit gets more Armour, a faster rate of fire and more AP.",
+      "src": "A1 0:14"
+     }
+    ],
+    "passives": [
+     {
+      "name": "Battlefield Processing Cortex",
+      "about": "More XP gain and less damage taken for the attached unit.",
+      "cost": "100 R, 15 s",
+      "src": "A1 0:16"
+     },
+     {
+      "name": "Directed Binharic Entanglement",
+      "about": "More AP for the Commander and its attached unit.",
+      "cost": "90 R, 15 P, 15 s",
+      "src": "A1 0:17"
+     },
+     {
+      "name": "Multi-Tasking Cortex",
+      "about": "More charges of Control Edict.",
+      "cost": "130 R, 5 P, 15 s",
+      "src": "A1 0:18"
+     },
+     {
+      "name": "Hardened Commander",
+      "about": "Adds 2 more members.",
+      "cost": "150 R, 15 s",
+      "src": "A1 0:19"
+     },
+     {
+      "name": "Cantic Thrallnet",
+      "about": "Units near the Commander deal more damage and take less.",
+      "cost": "80 R, 10 P, 15 s",
+      "src": "A1 0:20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cybernetica-datasmith",
+   "name": "Cybernetica Datasmith",
+   "role": "Utility Infantry",
+   "built_at": "dominus-forgeshrine",
+   "cost": {
+    "requisition": {
+     "value": 90,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 7,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "0:09",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:39",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:39",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:39",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:39",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:39",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "datasmith-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 40,
+        "max": 40
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 34,
+        "max": 40
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 22,
+        "max": 34
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 16,
+        "max": 28
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:25",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "doctrina-wafer-exchange",
+     "name": "Doctrina Wafer Exchange",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 60,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:30",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:30",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Switches the combat protocol of a Kastelan Robot Maniple it is attached to",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 40,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:30",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 54,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:30",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 42,
+        "max": 54
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:30",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 26,
+        "max": 38
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:30",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "The builder. It makes buildings, repairs vehicles and buildings, and can join a Kastelan Robot Maniple. Also made at the Omnissian Cult.",
+    "src": "A2 0:09",
+    "abilities": [
+     {
+      "name": "Repair",
+      "about": "Repairs a vehicle or building over time. Not while retreating or in melee.",
+      "src": "A1 2:25"
+     }
+    ],
+    "passives": []
+   }
+  },
+  {
+   "id": "skitarii-rangers",
+   "name": "Skitarii Rangers",
+   "role": "All-Purpose Infantry",
+   "built_at": "war-cohort-altar",
+   "cost": {
+    "requisition": {
+     "value": 55,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 15,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:24",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1100,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 2,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:14",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "rangers-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 60,
+        "max": 80
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:15",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 30,
+        "max": 50
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:15",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 10,
+        "max": 30
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:15",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 10,
+        "max": 40
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:15",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "transuranic-arquebus",
+     "name": "Transuranic Arquebus",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 1,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets a long-range gun, good against vehicles. Needs Network Strength 4",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 72,
+        "max": 82
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 33,
+        "max": 54
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 21,
+        "max": 42
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 13,
+        "max": 44
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Slow line infantry that shoots at long range. Good against infantry. Cost read at Network Strength IX, with its discount.",
+    "src": "A2 3:14",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Force Augmentation I",
+      "about": "Adds 5 more members. Needs the research Battle Maniple Mobilisation.",
+      "cost": "70 R, 10 s",
+      "src": "A1 2:20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "skitarii-vanguards",
+   "name": "Skitarii Vanguards",
+   "role": "Light Infantry",
+   "built_at": "war-cohort-altar",
+   "cost": {
+    "requisition": {
+     "value": 55,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:25",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:25",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 15,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:25",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1100,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 2,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "2:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "vanguards-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 60,
+        "max": 70
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 30,
+        "max": 50
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 10,
+        "max": 30
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 10,
+        "max": 40
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:06",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "plasma-caliver",
+     "name": "Plasma Caliver",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 2,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets a gun with more damage, good against all targets. Needs Network Strength 4",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 69,
+        "max": 75
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 33,
+        "max": 55
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 15,
+        "max": 35
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 13,
+        "max": 43
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Fast infantry for short range. Their attacks lower the target's Armour. Cost read at Network Strength IX, with its discount.",
+    "src": "A2 3:25",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Force Augmentation I",
+      "about": "Adds 5 more members. Needs the research Battle Maniple Mobilisation.",
+      "cost": "70 R, 10 s",
+      "src": "A1 2:11"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sicarian-ruststalkers",
+   "name": "Sicarian Ruststalkers",
+   "role": "Melee Infantry",
+   "built_at": "war-cohort-altar",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:59",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:59",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:59",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:59",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:59",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "ruststalkers-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 230,
+        "max": 230
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 230,
+        "max": 230
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 165,
+        "max": 230
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 85,
+        "max": 115
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Very fast melee hunters. They stay hidden until they attack, capture or come near an enemy.",
+    "src": "A1 1:59",
+    "abilities": [
+     {
+      "name": "Stealth",
+      "about": "Hidden from enemies until it attacks, captures or moves inside an enemy's detection range. Takes less ranged damage when seen.",
+      "src": "A1 2:01"
+     }
+    ],
+    "passives": [
+     {
+      "name": "Force Augmentation I",
+      "about": "Adds 2 more members. Needs the research Sicarian Cohort Expansion.",
+      "cost": "50 R, 5 P, 15 s",
+      "src": "A1 2:02"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "ironstrider-ballistarius",
+   "name": "Ironstrider Ballistarius",
+   "role": "Anti-Infantry Walker",
+   "built_at": "war-cohort-altar",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "twin-cognis-autocannon",
+     "name": "Twin Cognis Autocannon",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Good against infantry, high rate of fire, weak against vehicles",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 113,
+        "max": 113
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:33",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 113,
+        "max": 113
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:33",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 73,
+        "max": 85
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:33",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 51,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:33",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "twin-cognis-lascannon",
+     "name": "Twin Cognis Lascannon",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 80,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good against armour, low rate of fire, weak against infantry",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 48,
+        "max": 95
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 95,
+        "max": 95
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 142,
+        "max": 142
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 67,
+        "max": 67
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:40",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A fast walker that shoots at long range. Good against infantry.",
+    "src": "A1 1:32",
+    "abilities": [],
+    "passives": []
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "corpuscarii-electro-priests",
+   "name": "Corpuscarii Electro-priests",
+   "role": "All-Purpose Infantry",
+   "built_at": "omnissian-cult",
+   "cost": {
+    "requisition": {
+     "value": 138,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 11,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 25,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 21,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:49",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:25",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:25",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:25",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:25",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:25",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "electro-priests-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 90,
+        "max": 95
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:26",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 80,
+        "max": 85
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:26",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 65,
+        "max": 80
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:26",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 45,
+        "max": 65
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:26",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Short-range infantry with area damage. Their attacks lower the target's Armour. Needs Network Strength 4.",
+    "src": "A2 3:49",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Force Augmentation I",
+      "about": "Adds 2 more members. Needs the research Electromartyrs.",
+      "cost": "70 R, 5 P, 15 s",
+      "src": "A1 1:29"
+     },
+     {
+      "name": "Force Augmentation II",
+      "about": "Adds 3 more members. Needs the research Sanctified Electromartyrs.",
+      "cost": "90 R, 10 P, 15 s",
+      "src": "A1 1:30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kastelan-robot-maniple",
+   "name": "Kastelan Robot Maniple",
+   "role": "Elite Constructs",
+   "built_at": "omnissian-cult",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 2200,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:12",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 2,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:12",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:12",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:12",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:12",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "incendine-combustor",
+     "name": "Incendine Combustor",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Very good against infantry, area damage",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 394,
+        "max": 720
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 234,
+        "max": 394
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 76,
+        "max": 96
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 66,
+        "max": 94
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "heavy-phosphor-blaster",
+     "name": "Heavy Phosphor Blaster",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 60,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets a longer-range gun, very good against vehicles",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 348,
+        "max": 695
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 250,
+        "max": 425
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 102,
+        "max": 141
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 80,
+        "max": 113
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:17",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "protector-protocol",
+     "name": "Protector Protocol",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {},
+     "note": "The robots cannot move but deal much more ranged damage. Aegis Protocol is the normal, mobile mode",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 444,
+        "max": 775
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:20",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 299,
+        "max": 469
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:20",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 116,
+        "max": 151
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:20",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 76,
+        "max": 114
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:20",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Two big battle robots. Very tough and very good against infantry, but they cannot fight in melee. A Datasmith can join them.",
+    "src": "A1 1:12",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Force Augmentation I",
+      "about": "Adds 1 more member. Needs the research Maniple Expansion.",
+      "cost": "90 R, 5 P, 10 s",
+      "src": "A1 1:22"
+     },
+     {
+      "name": "Force Augmentation II",
+      "about": "Adds 1 more member. Needs the research Greater Maniple Expansion.",
+      "cost": "90 R, 5 P, 10 s",
+      "src": "A1 1:23"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "kataphron-breachers",
+   "name": "Kataphron Breachers",
+   "role": "Anti-Armour Infantry",
+   "built_at": "omnissian-cult",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1800,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:42",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:42",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:42",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:42",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:42",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "breachers-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 102,
+        "max": 111
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 54,
+        "max": 87
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 24,
+        "max": 60
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 18,
+        "max": 63
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "torsion-cannon",
+     "name": "Torsion Cannon / Hydraulic Claw",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 25,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "One member gets more damage and more range",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 113,
+        "max": 141
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 83,
+        "max": 125
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 43,
+        "max": 87
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 32,
+        "max": 89
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:46",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Tough tracked cyborgs. Very strong at short range and good against every target.",
+    "src": "A1 1:42",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Force Augmentation I",
+      "about": "Adds 1 more member. Needs the research Battle Servitor Production.",
+      "cost": "70 R, 10 s",
+      "src": "A1 1:48"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "kataphron-destroyers",
+   "name": "Kataphron Destroyers",
+   "role": "All-Purpose Infantry",
+   "built_at": "omnissian-cult",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 1800,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "1:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "destroyers-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 63,
+        "max": 72
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:51",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 33,
+        "max": 54
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:51",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 12,
+        "max": 33
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:51",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 9,
+        "max": 21
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:51",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "cognis-flamers",
+     "name": "Cognis Flamers",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "The unit gets flamers: very good against light armour, ignores cover and hits units in buildings",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 132,
+        "max": 246
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 51,
+        "max": 111
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 12,
+        "max": 36
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 6,
+        "max": 27
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:55",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "plasma-culverins",
+     "name": "Plasma Culverins",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "The unit gets guns good against heavy armour and vehicles",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 132,
+        "max": 135
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 123,
+        "max": 129
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 84,
+        "max": 123
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 60,
+        "max": 90
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "1:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "Tough tracked cyborgs with heavy guns. Good at range against every target.",
+    "src": "A1 1:51",
+    "abilities": [],
+    "passives": [
+     {
+      "name": "Force Augmentation I",
+      "about": "Adds 1 more member. Needs the research Battle Servitor Production.",
+      "cost": "70 R, 10 s",
+      "src": "A1 1:56"
+     }
+    ]
+   },
+   "built_inferred": true
+  },
+  {
+   "id": "onager-dunecrawler",
+   "name": "Onager Dunecrawler",
+   "role": "Anti-Infantry Walker",
+   "built_at": "war-cohort-armoury",
+   "cost": {
+    "requisition": {
+     "value": 440,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 48,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 38,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:09",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 3200,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:49",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "eradication-beamer",
+     "name": "Eradication Beamer",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Good against infantry, high rate of fire, weak against vehicles",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 45,
+        "max": 156
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:50",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 25,
+        "max": 184
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:50",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 112,
+        "max": 122
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:50",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 44,
+        "max": 44
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:50",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "daedalus-missile-launcher",
+     "name": "Daedalus Missile Launcher",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 40,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:53",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 5,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:53",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:53",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good against all targets, area damage, long range",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 95,
+        "max": 148
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:53",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 59,
+        "max": 85
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:53",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 45,
+        "max": 78
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:53",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 45,
+        "max": 54
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:53",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "neutron-laser",
+     "name": "Neutron Laser",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 40,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good against vehicles, low rate of fire, weak against infantry",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 23,
+        "max": 65
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 65,
+        "max": 129
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 247,
+        "max": 247
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 173,
+        "max": 173
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:54",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A walker that shoots at range and is good against infantry. It cannot fight in melee. Cost read at Network Strength VIII, with its discount.",
+    "src": "A2 3:09",
+    "abilities": [],
+    "passives": []
+   }
+  },
+  {
+   "id": "skorpius-disintegrator",
+   "name": "Skorpius Disintegrator",
+   "role": "Vehicle",
+   "built_at": "war-cohort-armoury",
+   "cost": {
+    "requisition": {
+     "value": 496,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 88,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 53,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:10",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "stats_after_all_research": {
+    "hp": {
+     "value": 4200,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:34",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:34",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:34",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:34",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "ferrumite-cannon",
+     "name": "Ferrumite Cannon",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Good against vehicles, high rate of fire, long range",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 76,
+        "max": 157
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 98,
+        "max": 166
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 120,
+        "max": 120
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 82,
+        "max": 82
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "belleros-energy-cannon",
+     "name": "Belleros Energy Cannon",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 30,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 25,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good against infantry, area damage, low rate of fire",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 93,
+        "max": 193
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 109,
+        "max": 161
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 101,
+        "max": 101
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 69,
+        "max": 69
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:42",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A tough tank that fights at range and can fire a missile salvo. Needs Network Strength 7. Cost read at Network Strength VIII, with its discount.",
+    "src": "A2 3:10",
+    "abilities": [
+     {
+      "name": "Disruptor Missile Salvo",
+      "about": "Fires missiles at a target enemy. Area damage.",
+      "src": "A1 0:44"
+     }
+    ],
+    "passives": []
+   }
+  },
+  {
+   "id": "knight-castellan",
+   "name": "Knight Castellan",
+   "role": "Super-Heavy Walker",
+   "built_at": "drop-keep",
+   "cost": {},
+   "stats_after_all_research": {
+    "hp": {
+     "value": 7000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "castellan-default",
+     "name": "Default weapons",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 223,
+        "max": 467
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:26",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 296,
+        "max": 356
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:26",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 255,
+        "max": 255
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:26",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 179,
+        "max": 179
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:26",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "text": {
+    "about": "A giant war walker. Very tough and very good against every target at range. It comes from a Drop Keep or the Cog-Bound Alliance stratagem.",
+    "src": "A1 0:22",
+    "abilities": [
+     {
+      "name": "Supercharge Plasma Decimator",
+      "about": "A supercharged shot at a target enemy. Area damage.",
+      "src": "A1 0:23"
+     },
+     {
+      "name": "Shieldbreaker Missiles",
+      "about": "Fires missiles at a target enemy for heavy damage.",
+      "src": "A1 0:25"
+     }
+    ],
+    "passives": []
+   }
+  }
+ ],
+ "buildings": [
+  {
+   "id": "dominus-forgeshrine",
+   "name": "Dominus Forgeshrine",
+   "role": "Headquarters",
+   "cost": {
+    "requisition": {
+     "value": 400,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:44",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Headquarters",
+    "about": "Your headquarters. Makes the Commander and Datasmiths, and starts a Noosphere Network around it.",
+    "src": "A2 0:01"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 8000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "war-cohort-altar",
+   "name": "War Cohort Altar",
+   "role": "Production",
+   "cost": {
+    "requisition": {
+     "value": 85,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:46",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Production",
+    "about": "Makes Skitarii units, with research for them. Makes the Noosphere Network stronger.",
+    "src": "A2 0:46"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 2500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "2:45",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "2:45",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "omnissian-cult",
+   "name": "Omnissian Cult",
+   "role": "Production",
+   "cost": {
+    "requisition": {
+     "value": 120,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "1:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "1:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Production",
+    "about": "Makes Cult Mechanicus units (Datasmiths, Electro-priests, Kastelans, Kataphrons), with research for them. Makes the Noosphere Network stronger.",
+    "src": "A2 1:05"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 2500,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "2:25",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "2:25",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "war-cohort-armoury",
+   "name": "War Cohort Armoury",
+   "role": "Production",
+   "cost": {
+    "requisition": {
+     "value": 275,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 25,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Production",
+    "about": "Makes vehicles, with research for them. Makes the Noosphere Network stronger. Needs Network Strength 5.",
+    "src": "A2 0:51"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 5000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:04",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "3:04",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "cogitator-relay",
+   "name": "Cogitator Relay",
+   "role": "Utility",
+   "cost": {
+    "requisition": {
+     "value": 50,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:50",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Utility",
+    "about": "A cheap building that makes the Noosphere Network reach further and makes it stronger. Low HP.",
+    "src": "A2 0:50"
+   }
+  },
+  {
+   "id": "cognis-weapon-platform",
+   "name": "Cognis Weapon Platform",
+   "role": "Defence",
+   "cost": {
+    "requisition": {
+     "value": 200,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:52",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "0:52",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "A gun platform with a high rate of fire, good against light armour. Its weapon can be swapped. Makes the Noosphere Network stronger.",
+    "src": "A2 0:52"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 1800,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "4:00",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "4:00",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  },
+  {
+   "id": "emanatus-field-generator",
+   "name": "Emanatus Field Generator",
+   "role": "Defence",
+   "cost": {
+    "requisition": {
+     "value": 45,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "1:28",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "1:28",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "Cover: units inside take less ranged damage, and it soaks up melee damage. Makes the Noosphere Network stronger.",
+    "src": "A2 1:28"
+   }
+  },
+  {
+   "id": "void-shield-generator",
+   "name": "Void Shield Generator",
+   "role": "Defence",
+   "cost": {
+    "requisition": {
+     "value": 425,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "4:21",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 75,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "4:21",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "A shield that stops all ranged attacks until its Shield Strength runs out. Makes the Noosphere Network stronger. Needs Network Strength 9.",
+    "src": "A2 4:21"
+   }
+  },
+  {
+   "id": "drop-keep",
+   "name": "Drop Keep",
+   "role": "Defence",
+   "cost": {
+    "requisition": {
+     "value": 1000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "4:23",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 380,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Buildings-Upgrades.mp4",
+       "time": "4:23",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "text": {
+    "group": "Defence",
+    "about": "Drops from orbit anywhere you can see, deals area damage as it lands, then sends out a Knight Castellan. Needs Network Strength 9.",
+    "src": "A2 4:23"
+   },
+   "stats_base": {
+    "hp": {
+     "value": 5000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:00",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Ad-Mech-Units.mp4",
+       "time": "0:00",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  }
+ ],
+ "research": [
+  {
+   "id": "battle-codifier-i",
+   "name": "Battle Codifier I",
+   "building": "dominus-forgeshrine",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "0:25",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Datasmiths can be made quickly and for free while you have 2 or fewer.",
+    "needs": "",
+    "src": "A2 0:25"
+   }
+  },
+  {
+   "id": "battle-codifier-ii",
+   "name": "Battle Codifier II",
+   "building": "dominus-forgeshrine",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "2:51",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Datasmiths can be made quickly and for free while you have 4 or fewer. Costs 68 R and 20 P (read at a discount).",
+    "needs": "Network Strength 2",
+    "src": "A2 2:51"
+   }
+  },
+  {
+   "id": "optimised-fabrication",
+   "name": "Optimised Fabrication",
+   "building": "dominus-forgeshrine",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "0:05",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Cheaper Cogitator Relays (-50%) and cheaper Cognis Weapon Platforms, Emanatus Field Generators and Void Shield Generators (-25%).",
+    "needs": "Network Strength 2",
+    "src": "A2 0:05"
+   }
+  },
+  {
+   "id": "autosermon-of-deployment",
+   "name": "Autosermon of Deployment",
+   "building": "dominus-forgeshrine",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "0:07",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "-20% Requisition upkeep for all units.",
+    "needs": "Network Strength 4",
+    "src": "A2 0:07"
+   }
+  },
+  {
+   "id": "repair-protocols",
+   "name": "Repair Protocols",
+   "building": "dominus-forgeshrine",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "0:08",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Faster HP regain for all buildings, except the Sensorium, Thermic Plasma Regulator, Emanatus Field Generator and Void Shield Generator.",
+    "needs": "Network Strength 6",
+    "src": "A2 0:08"
+   }
+  },
+  {
+   "id": "scriptural-prognosis",
+   "name": "Scriptural Prognosis",
+   "building": "dominus-forgeshrine",
+   "time_s": {
+    "value": 90,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "2:53",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+75% Auger Vision range.",
+    "needs": "",
+    "src": "A2 2:53"
+   }
+  },
+  {
+   "id": "inloaded-lethality",
+   "name": "Inloaded Lethality",
+   "building": "war-cohort-altar",
+   "time_s": {
+    "value": 90,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:15",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+10% damage for units from War Cohort Altars and War Cohort Armouries.",
+    "needs": "Network Strength 2",
+    "src": "A2 3:15"
+   }
+  },
+  {
+   "id": "battle-maniple-mobilisation",
+   "name": "Battle Maniple Mobilisation",
+   "building": "war-cohort-altar",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:16",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Unlocks Force Augmentation I for Skitarii Rangers and Skitarii Vanguards.",
+    "needs": "Network Strength 2",
+    "src": "A2 3:16"
+   }
+  },
+  {
+   "id": "sicarian-cohort-expansion",
+   "name": "Sicarian Cohort Expansion",
+   "building": "war-cohort-altar",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:18",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Unlocks Force Augmentation I for Sicarian Ruststalkers.",
+    "needs": "Network Strength 4",
+    "src": "A2 3:18"
+   }
+  },
+  {
+   "id": "bulwark-imperative",
+   "name": "Bulwark Imperative",
+   "building": "war-cohort-altar",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:19",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+25% damage for all units in cover or in buildings.",
+    "needs": "Network Strength 4",
+    "src": "A2 3:19"
+   }
+  },
+  {
+   "id": "hardened-machine-spirit",
+   "name": "Hardened Machine Spirit",
+   "building": "war-cohort-altar",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:21",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+30% maximum HP for Ironstrider Ballistarii.",
+    "needs": "Network Strength 6",
+    "src": "A2 3:21"
+   }
+  },
+  {
+   "id": "autosavant-spirits",
+   "name": "Autosavant Spirits",
+   "building": "war-cohort-armoury",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:04",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Faster HP regain out of combat for all vehicles.",
+    "needs": "Network Strength 6",
+    "src": "A2 3:04"
+   }
+  },
+  {
+   "id": "auto-divinatory-targeting",
+   "name": "Auto-Divinatory Targeting",
+   "building": "war-cohort-armoury",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:07",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+15% damage for Onager Dunecrawlers and Skorpius Disintegrators.",
+    "needs": "Network Strength 6",
+    "src": "A2 3:07"
+   }
+  },
+  {
+   "id": "canticles-of-battle",
+   "name": "Canticles of Battle",
+   "building": "omnissian-cult",
+   "time_s": {
+    "value": 90,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:38",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "+10% damage for units from Omnissian Cults.",
+    "needs": "Network Strength 2",
+    "src": "A2 3:38"
+   }
+  },
+  {
+   "id": "enhanced-bionics",
+   "name": "Enhanced Bionics",
+   "building": "omnissian-cult",
+   "time_s": {
+    "value": 180,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:42",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "New Datasmiths start at Veterancy 3; other Omnissian Cult units start at Veterancy 1.",
+    "needs": "Network Strength 4",
+    "src": "A2 3:42"
+   }
+  },
+  {
+   "id": "maniple-expansion",
+   "name": "Maniple Expansion",
+   "building": "omnissian-cult",
+   "time_s": {
+    "value": 120,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Ad-Mech-Buildings-Upgrades.mp4",
+      "time": "3:43",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
+   "text": {
+    "effect": "Unlocks Force Augmentation I for Kastelan Robot Maniples.",
+    "needs": "Network Strength 6",
+    "src": "A2 3:43"
+   }
+  }
+ ]
+}

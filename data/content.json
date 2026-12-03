@@ -48,6 +48,18 @@
       "file": "Necrons-Buildings-Upgrades.mp4",
       "length": "4:31",
       "what": "A skirmish match from the start. Every building, the Tomb Citadel levels, unit costs, research and base stats for some units."
+    },
+    "A1": {
+      "title": "Ad Mech units",
+      "file": "Ad-Mech-Units.mp4",
+      "length": "2:34",
+      "what": "Every Ad Mech unit selected late in a match, at Network Strength X: stats, damage per target type, wargear, abilities and the Marshal's stratagems."
+    },
+    "A2": {
+      "title": "Ad Mech buildings, production and research",
+      "file": "Ad-Mech-Buildings-Upgrades.mp4",
+      "length": "4:52",
+      "what": "A skirmish match from the start. Every building, unit costs as Network Strength rises, and research."
     }
   },
   "faction": {

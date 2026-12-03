@@ -15,6 +15,8 @@ const VIDEO_CODE = {
   'Orks-All-Buildings-Upgrades.mp4': 'O2',
   'Necrons-Units.mp4': 'N1',
   'Necrons-Buildings-Upgrades.mp4': 'N2',
+  'Ad-Mech-Units.mp4': 'A1',
+  'Ad-Mech-Buildings-Upgrades.mp4': 'A2',
 };
 export const srcText = (x) => {
   if (!isSourced(x)) return '';
@@ -25,7 +27,7 @@ export const srcText = (x) => {
 export const srcLink = (text) => {
   if (!text) return '';
   const code = (text.match(/^([A-Z]\d|T)\b/) || [])[1] || '';
-  const NAMES = { V1: 'Space Marine units and weapons recording', V2: 'Space Marine research recording', V3: 'Space Marine units after research recording', T: 'Game tour recording', O1: 'Ork units after research recording', O2: 'Ork buildings, production and research recording', N1: 'Necron units recording', N2: 'Necron buildings, production and research recording' };
+  const NAMES = { V1: 'Space Marine units and weapons recording', V2: 'Space Marine research recording', V3: 'Space Marine units after research recording', T: 'Game tour recording', O1: 'Ork units after research recording', O2: 'Ork buildings, production and research recording', N1: 'Necron units recording', N2: 'Necron buildings, production and research recording', A1: 'Ad Mech units recording', A2: 'Ad Mech buildings, production and research recording' };
   return `<a class="src" href="/sources/${code ? '#' + code : ''}" title="Source: ${NAMES[code] || 'recording'}, at the time shown">${esc(text)}</a>`;
 };
 

@@ -35,7 +35,7 @@ export function homePage(facs, content, maps) {
 <div style="flex:1 1 520px">
 <div class="eyebrow">Fan reference for Dawn of War IV</div>
 <h1 style="font-size:clamp(42px,7vw,64px);line-height:0.95;margin:6px 0 12px;text-wrap:balance">Dawn of War IV, number by number</h1>
-<p class="lead">Every ${facs.map((f) => f.adj).join(' and ')} unit, weapon, building and research, plus all ${maps.length} Skirmish maps and the rules. Every number shows where we read it, so you can check it yourself. More factions come later.</p>
+<p class="lead">Every ${(() => { const x = facs.map((f) => f.adj); return x.length > 1 ? `${x.slice(0, -1).join(', ')} and ${x[x.length - 1]}` : x[0]; })()} unit, weapon, building and research, plus all ${maps.length} Skirmish maps and the rules. Every number shows where we read it, so you can check it yourself.${facs.length < 4 ? ' More factions come later.' : ''}</p>
 ${searchBox(true)}
 <p class="small" style="margin:12px 0 0;color:var(--text-2)">How we work: every number is read by eye from in-game tooltips in screen recordings, and links to the recording and the time. No datamining. <a href="/sources/">Our sources</a></p>
 <p class="small muted" style="margin-top:6px">Try: <a href="/factions/space-marines/units/redemptor-dreadnought/">Redemptor Dreadnought</a> · <a href="/factions/orks/units/gorkanaut/">Gorkanaut</a> · <a href="/factions/space-marines/buildings/armoury/">Armoury</a> · <a href="/maps/">Maps</a></p>
