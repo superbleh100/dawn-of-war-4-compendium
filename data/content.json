@@ -75,33 +75,99 @@
       {
         "id": "chief-librarian",
         "name": "Chief Librarian",
-        "recorded": false
+        "recorded": true
       },
       {
         "id": "company-master",
         "name": "Company Master",
-        "recorded": false
+        "recorded": true
       },
       {
         "id": "chaplain",
         "name": "Chaplain",
-        "recorded": false
+        "recorded": true
       }
     ],
     "not_recorded_units": [
-      "Chief Librarian",
-      "Company Master",
-      "Chaplain",
       "Thunderhawk",
       "Drop Pod"
     ],
     "not_recorded_buildings": [
       "Auspex Shrine"
-    ]
+    ],
+    "stratagems": [
+      {
+        "key": "F1",
+        "name": "Battle Honours",
+        "about": "Gives a large amount of XP to one unit.",
+        "cp": 2,
+        "time": 120,
+        "commanders": [
+          "captain",
+          "chief-librarian",
+          "company-master",
+          "chaplain"
+        ]
+      },
+      {
+        "key": "F2",
+        "name": "Thunderhawk Cluster Bombs",
+        "about": "A Thunderhawk bombs the target area and damages everything there.",
+        "cp": 7,
+        "time": 35,
+        "commanders": [
+          "captain"
+        ]
+      },
+      {
+        "key": "F2",
+        "name": "Precognition",
+        "about": "Shows all enemy units in the Fog of War for a time.",
+        "cp": 4,
+        "time": 240,
+        "commanders": [
+          "chief-librarian"
+        ]
+      },
+      {
+        "key": "F2",
+        "name": "Veteran Reinforcements",
+        "about": "Drops a Terminator Squad at the target point.",
+        "cp": 8,
+        "time": 240,
+        "commanders": [
+          "company-master"
+        ]
+      },
+      {
+        "key": "F2",
+        "name": "Angels of Death",
+        "about": "All enemy units deal less damage for a time.",
+        "cp": 4,
+        "time": 180,
+        "commanders": [
+          "chaplain"
+        ]
+      },
+      {
+        "key": "F3",
+        "name": "Orbital Bombardment",
+        "about": "Heavy damage from orbit on the target area for a time.",
+        "cp": 13,
+        "time": 260,
+        "commanders": [
+          "captain",
+          "chief-librarian",
+          "company-master",
+          "chaplain"
+        ]
+      }
+    ],
+    "stratagem_note": "CP = Command Points. Cooldown is the time before you can use it again. Every Commander has Battle Honours and Orbital Bombardment; the middle stratagem depends on the Commander."
   },
   "units": {
     "captain": {
-      "about": "A long-range marksman who stays hidden at a distance. Choosing him as your Commander also decides your stratagems. He has three weapon loadouts and passive upgrades you buy during the match.",
+      "about": "A long-range marksman who stays hidden at a distance. He has three weapon loadouts and passive upgrades you buy during the match. Choosing him as your Commander gives the Thunderhawk Cluster Bombs stratagem.",
       "src": "V2 0:23, V3 1:15",
       "passives": [
         {
@@ -115,6 +181,21 @@
           "about": "More Command Points, and more damage for all your units.",
           "cost": "150 R, 10 s",
           "src": "V3 0:16"
+        },
+        {
+          "name": "Marksman Honours",
+          "about": "More ranged damage by him.",
+          "cost": "150 R, 10 s"
+        },
+        {
+          "name": "Strike from the Shadows",
+          "about": "Equipment. More ranged damage for a time against enemies he has hit.",
+          "cost": "50 R, 30 P, 10 s"
+        },
+        {
+          "name": "Multi-Spectrum Array",
+          "about": "Equipment. Longer vision and stealth detection range for him.",
+          "cost": "50 R, 20 P, 10 s"
         }
       ],
       "abilities": [
@@ -122,6 +203,10 @@
           "name": "Special Issue Ammunition",
           "about": "A signature shot. Needs the Bolt Sniper Rifle.",
           "src": "V3 0:05"
+        },
+        {
+          "name": "Haywire Mine",
+          "about": "Plants a hidden mine that explodes when enemies come near, or after a time. Costs 150 R, 30 P, 15 s to unlock."
         }
       ]
     },
@@ -208,6 +293,127 @@
           "name": "Fragstorm Grenade Barrage",
           "about": "An area attack.",
           "src": "V1 4:35"
+        }
+      ]
+    },
+    "chief-librarian": {
+      "about": "A powerful psyker who fights at range and makes nearby allies stronger. Choosing him as your Commander gives the Precognition stratagem.",
+      "passives": [
+        {
+          "name": "Might of Heroes",
+          "about": "Much more Armour, fire rate and Armour Penetration for him and his attached unit.",
+          "cost": "90 R, 10 P, 15 s"
+        },
+        {
+          "name": "Psychic Mastery",
+          "about": "Shorter ability cooldowns for him.",
+          "cost": "100 R, 30 P, 10 s"
+        },
+        {
+          "name": "Emperor's Wrath",
+          "about": "Equipment. Turns Smite into Emperor's Wrath, with a larger area.",
+          "cost": "200 R, 10 P, 10 s"
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Smite",
+          "about": "A psychic attack on one enemy."
+        },
+        {
+          "name": "Fury of the Ancients",
+          "about": "A strong psychic attack on an area. Costs 130 R, 20 P, 10 s to unlock."
+        },
+        {
+          "name": "Telekine Dome",
+          "about": "He stops moving and makes a shield that stops ranged attacks on him and his unit for a time. Costs 100 R, 20 P, 10 s to unlock."
+        }
+      ]
+    },
+    "company-master": {
+      "about": "A tough all-rounder who is slow but hard to kill. He has three weapon loadouts. Choosing him as your Commander gives the Veteran Reinforcements stratagem.",
+      "passives": [
+        {
+          "name": "Adamantine Cuirass",
+          "about": "Less damage taken by him.",
+          "cost": "130 R, 15 s"
+        },
+        {
+          "name": "Weapons of the First Legion",
+          "about": "More damage dealt by him.",
+          "cost": "100 R, 10 P, 15 s"
+        },
+        {
+          "name": "Iron Resolve",
+          "about": "Higher invulnerable save for him and his attached unit.",
+          "cost": "90 R, 10 P, 15 s"
+        },
+        {
+          "name": "Calibanite Knight",
+          "about": "He gains Armour of Contempt when he deals melee damage.",
+          "cost": "120 R, 10 P, 15 s"
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Fire Overwatch",
+          "about": "He stops moving and deals much more ranged damage. Comes with the ranged loadout."
+        },
+        {
+          "name": "Teleport Beacon",
+          "about": "He stops for a time, then teleports to the Reserve. Costs 150 R, 25 P, 15 s to unlock."
+        },
+        {
+          "name": "Fear Made Manifest",
+          "about": "Enemy units nearby deal less damage for a time. Costs 130 R, 20 P, 15 s to unlock."
+        },
+        {
+          "name": "Battle Cry",
+          "about": "Units nearby deal more melee damage for a time."
+        }
+      ]
+    },
+    "chaplain": {
+      "about": "A fast melee leader who makes nearby allies stronger. His melee attacks knock enemies down. Choosing him as your Commander gives the Angels of Death stratagem.",
+      "passives": [
+        {
+          "name": "Spiritual Leader",
+          "about": "Units nearby deal more damage and gain Armour of Contempt faster.",
+          "cost": ""
+        },
+        {
+          "name": "Recitation of Focus",
+          "about": "More damage by him and his attached unit against enemies with low HP.",
+          "cost": "200 R, 5 P, 20 s"
+        },
+        {
+          "name": "Mantra of Strength",
+          "about": "More melee damage by him.",
+          "cost": "100 R, 15 s"
+        },
+        {
+          "name": "Canticle of Hate",
+          "about": "Equipment. He knocks enemies down and deals more damage when he enters melee.",
+          "cost": "100 R, 20 P, 15 s"
+        },
+        {
+          "name": "Indomitable Fury",
+          "about": "He cannot be hurt for a time, then he is out of action for a short time.",
+          "cost": "30 R, 30 P, 30 s"
+        }
+      ],
+      "abilities": [
+        {
+          "name": "Catechism of Fire",
+          "about": "Units nearby deal more ranged damage for a time. Costs 130 R, 10 P, 20 s to unlock."
+        },
+        {
+          "name": "Litany of Faith",
+          "about": "He and units nearby take less damage and get Armour of Contempt back. Costs 50 R, 20 P, 20 s to unlock."
+        },
+        {
+          "name": "Hammer of Wrath",
+          "about": "He charges to a point, deals damage and knocks enemies down. Costs 90 R, 15 P, 15 s to unlock."
         }
       ]
     }

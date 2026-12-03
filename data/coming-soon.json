@@ -2,9 +2,6 @@
   "note": "Items we know exist (seen in the Painter lists, the Last Stand loadout or Skirmish settings in the game tour recording T) but have no stats for yet. Each gets a placeholder page that says data is coming.",
   "space-marines": {
     "units": [
-      { "id": "chief-librarian", "name": "Chief Librarian", "role": "Commander", "seen": "Painter unit list and Skirmish Commanders setting (T)", "commander": true },
-      { "id": "company-master", "name": "Company Master", "role": "Commander", "seen": "Painter unit list and Skirmish Commanders setting (T)", "commander": true },
-      { "id": "chaplain", "name": "Chaplain", "role": "Commander", "seen": "Painter unit list and Last Stand loadout (T)", "commander": true },
       { "id": "thunderhawk", "name": "Thunderhawk", "role": "Not known yet", "seen": "Painter unit list (T)", "about": "It is linked to the Thunderhawk Relay building and the Airborne Insertion badge." },
       { "id": "drop-pod", "name": "Drop Pod", "role": "Not known yet", "seen": "Painter unit list (T)", "about": "It is linked to the Deep Strike and Death From Above badges." }
     ],

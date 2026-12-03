@@ -18,7 +18,7 @@ export const needsUp = (m, id) => { const nb = m.B[m.needs[id]]; return nb && nb
 // HP research: [research id, flat HP, percent].
 const HP_RESEARCH = { 'reinforced-bulwarks': [1000, 10] };
 
-const INFANTRY = ['intercessor-squad', 'assault-intercessor-squad', 'infiltrator-squad', 'outrider-squad', 'eliminator-squad', 'bladeguard-veteran-squad', 'eradicator-squad', 'terminator-squad', 'captain'];
+const INFANTRY = ['intercessor-squad', 'assault-intercessor-squad', 'infiltrator-squad', 'outrider-squad', 'eliminator-squad', 'bladeguard-veteran-squad', 'eradicator-squad', 'terminator-squad', 'captain', 'chief-librarian', 'company-master', 'chaplain'];
 // Which research changes which unit (from the research tooltips).
 export const RESEARCH_APPLIES = {
   'take-and-hold': INFANTRY,
@@ -155,7 +155,9 @@ ${rc.other.length ? `<p class="small" style="margin:10px 0 0"><span class="muted
 
 const statusNote = (missing, soon = []) => { const left = (missing || []).filter((x) => !soon.some((s) => s.name === x)); return left.length ? `<p class="small muted">Coming soon: ${esc(left.join(', '))}.</p>` : ''; };
 const SOON = '<span class="soon">Coming soon</span>';
-const cmdTable = (cmd, link, haveSome) => `<h3>Stratagems by Commander</h3><div class="table-wrap"><table><thead><tr><th>Commander</th><th>Stratagems</th></tr></thead><tbody>${cmd.map((c) => `<tr><td>${link(c)}</td><td>${haveSome && c.recorded ? 'In the table above' : SOON}</td></tr>`).join('')}</tbody></table></div>`;
+const cmdTable = (cmd, link, haveSome, strats = []) => `<h3>Stratagems by Commander</h3><div class="table-wrap"><table><thead><tr><th>Commander</th><th>Stratagems</th></tr></thead><tbody>${cmd.map((c) => { const mine = strats.filter((x) => (x.commanders || []).includes(c.id)); return `<tr><td>${link(c)}</td><td>${mine.length ? mine.map((x) => `${esc(x.key)} ${esc(x.name)}`).join(' · ') : haveSome && c.recorded ? 'In the table above' : SOON}</td></tr>`; }).join('')}</tbody></table></div>`;
+// Stratagems one Commander gives (Space Marines).
+export const stratsFor = (m, id) => (m.faction.stratagems || []).filter((x) => (x.commanders || []).includes(id));
 const soonList = (items, what) => (items.length ? `<div class="soon-box"><h3>Coming soon</h3><p class="small muted">We know these ${what} are in the game, but we have no data for them yet.</p><ul class="soon-list">${items.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a>${x.role && x.role !== 'Not known yet' ? ` <span class="muted">· ${esc(x.role)}</span>` : ''}</li>`).join('')}</ul></div>` : '');
 
 /* ---------- Placeholder page for an item with no data yet ---------- */
@@ -257,7 +259,7 @@ ${m.research.map((r) => `<tr><td class="has-ico">${I(m, 'r', r, 28)}<a href="${r
 </section>
 <section class="section" id="stratagems" aria-labelledby="h-s">
 <h2 id="h-s">Stratagems</h2>
-${m.faction.stratagems ? `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">Time</th></tr></thead><tbody>${m.faction.stratagems.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td></tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')}</p>${cmdTable(cmd, cmdLink, !!m.faction.stratagems)}` : `<div class="panel gap"><p style="margin:0 0 8px;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get.</p>
+${m.faction.stratagems ? (() => { const S = m.faction.stratagems, cp = S.some((x) => x.cp != null); return `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th>${cp ? '<th class="n">CP</th><th class="n">Cooldown</th><th>Commanders</th>' : '<th class="n">Time</th>'}</tr></thead><tbody>${S.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td>${cp ? `<td class="n">${x.cp ?? '—'}</td><td class="n">${x.time} s</td><td>${x.commanders.length === cmd.length ? 'All' : x.commanders.map((id) => { const c = cmd.find((y) => y.id === id); return c ? cmdLink(c) : esc(id); }).join(', ')}</td>` : `<td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td>`}</tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')}</p>${cmdTable(cmd, cmdLink, true, cp ? S : [])}`; })() : `<div class="panel gap"><p style="margin:0 0 8px;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get.</p>
 </div>${cmdTable(cmd, cmdLink, !!m.faction.stratagems)}`}
 </section>`;
   return body;
@@ -310,6 +312,8 @@ ${passives.map((p) => `<div class="card"><div class="meta">Passive upgrade</div>
 ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${srcLink(p.src)}</div></div>`).join('')}
 </div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon.</p></section>` : '';
 
+  const st = stratsFor(m, u.id);
+  const stBox = st.length ? `<section aria-labelledby="h-st"><h2 id="h-st">Stratagems</h2><p class="small muted">Choosing the ${esc(u.name)} as your Commander gives these three stratagems. You pay for them with Command Points (CP).</p><div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">CP</th><th class="n">Cooldown</th></tr></thead><tbody>${st.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${x.cp}</td><td class="n">${x.time} s</td></tr>`).join('')}</tbody></table></div></section>` : '';
   const arm = v(s.armour);
   const armourBox = arm != null ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar" style="font-size:22px">Armour ${arm} means</h2>
 <p class="small" style="color:var(--text-2)">Each point of Armour above the attacker's AP cuts damage by 8%. Attacks against it:</p>
@@ -370,7 +374,7 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
 ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The research calculator shows the base values.</span></p>' : ''}
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
-<div class="cols"><div class="main">${rcBox(m, u, rc)}${wargear}${bestBox}${extra}${simBox}</div>
+<div class="cols"><div class="main">${rcBox(m, u, rc)}${wargear}${bestBox}${extra}${stBox}${simBox}</div>
 <aside class="side">${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id));
 }
 
