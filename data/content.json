@@ -171,6 +171,12 @@
       "src": "V2 0:23, V3 1:15",
       "passives": [
         {
+          "name": "Stealth",
+          "about": "Equipment. He is invisible to enemies until he attacks, captures or comes within detection range of an enemy. He takes less ranged damage when detected.",
+          "cost": "Always on",
+          "src": "C1"
+        },
+        {
           "name": "Master of Deceit",
           "about": "Gives Stealth to the squad he is attached to.",
           "cost": "50 R, 20 P, 10 s",
@@ -205,10 +211,37 @@
           "src": "V3 0:05"
         },
         {
+          "name": "Supercharge Combi-Plasma",
+          "about": "A supercharged shot at one enemy that damages an area. Needs the Combi-Plasma.",
+          "src": "C1"
+        },
+        {
           "name": "Haywire Mine",
           "about": "Plants a hidden mine that explodes when enemies come near, or after a time. Costs 150 R, 30 P, 15 s to unlock."
         }
-      ]
+      ],
+      "wargear_layout": {
+        "grants": {
+          "bolt-sniper-rifle": "Special Issue Ammunition",
+          "combi-plasma": "Supercharge Combi-Plasma"
+        },
+        "fixed": [
+          "Stealth"
+        ],
+        "columns": [
+          [
+            "Multi-Spectrum Array",
+            "Haywire Mine",
+            "Master of Deceit"
+          ],
+          [
+            "Marksman Honours",
+            "Strategic Expertise",
+            "Strike from the Shadows"
+          ]
+        ],
+        "src": "C1"
+      }
     },
     "intercessor-squad": {
       "about": "Your all-round line infantry. Good against other infantry, and able to throw grenades.",
@@ -328,7 +361,26 @@
           "name": "Telekine Dome",
           "about": "He stops moving and makes a shield that stops ranged attacks on him and his unit for a time. Costs 100 R, 20 P, 10 s to unlock."
         }
-      ]
+      ],
+      "wargear_layout": {
+        "fixed": [
+          "Smite"
+        ],
+        "columns": [
+          [
+            "Emperor's Wrath"
+          ],
+          [
+            "Telekine Dome",
+            "Fury of the Ancients"
+          ],
+          [
+            "Psychic Mastery",
+            "Might of Heroes"
+          ]
+        ],
+        "src": "C3"
+      }
     },
     "company-master": {
       "about": "A tough all-rounder who is slow but hard to kill. He has three weapon loadouts. Choosing him as your Commander gives the Veteran Reinforcements stratagem.",
@@ -357,7 +409,7 @@
       "abilities": [
         {
           "name": "Fire Overwatch",
-          "about": "He stops moving and deals much more ranged damage. Comes with the ranged loadout."
+          "about": "He stops moving and deals much more ranged damage. Needs the Assault Cannon/Power Fist."
         },
         {
           "name": "Teleport Beacon",
@@ -371,7 +423,28 @@
           "name": "Battle Cry",
           "about": "Units nearby deal more melee damage for a time."
         }
-      ]
+      ],
+      "wargear_layout": {
+        "grants": {
+          "assault-cannon-power-fist": "Fire Overwatch"
+        },
+        "fixed": [
+          "Battle Cry"
+        ],
+        "columns": [
+          [
+            "Adamantine Cuirass",
+            "Weapons of the First Legion",
+            "Teleport Beacon"
+          ],
+          [
+            "Iron Resolve",
+            "Calibanite Knight",
+            "Fear Made Manifest"
+          ]
+        ],
+        "src": "C4"
+      }
     },
     "chaplain": {
       "about": "A fast melee leader who makes nearby allies stronger. His melee attacks knock enemies down. Choosing him as your Commander gives the Angels of Death stratagem.",
@@ -400,6 +473,12 @@
           "name": "Indomitable Fury",
           "about": "He cannot be hurt for a time, then he is out of action for a short time.",
           "cost": "30 R, 30 P, 30 s"
+        },
+        {
+          "name": "Aura of Dread",
+          "about": "Enemies near him deal less damage.",
+          "cost": "100 R, 10 P, 15 s",
+          "src": "C2"
         }
       ],
       "abilities": [
@@ -415,7 +494,29 @@
           "name": "Hammer of Wrath",
           "about": "He charges to a point, deals damage and knocks enemies down. Costs 90 R, 15 P, 15 s to unlock."
         }
-      ]
+      ],
+      "wargear_layout": {
+        "fixed": [
+          "Spiritual Leader"
+        ],
+        "columns": [
+          [
+            "Mantra of Strength",
+            "Catechism of Fire",
+            "Recitation of Focus"
+          ],
+          [
+            "Litany of Faith",
+            "Canticle of Hate"
+          ],
+          [
+            "Hammer of Wrath",
+            "Aura of Dread",
+            "Indomitable Fury"
+          ]
+        ],
+        "src": "C2"
+      }
     }
   },
   "buildings": {

@@ -114,7 +114,7 @@
      "id": "bolt-sniper-rifle",
      "name": "Bolt Sniper Rifle",
      "kind": "equipment",
-     "default": null,
+     "default": true,
      "swap_cost": {
       "requisition": {
        "value": 100,
@@ -141,7 +141,7 @@
        "confidence": "FACT"
       }
      },
-     "note": "Grants Special Issue Ammunition; which loadout is the default is not recorded",
+     "note": "Good versus infantry, long range. Grants Special Issue Ammunition",
      "damage": {
       "light": {
        "value": {
@@ -248,7 +248,7 @@
        "confidence": "FACT"
       }
      },
-     "note": "Increases movement speed",
+     "note": "Good versus most targets, long range, increases movement speed",
      "damage": {
       "light": {
        "value": {
@@ -313,13 +313,49 @@
      }
     },
     {
-     "id": "captain-third-loadout",
-     "name": "Third loadout (name not recorded)",
-     "name_confidence": "GUESS",
+     "id": "combi-plasma",
+     "name": "Combi-Plasma",
      "kind": "equipment",
-     "default": null,
-     "swap_cost": {},
-     "note": "Rifle plus an ability slot",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 200,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Captain.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 30,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Captain.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Captain.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good versus vehicles, increases movement speed. Grants Supercharge Combi-Plasma",
      "damage": {
       "light": {
        "value": {
@@ -839,9 +875,8 @@
      }
     },
     {
-     "id": "fire-overwatch-loadout",
-     "name": "Ranged loadout with Fire Overwatch (GUESS name)",
-     "name_confidence": "GUESS",
+     "id": "assault-cannon-power-fist",
+     "name": "Assault Cannon/Power Fist",
      "kind": "equipment",
      "default": false,
      "swap_cost": {
@@ -851,19 +886,7 @@
        "source": [
         {
          "video": "Company Master.mp4",
-         "time": "0:09",
-         "method": "in-game tooltip"
-        }
-       ],
-       "confidence": "FACT"
-      },
-      "time_s": {
-       "value": 15,
-       "patch": "1.0.3",
-       "source": [
-        {
-         "video": "Company Master.mp4",
-         "time": "0:09",
+         "time": "0:12",
          "method": "in-game tooltip"
         }
        ],
@@ -875,7 +898,19 @@
        "source": [
         {
          "video": "Company Master.mp4",
-         "time": "0:09",
+         "time": "0:12",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:12",
          "method": "in-game tooltip"
         }
        ],

@@ -77,6 +77,56 @@
     cmp.forEach((b, k) => b.addEventListener('click', () => { j = k; sync(); }));
   }
 
+  // In-game unit panel with a WARGEAR menu like the game's.
+  const hud = $('[data-hud]');
+  if (hud) {
+    const D = JSON.parse($('[data-hud-json]', hud).textContent);
+    const tip = $('[data-hud-tip]', hud), menu = $('[data-hud-menu]', hud), row = $('[data-hud-slots]', hud), sum = $('[data-hud-sum]', hud), tog = $('[data-hud-tog]', hud);
+    const H = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const ico = (g) => `<svg class="gi gi-${g}" width="20" height="20" aria-hidden="true"><use href="#gi-${g}"/></svg>`;
+    let cur = D.def, shown = D.lo[D.def] || Object.keys(D.items)[0];
+    const pick = D.cols.map(() => null);
+    const card = (id) => { const t = hud.querySelector(`template[data-card="${CSS.escape(id)}"]`); if (t) tip.innerHTML = t.innerHTML; };
+    const btn = (id, cls, extra = '') => { const x = D.items[id]; return `<button type="button" class="hud-slot hs-${x.g} ${cls}${x.i ? ' has-img' : ''}" data-id="${H(id)}" aria-label="${H(x.n)}"${extra}>${x.i ? `<img src="${x.i}" alt="" width="40" height="40" loading="lazy">` : ico(x.g)}<span class="hn">${H(x.n)}</span></button>`; };
+    const cost = () => {
+      const t = { R: 0, P: 0 };
+      pick.filter(Boolean).forEach((id) => { for (const [, n, k] of (D.items[id].c || '').matchAll(/(\d+)\s*(R|P)\b/g)) t[k] += +n; });
+      return t.R || t.P ? `Chosen upgrades cost ${[t.R ? t.R + ' R' : '', t.P ? t.P + ' P' : ''].filter(Boolean).join(' · ')}.` : '';
+    };
+    // One grid for the menu and the slot row, so each menu column sits right above the slot it fills.
+    const hasGrant = Object.keys(D.grants).length > 0;
+    const base = (D.lo.length ? 1 : 0) + (hasGrant ? 1 : 0) + D.fixed.length;
+    const ncol = D.cols.length ? Math.max(base + D.cols.length, 5) : 5; // no menu columns to line up: wrap the slot row at 5, like the game's 5-slot bar
+    menu.style.setProperty('--n', ncol); row.style.setProperty('--n', ncol);
+    const render = () => {
+      const lo = D.lo[cur], g = lo && D.grants[lo];
+      row.innerHTML = [
+        lo ? btn(lo, 'on-lo') : '',
+        hasGrant ? (g ? btn(g, '') : '<span class="hud-slot hud-none" aria-hidden="true"></span>') : '',
+        ...D.fixed.map((id) => btn(id, '')),
+        ...D.cols.map((c, k) => (pick[k] ? btn(pick[k], 'picked', ` data-col="${k}"`) : `<button type="button" class="hud-slot hud-plus" data-open="${k}" aria-label="Empty slot: open the Wargear menu">+</button>`)),
+      ].join('');
+      const loSpan = hasGrant ? 2 : 1;
+      menu.innerHTML = `<div class="hud-cols">${D.lo.length ? `<div class="hud-col hud-locol" style="grid-column:1 / span ${loSpan}"><span class="hud-ch">Loadout</span>${D.lo.map((id, i) => btn(id, i === cur ? 'chosen' : '', ` data-lo-i="${i}"`)).join('')}<i class="hud-arrow">▼</i></div>` : ''}${D.cols.map((c, k) => `<div class="hud-col" style="grid-column:${base + k + 1}"><span class="hud-ch">Pick 1</span>${c.map((id) => btn(id, pick[k] === id ? 'chosen' : '', ` data-pick="${k}"`)).join('')}<i class="hud-arrow">▼</i></div>`).join('')}</div>`;
+      sum.textContent = cost();
+      $$('[data-id]', hud).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === shown)));
+    };
+    const show = (id) => { shown = id; card(id); $$('[data-id]', hud).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id))); };
+    const open = (on) => { menu.hidden = !on; tog.setAttribute('aria-expanded', String(on)); tog.textContent = on ? '×' : '+'; };
+    tog.addEventListener('click', () => open(menu.hidden));
+    hud.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || !hud.contains(b)) return;
+      if (b.dataset.open != null) { open(true); return; }
+      if (b.dataset.loI != null) { cur = +b.dataset.loI; const t = $(`[data-lo="${cur}"]`); if (t) t.click(); }
+      else if (b.dataset.pick != null) { const k = +b.dataset.pick; pick[k] = pick[k] === b.dataset.id ? null : b.dataset.id; }
+      if (b.dataset.id) { shown = b.dataset.id; render(); card(shown); }
+    });
+    hud.addEventListener('mouseover', (e) => { const b = e.target.closest('[data-id]'); if (b) card(b.dataset.id); });
+    hud.addEventListener('mouseleave', () => card(shown));
+    $$('[data-lo]').forEach((t) => t.addEventListener('click', () => { if (+t.dataset.lo !== cur) { cur = +t.dataset.lo; render(); } }));
+    render();
+  }
+
   // Research calculator on unit pages.
   const rc = $('[data-rcalc]');
   if (rc) {

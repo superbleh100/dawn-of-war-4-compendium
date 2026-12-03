@@ -400,6 +400,103 @@ h3.mode-h { display: flex; align-items: center; gap: 4px; }
 .hc-f dd { margin: 0; font-weight: 600; text-align: right; }
 .hc-d { margin: 8px 0 0; color: var(--text-2); }
 .hc-note { margin: 6px 0 0; color: var(--brass); font-size: 12px; }
+/* ---------- Game-style tooltips (weapons, abilities, stratagems) ----------
+   Made to look like the in-game tooltip: near-black panel, thin grey frame,
+   small-caps title bar, gold kind line, cost row with round resource icons. */
+.gt { position: relative; background: var(--well); border: 1px solid var(--line-2); box-shadow: 0 3px 10px rgba(0,0,0,0.45); color: var(--text); display: flex; flex-direction: column; }
+.gt-h { font-family: var(--head); font-size: 17px; font-weight: 600; color: var(--text); padding: 7px 12px 6px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.gt-h .tag { font-family: var(--body); font-size: 12px; margin-left: 6px; }
+.gt-b { padding: 7px 12px 10px; flex: 1; }
+.gt-k { color: var(--brass); font-size: 13.5px; margin-bottom: 2px; }
+.gt-d { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text); }
+.gt-cost { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 7px 12px; border-top: 1px solid var(--line); background: var(--well); }
+.gt-lead { font-size: 13px; color: var(--text-3); }
+.gc { display: inline-flex; align-items: center; }
+.gc .gi { position: relative; z-index: 1; filter: drop-shadow(0 0 2px rgba(0,0,0,0.8)); }
+.gc b { font-weight: 600; font-size: 13.5px; color: var(--text); background: var(--panel); border: 1px solid var(--line); padding: 0 9px 0 12px; margin-left: -8px; min-width: 40px; text-align: center; line-height: 20px; }
+.gt-key { position: absolute; top: 6px; right: 8px; font: 600 11px/1 var(--body); color: var(--text-2); background: var(--panel); border: 1px solid var(--line-2); padding: 3px 5px; }
+.gt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.gi { flex: none; vertical-align: middle; }
+.wg-box .gt { margin-top: 4px; }
+.wg-box .dmg { margin-top: 10px; gap: 10px; }
+.wg-box .dmg-row { grid-template-columns: 20px 70px minmax(0, 1fr) 76px 52px; gap: 10px; }
+.wg-box .dmg-row .gi { color: var(--text-2); }
+.wg-box .dmg-row .t { font-weight: 400; color: var(--text); }
+.wg-box .track { background: var(--well); height: 12px; }
+.wg-box .dl { font-size: 13px; }
+.delta.up, b.up { color: var(--good); } .delta.down, b.down { color: var(--bad); } .delta.eq { color: var(--text-3); }
+.wg-box .legend b { font-weight: 600; }
+/* Loadout picker: dark slots with a gold frame on the chosen one, as in the wargear panel. */
+.lo-slots { border-bottom: 0; gap: 6px; flex-wrap: wrap; }
+.lo-slots .tab { background: var(--panel-2); border: 1px solid var(--line-2); color: var(--text) !important; margin: 0; }
+.lo-slots .tab:hover { border-color: var(--brass); }
+.lo-slots .tab[aria-pressed="true"] { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); background: var(--panel); }
+@media (max-width: 640px) {
+  .wg-box .dmg-row { grid-template-columns: 20px minmax(0, 1fr) auto auto; row-gap: 4px; }
+  .wg-box .dmg-row .gi { grid-column: 1; grid-row: 1; }
+  .wg-box .dmg-row .t { grid-column: 2; grid-row: 1; }
+  .wg-box .dmg-row .r { grid-column: 3; grid-row: 1; }
+  .wg-box .dmg-row .dl { grid-column: 4; grid-row: 1; }
+  .wg-box .dmg-row .track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ---------- In-game unit panel ---------- */
+.hud { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; align-items: start; margin-bottom: 8px; }
+.hud-tip { position: sticky; top: 12px; }
+.hud-tip .gt { min-height: 120px; }
+.hud-panel { background: var(--well); border: 1px solid var(--line-2); box-shadow: none; padding: 6px; color: var(--text); }
+.hud-card { border: 1px solid var(--line); background: var(--panel-2); padding: 0 0 6px; overflow: hidden; }
+.hud-name { font: 600 16px/1 var(--head); padding: 7px 10px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.hud-top { position: relative; min-height: 104px; padding: 6px 10px 0; }
+.hud-top img { position: absolute; right: -10px; top: -4px; height: 120px; width: auto; max-width: 55%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); opacity: 0.95; }
+.hud-role { position: relative; display: flex; align-items: center; gap: 6px; color: var(--brass); font-size: 14px; }
+.hud-role .gi { width: 16px; height: 16px; color: var(--text-2); }
+.hud-traits { position: relative; list-style: none; margin: 4px 0 0; padding: 0; max-width: 62%; font-size: 12.5px; line-height: 1.35; color: var(--text); }
+.hud-traits li::before { content: '▪ '; color: var(--text-2); }
+.hud-hp { position: relative; display: flex; align-items: center; gap: 8px; margin: 8px 10px 0; }
+.hud-hpbar { flex: 1; height: 9px; background: var(--good); border: 1px solid var(--line); box-shadow: none; }
+.hud-hp span { font-size: 13px; font-weight: 600; white-space: nowrap; background: rgba(0,0,0,0.6); padding: 0 4px; }
+.hud-stats { display: flex; gap: 14px; margin: 8px 10px 0; padding-top: 6px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.hud-stats span { display: inline-flex; align-items: center; gap: 5px; }
+.hud-stats .gi { width: 16px; height: 16px; color: var(--text-2); }
+.hud-wg { margin-top: 6px; }
+.hud-bar { display: flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--line); padding: 2px 4px; }
+.hud-bar b { flex: 1; font: 700 13px/1.4 var(--head); color: var(--brass); }
+.hud-u { font: 600 11px/1 var(--body); color: var(--text-2); border: 1px solid var(--line-2); padding: 2px 4px; background: var(--panel); }
+.hud-tog { width: 24px; height: 22px; padding: 0; border: 1px solid var(--line-2); background: var(--panel); color: var(--brass); font: 700 16px/1 var(--body); cursor: pointer; }
+.hud-tog[aria-expanded="true"] { color: var(--bad); }
+.hud-menu { border: 1px solid var(--line); border-top: 0; background: var(--well); padding: 6px 0 4px; }
+.hud-cols { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 4px; align-items: stretch; }
+.hud-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; grid-row: 1; }
+.hud-ch { font-size: 10px; color: var(--text-3); text-align: center; }
+.hud-locol { padding-right: 4px; }
+.hud-locol .hud-slot { aspect-ratio: auto; height: auto; min-height: 56px; }
+
+.hud-arrow { margin-top: auto; text-align: center; color: var(--brass); font-style: normal; font-size: 11px; line-height: 1; }
+.hud-note { margin: 6px 0 0; font-size: 12px; color: var(--text-3); }
+.hud-slots { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
+.hud-none { cursor: default; opacity: 0.35; }
+.hud-slot { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; padding: 4px 2px; background: var(--panel-2); border: 1px solid var(--line-2); box-shadow: none; color: var(--text-2); cursor: pointer; font: inherit; min-width: 0; }
+.hud-slot .gi { width: 26px; height: 26px; }
+.hud-slot .hn { font-size: 10px; line-height: 1.15; color: var(--text); max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+.hud-menu .hud-slot, .hud-slots .hud-slot { aspect-ratio: auto; min-height: 68px; justify-content: flex-start; padding-top: 6px; }
+.hud-slot:hover { border-color: var(--brass); }
+.hud-slot[aria-pressed="true"] { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
+.hud-slot.chosen::after, .hud-slot.on-lo::after { content: '✓'; position: absolute; top: 0; right: 0; background: var(--brass); color: var(--bg); font: 700 10px/1 var(--body); padding: 2px 3px; }
+.hud-slot.on-lo, .hud-slot.chosen { border-color: var(--brass); }
+.hud-plus { color: var(--brass); font: 400 26px/1 var(--body); }
+.hud-sum { margin: 6px 2px 0; font-size: 12.5px; color: var(--text-2); min-height: 1em; }
+.hud-sum:empty { display: none; }
+.hs-gun { color: var(--text-2); } .hs-abil { color: var(--good); } .hs-equip { color: var(--brass-2); } .hs-up { color: var(--brass); } .hs-strat { color: var(--bad); }
+.hud-dmg { margin-top: 8px; display: grid; gap: 4px; }
+.hud-dmg div { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; font-size: 14px; }
+.hud-dmg .gi { color: var(--text-2); }
+@media (max-width: 760px) {
+  .hud { grid-template-columns: minmax(0, 1fr); }
+  .hud-tip { position: static; order: 2; }
+}
+.hud-slot.has-img img { width: 40px; height: 40px; display: block; border: 1px solid var(--line); }
+.hud-locol .hud-slot.has-img img { width: 48px; height: 40px; object-fit: contain; border: 0; }
 
 /* Accessibility: links inside text get an underline, so they do not rely on colour alone (WCAG 1.4.1). */
 main p a:not(.card):not(.btn), main li a:not(.card):not(.btn), main td a, main dd a, .crumbs a, .site-foot a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-underline-offset: 3px; }
