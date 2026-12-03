@@ -510,3 +510,17 @@ h3.mode-h { display: flex; align-items: center; gap: 4px; }
 main p a:not(.card):not(.btn), main li a:not(.card):not(.btn), main td a, main dd a, .crumbs a, .site-foot a { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); text-underline-offset: 3px; }
 main p a:hover, main li a:hover, main td a:hover, main dd a:hover, .site-foot a:hover { text-decoration-color: currentColor; }
 tr.me .muted { color: var(--text-2); }
+
+/* Report form */
+.report { max-width: 640px; }
+.report .f { margin: 0 0 18px; border: 0; padding: 0; }
+.report label, .report legend { display: block; font-weight: 600; margin: 0 0 6px; padding: 0; }
+.report label.opt { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 0 0 6px; min-height: 28px; }
+.report input[type=text], .report input[type=email], .report textarea { width: 100%; background: var(--well); border: 1px solid var(--line-2); border-radius: var(--r); padding: 8px 10px; color: var(--text); font: inherit; }
+.report textarea { resize: vertical; min-height: 140px; }
+.report input[type=radio] { accent-color: var(--brass); width: 16px; height: 16px; margin: 0; }
+.report .hint { font-size: 13px; color: var(--text-2); margin: 6px 0 0; }
+.report .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.report .send { background: var(--brass); color: #14120e; border: 0; border-radius: var(--r); padding: 10px 18px; min-height: 44px; font-weight: 700; }
+.report .send:disabled { opacity: 0.6; cursor: wait; }
+.form-msg { border-left: 3px solid var(--bad); background: var(--panel); padding: 10px 14px; }

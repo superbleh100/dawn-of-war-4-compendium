@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { layout, SITE_URL } from './src/layout.mjs';
 import { banner, v } from './src/lib.mjs';
 import { model, factionPage, unitPage, buildingPage, researchPage, soonPage, artPath } from './src/faction.mjs';
-import { factionsPage, homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, notFound } from './src/pages.mjs';
+import { factionsPage, homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, reportPage, reportSentPage, notFound } from './src/pages.mjs';
 
 const OUT = 'dist';
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -45,6 +45,8 @@ page('/badges/', { title: 'Badges', desc: 'Dawn of War IV badges: what each one 
 page('/rules/', { title: 'Rules and glossary', desc: 'How Armour, AP, target types, wargear and Reserve work in Dawn of War IV. With an Armour calculator.', nav: 'rules', body: rulesPage(content, facs) });
 page('/about/', { title: 'About', desc: 'About the DoW IV Compendium: a fan-made, non-profit Dawn of War IV reference.', nav: '', body: aboutPage(facs, maps) });
 page('/privacy/', { title: 'Privacy', desc: 'Privacy at the DoW IV Compendium: no cookies, no ads, no tracking.', nav: '', body: privacyPage() });
+page('/report/', { title: 'Report a problem', desc: 'Report a wrong number, missing data or a broken page on the DoW IV Compendium.', nav: '', body: reportPage() });
+page('/report/sent/', { title: 'Report sent', desc: 'Your report was sent.', nav: '', body: reportSentPage() });
 page('/404.html', { title: 'Page not found', desc: 'Page not found.', nav: '', body: notFound() });
 
 // Search index: name, kind, url, extra words.
@@ -117,7 +119,7 @@ writeFileSync(join(OUT, '_headers'), `/*
   Cache-Control: public, max-age=86400
 `);
 writeFileSync(join(OUT, '_redirects'), '/sources/ /about/ 301\n');
-const listed = pages.filter((p) => !p.endsWith('.html'));
+const listed = pages.filter((p) => !p.endsWith('.html') && p !== '/report/sent/');
 writeFileSync(join(OUT, 'sitemap.txt'), listed.map((p) => SITE_URL + p).join('\n') + '\n');
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map((p) => `<url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
