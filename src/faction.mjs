@@ -28,6 +28,15 @@ export const RESEARCH_APPLIES = {
   'lightning-deployment': '*',
 };
 
+// Moves the key-facts block into a wiki-style infobox at the top of the side column.
+const infobox = (html, title) => {
+  const m = html.match(/<section class="tiles"[^>]*>([\s\S]*?)<\/section>/);
+  if (!m) return html;
+  const box = `<section class="infobox" aria-label="Key facts"><div class="ib-title">${esc(title)}</div>${m[1]}</section>`;
+  html = html.replace(m[0], '');
+  return html.includes('<aside class="side">') ? html.replace('<aside class="side">', `<aside class="side">${box}`) : html + box;
+};
+
 export const TYPES = [['light', 'Light'], ['heavy', 'Heavy'], ['vehicle', 'Vehicle'], ['structure', 'Structure']];
 
 // One model per faction. Space Marine text lives in content.json; other factions carry it in their own file.
@@ -227,7 +236,7 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
   const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
   const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base not recorded yet)' : ''}. Click a column to sort.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th(m.h1, 1)}${th(m.h2, 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(m.c1(x))}${sc(m.c2(x))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
 
-  return `<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
+  return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
 <div class="eyebrow">${esc(u.role)}${b ? ' · ' + esc(b.name) : ''}${u.built_inferred ? ' (inference)' : ''}</div>
 <h1>${esc(u.name)}</h1>
@@ -240,7 +249,7 @@ ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag in
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Not recorded yet: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
 <div class="cols"><div class="main">${wargear}${bestBox}${extra}${simBox}</div>
-<aside class="side">${armourBox}${resBox}${how}</aside></div>`;
+<aside class="side">${armourBox}${resBox}${how}</aside></div>`, u.name);
 }
 
 // Same markup is made in the browser by site.js when the loadout changes.
@@ -273,7 +282,7 @@ export function buildingPage(m, b) {
   const svTile = (label, base, upg, srcB, srcU) => upg != null
     ? `<div class="tile"><div class="l">${label}</div><div class="v" data-sv data-b="${fmt(base)}" data-a="${fmt(upg)}">${fmt(base)}</div><div class="s">${srcLink(srcB)}</div></div>`
     : tile(label, fmt(base), srcB);
-  return `<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#buildings">Buildings</a> / ${esc(b.name)}</nav>
+  return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#buildings">Buildings</a> / ${esc(b.name)}</nav>
 <div class="title-row"><div><div class="eyebrow">Building · ${esc(b.text.group || b.role)}</div><h1>${esc(b.name)}</h1><p class="lead" style="margin:0">${esc(b.text.about || '')}</p></div>
 ${sU ? `<div class="seg" role="group" aria-label="Building level" data-sv-toggle><button type="button" aria-pressed="true" data-mode="b">Base</button><button type="button" aria-pressed="false" data-mode="a">Upgraded</button></div>` : ''}</div>
 <section class="tiles" aria-label="Cost and core stats">
@@ -292,7 +301,7 @@ ${!units.length && !res.length ? '<section class="panel gap"><p class="muted" st
 ${up ? `<section class="panel accent" aria-labelledby="h-up"><h2 id="h-up" style="font-size:22px">Upgrade: ${esc(up.name)}</h2><p class="small" style="color:var(--text-2)">Unlocks ${esc(up.unlocks)}.</p><div class="mono">${esc(up.cost)}</div><div>${srcLink(up.src)}</div>${(() => { const nf = m.research.filter((r) => r.text.needs === up.name || (r.id === 'orbital-onslaught' && b.text.group === 'Production')); const un = m.units.filter((u) => m.needs[u.id] === b.id && u.built_at !== b.id); return nf.length || un.length ? `<p class="small" style="margin:10px 0 0"><strong>Needed for:</strong> ${[...un.map((u) => `<a href="${u.url}">${esc(u.name)}</a> (built at the ${esc(m.B[u.built_at].name)})`), ...nf.map((r) => `<a href="${r.url}">${esc(r.name)}</a>${r.id === 'orbital-onslaught' ? ' (needs two upgraded production buildings)' : ''}`)].join('; ')}.</p>` : ''; })()}</section>` : ''}
 ${v(sB.armour) != null ? `<section class="panel"><h2 style="font-size:22px">Armour ${v(sB.armour)} means</h2><p class="small" style="color:var(--text-2);margin:0">A weapon with AP 3 does ${Math.max(0, v(sB.armour) - 3) * 8}% less damage to it. <a href="/rules/#armour">How Armour works</a></p></section>` : ''}
 ${statusNote([b.cost && Object.keys(b.cost).length ? '' : 'build cost', sB.hp ? '' : 'HP and Armour'].filter(Boolean))}
-</aside></div>`;
+</aside></div>`, b.name);
 }
 
 /* ---------- Research page ---------- */
@@ -304,7 +313,7 @@ export function researchPage(m, r) {
   const reserve = r.id === 'orbital-onslaught' ? `<section class="panel" aria-labelledby="h-rc"><h2 id="h-rc">Reserve slots</h2>
 ${[['Without it', 5, 0], ['With it', 5, 3]].map(([l, n, e]) => `<div style="display:grid;grid-template-columns:120px minmax(0,1fr) 30px;gap:12px;align-items:center;margin-bottom:10px"><span style="color:var(--text-2)">${l}</span><div class="slots" role="img" aria-label="${n + e} slots">${Array.from({ length: 8 }, (_, i) => `<span class="${i < n ? 'b' : i < n + e ? 'a' : ''}"></span>`).join('')}</div><span class="mono">${n + e}</span></div>`).join('')}
 <p class="small muted" style="margin:6px 0 0">Gold = the 3 slots this research adds. ${srcLink('V1 1:25')}</p></section>` : '';
-  return `<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#research">Research</a> / ${esc(r.name)}</nav>
+  return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#research">Research</a> / ${esc(r.name)}</nav>
 <div class="eyebrow">Research · ${esc(b.name)}${r.building_inferred ? ' (inference)' : ''}</div>
 <h1>${esc(r.name)}</h1>
 <p class="lead">${esc(r.text.effect)}</p>
@@ -320,5 +329,5 @@ ${r.id === 'orbital-onslaught' || r.id === 'rapid-embarkation' ? '' : `<section 
 ${same.length ? `<section aria-labelledby="h-sm"><h2 id="h-sm">Other research at the ${esc(b.name)}</h2><div class="grid" style="--min:240px">${same.map((x) => `<a class="card" href="${x.url}"><h3>${esc(x.name)}</h3><p class="small" style="color:var(--text-2);margin:0">${esc(x.text.effect)}</p></a>`).join('')}</div></section>` : ''}
 </div><aside class="side">
 <section class="panel"><h2 style="font-size:22px">How to unlock it</h2><ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${r.building_inferred ? ' (our inference)' : ''}.</li>${r.text.needs ? `<li>Get: ${esc(r.text.needs)}${m.sm && r.text.needs.length > 24 ? ' (two of: Vanguard Attachment, Heavy Elites Attachment, Heavy Armour Attachment; inference)' : ''}.</li>` : ''}<li>Start the research there. It takes ${v(r.time_s)} s.</li></ol></section>
-</aside></div>`;
+</aside></div>`, r.name);
 }
