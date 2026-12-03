@@ -208,7 +208,7 @@
     "armoury": {
       "group": "Production",
       "about": "Your vehicle factory. It builds the Redemptor Dreadnought at first. Upgrade it to unlock the heavier vehicles and more research.",
-      "builds_more": "1 more unit that we did not record. GUESS: the Thunderhawk or the Drop Pod",
+      "builds_more": "1 more unit that we have not recorded yet",
       "src": "V1 0:07, 2:17",
       "upgrade": {
         "name": "Heavy Armour Attachment",
@@ -574,7 +574,36 @@
       {
         "id": "general",
         "name": "General",
-        "count": 27
+        "count": 27,
+        "names": [
+          "War Is Eternal",
+          "Power Overwhelming",
+          "The Means Of War",
+          "Every Strength Leveraged",
+          "Foe Slayer",
+          "Muster The Army",
+          "There Is Only War",
+          "Return To Kronus",
+          "A Personal Touch",
+          "A New War Beckons",
+          "A Decisive Victory",
+          "Abominable Intelligence",
+          "We Shall Never Relent",
+          "Know No Fear",
+          "Praise The Motive Force",
+          "No Expense Spared",
+          "Lightning Assault",
+          "Vanguard Detachment",
+          "Expanded Strike Force",
+          "Hard-Won Vitality",
+          "Ruthless Efficiency",
+          "Heroic Resilience",
+          "Survivalist",
+          "No Mercy, No Respite",
+          "Capture And Control",
+          "Foul Reflections",
+          "Armed And Armoured"
+        ]
       },
       {
         "id": "space-marines",
@@ -584,17 +613,62 @@
       {
         "id": "orks",
         "name": "Orks",
-        "count": 13
+        "count": 13,
+        "names": [
+          "Da New Boss Is 'Ere!",
+          "Armed To Da Teef",
+          "Speed Kultist",
+          "Da 'Ead 'Unter",
+          "Da Biggest Waaagh!",
+          "All Mobbed Up!",
+          "Show 'Em What Real Orks Can Do!",
+          "Where D'ya Fink Yer Goin'?",
+          "Told Ya Dey Was Rubbish!",
+          "Da Bigga Stompa",
+          "A Lesson In Humility",
+          "Crash Fasta!",
+          "Muscle And Mayhem"
+        ]
       },
       {
         "id": "necrons",
         "name": "Necrons",
-        "count": 14
+        "count": 14,
+        "names": [
+          "A World In Darkness",
+          "Uncontested Property",
+          "Terrifying Advance",
+          "Ceaseless Destruction",
+          "A Great Dynasty",
+          "Deathless Legions",
+          "Death Defeated",
+          "The Relentless March",
+          "Unassailable From The Outset",
+          "More Hindrance Than Help",
+          "Ancient Grudge",
+          "Creeping Barrage",
+          "Dominion Reclaimed",
+          "Shattered Edifices"
+        ]
       },
       {
         "id": "adeptus-mechanicus",
         "name": "Adeptus Mechanicus",
-        "count": 12
+        "count": 12,
+        "names": [
+          "Unearthed And Unleashed",
+          "Rad Saturated",
+          "The Machine Protects",
+          "Noospheric Augmentation",
+          "Battlefield Reconnaissance",
+          "Expert Explorator Cohort",
+          "Combat Resource Optimisation",
+          "No Failure Accepted",
+          "Disdain For The Flesh",
+          "All Is One Within The Machine",
+          "Prognostication Of Victory",
+          "Daisy Chain"
+        ]
       }
     ],
     "space-marines": [

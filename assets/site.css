@@ -197,3 +197,34 @@ dl.gloss dd.ex { color: var(--text-3); font-size: 13px; }
 
 tr.me td { background: rgba(201,162,39,0.08); }
 .hpbox ul li { margin-bottom: 4px; }
+.badge .meta { white-space: nowrap; }
+.badge.soon .ic { border-color: var(--line); color: var(--text-3); }
+td.n { white-space: nowrap; }
+.scroll-hint { display: none; margin: 6px 0 0; font-size: 12px; color: var(--text-3); }
+.table-wrap.scrolls + .scroll-hint { display: block; }
+@media (max-width: 640px) {
+  .table-wrap table { font-size: 13px; }
+  .table-wrap th, .table-wrap td { padding: 9px 10px; }
+  .table-wrap th:first-child, .table-wrap td:first-child { position: sticky; left: 0; z-index: 1; box-shadow: 1px 0 0 var(--line); max-width: 150px; }
+}
+
+/* Tech tree */
+.tt { display: flex; flex-direction: column; gap: 8px; }
+.tt-lane { display: grid; grid-template-columns: 190px minmax(0, 1fr) 210px minmax(0, 1fr); gap: 10px 28px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.tt-node { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel-2); }
+.tt-node.up { border-color: rgba(224,184,74,0.55); }
+.tt-node.none { visibility: hidden; }
+.tt-node::after { content: '→'; position: absolute; right: -21px; top: 50%; transform: translateY(-50%); color: var(--text-3); }
+.tt-out .chips { margin: 0; }
+.tt-out .chips a { margin-bottom: 4px; }
+.tt-lane > .tt-out:nth-child(2) { position: relative; }
+.chips a.tt-r { border-style: dashed; color: var(--text-2); }
+.tt-key { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; }
+.tt-key i { width: 14px; height: 10px; border: 1px solid var(--line-2); border-radius: 999px; }
+.tt-key i.r { border-style: dashed; }
+@media (max-width: 760px) {
+  .tt-lane { grid-template-columns: 1fr; gap: 6px; }
+  .tt-node::after { content: '↓'; right: auto; left: 14px; top: auto; bottom: -18px; transform: none; }
+  .tt-node.none { display: none; }
+  .tt-out { padding: 8px 0 4px; }
+}
