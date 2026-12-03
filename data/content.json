@@ -207,7 +207,7 @@
     },
     "armoury": {
       "group": "Production",
-      "about": "Your vehicle factory. It builds the Redemptor Dreadnought at first. Upgrade it to unlock the heavier vehicles and more research.",
+      "about": "Your vehicle factory. It builds the Redemptor Dreadnought once the Sanctum has its Heavy Elites Attachment. Upgrade the Armoury itself to unlock the heavier vehicles.",
       "builds_more": "1 more unit that we have not recorded yet",
       "src": "V1 0:07, 2:17",
       "upgrade": {

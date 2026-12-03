@@ -72,8 +72,7 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li><a href="${r.url}"
     const resNow = m.research.filter((r) => r.building === b.id && !upNames.includes(r.text.needs)).map((r) => (r.text.needs ? { ...r, name: `${r.name} (needs ${r.text.needs.toLowerCase()})` } : r));
     const locked = m.units.filter((u) => NEEDS_UPGRADE[u.id] === b.id);
     const resUp = up ? m.research.filter((r) => r.text.needs === up.name) : [];
-    if (!made.length && !resNow.length && !up) return '';
-    const list = (us, rs) => (us.length || rs.length ? `<div class="chips">${us.map((u) => chip(u, 'u')).join('')}${rs.map((r) => chip(r, 'r')).join('')}</div>` : '<span class="small muted">Nothing recorded</span>');
+    const list = (us, rs) => (us.length || rs.length ? `<div class="chips">${us.map((u) => chip(u, 'u')).join('')}${rs.map((r) => chip(r, 'r')).join('')}</div>` : '<span class="small muted">Makes no units or research</span>');
     return `<div class="tt-lane"><div class="tt-node"><a href="${b.url}"><strong>${esc(b.name)}</strong></a><span class="small muted">${esc(cost(b.cost) || (b.id === 'chapter-keep' ? 'You start with it' : 'Cost not recorded'))}</span></div>
 <div class="tt-out">${list(made, resNow)}</div>
 ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="small muted">Upgrade · ${esc(up.cost)}</span></div><div class="tt-out">${!locked.length && !resUp.length ? `<span class="small" style="color:var(--text-2)">${esc(up.unlocks)}</span>` : list(locked.map((u) => (u.built_at === b.id ? u : { ...u, name: `${u.name} (at the ${m.B[u.built_at].name})` })), resUp)}</div>` : '<div class="tt-node none" aria-hidden="true"></div><div></div>'}</div>`;
@@ -186,7 +185,7 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
     const lines = hr.map((r) => { const [flat, pc] = HP_RESEARCH[r.id]; const k = 1 + pc / 100; const a1 = Math.round(lo * k + flat), a2 = Math.round((hi + flat) * k); lo = Math.min(a1, a2); hi = Math.max(a1, a2); return `<li><a href="${r.url}">${esc(r.name)}</a>: +${fmt(flat)} HP and +${pc}% HP → ${fmt(lo)} to ${fmt(hi)} <span class="muted">(calculated; the game does not say which comes first)</span></li>`; });
     const inRange = hpA >= lo && hpA <= hi;
     hpBox = `<section class="panel hpbox" aria-labelledby="h-hp"><h2 id="h-hp" style="font-size:20px">Why HP goes from ${fmt(hpB)} to ${fmt(hpA)}</h2>
-<ul class="plain small"><li>Base HP: <strong>${fmt(hpB)}</strong> ${srcLink(srcText(s.hp))}</li>${lines.join('')}${inRange ? '' : `<li><span class="tag inf">Open question</span> <span class="muted">${hr.length ? `The game number is ${hpA < lo ? 'lower' : 'higher'} than the research alone gives. We will check this in game.` : 'No research we recorded adds HP to this unit. We will check what causes the change in game.'}</span></li>`}<li>Game shows after all research: <strong>${fmt(hpA)}</strong> ${srcLink(srcText(a.hp) || srcText(s.hp))}</li></ul></section>`;
+<ul class="plain small"><li>Base HP: <strong>${fmt(hpB)}</strong> ${srcLink(srcText(s.hp))}</li>${lines.join('')}${inRange ? '' : `<li><span class="tag inf">Open question</span> <span class="muted">${hr.length ? `The game number is ${hpA < lo ? 'lower' : 'higher'} than the research alone gives. We will check this in game.` : 'No research we recorded adds HP to this unit. We will check what causes the change in game.'} ${(() => { const k = hpA / hpB; return Math.abs(k * 100 - Math.round(k * 100)) < 0.01 ? `The after value is exactly ${fmt(hpB)} × ${(Math.round(k * 100) / 100).toFixed(2)}, so a percent bonus such as veterancy may cause it (guess).` : ''; })()}</span></li>`}<li>Game shows after all research: <strong>${fmt(hpA)}</strong> ${srcLink(srcText(a.hp) || srcText(s.hp))}</li></ul></section>`;
   }
 
   // Best target type, from the default loadout.
@@ -243,7 +242,7 @@ export function renderLoadout(W, i, j, scale) {
     }
     return `<div class="dmg-row"><div class="t">${label}</div><div class="track" role="img" aria-label="${label}: ${a} to ${b}">${o ? `<div class="obar" style="left:${pct(o.d[k][0])}%;width:${pct(o.d[k][1] - o.d[k][0])}%"></div>` : ''}<div class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></div></div><div class="r">${a}–${b}${delta}</div></div>`;
   }).join('');
-  return `<h3>${esc(c.name)}${c.likely ? ` <span class="tag guess" title="The game showed the numbers, not the weapon name">Name not shown · likely ${esc(c.likely)}</span>` : ''}</h3>
+  return `<h3>${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">Name not shown · likely ${esc(c.likely)}</span>` : ''}</h3>
 ${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}
 <div class="dmg">${rows}</div>
 <div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div>
@@ -298,7 +297,7 @@ ${[['Without it', 5, 0], ['With it', 5, 3]].map(([l, n, e]) => `<div style="disp
 <section class="tiles" aria-label="Key facts">
 ${tile('Time', `${v(r.time_s)} s`, srcText(r.time_s))}
 ${tile('Researched at', `<a href="${b.url}" style="color:inherit">${esc(b.name)}</a>`, r.text.src)}
-${tile('Needs', r.text.needs ? (r.text.needs.length > 24 ? '2 upgrades' : esc(r.text.needs)) : 'Nothing', r.text.src)}
+${tile('Needs', r.text.needs ? (r.text.needs.length > 24 ? '2 upgrades' : `<span style="font-size:20px">${esc(r.text.needs)}</span>`) : 'Nothing', r.text.src)}
 ${tile('Cost', null, '')}
 </section>
 <div class="cols"><div class="main">

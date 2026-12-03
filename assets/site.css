@@ -236,3 +236,5 @@ td.n { white-space: nowrap; }
 .mt-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .mt-thumbs a { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: var(--text-2); font-size: 11px; line-height: 1.2; }
 .mt-thumbs svg { width: 100%; height: auto; }
+
+select { background: var(--well); color: var(--text); border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 14px; max-width: 100%; }
