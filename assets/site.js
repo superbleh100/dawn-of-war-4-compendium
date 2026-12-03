@@ -93,15 +93,21 @@
       pick.filter(Boolean).forEach((id) => { for (const [, n, k] of (D.items[id].c || '').matchAll(/(\d+)\s*(R|P)\b/g)) t[k] += +n; });
       return t.R || t.P ? `Chosen upgrades cost ${[t.R ? t.R + ' R' : '', t.P ? t.P + ' P' : ''].filter(Boolean).join(' · ')}.` : '';
     };
+    // One grid for the menu and the slot row, so each menu column sits right above the slot it fills.
+    const hasGrant = Object.keys(D.grants).length > 0;
+    const base = (D.lo.length ? 1 : 0) + (hasGrant ? 1 : 0) + D.fixed.length;
+    const ncol = Math.max(base + D.cols.length, 5);
+    menu.style.setProperty('--n', ncol); row.style.setProperty('--n', ncol);
     const render = () => {
       const lo = D.lo[cur], g = lo && D.grants[lo];
       row.innerHTML = [
         lo ? btn(lo, 'on-lo') : '',
-        g ? btn(g, '') : '',
+        hasGrant ? (g ? btn(g, '') : '<span class="hud-slot hud-none" aria-hidden="true"></span>') : '',
         ...D.fixed.map((id) => btn(id, '')),
-        ...D.cols.map((c, k) => (pick[k] ? btn(pick[k], 'picked', ` data-col="${k}"`) : `<button type="button" class="hud-slot hud-plus" data-open="${k}" aria-label="Empty slot ${k + 1}: open the Wargear menu">+</button>`)),
+        ...D.cols.map((c, k) => (pick[k] ? btn(pick[k], 'picked', ` data-col="${k}"`) : `<button type="button" class="hud-slot hud-plus" data-open="${k}" aria-label="Empty slot: open the Wargear menu">+</button>`)),
       ].join('');
-      menu.innerHTML = `<div class="hud-cols">${D.lo.length > 1 ? `<div class="hud-col hud-locol">${D.lo.map((id, i) => btn(id, i === cur ? 'chosen' : '', ` data-lo-i="${i}"`)).join('')}<i class="hud-arrow">▼</i></div>` : ''}${D.cols.map((c, k) => `<div class="hud-col">${c.map((id) => btn(id, pick[k] === id ? 'chosen' : '', ` data-pick="${k}"`)).join('')}<i class="hud-arrow">▼</i></div>`).join('')}</div>${D.known ? '' : '<p class="hud-note">Which upgrades exclude each other: coming soon.</p>'}`;
+      const loSpan = hasGrant ? 2 : 1;
+      menu.innerHTML = `<div class="hud-cols">${D.lo.length ? `<div class="hud-col hud-locol" style="grid-column:1 / span ${loSpan}"><span class="hud-ch">Loadout</span>${D.lo.map((id, i) => btn(id, i === cur ? 'chosen' : '', ` data-lo-i="${i}"`)).join('')}<i class="hud-arrow">▼</i></div>` : ''}${D.cols.map((c, k) => `<div class="hud-col" style="grid-column:${base + k + 1}"><span class="hud-ch">Pick 1</span>${c.map((id) => btn(id, pick[k] === id ? 'chosen' : '', ` data-pick="${k}"`)).join('')}<i class="hud-arrow">▼</i></div>`).join('')}</div>${D.known ? '' : '<p class="hud-note">Which upgrades exclude each other: coming soon.</p>'}`;
       sum.textContent = cost();
       $$('[data-id]', hud).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === shown)));
     };

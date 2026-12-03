@@ -458,18 +458,21 @@ h3.mode-h { display: flex; align-items: center; gap: 4px; }
 .hud-u { font: 600 11px/1 var(--body); color: #cfc8b8; border: 1px solid #4a4840; padding: 2px 4px; background: #222327; }
 .hud-tog { width: 24px; height: 22px; padding: 0; border: 1px solid #4a4840; background: #222327; color: #e2bf62; font: 700 16px/1 var(--body); cursor: pointer; }
 .hud-tog[aria-expanded="true"] { color: #ff5a4f; }
-.hud-menu { border: 1px solid #2f2d28; border-top: 0; background: #121315; padding: 6px; }
-.hud-cols { display: flex; gap: 6px; align-items: flex-start; }
-.hud-col { display: flex; flex-direction: column; gap: 4px; width: 56px; align-items: stretch; }
-.hud-locol { width: 96px; margin-right: 10px; }
+.hud-menu { border: 1px solid #2f2d28; border-top: 0; background: #121315; padding: 6px 0 4px; }
+.hud-cols { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 4px; align-items: stretch; }
+.hud-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; grid-row: 1; }
+.hud-ch { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); text-align: center; }
+.hud-locol { padding-right: 4px; }
 .hud-locol .hud-slot { aspect-ratio: auto; height: auto; min-height: 56px; }
-.hud-locol .hud-slot .hn { -webkit-line-clamp: 3; }
-.hud-arrow { text-align: center; color: #e2bf62; font-style: normal; font-size: 11px; line-height: 1; }
+
+.hud-arrow { margin-top: auto; text-align: center; color: #e2bf62; font-style: normal; font-size: 11px; line-height: 1; }
 .hud-note { margin: 6px 0 0; font-size: 12px; color: var(--text-3); }
-.hud-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 4px; }
+.hud-slots { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
+.hud-none { cursor: default; opacity: 0.35; }
 .hud-slot { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; padding: 4px 2px; background: radial-gradient(circle at 50% 35%, #2d2e33, #151619); border: 1px solid #3c3a34; box-shadow: inset 0 0 0 1px #050506; color: #d8d2c4; cursor: pointer; font: inherit; min-width: 0; }
 .hud-slot .gi { width: 26px; height: 26px; }
-.hud-slot .hn { font-size: 10px; line-height: 1.1; color: #c2b8a4; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-align: center; }
+.hud-slot .hn { font-size: 10px; line-height: 1.15; color: #d6cfbf; max-width: 100%; text-align: center; overflow-wrap: anywhere; }
+.hud-menu .hud-slot, .hud-slots .hud-slot { aspect-ratio: auto; min-height: 68px; justify-content: flex-start; padding-top: 6px; }
 .hud-slot:hover { border-color: #8a7a4f; }
 .hud-slot[aria-pressed="true"] { border-color: #e2bf62; box-shadow: inset 0 0 0 1px #e2bf62, 0 0 8px rgba(226,191,98,0.3); }
 .hud-slot.chosen::after, .hud-slot.on-lo::after { content: '✓'; position: absolute; top: 0; right: 0; background: #e2bf62; color: #14120e; font: 700 10px/1 var(--body); padding: 2px 3px; }
