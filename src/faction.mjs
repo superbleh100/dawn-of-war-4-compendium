@@ -1,4 +1,4 @@
-import { esc, v, srcText, srcLink, cost, swapText, tile, tag, fmt } from './lib.mjs';
+import { esc, v, srcText, srcLink, cost, swapText, tile, tag, fmt, gi, costRow, gtCard } from './lib.mjs';
 import { banner, icon } from './lib.mjs';
 import { existsSync } from 'node:fs';
 const I = (m, k, x, n) => icon(m.id, k, x.id, n);
@@ -313,6 +313,46 @@ ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.
 </div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon.</p></section>` : '';
 
   const st = stratsFor(m, u.id);
+  // In-game unit panel: portrait card on top, wargear and ability slots below, as in the game's bottom-right panel.
+  const hud = (() => {
+    const slots = [];
+    const dmgBody = (w) => `<div class="hud-dmg">${TYPES.map(([, label], k) => `<div>${gi(['light', 'heavy', 'vehicle', 'structure'][k])}<span>${label}</span><b>${w.d[k][0]}–${w.d[k][1]}</b></div>`).join('')}</div>`;
+    wgData.forEach((w, i) => slots.push({ g: 'gun', grp: 'lo', i, name: w.name, card: gtCard({ title: w.name, kind: w.def ? 'Default loadout' : 'Weapon loadout', desc: w.note ? w.note + '.' : '', body: dmgBody(w), cost: w.def ? '' : costRow(w.swap || '', 'Swap') }) }));
+    const split = (p, kind) => {
+      let about = p.about || '', k = kind, c = p.cost || '', lead = '';
+      if (/^Equipment\.\s*/.test(about)) { k = 'Equipment'; about = about.replace(/^Equipment\.\s*/, ''); }
+      const un = about.match(/\s*Costs ([^.]*?R[^.]*?) to unlock\.?/);
+      if (un) { about = about.replace(un[0], '').trim(); c = un[1]; lead = 'Unlock'; }
+      return { k, about, cost: costRow(c, lead) || (c ? `<div class="gt-cost"><span class="gt-lead">${esc(c)}</span></div>` : '') };
+    };
+    abil.forEach((p) => { const x = split(p, 'Ability'); slots.push({ g: 'abil', grp: 'ab', name: p.name, card: gtCard({ title: p.name, kind: x.k, desc: x.about, cost: x.cost }) }); });
+    passives.forEach((p) => { const x = split(p, 'Passive upgrade'); slots.push({ g: x.k === 'Equipment' ? 'equip' : 'up', grp: 'up', name: p.name, card: gtCard({ title: p.name, kind: x.k, desc: x.about, cost: x.cost }) }); });
+    st.forEach((x) => slots.push({ g: 'strat', grp: 'st', key: x.key, name: x.name, card: gtCard({ title: x.name, kind: 'Stratagem', desc: x.about, key: x.key, cost: costRow(`${x.cp} CP ${x.time} s`) }) }));
+    if (!slots.length) return '';
+    const pic = artPath(m.id, 'units', u.id);
+    const slot = (x, n) => `<button type="button" class="hud-slot hs-${x.g}" data-slot="${n}"${x.grp === 'lo' ? ` data-hlo="${x.i}"` : ''} aria-pressed="${n === 0}" aria-label="${esc(x.name)}">${gi(x.g)}${x.key ? `<i class="hk">${esc(x.key)}</i>` : ''}<span class="hn">${esc(x.name)}</span></button>`;
+    const idx = (g) => slots.map((x, n) => [x, n]).filter(([x]) => x.grp === g);
+    const row = (g, label) => { const r = idx(g); return r.length ? `<div class="hud-row"><div class="hud-bar"><span class="hud-u">${label[0]}</span><b>${label}</b></div><div class="hud-slots">${r.map(([x, n]) => slot(x, n)).join('')}</div></div>` : ''; };
+    const hpNow = now.hp;
+    return `<section aria-labelledby="h-hud"><h2 id="h-hud">In-game panel</h2>
+<p class="small muted">Laid out like the unit panel in the game. Click a slot to see what it does.</p>
+<div class="hud" data-hud>
+<div class="hud-tip" data-hud-tip aria-live="polite">${slots[0].card}</div>
+<div class="hud-panel">
+<div class="hud-card">
+<div class="hud-name">${esc(u.name)}</div>
+<div class="hud-top">${pic ? `<img src="${pic}" alt="" loading="lazy" decoding="async">` : ''}
+<div class="hud-role">${gi(/vehicle|walker|tank|dreadnought|transport|knight|naut|gargant|construct|engine|artillery|aircraft|flyer/i.test((u.role || '') + ' ' + u.name) ? 'vehicle' : (now.armour ?? 0) >= 5 ? 'heavy' : 'light')}<span>${esc(u.role || 'Unit')}</span></div>
+${u.text.about ? `<ul class="hud-traits">${u.text.about.split(/(?<=\.)\s+/).slice(0, 2).map((t) => `<li>${esc(t.replace(/\.$/, ''))}</li>`).join('')}</ul>` : ''}</div>
+${hpNow != null ? `<div class="hud-hp"><div class="hud-hpbar"></div><span>${K('hp', hpNow)} / ${K('hp', hpNow)}</span></div>` : ''}
+<div class="hud-stats">${v(s.models) != null ? `<span title="Members">${gi('man')}${v(s.models)}/${v(s.models)}</span>` : ''}${now.armour != null ? `<span title="Armour">${gi('shield')}${K('armour', now.armour)}</span>` : ''}${now.ap != null ? `<span title="Armour penetration">${gi('ap')}${K('ap', now.ap)}</span>` : ''}</div>
+</div>
+${row('lo', 'Wargear')}${row('ab', 'Abilities')}${row('up', 'Upgrades')}${row('st', 'Stratagems')}
+</div>
+${slots.map((x, n) => `<template data-card="${n}">${x.card}</template>`).join('')}
+</div></section>`;
+  })();
+
   const stBox = st.length ? `<section aria-labelledby="h-st"><h2 id="h-st">Stratagems</h2><p class="small muted">Choosing the ${esc(u.name)} as your Commander gives these three stratagems. You pay for them with Command Points (CP).</p><div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">CP</th><th class="n">Cooldown</th></tr></thead><tbody>${st.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${x.cp}</td><td class="n">${x.time} s</td></tr>`).join('')}</tbody></table></div></section>` : '';
   const arm = v(s.armour);
   const armourBox = arm != null ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar" style="font-size:22px">Armour ${arm} means</h2>
@@ -374,7 +414,7 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
 ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The research calculator shows the base values.</span></p>' : ''}
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
-<div class="cols"><div class="main">${rcBox(m, u, rc)}${wargear}${bestBox}${extra}${stBox}${simBox}</div>
+<div class="cols"><div class="main">${hud}${rcBox(m, u, rc)}${wargear}${bestBox}${extra}${stBox}${simBox}</div>
 <aside class="side">${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id));
 }
 

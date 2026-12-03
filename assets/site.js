@@ -77,6 +77,20 @@
     cmp.forEach((b, k) => b.addEventListener('click', () => { j = k; sync(); }));
   }
 
+  // In-game unit panel: click a slot to show its tooltip; a loadout slot also picks that loadout below.
+  const hud = $('[data-hud]');
+  if (hud) {
+    const tip = $('[data-hud-tip]', hud), sl = $$('[data-slot]', hud);
+    const mark = (n) => { const t = $(`template[data-card="${n}"]`, hud); if (t) tip.innerHTML = t.innerHTML; sl.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.slot === String(n)))); };
+    const markLo = (k) => sl.forEach((b) => { if (b.dataset.hlo != null) b.classList.toggle('on', b.dataset.hlo === String(k)); });
+    markLo(0);
+    sl.forEach((b) => b.addEventListener('click', () => {
+      mark(b.dataset.slot);
+      if (b.dataset.hlo != null) { markLo(b.dataset.hlo); const t = $(`[data-lo="${b.dataset.hlo}"]`); if (t) t.click(); }
+    }));
+    $$('[data-lo]').forEach((t) => t.addEventListener('click', () => markLo(t.dataset.lo)));
+  }
+
   // Research calculator on unit pages.
   const rc = $('[data-rcalc]');
   if (rc) {
