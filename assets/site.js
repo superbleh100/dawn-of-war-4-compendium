@@ -96,7 +96,7 @@
     // One grid for the menu and the slot row, so each menu column sits right above the slot it fills.
     const hasGrant = Object.keys(D.grants).length > 0;
     const base = (D.lo.length ? 1 : 0) + (hasGrant ? 1 : 0) + D.fixed.length;
-    const ncol = Math.max(base + D.cols.length, 5);
+    const ncol = D.cols.length ? Math.max(base + D.cols.length, 5) : 5; // no menu columns to line up: wrap the slot row at 5, like the game's 5-slot bar
     menu.style.setProperty('--n', ncol); row.style.setProperty('--n', ncol);
     const render = () => {
       const lo = D.lo[cur], g = lo && D.grants[lo];

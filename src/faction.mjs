@@ -333,7 +333,7 @@ ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.
     if (!order.length) return '';
     const N = (n) => (items['a:' + n] ? 'a:' + n : null);
     // Game icons cut from in-game footage, when we have them.
-    const wgIcon = (id) => { const f = `/assets/icons/${m.id}/wg/${id.startsWith('w:') ? 'w-' + id.slice(2) : slug(id.slice(2))}.webp`; return existsSync('.' + f) ? f : ''; };
+    const wgIcon = (id) => { const n = id.startsWith('w:') ? 'w-' + id.slice(2) : slug(id.slice(2)); const own = `/assets/icons/${m.id}/wg/${u.id}/${n}.webp`, f = `/assets/icons/${m.id}/wg/${n}.webp`; return existsSync('.' + own) ? own : existsSync('.' + f) ? f : ''; };
     const lo = wgData.map((w) => 'w:' + w.id);
     const grants = Object.fromEntries(Object.entries(L.grants || {}).map(([w, n]) => ['w:' + w, N(n)]).filter(([, x]) => x));
     const cols = (L.columns || []).map((c) => c.map(N).filter(Boolean)).filter((c) => c.length);
