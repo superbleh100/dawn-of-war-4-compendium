@@ -35,7 +35,8 @@ export const layout = ({ title, desc, nav, body, path = '/' }) => `<!doctype htm
 <meta property="og:description" content="${esc(desc)}">
 <meta name="theme-color" content="#17150f">
 <link rel="canonical" href="${esc(path)}">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -45,7 +46,7 @@ export const layout = ({ title, desc, nav, body, path = '/' }) => `<!doctype htm
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="in">
-<a class="brand" href="/"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 32 32"><path d="M16 2l12 6v9c0 7-5 11-12 13C9 28 4 24 4 17V8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8v16M10 13h12" stroke="currentColor" stroke-width="2"/></svg><span>DoW IV Compendium</span></a>
+<a class="brand" href="/"><img class="brand-logo" src="/assets/logo-96.webp" width="32" height="32" alt=""><span>DoW IV Compendium</span></a>
 ${searchBox(false)}
 </div></header>
 <div class="wrap">
