@@ -464,6 +464,632 @@
    ]
   },
   {
+   "id": "chief-librarian",
+   "name": "Chief Librarian",
+   "role": "Commander",
+   "built_at": "chapter-keep",
+   "cost": {},
+   "stats_base": {
+    "hp": {
+     "value": 2000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Chief Librarian.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Chief Librarian.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Chief Librarian.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Chief Librarian.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "force-stave-heavy-bolt-pistol",
+     "name": "Force Stave/Heavy Bolt Pistol",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Effective in melee, good versus infantry",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 105,
+        "max": 105
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Chief Librarian.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 96,
+        "max": 102
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Chief Librarian.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 65,
+        "max": 96
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Chief Librarian.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 46,
+        "max": 72
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Chief Librarian.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "company-master",
+   "name": "Company Master",
+   "role": "Commander",
+   "built_at": "chapter-keep",
+   "cost": {},
+   "stats_base": {
+    "hp": {
+     "value": 3000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Company Master.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Company Master.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Company Master.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Company Master.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Company Master.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "storm-bolter-power-sword",
+     "name": "Storm Bolter/Power Sword",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Effective at all ranges, good versus most targets",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 225,
+        "max": 225
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 158,
+        "max": 225
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 65,
+        "max": 113
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 51,
+        "max": 124
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:05",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "thunder-hammer-storm-shield",
+     "name": "Thunder Hammer/Storm Shield",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 130,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:07",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:07",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:07",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Effective in melee, good versus vehicles, reduces all damage taken",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 139,
+        "max": 217
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:07",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 244,
+        "max": 289
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:07",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 307,
+        "max": 361
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:07",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 151,
+        "max": 178
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:07",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "fire-overwatch-loadout",
+     "name": "Ranged loadout with Fire Overwatch (GUESS name)",
+     "name_confidence": "GUESS",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 300,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:09",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:09",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 30,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:09",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Effective at range, good versus most targets. Grants Fire Overwatch",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 189,
+        "max": 289
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:09",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 145,
+        "max": 245
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:09",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 95,
+        "max": 136
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:09",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 60,
+        "max": 118
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Company Master.mp4",
+         "time": "0:09",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chaplain",
+   "name": "Chaplain",
+   "role": "Commander",
+   "built_at": "chapter-keep",
+   "cost": {},
+   "stats_base": {
+    "hp": {
+     "value": 1600,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Chaplain.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "models": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Chaplain.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Chaplain.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Chaplain.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Chaplain.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "wargear": [
+    {
+     "id": "crozius-arcanum-bolt-pistol",
+     "name": "Crozius Arcanum/Bolt Pistol",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Good versus most targets; melee attacks knock down enemies",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 212,
+        "max": 212
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Chaplain.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 208,
+        "max": 210
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Chaplain.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 145,
+        "max": 208
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Chaplain.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 87,
+        "max": 126
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Chaplain.mp4",
+         "time": "0:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "intercessor-squad",
    "name": "Intercessor Squad",
    "role": "All-Purpose Infantry",
@@ -1213,15 +1839,135 @@
      "confidence": "FACT"
     }
    },
-   "wargear": []
+   "wargear": [
+    {
+     "id": "default",
+     "name": "Marksman Bolt Carbines (GUESS name)",
+     "name_confidence": "GUESS",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "note": "Damage read from the unit's damage tooltip",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 95,
+        "max": 130
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Addendum.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 40,
+        "max": 75
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Addendum.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 0,
+        "max": 40
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Addendum.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 5,
+        "max": 55
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-Addendum.mp4",
+         "time": "2:08",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "outrider-squad",
    "name": "Outrider Squad",
    "role": "Melee Infantry",
    "built_at": null,
-   "cost": {},
-   "supply_per_min": null,
+   "cost": {
+    "requisition": {
+     "value": 450,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "2:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "2:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "2:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 36,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "SM-Addendum.mp4",
+      "time": "2:06",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
    "stats_base": {
     "hp": {
      "value": 1950,
@@ -1293,8 +2039,44 @@
    "name": "Eliminator Squad",
    "role": "Sniper Infantry",
    "built_at": "chapel-barracks",
-   "cost": {},
-   "supply_per_min": null,
+   "cost": {
+    "requisition": {
+     "value": 450,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "1:07",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "1:07",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 36,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "SM-Addendum.mp4",
+      "time": "1:07",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
    "stats_base": {
     "hp": {
      "value": 900,
@@ -2995,8 +3777,56 @@
    "name": "Gladiator Reaper",
    "role": "Anti-Infantry Vehicle",
    "built_at": "armoury",
-   "cost": {},
-   "supply_per_min": null,
+   "cost": {
+    "requisition": {
+     "value": 600,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 65,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 30,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "1:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 48,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "SM-Addendum.mp4",
+      "time": "1:08",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
    "stats_base": {
     "hp": {
      "value": 6800,
@@ -3840,7 +4670,32 @@
    "id": "strategium",
    "name": "Strategium",
    "role": "Utility",
-   "cost": {},
+   "cost": {
+    "requisition": {
+     "value": 100,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "0:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "0:08",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
    "stats_base": {
     "hp": {
      "value": 2000,
@@ -3872,7 +4727,32 @@
    "id": "thunderhawk-relay",
    "name": "Thunderhawk Relay",
    "role": "Utility",
-   "cost": {},
+   "cost": {
+    "requisition": {
+     "value": 150,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "0:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "0:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
    "stats_base": {
     "hp": {
      "value": 3000,
@@ -3929,13 +4809,64 @@
      ],
      "confidence": "FACT"
     }
+   },
+   "stats_base": {
+    "hp": {
+     "value": 2000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "1:21",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "1:21",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
    }
   },
   {
    "id": "hammerfall-bunker",
    "name": "Hammerfall Bunker",
    "role": "Fortification",
-   "cost": {},
+   "cost": {
+    "requisition": {
+     "value": 450,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "0:12",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 80,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Addendum.mp4",
+       "time": "0:12",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
    "stats_base": {
     "hp": {
      "value": 3000,
