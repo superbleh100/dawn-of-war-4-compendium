@@ -154,20 +154,27 @@ ${alike.length ? `<section class="section" style="margin-top:28px"><h2>Similar m
 
 export function badgesPage(content) {
   const B = content.badges;
-  const sm = B['space-marines'];
   const used = new Set();
   const init = (n) => { const w = n.split(' ').filter((x) => x.length > 2); let c = w.slice(0, 2).map((x) => x[0]).join('').toUpperCase(); const alt = [n.split(' ').map((x) => x[0]).join('').slice(0, 3).toUpperCase(), (w[0][0] + w[w.length - 1][0]).toUpperCase(), w[0].slice(0, 2).toUpperCase(), (w[0][0] + (w[1] || w[0])[1]).toUpperCase()]; for (const x of alt) { if (!used.has(c)) break; c = x; } used.add(c); return c; };
   const LINKS = [['Eradicators', '/factions/space-marines/units/eradicator-squad/'], ['Thunderhawk Relay', '/factions/space-marines/buildings/thunderhawk-relay/'], ['Rapid Embarkation', '/factions/space-marines/research/rapid-embarkation/'], ['Armoury', '/factions/space-marines/buildings/armoury/'], ["Captain's", '/factions/space-marines/units/captain/'], ['Terminators', '/factions/space-marines/units/terminator-squad/'], ['Redemptor', '/factions/space-marines/units/redemptor-dreadnought/'], ['Bladeguard', '/factions/space-marines/units/bladeguard-veteran-squad/']];
   const lk = (t) => { let s = esc(t); for (const [w, u] of LINKS) s = s.replace(esc(w), `<a href="${u}">${esc(w)}</a>`); return s; };
   const total = B.groups.reduce((a, g) => a + g.count, 0);
+  const MODES = ['Campaign', 'Skirmish or Multiplayer', 'Last Stand'];
+  const modeAttr = (m) => (m === 'Any' ? MODES.join('|') : m);
+  const card = (b) => `<div class="card badge" data-mode="${modeAttr(b.mode)}">${badgeIco(b.name, init(b.name))}<div><div><strong>${esc(b.name)}</strong> <span class="meta">${esc(b.mode === 'Any' ? 'Any mode' : b.mode)}</span></div><p class="small" style="margin:2px 0 4px">${lk(b.goal)}</p>${b.tip ? `<p class="small muted" style="margin:0">Tip: <span style="color:var(--text-2)">${lk(b.tip)}</span></p>` : ''}</div></div>`;
+  const panel = (g, first) => {
+    const list = B[g.id] || [];
+    const modes = MODES.filter((md) => list.some((b) => b.mode === md || b.mode === 'Any'));
+    const body = list.length
+      ? `<div class="filters" data-filter="badges-${g.id}"><span class="small muted">Mode</span>${['', ...modes].map((md, i) => `<button class="chip" type="button" data-f="mode" data-val="${md}" aria-pressed="${i === 0}">${md || 'All'}</button>`).join('')}<span class="small muted" data-f-count aria-live="polite">${list.length} of ${list.length}</span></div>
+<div class="grid" style="--min:340px" data-f-list="badges-${g.id}">${list.map(card).join('')}</div>`
+      : `<div class="grid" style="--min:240px">${(g.names || []).map((n) => `<div class="card badge soon">${badgeIco(n, init(n))}<div><strong>${esc(n)}</strong><p class="small muted" style="margin:2px 0 0">Goal coming soon</p></div></div>`).join('')}</div>`;
+    return `<section role="tabpanel" id="bp-${g.id}" aria-labelledby="bt-${g.id}"${first ? '' : ' hidden'}>${body}</section>`;
+  };
   return `<h1>Badges</h1>
-<p class="lead">The game has ${total} badges in ${B.groups.length} groups. So far ${sm.length} of ${total} have goals here: the Space Marine group. Each one says what to do and which mode it needs, with a tip from us when we have one. Goals are in our own words.</p>
-<div class="tabs" role="tablist" aria-label="Badge group" data-tabs="badge">${B.groups.map((g) => `<button class="tab" type="button" role="tab" id="bt-${g.id}" aria-controls="bp-${g.id}" aria-selected="${g.id === 'space-marines'}">${esc(g.name)} <span class="mono small muted">${g.count}</span></button>`).join('')}</div>
-${B.groups.map((g) => g.id === 'space-marines' ? `<section role="tabpanel" id="bp-${g.id}" aria-labelledby="bt-${g.id}">
-<div class="filters" data-filter="badges"><span class="small muted">Mode</span>${['', 'Campaign', 'Skirmish or Multiplayer'].map((md, i) => `<button class="chip" type="button" data-f="mode" data-val="${md}" aria-pressed="${i === 0}">${md || 'All'}</button>`).join('')}<span class="small muted" data-f-count aria-live="polite">${sm.length} of ${sm.length}</span></div>
-<div class="grid" style="--min:340px" data-f-list="badges">${sm.map((b) => `<div class="card badge" data-mode="${b.mode === 'Any' ? 'Campaign|Skirmish or Multiplayer' : b.mode}">${badgeIco(b.name, init(b.name))}<div><div><strong>${esc(b.name)}</strong> <span class="meta">${esc(b.mode === 'Any' ? 'Any mode' : b.mode)}</span></div><p class="small" style="margin:2px 0 4px">${lk(b.goal)}</p>${b.tip ? `<p class="small muted" style="margin:0">Tip: <span style="color:var(--text-2)">${lk(b.tip)}</span></p>` : ''}</div></div>`).join('')}</div>
-</section>`
-    : `<section role="tabpanel" id="bp-${g.id}" aria-labelledby="bt-${g.id}" hidden><p class="small muted">We have the names of these ${g.count} badges. ${g.id === 'general' ? 'We will add their goals in our own words soon.' : `We will add their goals in our own words with the ${esc(g.name)} pages.`}</p><div class="grid" style="--min:240px">${(g.names || []).map((n) => `<div class="card badge soon">${badgeIco(n, init(n))}<div><strong>${esc(n)}</strong><p class="small muted" style="margin:2px 0 0">Goal not written yet</p></div></div>`).join('')}</div></section>`).join('')}`;
+<p class="lead">The game has ${total} badges in ${B.groups.length} groups. Each one says what to do and which mode it needs, in our own words. "Any mode" means progress counts in every mode.</p>
+<div class="tabs" role="tablist" aria-label="Badge group" data-tabs="badge">${B.groups.map((g, i) => `<button class="tab" type="button" role="tab" id="bt-${g.id}" aria-controls="bp-${g.id}" aria-selected="${i === 0}">${esc(g.name)} <span class="mono small muted">${g.count}</span></button>`).join('')}</div>
+${B.groups.map((g, i) => panel(g, i === 0)).join('')}`;
 }
 
 export function rulesPage(content, facs) {
