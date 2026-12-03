@@ -58,8 +58,8 @@ export const tag = () => '';
 
 export const slug = (s) => s.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// Wide art banner at the top of a page. Art: official Dawn of War IV press kit.
-export const banner = (name, alt, kind = '') => `<figure class="banner${kind ? ' ' + kind : ''}"><img src="/assets/art/${name}.webp" srcset="/assets/art/${name}-sm.webp 640w, /assets/art/${name}.webp 1920w" sizes="(max-width: 700px) 100vw, 1100px" alt="${alt}"${kind === 'strip' ? ' loading="lazy"' : ''} decoding="async"></figure>`;
+// Wide art banner at the top of a page. Art: official Dawn of War IV press kit. It sits at the top, so it loads first (it is usually the largest paint).
+export const banner = (name, alt, kind = '') => `<figure class="banner${kind ? ' ' + kind : ''}"><img src="/assets/art/${name}.webp" srcset="/assets/art/${name}-sm.webp 640w, /assets/art/${name}.webp 1920w" sizes="(max-width: 700px) 100vw, 1100px" alt="${alt}" fetchpriority="high" decoding="async"></figure>`;
 
 // Game icon for a unit (u), building (b) or research (r), cut from in-game footage. Empty if we have none.
 import { existsSync } from 'node:fs';

@@ -8,6 +8,12 @@ const CSS_V = ver('site.css'), JS_V = ver('site.js');
 
 export const PATCH = { name: 'Hotfix Update 1.0.3', short: '1.0.3' };
 
+// The public address of the site. Change it here (or set SITE_URL) when the site gets its own domain.
+export const SITE_URL = (process.env.SITE_URL || 'https://dawn-of-war-4-compendium.pages.dev').replace(/\/$/, '');
+// The required notice. scripts/check.mjs fails any page without it.
+export const NOTICE = 'Fan-made, not associated with Games Workshop, Deep Silver or KING Art.';
+const SHARE_IMG = '/assets/art/battle-sm-orks.webp';
+
 const NAV = [
   ['factions', 'Factions', '/factions/'],
   ['modes', 'Game modes', '/modes/'],
@@ -33,13 +39,17 @@ export const layout = ({ title, desc, nav, body, path = '/' }) => `<!doctype htm
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DoW IV Compendium">
+<meta property="og:url" content="${SITE_URL}${esc(path)}">
+<meta property="og:image" content="${SITE_URL}${SHARE_IMG}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17150f">
-<link rel="canonical" href="${esc(path)}">
+${path === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE_URL}${esc(path)}">`}
 <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
 <script src="/assets/site.js?v=${JS_V}" defer></script>
 </head>
@@ -60,6 +70,7 @@ ${SIDE_FACTIONS.map(([id, label]) => `<a href="/factions/${id}/"${path === `/fac
 ${NAV.filter(([id]) => id !== 'factions').map(([id, label, href]) => `<a href="${href}"${path === href ? ' aria-current="page"' : path.startsWith(href) ? ' class="on"' : ''}>${label}</a>`).join('')}
 <h2>About</h2>
 <a href="/about/"${path === '/about/' ? ' aria-current="page"' : ''}>About this site</a>
+<a href="/privacy/"${path === '/privacy/' ? ' aria-current="page"' : ''}>Privacy</a>
 </nav>
 </details>
 <main id="main">
@@ -67,7 +78,7 @@ ${body}
 </main>
 </div>
 <footer class="site-foot"><div class="in">
-<p>Game version: <strong>${PATCH.name}</strong>. Fan-made and non-profit. Not affiliated with Games Workshop, KING Art Games, Deep Silver or PLAION. <a href="/about/">About this site</a></p>
+<p>Game version: <strong>${PATCH.name}</strong>. ${NOTICE} Non-profit. <a href="/about/">About this site</a> · <a href="/privacy/">Privacy</a></p>
 <p>Art and screenshots: official Dawn of War IV press kit. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop.</p>
 </div></footer>
 </body>

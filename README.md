@@ -1,7 +1,7 @@
 # Dawn of War IV Compendium
 
 A fan-made, non-profit reference site for Warhammer 40,000: Dawn of War IV.
-Not affiliated with Games Workshop, KING Art or Deep Silver.
+Fan-made, not associated with Games Workshop, Deep Silver or KING Art.
 
 ## How it works
 
@@ -17,11 +17,14 @@ Not affiliated with Games Workshop, KING Art or Deep Silver.
 npm run build   # build into dist/
 npm run check   # build, then check links and site rules
 npm run serve   # open http://localhost:8080
+npm run browser-check   # needs: npm i --no-save playwright axe-core
 ```
+
+Runbooks: [docs/OPERATIONS.md](docs/OPERATIONS.md) (deploy, checks, rollback) and [docs/DATA-UPDATES.md](docs/DATA-UPDATES.md) (video to live page, patch day).
 
 ## Cloudflare Pages settings
 
-- Build command: `npm run build`
+- Build command: `npm run check` (builds, then fails the deploy if a site rule is broken)
 - Build output directory: `dist`
 - Node version: 20 or newer
 
@@ -29,5 +32,5 @@ npm run serve   # open http://localhost:8080
 
 - Numbers come only from in-game tooltips and official patch notes. No datamining.
 - Each number keeps its source (video and time) and game version.
-- No copied art, logos or text from Games Workshop or Deep Silver.
+- Art and logos only from the official press kit, with a credit line; removed on request.
 - The game version is shown once, in the footer.
