@@ -122,7 +122,7 @@ To run Lighthouse as CI (continuous integration) does, run `npx -y @lhci/cli@0.1
 | `assets/` | `site.css`, `site.js`, fonts, game icons, press-kit art, site icon. |
 | `scripts/` | Checks, local server, browser check, old faction data scripts. |
 | `workers/feedback/` | The report form Worker. It has its own [README](workers/feedback/README.md). |
-| `docs/` | Runbooks: [OPERATIONS.md](docs/OPERATIONS.md) and [DATA-UPDATES.md](docs/DATA-UPDATES.md). |
+| `docs/` | Runbooks: [OPERATIONS.md](docs/OPERATIONS.md) and [DATA-UPDATES.md](docs/DATA-UPDATES.md). What to record in game next: [MISSING-DATA.md](docs/MISSING-DATA.md). |
 | `design/` | The diagram profile for the design system. |
 | `.github/workflows/` | `check.yml` (every pull request and push to `main`) and `uptime.yml` (every 30 minutes). |
 | `DESIGN.md` | The design system: colors, fonts, rules. |
@@ -210,6 +210,7 @@ Cloudflare Pages builds and deploys `main` on each merge. Pull requests get a pr
 
 - **Runbook:** [docs/OPERATIONS.md](docs/OPERATIONS.md) has deploy, rollback, live checks and the report form.
 - **Data runbook:** [docs/DATA-UPDATES.md](docs/DATA-UPDATES.md) has new data and patch day.
+- **Missing data:** [docs/MISSING-DATA.md](docs/MISSING-DATA.md) lists what to record in game next, by faction and screen.
 - **Report Worker:** [workers/feedback/README.md](workers/feedback/README.md) has setup, spam filters and secrets. Do not put the email address in this repository. It is the Worker secret `FEEDBACK_TO`.
 - **Security headers:** `build.mjs` writes them to `dist/_headers` (Content-Security-Policy and others).
 - **Uptime:** the `uptime` workflow checks the live site every 30 minutes. A failed run emails the owner.
