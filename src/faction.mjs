@@ -1,5 +1,6 @@
 import { esc, v, srcText, srcLink, cost, swapText, tile, tag, fmt } from './lib.mjs';
-import { banner } from './lib.mjs';
+import { banner, icon } from './lib.mjs';
+const I = (m, k, x, n) => icon(m.id, k, x.id, n);
 
 // Which upgrade a unit needs (from the building upgrade tooltips).
 export const NEEDS_UPGRADE = {
@@ -105,22 +106,22 @@ export function factionPage(m, content) {
     const hp = v(b.stats_base?.hp), arm = v(b.stats_base?.armour);
     const up = b.text.upgrade;
     return `<article class="card bcard">
-<div class="top"><h3><a href="${b.url}">${esc(b.name)}</a></h3><span class="meta">${esc(cost(b.cost) || 'Cost coming soon')} ${cost(b.cost) ? srcLink(srcText(b.cost.requisition)) : ''}</span></div>
+<div class="top"><h3 class="has-ico">${I(m, 'b', b, 40)}<a href="${b.url}">${esc(b.name)}</a></h3><span class="meta">${esc(cost(b.cost) || 'Cost coming soon')} ${cost(b.cost) ? srcLink(srcText(b.cost.requisition)) : ''}</span></div>
 <p class="small" style="margin:0;color:var(--text-2)">${esc(b.text.about || '')}</p>
 <div class="meta">${hp != null ? `HP ${fmt(hp)} · Armour ${arm} ${srcLink(srcText(b.stats_base.hp))}` : 'HP and Armour coming soon'}${b.stats_upgraded ? ` · upgraded: HP ${fmt(v(b.stats_upgraded.hp))} · Armour ${v(b.stats_upgraded.armour)} ${srcLink(srcText(b.stats_upgraded.hp))}` : ''}</div>
-${units.length ? `<div class="chips"><span class="sr">Builds: </span>${units.map((u) => `<a href="${u.url}"${m.needs[u.id] ? ' class="lk" title="Needs the building upgrade"' : ''}>${esc(u.name)}${m.needs[u.id] ? ' ★' : ''}</a>`).join('')}</div>` : ''}
+${units.length ? `<div class="chips"><span class="sr">Builds: </span>${units.map((u) => `<a href="${u.url}"${m.needs[u.id] ? ' class="lk" title="Needs the building upgrade"' : ''}>${I(m, 'u', u, 20)}${esc(u.name)}${m.needs[u.id] ? ' ★' : ''}</a>`).join('')}</div>` : ''}
 ${up ? `<div class="upbox"><strong>Upgrade: ${esc(up.name)}</strong> · <span class="mono small">${esc(up.cost)}</span><br><span class="small" style="color:var(--text-2)">Unlocks ${esc(up.unlocks)}.</span></div>` : ''}
-${res.length ? `<ul class="plain small">${res.map((r) => `<li><a href="${r.url}">${esc(r.name)}</a>${r.text.needs ? ' ★' : ''} <span class="muted">· ${esc(r.text.effect || '')}</span></li>`).join('')}</ul>` : ''}
+${res.length ? `<ul class="plain small">${res.map((r) => `<li class="has-ico">${I(m, 'r', r, 22)}<span><a href="${r.url}">${esc(r.name)}</a>${r.text.needs ? ' ★' : ''} <span class="muted">· ${esc(r.text.effect || '')}</span></span></li>`).join('')}</ul>` : ''}
 </article>`;
   };
   const rows = m.units.map((u) => {
     const s = u.stats_base || {};
     const b = m.B[u.built_at];
     const cell = (x, sort) => (x == null ? `<td class="n muted" data-v="">—</td>` : `<td class="n" data-v="${sort ?? x}">${fmt(x)}</td>`);
-    return `<tr><td><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}` : '<span class="soon">Coming soon</span>'}</td>${cell(m.c1(u))}${cell(m.c2(u))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}</tr>`;
+    return `<tr><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}` : '<span class="soon">Coming soon</span>'}</td>${cell(m.c1(u))}${cell(m.c2(u))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}</tr>`;
   });
   // Tech tree: one lane per building. Building → what it makes now → its upgrade → what the upgrade unlocks.
-  const chip = (x, kind) => `<a href="${x.url}" class="tt-${kind}">${esc(x.name)}</a>`;
+  const chip = (x, kind) => `<a href="${x.url}" class="tt-${kind}">${icon(m.id, kind, x.id, 20)}${esc(x.name)}</a>`;
   const lanes = m.buildings.map((b) => {
     const up = b.text.upgrade;
     const upNames = m.buildings.map((x) => x.text.upgrade?.name).filter(Boolean);
@@ -129,7 +130,7 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li><a href="${r.url}"
     const locked = m.units.filter((u) => m.needs[u.id] === b.id);
     const resUp = up ? m.research.filter((r) => r.text.needs === up.name) : [];
     const list = (us, rs) => (us.length || rs.length ? `<div class="chips">${us.map((u) => chip(u, 'u')).join('')}${rs.map((r) => chip(r, 'r')).join('')}</div>` : '<span class="small muted">Makes no units or research</span>');
-    return `<div class="tt-lane"><div class="tt-node"><a href="${b.url}"><strong>${esc(b.name)}</strong></a><span class="small muted">${esc(cost(b.cost) || (b.id === m.start ? 'You start with it' : 'Cost coming soon'))}</span></div>
+    return `<div class="tt-lane"><div class="tt-node"><a href="${b.url}" class="has-ico">${I(m, 'b', b, 36)}<strong>${esc(b.name)}</strong></a><span class="small muted">${esc(cost(b.cost) || (b.id === m.start ? 'You start with it' : 'Cost coming soon'))}</span></div>
 <div class="tt-out">${list(made, resNow)}</div>
 ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="small muted">Upgrade · ${esc(up.cost)}</span></div><div class="tt-out">${!locked.length && !resUp.length ? `<span class="small" style="color:var(--text-2)">${esc(up.unlocks)}</span>` : list(locked.map((u) => (u.built_at === b.id ? u : { ...u, name: `${u.name} (at the ${m.B[u.built_at].name})` })), resUp)}</div>` : '<div class="tt-node none" aria-hidden="true"></div><div></div>'}</div>`;
   }).join('');
@@ -166,7 +167,7 @@ ${statusNote(m.faction.not_recorded_units, m.soonUnits)}
 <section class="section" id="research" aria-labelledby="h-r">
 <h2 id="h-r">Research</h2>
 <div class="table-wrap"><table><thead><tr><th>Research</th><th>Building</th><th>Effect</th><th class="n">Time</th></tr></thead><tbody>
-${m.research.map((r) => `<tr><td><a href="${r.url}">${esc(r.name)}</a></td><td><a href="${m.B[r.building].url}">${esc(m.B[r.building].name)}</a></td><td style="color:var(--text-2)">${esc(r.text.effect || '')}${r.text.needs ? ` <span class="muted">Needs: ${esc(r.text.needs)}.</span>` : ''}</td><td class="n">${v(r.time_s)} s</td></tr>`).join('')}
+${m.research.map((r) => `<tr><td class="has-ico">${I(m, 'r', r, 28)}<a href="${r.url}">${esc(r.name)}</a></td><td><a href="${m.B[r.building].url}">${esc(m.B[r.building].name)}</a></td><td style="color:var(--text-2)">${esc(r.text.effect || '')}${r.text.needs ? ` <span class="muted">Needs: ${esc(r.text.needs)}.</span>` : ''}</td><td class="n">${v(r.time_s)} s</td></tr>`).join('')}
 </tbody></table></div>
 <p class="small muted">Research cost in Requisition and Power: coming soon.</p>
 </section>
@@ -229,7 +230,7 @@ ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.
 <p class="small" style="margin:8px 0 0"><a href="/rules/#armour">Try the Armour calculator</a></p></section>` : '';
 
   const res = m.research.filter((r) => m.applies[r.id] === '*' || (m.applies[r.id] || []).includes(u.id));
-  const resBox = res.length ? `<section class="panel" aria-labelledby="h-rs"><h2 id="h-rs" style="font-size:22px">Research that changes it</h2><ul class="plain small">${res.map((r) => `<li><a href="${r.url}">${esc(r.name)}</a><br><span class="muted">${esc(r.text.effect)}</span></li>`).join('')}</ul></section>` : '';
+  const resBox = res.length ? `<section class="panel" aria-labelledby="h-rs"><h2 id="h-rs" style="font-size:22px">Research that changes it</h2><ul class="plain small">${res.map((r) => `<li class="has-ico">${I(m, 'r', r, 28)}<span><a href="${r.url}">${esc(r.name)}</a><br><span class="muted">${esc(r.text.effect)}</span></span></li>`).join('')}</ul></section>` : '';
 
   const nu = needsUp(m, u.id);
   const up = nu?.up;
@@ -276,7 +277,7 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
 <div class="eyebrow">${esc(u.role)}${b ? ' · ' + esc(b.name) : ''}</div>
-<h1>${esc(u.name)}</h1>
+<h1 class="with-ico">${I(m, 'u', u, 64)}<span>${esc(u.name)}</span></h1>
 <p class="lead" style="margin:0">${esc(u.text.about || '')}</p>
 </div>
 ${hasAfter ? `<div class="seg" role="group" aria-label="Hit points view" data-sv-toggle><span class="small muted" style="padding:0 8px;align-self:center">HP</span><button type="button" aria-pressed="true" data-mode="b">Base</button><button type="button" aria-pressed="false" data-mode="a">After all research</button></div>` : ''}
@@ -320,7 +321,7 @@ export function buildingPage(m, b) {
     ? `<div class="tile"><div class="l">${label}</div><div class="v" data-sv data-b="${fmt(base)}" data-a="${fmt(upg)}">${fmt(base)}</div><div class="s">${srcLink(srcB)}</div></div>`
     : tile(label, fmt(base), srcB);
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#buildings">Buildings</a> / ${esc(b.name)}</nav>
-<div class="title-row"><div><div class="eyebrow">Building · ${esc(b.text.group || b.role)}</div><h1>${esc(b.name)}</h1><p class="lead" style="margin:0">${esc(b.text.about || '')}</p></div>
+<div class="title-row"><div><div class="eyebrow">Building · ${esc(b.text.group || b.role)}</div><h1 class="with-ico">${I(m, 'b', b, 64)}<span>${esc(b.name)}</span></h1><p class="lead" style="margin:0">${esc(b.text.about || '')}</p></div>
 ${sU ? `<div class="seg" role="group" aria-label="Building level" data-sv-toggle><button type="button" aria-pressed="true" data-mode="b">Base</button><button type="button" aria-pressed="false" data-mode="a">Upgraded</button></div>` : ''}</div>
 <section class="tiles" aria-label="Cost and core stats">
 ${m.one ? tile('Cost', v(b.cost?.resource) != null ? `${v(b.cost.resource)}<span class="small"> Dominion</span>` : null, srcText(b.cost?.resource)) : tile('Requisition', fmt(v(b.cost?.requisition)), srcText(b.cost?.requisition))}
@@ -330,7 +331,7 @@ ${svTile('Armour', v(sB.armour), sU ? v(sU.armour) : null, srcText(sB.armour), '
 </section>
 <div class="cols"><div class="main">
 ${units.length ? `<section aria-labelledby="h-bu"><h2 id="h-bu">Units it builds</h2><div class="table-wrap"><table><thead><tr><th>Unit</th><th>Needs</th><th class="n">HP</th><th class="n">Armour</th><th class="n">${m.h1}</th><th class="n">${m.h2}</th></tr></thead><tbody>
-${units.map((u) => `<tr${m.needs[u.id] ? ' class="locked" data-locked' : ''}><td><a href="${u.url}">${esc(u.name)}</a></td><td style="color:var(--text-2)">${(() => { const nu = needsUp(m, u.id); return nu ? `${esc(nu.up.name)}${nu.b.id !== b.id ? ` <span class="muted">(at the <a href="${nu.b.url}">${esc(nu.b.name)}</a>)</span>` : ''}` : 'Nothing'; })()}</td>${cell(v(u.stats_base?.hp))}${cell(v(u.stats_base?.armour))}${cell(m.c1(u))}${cell(m.c2(u))}</tr>`).join('')}
+${units.map((u) => `<tr${m.needs[u.id] ? ' class="locked" data-locked' : ''}><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a></td><td style="color:var(--text-2)">${(() => { const nu = needsUp(m, u.id); return nu ? `${esc(nu.up.name)}${nu.b.id !== b.id ? ` <span class="muted">(at the <a href="${nu.b.url}">${esc(nu.b.name)}</a>)</span>` : ''}` : 'Nothing'; })()}</td>${cell(v(u.stats_base?.hp))}${cell(v(u.stats_base?.armour))}${cell(m.c1(u))}${cell(m.c2(u))}</tr>`).join('')}
 </tbody></table></div>${b.text.builds_more ? `<p class="small muted">It also builds ${esc(b.text.builds_more)}.</p>` : ''}</section>` : ''}
 ${res.length ? `<section aria-labelledby="h-br"><h2 id="h-br">Research here</h2><div class="grid" style="--min:240px">${res.map((r) => `<a class="card" href="${r.url}"><h3>${esc(r.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 8px">${esc(r.text.effect)}</p><div class="meta">${v(r.time_s)} s · ${esc(r.text.src)}</div></a>`).join('')}</div></section>` : ''}
 ${!units.length && !res.length ? '<section class="panel gap"><p class="muted" style="margin:0">This building makes no units and has no research that we recorded.</p></section>' : ''}
@@ -352,7 +353,7 @@ ${[['Without it', 5, 0], ['With it', 5, 3]].map(([l, n, e]) => `<div style="disp
 <p class="small muted" style="margin:6px 0 0">Gold = the 3 slots this research adds. ${srcLink('V1 1:25')}</p></section>` : '';
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#research">Research</a> / ${esc(r.name)}</nav>
 <div class="eyebrow">Research · ${esc(b.name)}</div>
-<h1>${esc(r.name)}</h1>
+<h1 class="with-ico">${I(m, 'r', r, 64)}<span>${esc(r.name)}</span></h1>
 <p class="lead">${esc(r.text.effect)}</p>
 <section class="tiles" aria-label="Key facts">
 ${tile('Time', `${v(r.time_s)} s`, srcText(r.time_s))}
@@ -362,7 +363,7 @@ ${tile('Cost', null, '')}
 </section>
 <div class="cols"><div class="main">
 ${reserve}
-${r.id === 'orbital-onslaught' || r.id === 'rapid-embarkation' ? '' : `<section aria-labelledby="h-wh"><h2 id="h-wh">Units it changes</h2>${units ? `<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Built at</th><th class="n">HP</th><th class="n">Armour</th>${m.hpRes[r.id] ? '<th class="n">HP with it*</th>' : ''}</tr></thead><tbody>${units.map((u) => { const hp = v(u.stats_base?.hp); const hr = m.hpRes[r.id]; const ub = m.B[u.built_at]; return `<tr><td><a href="${u.url}">${esc(u.name)}</a></td><td>${ub ? `<a href="${ub.url}">${esc(ub.name)}</a>` : '—'}</td><td class="n">${hp != null ? fmt(hp) : '—'}</td><td class="n">${v(u.stats_base?.armour) ?? '—'}</td>${hr ? `<td class="n">${hp != null ? `${fmt(Math.round(hp * (1 + hr[1] / 100) + hr[0]))}–${fmt(Math.round((hp + hr[0]) * (1 + hr[1] / 100)))}` : '—'}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>${m.hpRes[r.id] ? '<p class="small muted">* Calculated. The range is there because the game does not say if +HP or +% comes first.</p>' : ''}` : '<p style="color:var(--text-2)">It applies to all of your units.</p>'}</section>`}
+${r.id === 'orbital-onslaught' || r.id === 'rapid-embarkation' ? '' : `<section aria-labelledby="h-wh"><h2 id="h-wh">Units it changes</h2>${units ? `<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Built at</th><th class="n">HP</th><th class="n">Armour</th>${m.hpRes[r.id] ? '<th class="n">HP with it*</th>' : ''}</tr></thead><tbody>${units.map((u) => { const hp = v(u.stats_base?.hp); const hr = m.hpRes[r.id]; const ub = m.B[u.built_at]; return `<tr><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a></td><td>${ub ? `<a href="${ub.url}">${esc(ub.name)}</a>` : '—'}</td><td class="n">${hp != null ? fmt(hp) : '—'}</td><td class="n">${v(u.stats_base?.armour) ?? '—'}</td>${hr ? `<td class="n">${hp != null ? `${fmt(Math.round(hp * (1 + hr[1] / 100) + hr[0]))}–${fmt(Math.round((hp + hr[0]) * (1 + hr[1] / 100)))}` : '—'}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>${m.hpRes[r.id] ? '<p class="small muted">* Calculated. The range is there because the game does not say if +HP or +% comes first.</p>' : ''}` : '<p style="color:var(--text-2)">It applies to all of your units.</p>'}</section>`}
 ${same.length ? `<section aria-labelledby="h-sm"><h2 id="h-sm">Other research at the ${esc(b.name)}</h2><div class="grid" style="--min:240px">${same.map((x) => `<a class="card" href="${x.url}"><h3>${esc(x.name)}</h3><p class="small" style="color:var(--text-2);margin:0">${esc(x.text.effect)}</p></a>`).join('')}</div></section>` : ''}
 </div><aside class="side">
 <section class="panel"><h2 style="font-size:22px">How to unlock it</h2><ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${r.building_inferred ? '' : ''}.</li>${r.text.needs ? `<li>Get: ${esc(r.text.needs)}${m.sm && r.text.needs.length > 24 ? ' (two of: Vanguard Attachment, Heavy Elites Attachment, Heavy Armour Attachment)' : ''}.</li>` : ''}<li>Start the research there. It takes ${v(r.time_s)} s.</li></ol></section>

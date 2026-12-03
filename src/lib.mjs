@@ -60,3 +60,10 @@ export const slug = (s) => s.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+
 
 // Wide art banner at the top of a page. Art: official Dawn of War IV press kit.
 export const banner = (name, alt, kind = '') => `<figure class="banner${kind ? ' ' + kind : ''}"><img src="/assets/art/${name}.webp" srcset="/assets/art/${name}-sm.webp 640w, /assets/art/${name}.webp 1920w" sizes="(max-width: 700px) 100vw, 1100px" alt="${alt}"${kind === 'strip' ? ' loading="lazy"' : ''} decoding="async"></figure>`;
+
+// Game icon for a unit (u), building (b) or research (r), cut from in-game footage. Empty if we have none.
+import { existsSync } from 'node:fs';
+export const icon = (fid, kind, id, size = 28, cls = '') => {
+  const p = `/assets/icons/${fid}/${kind}-${id}.webp`;
+  return existsSync('.' + p) ? `<img class="ico ico-${kind}${cls ? ' ' + cls : ''}" src="${p}" width="${size}" height="${size}" alt="" loading="lazy" decoding="async">` : '';
+};
