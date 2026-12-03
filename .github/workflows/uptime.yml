@@ -1,4 +1,4 @@
-# Uptime check for https://dow4compendium.com
+# Uptime check for https://dow4compendium.com (pages, report form Worker, redirects)
 # Runs every 30 minutes. If the site is down, the run fails and GitHub
 # emails the repository owner (Settings > Notifications > Actions).
 # Note: GitHub turns off scheduled workflows after 60 days with no repo activity.
@@ -36,6 +36,13 @@ jobs:
           check /            'Fan-made, not associated with Games Workshop'
           check /maps/       'Fan-made, not associated with Games Workshop'
           check /sitemap.xml '<urlset'
+          check /report/     'name="message"'
+          # The report form Worker answers GET with 405 and a pointer to the form.
+          api=$(curl -sS --max-time 20 -w '\n%{http_code}' "$SITE/api/feedback" || true)
+          if [ "$(printf '%s' "$api" | tail -n1)" = "405" ] && printf '%s' "$api" | grep -q 'Use the form'; then echo "OK   /api/feedback (report Worker)"; else echo "FAIL /api/feedback: report Worker not answering"; fail=1; fi
+          # Plain http must go to https (Cloudflare "Always Use HTTPS").
+          hl=$(curl -sS -o /dev/null --max-time 20 -w '%{redirect_url}' http://dow4compendium.com/maps/ || true)
+          case "$hl" in https://dow4compendium.com/maps/*) echo "OK   http -> https" ;; *) echo "FAIL http -> https: got '$hl'"; fail=1 ;; esac
           # The old address must still redirect to the domain.
           loc=$(curl -sS -o /dev/null --max-time 20 -w '%{redirect_url}' https://dawn-of-war-4-compendium.pages.dev/maps/ || true)
           case "$loc" in
