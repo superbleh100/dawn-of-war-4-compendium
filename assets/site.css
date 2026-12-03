@@ -488,3 +488,5 @@ h3.mode-h { display: flex; align-items: center; gap: 4px; }
   .hud { grid-template-columns: minmax(0, 1fr); }
   .hud-tip { position: static; order: 2; }
 }
+.hud-slot.has-img img { width: 40px; height: 40px; display: block; border: 1px solid #050506; }
+.hud-locol .hud-slot.has-img img { width: 48px; height: 40px; object-fit: contain; border: 0; }

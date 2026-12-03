@@ -1,5 +1,5 @@
 import { esc, v, srcText, srcLink, cost, swapText, tile, tag, fmt, gi, costRow, gtCard } from './lib.mjs';
-import { banner, icon } from './lib.mjs';
+import { banner, icon, slug } from './lib.mjs';
 import { existsSync } from 'node:fs';
 const I = (m, k, x, n) => icon(m.id, k, x.id, n);
 
@@ -332,16 +332,18 @@ ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.
     passives.forEach((p) => { const x = split(p, 'Passive ability'); add('a:' + p.name, { g: x.k === 'Equipment' ? 'equip' : 'up', name: p.name, raw: x.raw, card: gtCard({ title: p.name, kind: x.k, desc: x.about, cost: x.cost }) }); });
     if (!order.length) return '';
     const N = (n) => (items['a:' + n] ? 'a:' + n : null);
+    // Game icons cut from in-game footage, when we have them.
+    const wgIcon = (id) => { const f = `/assets/icons/${m.id}/wg/${id.startsWith('w:') ? 'w-' + id.slice(2) : slug(id.slice(2))}.webp`; return existsSync('.' + f) ? f : ''; };
     const lo = wgData.map((w) => 'w:' + w.id);
     const grants = Object.fromEntries(Object.entries(L.grants || {}).map(([w, n]) => ['w:' + w, N(n)]).filter(([, x]) => x));
     const cols = (L.columns || []).map((c) => c.map(N).filter(Boolean)).filter((c) => c.length);
     const used = new Set([...lo, ...Object.values(grants), ...cols.flat()]);
     const fixed = [...(L.fixed || []).map(N).filter(Boolean), ...order.filter((id) => !used.has(id) && !(L.fixed || []).map(N).includes(id))];
     const def = Math.max(0, wgData.findIndex((w) => w.def));
-    const data = { lo, def, grants, fixed, cols, known: !!L.columns, items: Object.fromEntries(order.map((id) => [id, { g: items[id].g, n: items[id].name, c: items[id].raw || '' }])) };
+    const data = { lo, def, grants, fixed, cols, known: !!L.columns, items: Object.fromEntries(order.map((id) => [id, { g: items[id].g, n: items[id].name, c: items[id].raw || '', i: wgIcon(id) }])) };
     const pic = artPath(m.id, 'units', u.id);
     return `<section aria-labelledby="h-hud"><h2 id="h-hud">In-game panel</h2>
-<p class="small muted">Laid out like the unit panel in the game. Open <b>Wargear</b> to pick a loadout and upgrades. ${L.columns ? 'Each column fills one slot, so you can pick only one item from each column.' : 'Which upgrades exclude each other: coming soon.'} Click any slot to see what it does.</p>
+<p class="small muted">Laid out like the unit panel in the game. Open <b>Wargear</b> to pick a loadout and upgrades. ${L.columns ? 'Each column fills one slot, so you can pick only one item from each column.' : ''} Click any slot to see what it does.</p>
 <div class="hud" data-hud>
 <div class="hud-tip" data-hud-tip aria-live="polite">${items[lo[def] || order[0]].card}</div>
 <div class="hud-panel">
