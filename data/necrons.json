@@ -5,8 +5,8 @@
   "name": "Necrons",
   "adj": "Necron",
   "start": null,
-  "about": "An army of undying machines. Necrons pay for everything with one resource, build on a spreading Power Matrix, bring lost units back at Resurrection Galleries, and unlock units by upgrading the Tomb Citadel.",
-  "currency": "one resource",
+  "about": "An army of undying machines. Necrons pay for everything with one resource, Dominion, build on a spreading Power Matrix, bring lost units back at Resurrection Galleries, and unlock units by upgrading the Tomb Citadel.",
+  "currency": "Dominion",
   "commanders": [
    {
     "id": "chronomancer",
@@ -46,7 +46,7 @@
    "HP and Armour of Convergence of Dominion, Sentry Pylon and Gauss Pylon",
    "the fourth research at the Tomb Citadel"
   ],
-  "stats_note": "Most Necron unit stats were read late in a match, after research. For Necron Warriors and Canoptek Scarabs we also saw the base value. Costs are in the one Necron resource (◎). Production times are as shown in game.",
+  "stats_note": "Most Necron unit stats were read late in a match, after research. For Necron Warriors and Canoptek Scarabs we also saw the base value. Costs are in Dominion (D), the one Necron resource. Production times are as shown in game.",
   "star_note": "needs a Tomb Citadel level first",
   "infantry": [
    "chronomancer",

@@ -157,8 +157,8 @@ INF = ['chronomancer', 'necron-warriors', 'immortals', 'deathmarks', 'lychguards
 ALL = [u['id'] for u in U]
 faction = {
     'id': 'necrons', 'name': 'Necrons', 'adj': 'Necron', 'start': None,
-    'about': 'An army of undying machines. Necrons pay for everything with one resource, build on a spreading Power Matrix, bring lost units back at Resurrection Galleries, and unlock units by upgrading the Tomb Citadel.',
-    'currency': 'one resource',
+    'about': 'An army of undying machines. Necrons pay for everything with one resource, Dominion, build on a spreading Power Matrix, bring lost units back at Resurrection Galleries, and unlock units by upgrading the Tomb Citadel.',
+    'currency': 'Dominion',
     'commanders': [{'id': 'chronomancer', 'name': 'Chronomancer', 'recorded': True}],
     'stratagems': [
         {'key': 'F1', 'name': 'Remastered Efficiency', 'about': 'For a time, buildings are made faster and Resurrection Galleries bring units back faster. Costs 6 Command Points.', 'time': 200, 'src': 'N1 0:05'},
@@ -168,7 +168,7 @@ faction = {
     'stratagem_note': 'With the Chronomancer. Time is the hourglass value in the tooltip. Command Points come from combat, from taking and holding Resource Points, and from making units and buildings (N2 4:23).',
     'not_recorded_units': ['other Commanders', 'cost of Deathmarks and Triarch Stalker'],
     'not_recorded_buildings': ['HP and Armour of Convergence of Dominion, Sentry Pylon and Gauss Pylon', 'the fourth research at the Tomb Citadel'],
-    'stats_note': 'Most Necron unit stats were read late in a match, after research. For Necron Warriors and Canoptek Scarabs we also saw the base value. Costs are in the one Necron resource (◎). Production times are as shown in game.',
+    'stats_note': 'Most Necron unit stats were read late in a match, after research. For Necron Warriors and Canoptek Scarabs we also saw the base value. Costs are in Dominion (D), the one Necron resource. Production times are as shown in game.',
     'star_note': 'needs a Tomb Citadel level first',
     'infantry': INF,
     'needs': {},

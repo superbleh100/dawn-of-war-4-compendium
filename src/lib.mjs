@@ -37,7 +37,7 @@ export const cost = (c) => {
   if (!c) return null;
   const parts = [];
   if (v(c.requisition) != null) parts.push(`${v(c.requisition)} R`);
-  if (v(c.resource) != null) parts.push(`${v(c.resource)} ◎`);
+  if (v(c.resource) != null) parts.push(`${v(c.resource)} D`);
   if (v(c.power) != null) parts.push(`${v(c.power)} P`);
   return parts.length ? parts.join(' ') : null;
 };
@@ -46,7 +46,7 @@ export const swapText = (c) => {
   if (!c || !Object.keys(c).length) return null;
   const parts = [];
   if (v(c.requisition) != null) parts.push(`${v(c.requisition)} R`);
-  if (v(c.resource) != null) parts.push(`${v(c.resource)} ◎`);
+  if (v(c.resource) != null) parts.push(`${v(c.resource)} D`);
   if (v(c.power) != null) parts.push(`${v(c.power)} P`);
   if (v(c.time_s) != null) parts.push(`${v(c.time_s)} s`);
   return parts.join(' · ');

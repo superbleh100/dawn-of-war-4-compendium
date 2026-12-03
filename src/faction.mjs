@@ -45,7 +45,7 @@ export function model(fd, content) {
     needs: sm ? NEEDS_UPGRADE : f.needs || {}, applies: sm ? RESEARCH_APPLIES : f.applies || {},
     infantry: sm ? INFANTRY : f.infantry || [], hpRes: sm ? HP_RESEARCH : f.hp_research || {},
     one: !!f.currency, c1: (x) => (f.currency ? v(x?.cost?.resource) : v(x?.cost?.requisition)), c2: (x) => (f.currency ? v(x?.supply_per_min) : v(x?.cost?.power) ?? (v(x?.cost?.requisition) != null ? 0 : null)),
-    h1: f.currency ? 'Cost ◎' : 'Req.', h2: f.currency ? 'Upkeep' : 'Power',
+    h1: f.currency ? 'Dominion' : 'Req.', h2: f.currency ? 'Upkeep' : 'Power',
     units, buildings, research, U: byId(units), B: byId(buildings), R: byId(research),
   };
 }
@@ -140,10 +140,10 @@ export function unitPage(m, u) {
   const hpB = v(s.hp), hpA = v(a.hp);
   const hpTile = `<div class="tile"><div class="l">Hit points</div><div class="v" data-sv data-b="${fmt(hpB)}" data-a="${fmt(hpA ?? hpB)}">${fmt(hpB)}</div><div class="s" data-sv data-b="${esc(srcText(s.hp))}" data-a="${esc(srcText(a.hp) || srcText(s.hp))}">${srcLink(srcText(s.hp))}</div></div>`;
   const tiles = [
-    m.one ? tile('Cost', v(u.cost?.resource) != null ? `${v(u.cost.resource)}<span class="small"> ◎</span>` : null, srcText(u.cost?.resource)) : tile('Requisition', fmt(v(u.cost?.requisition)), srcText(u.cost?.requisition)),
+    m.one ? tile('Cost', v(u.cost?.resource) != null ? `${v(u.cost.resource)}<span class="small"> Dominion</span>` : null, srcText(u.cost?.resource)) : tile('Requisition', fmt(v(u.cost?.requisition)), srcText(u.cost?.requisition)),
     m.one ? '' : tile('Power', v(u.cost?.power) != null ? fmt(v(u.cost.power)) : u.cost?.requisition ? '0' : null, srcText(u.cost?.power) || srcText(u.cost?.requisition)),
     tile('Build time', v(u.cost?.time_s) != null ? `${v(u.cost.time_s)} s` : null, srcText(u.cost?.time_s)),
-    tile('Upkeep', v(u.supply_per_min) != null ? `${v(u.supply_per_min)}<span class="small"> ${m.one ? '◎' : 'R'}/min</span>` : null, srcText(u.supply_per_min)),
+    tile('Upkeep', v(u.supply_per_min) != null ? `${v(u.supply_per_min)}<span class="small"> ${m.one ? 'D' : 'R'}/min</span>` : null, srcText(u.supply_per_min)),
     hpTile,
     tile('Models', fmt(v(s.models)), srcText(s.models)),
     tile('Armour', fmt(v(s.armour)), srcText(s.armour)),
@@ -277,7 +277,7 @@ export function buildingPage(m, b) {
 <div class="title-row"><div><div class="eyebrow">Building · ${esc(b.text.group || b.role)}</div><h1>${esc(b.name)}</h1><p class="lead" style="margin:0">${esc(b.text.about || '')}</p></div>
 ${sU ? `<div class="seg" role="group" aria-label="Building level" data-sv-toggle><button type="button" aria-pressed="true" data-mode="b">Base</button><button type="button" aria-pressed="false" data-mode="a">Upgraded</button></div>` : ''}</div>
 <section class="tiles" aria-label="Cost and core stats">
-${m.one ? tile('Cost', v(b.cost?.resource) != null ? `${v(b.cost.resource)}<span class="small"> ◎</span>` : null, srcText(b.cost?.resource)) : tile('Requisition', fmt(v(b.cost?.requisition)), srcText(b.cost?.requisition))}
+${m.one ? tile('Cost', v(b.cost?.resource) != null ? `${v(b.cost.resource)}<span class="small"> Dominion</span>` : null, srcText(b.cost?.resource)) : tile('Requisition', fmt(v(b.cost?.requisition)), srcText(b.cost?.requisition))}
 ${m.one ? '' : tile('Power', v(b.cost?.power) != null ? fmt(v(b.cost.power)) : b.cost?.requisition ? '0' : null, srcText(b.cost?.power) || srcText(b.cost?.requisition))}
 ${svTile('Hit points', v(sB.hp), sU ? v(sU.hp) : null, srcText(sB.hp), sU ? srcText(sU.hp) : '')}
 ${svTile('Armour', v(sB.armour), sU ? v(sU.armour) : null, srcText(sB.armour), '')}
