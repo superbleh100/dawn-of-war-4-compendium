@@ -1,0 +1,45 @@
+# Uptime check for https://dow4compendium.com
+# Runs every 30 minutes. If the site is down, the run fails and GitHub
+# emails the repository owner (Settings > Notifications > Actions).
+# Note: GitHub turns off scheduled workflows after 60 days with no repo activity.
+# Re-enable it on the Actions tab if that happens.
+name: uptime
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check pages
+        env:
+          SITE: https://dow4compendium.com
+        run: |
+          set -u
+          fail=0
+          check() {
+            # $1 = path, $2 = text the page must contain
+            body=$(curl -sS -L --retry 3 --retry-delay 10 --retry-all-errors \
+                   --max-time 20 -w '\n%{http_code}' "$SITE$1") || { echo "FAIL $1: no response"; fail=1; return; }
+            code=$(printf '%s' "$body" | tail -n1)
+            if [ "$code" != "200" ]; then echo "FAIL $1: HTTP $code"; fail=1; return; fi
+            if ! printf '%s' "$body" | grep -q "$2"; then echo "FAIL $1: missing '$2'"; fail=1; return; fi
+            echo "OK   $1"
+          }
+          check /            'Fan-made, not associated with Games Workshop'
+          check /maps/       'Fan-made, not associated with Games Workshop'
+          check /sitemap.xml '<urlset'
+          # The old address must still redirect to the domain.
+          loc=$(curl -sS -o /dev/null --max-time 20 -w '%{redirect_url}' https://dawn-of-war-4-compendium.pages.dev/maps/ || true)
+          case "$loc" in
+            https://dow4compendium.com/maps/*) echo "OK   pages.dev redirect" ;;
+            *) echo "FAIL pages.dev redirect: got '$loc'"; fail=1 ;;
+          esac
+          exit $fail
