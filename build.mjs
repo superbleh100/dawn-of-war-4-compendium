@@ -30,7 +30,7 @@ page('/modes/', { title: 'Game modes', desc: 'Campaign, Skirmish, Last Stand and
 page('/maps/', { title: 'Maps', desc: `All ${maps.length} Dawn of War IV Skirmish maps with layout drawings, start positions, match type and player count.`, nav: 'maps', body: mapsPage(maps) });
 for (const mp of maps) page(`/maps/${mp.id}/`, { title: `${mp.name} (map)`, desc: `${mp.name}: ${mp.type} map for ${mp.players} players. Layout drawing and start positions.`, nav: 'maps', body: mapPage(mp, maps) });
 page('/badges/', { title: 'Badges', desc: 'Dawn of War IV badges: what each one asks, which mode it needs, and tips.', nav: 'badges', body: badgesPage(content) });
-page('/rules/', { title: 'Rules and glossary', desc: 'How Armour, AP, target types, wargear and Reserve work in Dawn of War IV. With an Armour calculator.', nav: 'rules', body: rulesPage(content) });
+page('/rules/', { title: 'Rules and glossary', desc: 'How Armour, AP, target types, wargear and Reserve work in Dawn of War IV. With an Armour calculator.', nav: 'rules', body: rulesPage(content, m) });
 page('/sources/', { title: 'Sources', desc: 'How the DoW IV Compendium gets its numbers.', nav: '', body: sourcesPage(content) });
 page('/404.html', { title: 'Page not found', desc: 'Page not found.', nav: '', body: notFound() });
 

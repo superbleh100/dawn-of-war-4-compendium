@@ -128,6 +128,7 @@
       $('[data-calc-why]', calc).textContent = gap ? `Armour is ${gap} above AP: ${gap} × 8% = ${gap * 8}% less damage.` : 'AP is equal or higher, so the attack does full damage.';
     };
     ap.addEventListener('input', upd); arm.addEventListener('input', upd);
+    $$('[data-calc-pick]', calc).forEach((sel) => sel.addEventListener('change', () => { if (!sel.value) return; (sel.dataset.calcPick === 'ap' ? ap : arm).value = sel.value; upd(); }));
   }
 
   // Site search.

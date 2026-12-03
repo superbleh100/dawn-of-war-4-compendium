@@ -186,9 +186,14 @@ dl.gloss dd.ex { color: var(--text-3); font-size: 13px; }
   main { padding: 20px 16px 40px; }
   .site-head .in, .site-foot .in { padding-left: 16px; padding-right: 16px; }
   .search { flex: 1 1 100%; }
-  .dmg-row { grid-template-columns: 64px minmax(0, 1fr); }
-  .dmg-row .r { grid-column: 1 / -1; text-align: left; }
+  .dmg-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+  .dmg-row .t { grid-column: 1; grid-row: 1; }
+  .dmg-row .r { grid-column: 2; grid-row: 1; }
+  .dmg-row .track { grid-column: 1 / -1; grid-row: 2; }
   dl.facts { grid-template-columns: 110px 1fr; }
   .calc label { grid-template-columns: 110px minmax(0,1fr) 30px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+tr.me td { background: rgba(201,162,39,0.08); }
+.hpbox ul li { margin-bottom: 4px; }
