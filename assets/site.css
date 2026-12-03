@@ -525,3 +525,35 @@ tr.me .muted { color: var(--text-2); }
 .report .send { background: var(--brass); color: #14120e; border: 0; border-radius: var(--r); padding: 10px 18px; min-height: 44px; font-weight: 700; }
 .report .send:disabled { opacity: 0.6; cursor: wait; }
 .form-msg { border-left: 3px solid var(--bad); background: var(--panel); padding: 10px 14px; }
+
+/* Phones: fixes from the phone review (2026-12-03) */
+.sv-delta { font-size: 13px; font-weight: 600; margin-left: 6px; }
+.sv-delta.up { color: var(--good); } .sv-delta.down { color: var(--bad); }
+.sv-was { display: block; font-size: 13px; font-weight: 400; color: var(--text-3); }
+.sv-was s { text-decoration-thickness: 1px; }
+.tile .v.sv-on { color: var(--brass-2); }
+.hud-slot .hn { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 760px) {
+  /* A lane without an upgrade asked for grid column 2, which made a second, tiny column on phones. */
+  .tt-lane.no-up > .tt-out { grid-column: auto; }
+  .tt-lane > :last-child::after { content: none; }
+}
+@media (max-width: 900px) {
+  /* Key facts first, like a wiki on a phone, so the Base / Upgraded toggle changes numbers you can see. */
+  .cols > .side { display: contents; }
+  .cols > .side > .infobox { order: -1; flex: 1 1 100%; }
+  .cols > .side > :not(.infobox) { flex: 1 1 100%; }
+  /* Stats before the picture, so cost and HP show near the top. */
+  .infobox { display: flex; flex-direction: column; }
+  .infobox .ib-pic { order: 1; border-bottom: 0; border-top: 1px solid var(--line); }
+  .infobox .ib-pic img { aspect-ratio: auto; max-height: 260px; object-fit: contain; }
+}
+@media (max-width: 640px) {
+  /* Long names in the sticky first column wrapped over the next column. */
+  td.has-ico { white-space: normal; min-width: 150px; }
+  td.has-ico .ico { float: left; margin: 0 8px 2px 0; }
+}
+@media (pointer: coarse) {
+  .chips a, th button, .hud-tog { min-height: 28px; }
+  .hud-tog { min-width: 28px; }
+}
