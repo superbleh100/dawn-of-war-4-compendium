@@ -351,3 +351,16 @@ ul.plain li.has-ico { align-items: flex-start; margin-bottom: 6px; }
 h1.with-ico { display: flex; align-items: center; gap: 16px; }
 h1.with-ico .ico { width: 64px; height: 64px; border-radius: 8px; border-color: var(--line); box-shadow: 0 2px 10px rgba(0,0,0,.4); }
 @media (max-width: 560px) { h1.with-ico .ico { width: 48px; height: 48px; } }
+
+/* Research calculator on unit pages. */
+.rcalc { margin-bottom: 24px; }
+.rcalc h2 { font-size: 22px; margin-top: 0; }
+.rc-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.rc-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 16px; margin: 0 0 12px; }
+.rc-item { display: flex; gap: 8px; align-items: flex-start; padding: 6px 4px; cursor: pointer; border-radius: 4px; }
+.rc-item:hover { background: rgba(224, 184, 74, 0.06); }
+.rc-item input { margin-top: 6px; accent-color: var(--brass); flex: none; }
+.rc-item .ico { flex: none; }
+.rc-name { font-weight: 600; }
+.rc-table { width: 100%; }
+.rc-up { color: var(--brass); font-weight: 700; }
