@@ -1,0 +1,39 @@
+# Runs on every pull request and every push to main.
+# 1. check: builds the site and runs the site rules (links, notice, SEO tags, headers).
+# 2. browser: opens sample pages in Chromium with the real security headers, runs
+#    axe-core (accessibility) and a page-weight budget, then Lighthouse.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
+  browser:
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build
+      - run: npm i --no-save playwright@1.49.1 axe-core@4.10.2
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/browser-check.mjs
+      - run: npx -y @lhci/cli@0.14.0 autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse/
+          if-no-files-found: ignore

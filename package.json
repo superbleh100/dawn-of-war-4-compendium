@@ -6,7 +6,10 @@
   "scripts": {
     "build": "node build.mjs",
     "check": "node build.mjs && node scripts/check.mjs",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "browser-check": "node scripts/browser-check.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
