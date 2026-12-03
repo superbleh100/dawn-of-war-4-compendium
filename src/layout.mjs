@@ -45,7 +45,7 @@ export const layout = ({ title, desc, nav, body, path = '/' }) => `<!doctype htm
 <meta property="og:image" content="${SITE_URL}${SHARE_IMG}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17150f">
-${path === '/404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE_URL}${esc(path)}">`}
+${path === '/404.html' || path === '/report/sent/' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE_URL}${esc(path)}">`}
 <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,7 +79,7 @@ ${body}
 </main>
 </div>
 <footer class="site-foot"><div class="in">
-<p>Game version: <strong>${PATCH.name}</strong>. ${NOTICE} Non-profit. <a href="/about/">About this site</a> · <a href="/privacy/">Privacy</a></p>
+<p>Game version: <strong>${PATCH.name}</strong>. ${NOTICE} Non-profit. <a href="/about/">About this site</a> · <a href="/privacy/">Privacy</a> · <a href="/report/?from=${encodeURIComponent(path)}">Report a problem</a></p>
 <p>Art and screenshots: official Dawn of War IV press kit. Warhammer 40,000 and Dawn of War are trademarks of Games Workshop.</p>
 </div></footer>
 </body>

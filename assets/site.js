@@ -295,4 +295,16 @@
     document.addEventListener('scroll', hide, { passive: true });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
   }
+  // Report form: fill the page from ?from=, show errors from ?e=, and stamp the time (spam filter).
+  const rf = $('[data-report]');
+  if (rf) {
+    const q = new URLSearchParams(location.search);
+    const from = q.get('from');
+    if (from && /^\/[\w\-./]*$/.test(from) && from.length <= 200) rf.page.value = from;
+    const MSG = { short: 'Please write at least 10 characters.', long: 'Please keep the report under 2,000 characters.', email: 'That email address does not look right.', kind: 'Please pick a kind of problem.', old: 'The form was open too long. Please send it again.', limit: 'Too many reports from you in one minute. Please wait a minute and try again.', busy: 'Many reports are coming in. Please try again in a minute.', fail: 'The report could not be sent. Please try again later, or email feedback@dow4compendium.com.' };
+    const m = MSG[q.get('e')];
+    if (m) { const box = $('#report-msg'); box.textContent = m; box.hidden = false; }
+    rf.t.value = String(Date.now());
+    rf.addEventListener('submit', () => { const b = $('.send', rf); setTimeout(() => { b.disabled = true; b.textContent = 'Sending…'; }, 0); });
+  }
 })();

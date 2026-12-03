@@ -19,7 +19,7 @@ for (const f of files) {
   if (!/<h1[ >]/.test(main)) errors.push(`${f}: no h1`);
   if (!html.includes(NOTICE)) errors.push(`${f}: required notice missing ("${NOTICE}")`);
   if (/fonts\.(googleapis|gstatic)\.com/.test(html)) errors.push(`${f}: loads Google Fonts (rule: fonts come from this site)`);
-  if (!f.endsWith('404.html') && !html.includes(`<link rel="canonical" href="${SITE_URL}/`)) errors.push(`${f}: canonical link missing or not absolute`);
+  if (!f.endsWith('404.html') && !f.endsWith(join('report', 'sent', 'index.html')) && !html.includes(`<link rel="canonical" href="${SITE_URL}/`)) errors.push(`${f}: canonical link missing or not absolute`);
   if (!html.includes('property="og:image"')) errors.push(`${f}: share image (og:image) missing`);
   if (/<img(?![^>]*\balt=)[^>]*>/.test(html)) errors.push(`${f}: image without alt text`);
   if (/Blood Ravens/.test(html)) errors.push(`${f}: says Blood Ravens`);

@@ -11,7 +11,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-const PAGES = ['/', '/factions/', '/factions/space-marines/', '/factions/space-marines/units/captain/', '/factions/orks/', '/maps/', '/rules/', '/badges/', '/modes/', '/about/', '/privacy/'];
+const PAGES = ['/', '/factions/', '/factions/space-marines/', '/factions/space-marines/units/captain/', '/factions/orks/', '/maps/', '/rules/', '/badges/', '/modes/', '/about/', '/privacy/', '/report/'];
 const MAX_KB = 600; // HTML + CSS + JS + fonts + JSON per page, images not counted
 
 const csp = readFileSync('dist/_headers', 'utf8').match(/Content-Security-Policy: (.*)/)[1];

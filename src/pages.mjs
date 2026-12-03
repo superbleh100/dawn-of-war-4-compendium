@@ -208,7 +208,7 @@ export function aboutPage(facs, maps) {
 <section aria-labelledby="h-rights"><h2 id="h-rights">Rights holders</h2><p>If you own something shown here and want it changed or removed, email <a href="mailto:feedback@dow4compendium.com">feedback@dow4compendium.com</a> or open a request on <a href="https://github.com/superbleh100/dawn-of-war-4-compendium/issues">the site's GitHub issues page</a>. We remove items within 48 hours of a valid request.</p></section>
 <section aria-labelledby="h-up"><h2 id="h-up">Game updates</h2><p>The game version for all stats is shown at the bottom of every page. Some stats are still coming; those places say <span class="soon">Coming soon</span>.</p></section>
 </div>
-<aside class="side"><section class="panel"><h2 style="font-size:22px">Found a mistake?</h2><p class="small" style="margin:0;color:var(--text-2)">Tell us the page and what you see in the game. A screenshot helps most. Email <a href="mailto:feedback@dow4compendium.com">feedback@dow4compendium.com</a>, or report it on <a href="https://github.com/superbleh100/dawn-of-war-4-compendium/issues">GitHub issues</a>.</p></section></aside></div>`;
+<aside class="side"><section class="panel"><h2 style="font-size:22px">Found a mistake?</h2><p class="small" style="margin:0;color:var(--text-2)">Tell us the page and what you see in the game. A screenshot helps most. Use the <a href="/report/">report form</a>, email <a href="mailto:feedback@dow4compendium.com">feedback@dow4compendium.com</a>, or report it on <a href="https://github.com/superbleh100/dawn-of-war-4-compendium/issues">GitHub issues</a>.</p></section></aside></div>`;
 }
 
 export const privacyPage = () => `<h1>Privacy</h1>
@@ -217,8 +217,33 @@ export const privacyPage = () => `<h1>Privacy</h1>
 <section aria-labelledby="h-what"><h2 id="h-what">What we collect</h2><p>Nothing about you is stored by this site today. The pages, fonts and images all come from this site. No requests go to Google or to social networks.</p></section>
 <section aria-labelledby="h-host"><h2 id="h-host">Hosting</h2><p>The site runs on Cloudflare Pages. Like any web host, Cloudflare processes your IP address to deliver pages and to block attacks. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p></section>
 <section aria-labelledby="h-stats"><h2 id="h-stats">Visit counts</h2><p>We may count visits with Cloudflare Web Analytics. It uses no cookies and does not track you across sites. We see totals, such as pages viewed and countries, never individual visitors.</p></section>
-<section aria-labelledby="h-fb"><h2 id="h-fb">Reports you send</h2><p>If you email <a href="mailto:feedback@dow4compendium.com">feedback@dow4compendium.com</a>, we keep your message and address only to answer you, and delete them when the report is done. We never share them. If you report a problem through GitHub, your report is public on GitHub and follows <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. If we add a report form to this site, this page will say what it stores and for how long before the form goes live.</p></section>
+<section aria-labelledby="h-fb"><h2 id="h-fb">Reports you send</h2><p>If you email <a href="mailto:feedback@dow4compendium.com">feedback@dow4compendium.com</a>, we keep your message and address only to answer you, and delete them when the report is done. We never share them. If you report a problem through GitHub, your report is public on GitHub and follows <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. If you use the <a href="/report/">report form</a>, it sends the page, your message and, if you give one, your email address to our inbox as an email. This site stores nothing. Cloudflare uses your IP address for a short time to block spam and limit how many reports one visitor can send; we never see it. We delete the email when the report is done.</p></section>
 <section aria-labelledby="h-ask"><h2 id="h-ask">Questions or deletion</h2><p>Email <a href="mailto:feedback@dow4compendium.com">feedback@dow4compendium.com</a>, or ask on <a href="https://github.com/superbleh100/dawn-of-war-4-compendium/issues">the site's GitHub issues page</a>.</p></section>
 </div></div>`;
+
+const KINDS = [['mistake', 'Wrong number or text'], ['missing', 'Missing data'], ['bug', 'Page does not work'], ['idea', 'Idea'], ['other', 'Other']];
+
+export const reportPage = () => `<h1>Report a problem</h1>
+<p class="lead">Tell us what is wrong or missing. Your report goes to the site's inbox.</p>
+<div class="cols"><div class="main">
+<p class="form-msg" id="report-msg" role="alert" hidden></p>
+<noscript><p class="panel accent">This form needs JavaScript. You can also email <a href="mailto:feedback@dow4compendium.com">feedback@dow4compendium.com</a>.</p></noscript>
+<form class="report" method="post" action="/api/feedback" data-report>
+<input type="hidden" name="t" value="">
+<div class="f"><label for="r-page">Page</label><input id="r-page" name="page" type="text" value="/" maxlength="200" autocomplete="off" spellcheck="false"><p class="hint" id="r-page-h">The address of the page, after dow4compendium.com.</p></div>
+<fieldset class="f"><legend>What kind of problem?</legend>
+${KINDS.map(([v, l], i) => `<label class="opt"><input type="radio" name="kind" value="${v}"${i === 0 ? ' checked' : ''}> ${l}</label>`).join('\n')}
+</fieldset>
+<div class="f"><label for="r-msg">What do you see?</label><textarea id="r-msg" name="message" rows="7" minlength="10" maxlength="2000" required aria-describedby="r-msg-h"></textarea><p class="hint" id="r-msg-h">Say what the site shows and what the game shows. Name the game version if you know it. 10 to 2,000 characters.</p></div>
+<div class="f"><label for="r-email">Your email (optional)</label><input id="r-email" name="email" type="email" maxlength="200" autocomplete="email" aria-describedby="r-email-h"><p class="hint" id="r-email-h">Only if you want an answer. See <a href="/privacy/">Privacy</a>.</p></div>
+<div class="hp" aria-hidden="true"><label for="r-web">Leave this empty</label><input id="r-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p><button class="send" type="submit">Send report</button></p>
+</form>
+</div>
+<aside class="side"><section class="panel"><h2 style="font-size:22px">Other ways</h2><p class="small" style="margin:0;color:var(--text-2)">Email <a href="mailto:feedback@dow4compendium.com">feedback@dow4compendium.com</a> to send a screenshot, or open an issue on <a href="https://github.com/superbleh100/dawn-of-war-4-compendium/issues">GitHub</a>.</p></section></aside></div>`;
+
+export const reportSentPage = () => `<h1>Report sent</h1>
+<p class="lead">Thank you. We read every report and fix the site when the game agrees.</p>
+<p><a href="/">Go to the home page</a> or <a href="/report/">send another report</a>.</p>`;
 
 export const notFound = () => `<h1>Page not found</h1><p class="lead">This page does not exist, or it moved.</p><p><a href="/">Go to the home page</a> or use the search above.</p>`;
