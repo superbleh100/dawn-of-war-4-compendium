@@ -1,0 +1,54 @@
+// Builds the static site into dist/. No packages needed: run `node build.mjs`.
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { layout } from './src/layout.mjs';
+import { model, factionPage, unitPage, buildingPage, researchPage } from './src/faction.mjs';
+import { homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, sourcesPage, notFound } from './src/pages.mjs';
+
+const OUT = 'dist';
+const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const sm = read('data/space-marines.json');
+const content = read('data/content.json');
+const maps = read('data/maps.json').maps;
+const m = model(sm, content);
+
+rmSync(OUT, { recursive: true, force: true });
+const pages = [];
+const page = (path, opts) => {
+  const file = join(OUT, path.endsWith('/') ? path + 'index.html' : path);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, layout({ ...opts, path }));
+  pages.push(path);
+};
+
+page('/', { title: 'DoW IV Compendium: Dawn of War IV units, stats and maps', desc: 'Fan-made reference for Dawn of War IV: every Space Marine unit, weapon, building and research, all 33 maps, badges and rules. Each number shows its source.', nav: '', body: homePage(m, content, maps) });
+page('/factions/space-marines/', { title: 'Space Marines', desc: 'Space Marine buildings, units, research and stratagems in Dawn of War IV, with costs, HP, Armour and sources.', nav: 'factions', body: factionPage(m, content) });
+for (const u of m.units) page(u.url, { title: `${u.name} (Space Marines)`, desc: `${u.name}: cost, HP, Armour, every weapon loadout and its damage, abilities and research. Dawn of War IV.`, nav: 'factions', body: unitPage(m, u) });
+for (const b of m.buildings) page(b.url, { title: `${b.name} (Space Marines building)`, desc: `${b.name}: cost, HP, Armour, units it builds, its upgrade and research. Dawn of War IV.`, nav: 'factions', body: buildingPage(m, b) });
+for (const r of m.research) page(r.url, { title: `${r.name} (Space Marines research)`, desc: `${r.name}: ${r.text.effect || ''}`, nav: 'factions', body: researchPage(m, r) });
+page('/modes/', { title: 'Game modes', desc: 'Campaign, Skirmish, Last Stand and Multiplayer in Dawn of War IV: settings, match types and resources.', nav: 'modes', body: modesPage(content, maps) });
+page('/maps/', { title: 'Maps', desc: `All ${maps.length} Dawn of War IV Skirmish maps with layout drawings, start positions, match type and player count.`, nav: 'maps', body: mapsPage(maps) });
+for (const mp of maps) page(`/maps/${mp.id}/`, { title: `${mp.name} (map)`, desc: `${mp.name}: ${mp.type} map for ${mp.players} players. Layout drawing and start positions.`, nav: 'maps', body: mapPage(mp, maps) });
+page('/badges/', { title: 'Badges', desc: 'Dawn of War IV badges: what each one asks, which mode it needs, and tips.', nav: 'badges', body: badgesPage(content) });
+page('/rules/', { title: 'Rules and glossary', desc: 'How Armour, AP, target types, wargear and Reserve work in Dawn of War IV. With an Armour calculator.', nav: 'rules', body: rulesPage(content) });
+page('/sources/', { title: 'Sources', desc: 'How the DoW IV Compendium gets its numbers.', nav: '', body: sourcesPage(content) });
+page('/404.html', { title: 'Page not found', desc: 'Page not found.', nav: '', body: notFound() });
+
+// Search index: name, kind, url, extra words.
+const index = [
+  ...m.units.map((u) => ({ n: u.name, k: 'Unit', u: u.url, x: [u.role, ...(u.wargear || []).map((w) => w.name)].join(' ') })),
+  ...m.units.flatMap((u) => (u.wargear || []).filter((w) => !/guess/i.test(w.name)).map((w) => ({ n: w.name, k: `Weapon · ${u.name}`, u: u.url, x: '' }))),
+  ...m.buildings.map((b) => ({ n: b.name, k: 'Building', u: b.url, x: b.role })),
+  ...m.research.map((r) => ({ n: r.name, k: 'Research', u: r.url, x: r.text.effect || '' })),
+  ...maps.map((mp) => ({ n: mp.name, k: `Map · ${mp.type}`, u: `/maps/${mp.id}/`, x: '' })),
+  ...content.rules.map((t) => ({ n: t.term, k: 'Rule', u: `/rules/#${t.term.toLowerCase().replace(/[^a-z]+/g, '-')}`, x: t.abbr })),
+  ...content.modes.map((md) => ({ n: md.name, k: 'Game mode', u: `/modes/#${md.id}`, x: '' })),
+  { n: 'Badges', k: 'Page', u: '/badges/', x: 'achievements' },
+  { n: 'Sources', k: 'Page', u: '/sources/', x: 'patch version' },
+];
+writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(index));
+
+cpSync('assets', join(OUT, 'assets'), { recursive: true });
+writeFileSync(join(OUT, '_headers'), '/assets/*\n  Cache-Control: public, max-age=3600\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+writeFileSync(join(OUT, 'sitemap.txt'), pages.filter((p) => !p.endsWith('.html')).join('\n') + '\n');
+console.log(`Built ${pages.length} pages into ${OUT}/`);

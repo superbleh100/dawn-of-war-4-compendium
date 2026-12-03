@@ -1,0 +1,54 @@
+// Small helpers shared by all page builders.
+
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// A sourced number is { value, patch, source: [{ video, time, method }], confidence }.
+export const isSourced = (x) => x && typeof x === 'object' && 'value' in x && 'source' in x;
+export const v = (x) => (isSourced(x) ? x.value : x);
+
+const VIDEO_CODE = {
+  'SM-Building-Research-Units-Weapons.mp4': 'V1',
+  'SM-Building-Enhancements.mp4': 'V2',
+  'SM-Units-Post-Upgrades.mp4': 'V3',
+  'DoW4-Overview.mp4': 'T',
+};
+export const srcText = (x) => {
+  if (!isSourced(x)) return '';
+  return x.source.map((s) => `${VIDEO_CODE[s.video] || s.video} ${s.time}`).join(', ');
+};
+
+// Link a source string such as "V1 2:22, V3 1:15" to the sources page.
+export const srcLink = (text) => {
+  if (!text) return '';
+  const code = (text.match(/^(V\d|T)\b/) || [])[1] || '';
+  return `<a class="src" href="/sources/${code ? '#' + code : ''}" title="Where this was read: video and time">${esc(text)}</a>`;
+};
+
+export const fmt = (n) => (n === null || n === undefined || n === '' ? null : typeof n === 'number' ? n.toLocaleString('en-US').replace(/,/g, ' ') : String(n));
+
+export const cost = (c) => {
+  if (!c) return null;
+  const parts = [];
+  if (v(c.requisition) != null) parts.push(`${v(c.requisition)} R`);
+  if (v(c.power) != null) parts.push(`${v(c.power)} P`);
+  return parts.length ? parts.join(' ') : null;
+};
+
+export const swapText = (c) => {
+  if (!c || !Object.keys(c).length) return null;
+  const parts = [];
+  if (v(c.requisition) != null) parts.push(`${v(c.requisition)} R`);
+  if (v(c.power) != null) parts.push(`${v(c.power)} P`);
+  if (v(c.time_s) != null) parts.push(`${v(c.time_s)} s`);
+  return parts.join(' · ');
+};
+
+export const firstSrc = (...xs) => xs.map(srcText).find(Boolean) || '';
+
+export const tile = (label, value, src, extra = '') => `<div class="tile"><div class="l">${esc(label)}</div>${
+  value == null ? '<div class="v na">Not recorded yet</div>' : `<div class="v">${value}${extra}</div>`
+}<div class="s">${value == null ? '&nbsp;' : srcLink(src)}</div></div>`;
+
+export const tag = (conf) => (conf === 'GUESS' ? ' <span class="tag guess" title="Our guess, not read on screen">Guess</span>' : conf === 'INFERENCE' ? ' <span class="tag inf" title="Worked out from what we saw">Inference</span>' : '');
+
+export const slug = (s) => s.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

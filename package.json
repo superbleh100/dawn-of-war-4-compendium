@@ -1,0 +1,12 @@
+{
+  "name": "dawn-of-war-4-compendium",
+  "private": true,
+  "description": "Fan-made, non-profit reference site for Dawn of War IV.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs && node scripts/check.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
