@@ -101,10 +101,10 @@
     const render = () => {
       const lo = D.lo[cur], g = lo && D.grants[lo];
       row.innerHTML = [
-        lo ? btn(lo, 'on-lo') : '',
+        lo ? btn(lo, 'on-lo', D.lo.length > 1 ? ' data-tog' : '') : '',
         hasGrant ? (g ? btn(g, '') : '<span class="hud-slot hud-none" aria-hidden="true"></span>') : '',
         ...D.fixed.map((id) => btn(id, '')),
-        ...D.cols.map((c, k) => (pick[k] ? btn(pick[k], 'picked', ` data-col="${k}"`) : `<button type="button" class="hud-slot hud-plus" data-open="${k}" aria-label="Empty slot: open the Wargear menu">+</button>`)),
+        ...D.cols.map((c, k) => (pick[k] ? btn(pick[k], 'picked', ` data-col="${k}" data-tog`) : `<button type="button" class="hud-slot hud-plus" data-open="${k}" aria-label="Empty slot: open the Wargear menu">+</button>`)),
       ].join('');
       const loSpan = hasGrant ? 2 : 1;
       menu.innerHTML = `<div class="hud-cols">${D.lo.length > 1 ? `<div class="hud-col hud-locol" style="grid-column:1 / span ${loSpan}"><span class="hud-ch">Loadout</span>${D.lo.map((id, i) => btn(id, i === cur ? 'chosen' : '', ` data-lo-i="${i}"`)).join('')}<i class="hud-arrow">▼</i></div>` : ''}${D.cols.map((c, k) => `<div class="hud-col" style="grid-column:${base + k + 1}"><span class="hud-ch">Pick 1</span>${c.map((id) => btn(id, pick[k] === id ? 'chosen' : '', ` data-pick="${k}"`)).join('')}<i class="hud-arrow">▼</i></div>`).join('')}</div>`;
@@ -120,6 +120,8 @@
     hud.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b || !hud.contains(b)) return;
       if (b.dataset.open != null) { open(true); return; }
+      // A filled slot that has other options opens and closes the Wargear menu, like the + button.
+      if (b.dataset.tog != null) { shown = b.dataset.id; show(shown); open(menu.hidden); return; }
       if (b.dataset.loI != null) { cur = +b.dataset.loI; tab(D.loIdx[cur]); }
       else if (b.dataset.pick != null) { const k = +b.dataset.pick; pick[k] = pick[k] === b.dataset.id ? null : b.dataset.id; tab(pick[k] && D.wIdx[pick[k]] != null ? D.wIdx[pick[k]] : D.loIdx[cur]); }
       if (b.dataset.id) { shown = b.dataset.id; render(); card(shown); }
