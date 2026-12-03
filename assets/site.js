@@ -14,8 +14,16 @@
       const mode = b.dataset.mode;
       $$('[data-sv]').forEach((el) => {
         const t = el.dataset[mode];
-        if (el.classList.contains('s')) el.innerHTML = t ? `<a class="src" href="/sources/#${t.slice(0, 2)}">${t}</a>` : '&nbsp;';
-        else el.textContent = t || ' ';
+        if (el.classList.contains('s')) { el.innerHTML = t ? `<a class="src" href="/sources/#${t.slice(0, 2)}">${t}</a>` : '&nbsp;'; return; }
+        el.textContent = t || ' ';
+        // Upgraded: mark a changed number with its change (arrow and sign) and the old number, struck through.
+        const num = (x) => Number(String(x || '').replace(/[^0-9.-]/g, ''));
+        const d = num(el.dataset.a) - num(el.dataset.b);
+        el.classList.toggle('sv-on', mode === 'a' && d !== 0);
+        if (mode === 'a' && d && el.dataset.b) {
+          const up = d > 0, mag = Math.abs(d).toLocaleString('en-US').replace(/,/g, ' ');
+          el.insertAdjacentHTML('beforeend', `<span class="sv-delta ${up ? 'up' : 'down'}">${up ? '▲ +' : '▼ −'}${mag}</span><span class="sv-was">was <s>${el.dataset.b}</s></span>`);
+        }
       });
     }));
   });
