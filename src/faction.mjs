@@ -143,7 +143,7 @@ function rcBox(m, u, rc) {
   const json = { base: rc.base, mods: rc.mods.map(({ id, name, url, effect, ...x }) => ({ id, ...x })), f0: rc.f0 };
   return `<section class="panel rcalc" aria-labelledby="h-rc" data-rcalc>
 <h2 id="h-rc">Research calculator</h2>
-${rc.mods.length ? `<p class="small" style="color:var(--text-2);margin:0 0 10px">Tick research to see how it changes this unit. The key facts box${t.dmg && u.wargear?.length ? " and the damage bars" : ""} change too.</p>
+${rc.mods.length ? `<p class="small" style="color:var(--text-2);margin:0 0 10px">Tick research to see how it changes this unit. ${t.dmg && u.wargear?.length ? "The key facts box and the damage bars change too." : "The key facts box changes too."}</p>
 <div class="rc-btns" role="group" aria-label="Pick all or none"><button type="button" class="chip" data-rc-all="1">All research</button><button type="button" class="chip" data-rc-all="0">None</button></div>
 <ul class="plain rc-list">${rc.mods.map(box).join('')}</ul>
 ${keys.length ? `<div class="table-wrap"><table class="rc-table"><thead><tr><th>Stat</th><th class="n">Base</th><th class="n">With research</th>${rc.seen ? '<th class="n">In game</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}
