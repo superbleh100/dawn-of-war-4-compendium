@@ -15,7 +15,7 @@ export function factionsPage(facs, content) {
   const names = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Factions</nav>
 <h1>Factions</h1>
-<p class="lead">Dawn of War IV has 4 factions. ${names(facs.map((m) => `The ${m.name}`.replace('The ', facs[0] === m ? 'The ' : 'the ')))} have stats now, read from in-game tooltips; some values are not recorded yet.${rest.length ? ` ${names(rest.map((f) => (rest[0] === f ? 'The ' : 'the ') + f.name))} come${rest.length > 1 ? '' : 's'} next.` : ''}</p>
+<p class="lead">Dawn of War IV has 4 factions. ${names(facs.map((m) => `The ${m.name}`.replace('The ', facs[0] === m ? 'The ' : 'the ')))} have stats now, read from in-game tooltips; some values are still coming.${rest.length ? ` ${names(rest.map((f) => (rest[0] === f ? 'The ' : 'the ') + f.name))} come${rest.length > 1 ? '' : 's'} next.` : ''}</p>
 <div class="grid" style="--min:420px">${live}${other}</div>`;
 }
 
@@ -54,7 +54,7 @@ ${box('h-src', 'About the numbers', `<p>A source mark such as ${srcLink('V1 2:22
 </div>
 </div>
 <section class="section" aria-labelledby="h-ro"><h2 id="h-ro">All units</h2>
-<p class="small muted">Base stats, before research. † = only the after-research stats are recorded so far. D = Dominion, the one Necron resource; it is not sorted with Requisition. Click a column to sort. — = not recorded yet.</p>
+<p class="small muted">Base stats, before research. † = only the after-research stats are recorded so far. D = Dominion, the one Necron resource; it is not sorted with Requisition. Click a column to sort. — = coming soon.</p>
 <div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th('Faction')}${th('Role')}${th('Req.', 1)}${th('Power', 1)}${th('HP', 1)}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1)}<th>Source</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
 
@@ -78,7 +78,7 @@ ${content.modes.map((md) => `<section class="panel section" id="${md.id}" aria-l
 <h2 id="h-${md.id}" style="font-size:32px">${esc(md.name)}</h2><p style="color:var(--text-2)">${esc(md.about)}</p>
 ${md.groups.map((g) => `<h3 style="font:500 13px var(--body);color:var(--text-3);margin:10px 0 8px">${esc(g.title)}</h3><ul class="modelist small">${g.items.map((x) => link(md, x)).join('')}</ul>`).join('')}
 ${md.id === 'multiplayer' ? '<p class="small muted" style="margin-top:6px">Team size to map size (2, 4 and 6 start positions) is our inference.</p>' : ''}
-</div><div class="side" style="border-left:1px solid var(--line);padding-left:22px;gap:10px"><div><div class="small muted">Source</div><div class="small" style="color:var(--text-2)">${esc(md.src)}</div></div><div><div class="small muted">Not recorded yet</div><div class="small" style="color:var(--text-2)">${esc(md.gap)}</div></div></div></div></section>`).join('')}
+</div><div class="side" style="border-left:1px solid var(--line);padding-left:22px;gap:10px"><div><div class="small muted">Source</div><div class="small" style="color:var(--text-2)">${esc(md.src)}</div></div><div><div class="small muted">Coming soon</div><div class="small" style="color:var(--text-2)">${esc(md.gap)}</div></div></div></div></section>`).join('')}
 <section class="section" id="match-types" aria-labelledby="h-mt"><h2 id="h-mt">Match types: how you win</h2><div class="grid" style="--min:260px">
 ${content.match_types.map((t) => `<div class="card"><h3>${esc(t.name)}</h3><p class="small" style="margin:0 0 8px;color:var(--text-2)">${esc(t.about)}</p>${t.label !== 'Not recorded yet' ? `<div class="meta" style="margin-bottom:8px">${esc(t.label)}</div>` : ''}<div class="mt-thumbs">${byType(t.name).slice(0, 6).map((x) => `<a href="/maps/${x.id}/" title="${esc(x.name)}">${mapSvg(x, false)}<span>${esc(x.name)}</span></a>`).join('')}</div><a class="small" href="/maps/?type=${encodeURIComponent(t.name)}">All ${byType(t.name).length} ${esc(t.name)} maps</a></div>`).join('')}
 </div></section>
@@ -106,7 +106,7 @@ export function mapsPage(maps) {
 ${sorted.map((mp) => { const tw = twin(mp, maps); return `<a class="mcard" href="/maps/${mp.id}/" data-name="${esc(mp.name.toLowerCase())}" data-type="${mp.type}" data-players="${mp.players}">${mapSvg(mp, false)}<div class="t"><div style="font-weight:600">${esc(mp.name)}</div><div class="small muted">${mp.type} · ${mp.players} players · ${TEAM[mp.players]}</div>${tw ? `<div class="small" style="color:var(--brass);margin-top:2px">Same layout as ${esc(tw.name)}</div>` : ''}</div></a>`; }).join('')}
 </div>
 <section class="panel" style="margin-top:20px"><h2 style="font-size:22px">Maps that share a layout</h2><p class="small" style="color:var(--text-2)">${pairs.length} pairs (${pairs.length * 2} maps) use the same layout with a different match type:</p><ul class="plain small">${pairs.map(([a, b]) => `<li><a href="/maps/${a.id}/">${esc(a.name)}</a> (${a.type}) = <a href="/maps/${b.id}/">${esc(b.name)}</a> (${b.type})</li>`).join('')}</ul></section>
-<p class="small muted" style="margin-top:16px">Biome is not recorded yet. Team sizes (1v1, 2v2, 3v3) come from the number of start positions (our inference). The Last Stand map, The Crucible of Blood, is on the <a href="/modes/#last-stand">Game modes</a> page.</p>`;
+<p class="small muted" style="margin-top:16px">Biome: coming soon. Team sizes (1v1, 2v2, 3v3) come from the number of start positions (our inference). The Last Stand map, The Crucible of Blood, is on the <a href="/modes/#last-stand">Game modes</a> page.</p>`;
 }
 
 const twin = (mp, maps) => maps.find((x) => x.id !== mp.id && (x.name === mp.same || x.same === mp.name));
@@ -129,7 +129,7 @@ export function mapPage(mp, maps) {
 <aside class="side"><section class="panel"><dl class="facts">
 <dt>Match type</dt><dd><a href="/modes/#match-types">${mp.type}</a></dd>
 <dt>Players</dt><dd>${mp.players} (${TEAM[mp.players]}, our inference)</dd>
-<dt>Biome</dt><dd class="muted">Not recorded yet</dd>
+<dt>Biome</dt><dd class="muted">Coming soon</dd>
 <dt>Same layout as</dt><dd>${tw ? `<a href="/maps/${tw.id}/">${esc(tw.name)}</a> (${tw.type})` : 'No other map we have seen'}</dd>
 <dt>Source</dt><dd>Skirmish map preview in the game tour recording, at ${mp.time} ${srcLink(`T ${mp.time}`)}</dd>
 </dl></section>

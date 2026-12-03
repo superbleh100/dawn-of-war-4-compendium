@@ -1,4 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { esc } from './lib.mjs';
+
+// A short hash of each file, added to its link, so browsers fetch the new file after each update.
+const ver = (f) => createHash('sha1').update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
+const CSS_V = ver('site.css'), JS_V = ver('site.js');
 
 export const PATCH = { name: 'Hotfix Update 1.0.3', short: '1.0.3' };
 
@@ -33,8 +39,8 @@ export const layout = ({ title, desc, nav, body, path = '/' }) => `<!doctype htm
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
+<script src="/assets/site.js?v=${JS_V}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

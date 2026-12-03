@@ -2,13 +2,14 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout } from './src/layout.mjs';
-import { model, factionPage, unitPage, buildingPage, researchPage } from './src/faction.mjs';
+import { model, factionPage, unitPage, buildingPage, researchPage, soonPage } from './src/faction.mjs';
 import { factionsPage, homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, sourcesPage, notFound } from './src/pages.mjs';
 
 const OUT = 'dist';
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const sm = read('data/space-marines.json');
 const content = read('data/content.json');
+content.coming = read('data/coming-soon.json');
 const maps = read('data/maps.json').maps;
 const m = model(sm, content);
 const orks = model(read('data/orks.json'), content);
@@ -31,6 +32,8 @@ for (const f of facs) {
   page(f.base, { title: f.name, desc: `${f.adj} buildings, units, research and stratagems in Dawn of War IV, with costs, HP, Armour and sources.`, nav: 'factions', body: factionPage(f, content) });
   for (const u of f.units) page(u.url, { title: `${u.name} (${f.name})`, desc: `${u.name}: cost, HP, Armour, weapon loadouts and damage, abilities and research. Dawn of War IV.`, nav: 'factions', body: unitPage(f, u) });
   for (const b of f.buildings) page(b.url, { title: `${b.name} (${f.name} building)`, desc: `${b.name}: cost, HP, Armour, units it builds and research. Dawn of War IV.`, nav: 'factions', body: buildingPage(f, b) });
+  for (const x of f.soonUnits) page(x.url, { title: `${x.name} (${f.name})`, desc: `${x.name}: a ${f.adj} unit in Dawn of War IV. Stats coming soon.`, nav: 'factions', body: soonPage(f, x, 'unit') });
+  for (const x of f.soonBuildings) page(x.url, { title: `${x.name} (${f.name} building)`, desc: `${x.name}: a ${f.adj} building in Dawn of War IV. Stats coming soon.`, nav: 'factions', body: soonPage(f, x, 'building') });
   for (const r of f.research) page(r.url, { title: `${r.name} (${f.name} research)`, desc: `${r.name}: ${r.text.effect || ''}`, nav: 'factions', body: researchPage(f, r) });
 }
 page('/modes/', { title: 'Game modes', desc: 'Campaign, Skirmish, Last Stand and Multiplayer in Dawn of War IV: settings, match types and resources.', nav: 'modes', body: modesPage(content, maps) });
@@ -48,6 +51,8 @@ const index = [
     ...f.units.map((u) => ({ n: u.name, k: `Unit · ${f.name}`, u: u.url, x: [u.role, ...(u.wargear || []).map((w) => w.name)].join(' ') })),
     ...f.units.flatMap((u) => (u.wargear || []).filter((w) => !/guess|default weapons/i.test(w.name)).map((w) => ({ n: w.name, k: `Weapon · ${u.name}`, u: u.url, x: '' }))),
     ...f.buildings.map((b) => ({ n: b.name, k: `Building · ${f.name}`, u: b.url, x: b.role })),
+    ...f.soonUnits.map((x) => ({ n: x.name, k: `Unit · ${f.name} · coming soon`, u: x.url, x: x.role })),
+    ...f.soonBuildings.map((x) => ({ n: x.name, k: `Building · ${f.name} · coming soon`, u: x.url, x: '' })),
     ...f.research.map((r) => ({ n: r.name, k: `Research · ${f.name}`, u: r.url, x: r.text.effect || '' })),
   ]),
   ...maps.map((mp) => ({ n: mp.name, k: `Map · ${mp.type}`, u: `/maps/${mp.id}/`, x: '' })),

@@ -55,7 +55,7 @@ export const swapText = (c) => {
 export const firstSrc = (...xs) => xs.map(srcText).find(Boolean) || '';
 
 export const tile = (label, value, src, extra = '') => `<div class="tile"><div class="l">${esc(label)}</div>${
-  value == null ? '<div class="v na">Not recorded yet</div>' : `<div class="v">${value}${extra}</div>`
+  value == null ? '<div class="v na"><span class="soon">Coming soon</span></div>' : `<div class="v">${value}${extra}</div>`
 }<div class="s">${value == null ? '&nbsp;' : srcLink(src)}</div></div>`;
 
 export const tag = (conf) => (conf === 'GUESS' ? ' <span class="tag guess" title="Our guess, not read on screen">Guess</span>' : conf === 'INFERENCE' ? ' <span class="tag inf" title="Worked out from what we saw">Inference</span>' : '');

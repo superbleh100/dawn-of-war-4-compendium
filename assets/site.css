@@ -311,3 +311,11 @@ ul.fac-list li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 ul.fac-list li:last-child { border-bottom: 0; }
 ul.fac-list .fac-name { display: block; font-family: var(--head); font-size: 17px; font-weight: 600; }
 ul.fac-list .chips { font-size: 14px; }
+
+/* Coming soon placeholders */
+.soon { display: inline-block; font-style: italic; color: var(--text-3); }
+.tile .v .soon { font-size: 15px; }
+.soon-notice { border: 1px solid var(--line); border-left: 4px solid var(--brass); background: var(--panel-2); padding: 10px 14px; margin: 0 0 18px; }
+.soon-box { margin: 14px 0 8px; }
+.soon-box h3 { margin: 0 0 4px; }
+ul.soon-list { margin: 6px 0 0; }

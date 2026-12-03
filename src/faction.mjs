@@ -49,7 +49,14 @@ export function model(fd, content) {
   const buildings = fd.buildings.map((b) => ({ ...b, text: b.text || content.buildings?.[b.id] || {}, url: `${base}buildings/${b.id}/` }));
   const research = fd.research.map((r) => ({ ...r, text: r.text || content.research?.[r.id] || {}, url: `${base}research/${r.id}/` }));
   const byId = (list) => Object.fromEntries(list.map((x) => [x.id, x]));
+  // Items we know exist but have no data for yet: they get "coming soon" pages.
+  const cs = content.coming?.[f.id] || { units: [], buildings: [] };
+  const soonUnits = cs.units.map((x) => ({ ...x, url: `${base}units/${x.id}/` }));
+  const soonBuildings = cs.buildings.map((x) => ({ ...x, url: `${base}buildings/${x.id}/` }));
+  const cmds = [...(f.commanders || [])];
+  for (const x of soonUnits) if (x.commander && !cmds.some((c) => c.id === x.id)) cmds.push({ id: x.id, name: x.name, recorded: false });
   return {
+    commanders: cmds, soonUnits, soonBuildings,
     id: f.id, name: f.name, adj: f.adj, base, faction: f, sm, start: f.start,
     needs: sm ? NEEDS_UPGRADE : f.needs || {}, applies: sm ? RESEARCH_APPLIES : f.applies || {},
     infantry: sm ? INFANTRY : f.infantry || [], hpRes: sm ? HP_RESEARCH : f.hp_research || {},
@@ -60,7 +67,33 @@ export function model(fd, content) {
 }
 const inf = (x) => (x ? ' <span class="tag inf" title="Worked out from what we saw, not read on screen">Inference</span>' : '');
 
-const statusNote = (missing) => (missing.length ? `<p class="small muted">Not recorded yet: ${esc(missing.join(', '))}.</p>` : '');
+const statusNote = (missing, soon = []) => { const left = (missing || []).filter((x) => !soon.some((s) => s.name === x)); return left.length ? `<p class="small muted">Coming soon: ${esc(left.join(', '))}.</p>` : ''; };
+const SOON = '<span class="soon">Coming soon</span>';
+const cmdTable = (cmd, link, haveSome) => `<h3>Stratagems by Commander</h3><div class="table-wrap"><table><thead><tr><th>Commander</th><th>Stratagems</th></tr></thead><tbody>${cmd.map((c) => `<tr><td>${link(c)}</td><td>${haveSome && c.recorded ? 'In the table above' : SOON}</td></tr>`).join('')}</tbody></table></div>`;
+const soonList = (items, what) => (items.length ? `<div class="soon-box"><h3>Coming soon</h3><p class="small muted">We know these ${what} are in the game, but we have no data for them yet.</p><ul class="soon-list">${items.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a>${x.role && x.role !== 'Not known yet' ? ` <span class="muted">· ${esc(x.role)}</span>` : ''}</li>`).join('')}</ul></div>` : '');
+
+/* ---------- Placeholder page for an item with no data yet ---------- */
+export function soonPage(m, x, kind) {
+  const isUnit = kind === 'unit';
+  const tiles = (isUnit ? ['Role', 'Cost', 'Hit points', 'Armour', 'Members', 'Built at'] : ['Cost', 'Hit points', 'Armour', 'Builds', 'Research']).map((l) => `<div class="tile"><div class="l">${l}</div><div class="v">${l === 'Role' && x.role !== 'Not known yet' ? esc(x.role) : SOON}</div></div>`).join('');
+  const list = isUnit ? 'units' : 'buildings';
+  return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#${list}">${isUnit ? 'Units' : 'Buildings'}</a> / ${esc(x.name)}</nav>
+<div class="eyebrow">${isUnit ? 'Unit' : 'Building'}${x.role && x.role !== 'Not known yet' ? ` · ${esc(x.role)}` : ''}</div>
+<h1>${esc(x.name)}</h1>
+<div class="notice soon-notice"><strong>Data coming soon.</strong> We know this ${isUnit ? 'unit' : 'building'} is in the game, but we have not recorded its stats yet. We will add them when we read them from in-game tooltips.</div>
+<section class="tiles" aria-label="Key facts">${tiles}</section>
+<div class="cols"><div class="main">
+<section class="section"><h2>What we know</h2><ul>
+<li>It is a ${esc(m.adj)} ${isUnit ? 'unit' : 'building'}. Seen in: ${esc(x.seen)} ${srcLink('T')}.</li>
+${x.commander ? `<li>It is a Commander. The Commander you pick decides which stratagems you get. Its stratagems: ${SOON}.</li>` : ''}
+${x.about ? `<li>${esc(x.about)}</li>` : ''}
+</ul></section>
+<section class="section"><h2>Coming soon</h2><ul>
+${isUnit ? `<li>Cost, hit points, Armour and members</li><li>Weapons and damage against each target type</li><li>Abilities${x.commander ? ', wargear and stratagems' : ''}</li><li>Where you build it and what it needs</li>` : `<li>Cost, hit points and Armour</li><li>The units it builds and the research it has</li><li>Its upgrade, if it has one</li>`}
+</ul></section>
+</div><aside class="side"></aside></div>
+<p class="small"><a href="${m.base}#${list}">All ${esc(m.adj)} ${list}</a></p>`, x.name);
+}
 
 /* ---------- Faction page ---------- */
 export function factionPage(m, content) {
@@ -71,9 +104,9 @@ export function factionPage(m, content) {
     const hp = v(b.stats_base?.hp), arm = v(b.stats_base?.armour);
     const up = b.text.upgrade;
     return `<article class="card bcard">
-<div class="top"><h3><a href="${b.url}">${esc(b.name)}</a></h3><span class="meta">${esc(cost(b.cost) || 'Cost not recorded')} ${cost(b.cost) ? srcLink(srcText(b.cost.requisition)) : ''}</span></div>
+<div class="top"><h3><a href="${b.url}">${esc(b.name)}</a></h3><span class="meta">${esc(cost(b.cost) || 'Cost coming soon')} ${cost(b.cost) ? srcLink(srcText(b.cost.requisition)) : ''}</span></div>
 <p class="small" style="margin:0;color:var(--text-2)">${esc(b.text.about || '')}</p>
-<div class="meta">${hp != null ? `HP ${fmt(hp)} · Armour ${arm} ${srcLink(srcText(b.stats_base.hp))}` : 'HP and Armour not recorded'}${b.stats_upgraded ? ` · upgraded: HP ${fmt(v(b.stats_upgraded.hp))} · Armour ${v(b.stats_upgraded.armour)} ${srcLink(srcText(b.stats_upgraded.hp))}` : ''}</div>
+<div class="meta">${hp != null ? `HP ${fmt(hp)} · Armour ${arm} ${srcLink(srcText(b.stats_base.hp))}` : 'HP and Armour coming soon'}${b.stats_upgraded ? ` · upgraded: HP ${fmt(v(b.stats_upgraded.hp))} · Armour ${v(b.stats_upgraded.armour)} ${srcLink(srcText(b.stats_upgraded.hp))}` : ''}</div>
 ${units.length ? `<div class="chips"><span class="sr">Builds: </span>${units.map((u) => `<a href="${u.url}"${m.needs[u.id] ? ' class="lk" title="Needs the building upgrade"' : ''}>${esc(u.name)}${m.needs[u.id] ? ' ★' : ''}</a>`).join('')}</div>` : ''}
 ${up ? `<div class="upbox"><strong>Upgrade: ${esc(up.name)}</strong> · <span class="mono small">${esc(up.cost)}</span><br><span class="small" style="color:var(--text-2)">Unlocks ${esc(up.unlocks)}.</span></div>` : ''}
 ${res.length ? `<ul class="plain small">${res.map((r) => `<li><a href="${r.url}">${esc(r.name)}</a>${r.text.needs ? ' ★' : ''} <span class="muted">· ${esc(r.text.effect || '')}</span></li>`).join('')}</ul>` : ''}
@@ -83,7 +116,7 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li><a href="${r.url}"
     const s = u.stats_base || {};
     const b = m.B[u.built_at];
     const cell = (x, sort) => (x == null ? `<td class="n muted" data-v="">—</td>` : `<td class="n" data-v="${sort ?? x}">${fmt(x)}</td>`);
-    return `<tr><td><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}${u.built_inferred ? ' <span class="muted" title="Our inference">(inf.)</span>' : ''}` : '<span class="muted">Not recorded</span>'}</td>${cell(m.c1(u))}${cell(m.c2(u))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}<td>${srcLink(srcText(s.hp))}</td></tr>`;
+    return `<tr><td><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}${u.built_inferred ? ' <span class="muted" title="Our inference">(inf.)</span>' : ''}` : '<span class="soon">Coming soon</span>'}</td>${cell(m.c1(u))}${cell(m.c2(u))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}<td>${srcLink(srcText(s.hp))}</td></tr>`;
   });
   // Tech tree: one lane per building. Building → what it makes now → its upgrade → what the upgrade unlocks.
   const chip = (x, kind) => `<a href="${x.url}" class="tt-${kind}">${esc(x.name)}</a>`;
@@ -95,14 +128,15 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li><a href="${r.url}"
     const locked = m.units.filter((u) => m.needs[u.id] === b.id);
     const resUp = up ? m.research.filter((r) => r.text.needs === up.name) : [];
     const list = (us, rs) => (us.length || rs.length ? `<div class="chips">${us.map((u) => chip(u, 'u')).join('')}${rs.map((r) => chip(r, 'r')).join('')}</div>` : '<span class="small muted">Makes no units or research</span>');
-    return `<div class="tt-lane"><div class="tt-node"><a href="${b.url}"><strong>${esc(b.name)}</strong></a><span class="small muted">${esc(cost(b.cost) || (b.id === m.start ? 'You start with it' : 'Cost not recorded'))}</span></div>
+    return `<div class="tt-lane"><div class="tt-node"><a href="${b.url}"><strong>${esc(b.name)}</strong></a><span class="small muted">${esc(cost(b.cost) || (b.id === m.start ? 'You start with it' : 'Cost coming soon'))}</span></div>
 <div class="tt-out">${list(made, resNow)}</div>
 ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="small muted">Upgrade · ${esc(up.cost)}</span></div><div class="tt-out">${!locked.length && !resUp.length ? `<span class="small" style="color:var(--text-2)">${esc(up.unlocks)}</span>` : list(locked.map((u) => (u.built_at === b.id ? u : { ...u, name: `${u.name} (at the ${m.B[u.built_at].name})` })), resUp)}</div>` : '<div class="tt-node none" aria-hidden="true"></div><div></div>'}</div>`;
   }).join('');
   const tree = `<section class="section" id="tech" aria-labelledby="h-t"><h2 id="h-t">Tech tree</h2>
 <p class="small muted">Each row is one building${m.sm ? '. Left: what it makes straight away. Right: what its upgrade unlocks.' : ', with the units and research it has.'} <span class="tt-key"><i class="u"></i>Unit</span> <span class="tt-key"><i class="r"></i>Research</span></p>
 <div class="tt" role="list">${lanes}</div></section>`;
-  const cmd = m.faction.commanders;
+  const cmd = m.commanders;
+  const cmdLink = (c) => `<a href="${m.base}units/${c.id}/">${esc(c.name)}</a>`;
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/factions/">Factions</a> / ${esc(m.name)}</nav>
 <div class="eyebrow">Faction</div>
 <h1>${esc(m.faction.name)}</h1>
@@ -114,16 +148,18 @@ ${tree}
 <h2 id="h-b">Buildings</h2>
 <p class="small muted">Each building, what it makes${m.sm ? ', its upgrade' : ''} and its research. ★ = ${m.sm ? 'needs an upgrade first (see the unit or research page)' : esc(m.faction.star_note || 'needs Waaagh! first')}.</p>
 ${groups.map((g) => `<div class="bgroup"><h3>${g}</h3><div class="grid" style="--min:330px">${m.buildings.filter((b) => b.text.group === g).map(bcard).join('')}</div></div>`).join('')}
-${statusNote(m.faction.not_recorded_buildings)}
+${soonList(m.soonBuildings, 'buildings')}
+${statusNote(m.faction.not_recorded_buildings, m.soonBuildings)}
 </section>
 
 <section class="section" id="units" aria-labelledby="h-u">
 <h2 id="h-u">Units</h2>
-<p class="small muted">${m.sm ? 'Base stats, before research.' : `${esc(m.faction.stats_note || '')} † = after all research.`} Click a column to sort. — = not recorded yet.</p>
+<p class="small muted">${m.sm ? 'Base stats, before research.' : `${esc(m.faction.stats_note || '')} † = after all research.`} Click a column to sort. — = coming soon.</p>
 <div class="table-wrap"><table data-sort>
 <thead><tr><th aria-sort="none"><button type="button">Unit</button></th><th aria-sort="none"><button type="button">Role</button></th><th aria-sort="none"><button type="button">Built at</button></th><th class="n" aria-sort="none"><button type="button">${m.h1}</button></th><th class="n" aria-sort="none"><button type="button">${m.h2}</button></th><th class="n" aria-sort="none"><button type="button">HP</button></th><th class="n" aria-sort="none"><button type="button">Models</button></th><th class="n" aria-sort="none"><button type="button">Armour</button></th><th class="n" aria-sort="none"><button type="button">AP</button></th><th>Source</th></tr></thead>
 <tbody>${rows.join('')}</tbody></table></div>
-${statusNote(m.faction.not_recorded_units)}
+${soonList(m.soonUnits, 'units')}
+${statusNote(m.faction.not_recorded_units, m.soonUnits)}
 </section>
 
 <section class="section" id="research" aria-labelledby="h-r">
@@ -135,8 +171,8 @@ ${m.research.map((r) => `<tr><td><a href="${r.url}">${esc(r.name)}</a></td><td><
 </section>
 <section class="section" id="stratagems" aria-labelledby="h-s">
 <h2 id="h-s">Stratagems</h2>
-${m.faction.stratagems ? `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">Time</th><th>Source</th></tr></thead><tbody>${m.faction.stratagems.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td><td>${srcLink(x.src)}</td></tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')} Commanders: ${cmd.map((c) => c.recorded ? `<a href="${m.base}units/${c.id}/">${esc(c.name)}</a>` : `${esc(c.name)} (not recorded yet)`).join(', ')}.</p>` : `<div class="panel gap"><p style="margin:0 0 8px;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get.</p>
-<p class="small" style="margin:0">Commanders: ${cmd.map((c) => c.recorded ? `<a href="${m.base}units/${c.id}/">${esc(c.name)}</a>` : esc(c.name)).join(', ')}. <span class="muted">The stratagems of each Commander are not recorded yet.</span></p></div>`}
+${m.faction.stratagems ? `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">Time</th><th>Source</th></tr></thead><tbody>${m.faction.stratagems.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td><td>${srcLink(x.src)}</td></tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')}</p>${cmdTable(cmd, cmdLink, !!m.faction.stratagems)}` : `<div class="panel gap"><p style="margin:0 0 8px;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get.</p>
+</div>${cmdTable(cmd, cmdLink, !!m.faction.stratagems)}`}
 </section>`;
   return body;
 }
@@ -177,7 +213,7 @@ ${wgData.length > 2 ? `<div class="filters" role="group" aria-label="Compare wit
 ${renderLoadout(wgData, 0, wgData.length > 1 ? 1 : -1, scale)}
 </div>
 <script type="application/json" data-wargear-json>${JSON.stringify(wgData).replace(/</g, '\\u003c')}</script>
-</section>` : `<section class="panel gap"><h2>Wargear and damage</h2><p class="muted" style="margin:0">Not recorded yet.</p></section>`;
+</section>` : `<section class="panel gap"><h2>Wargear and damage</h2><p class="muted" style="margin:0">Coming soon.</p></section>`;
 
   const passives = u.text.passives || [], abil = u.text.abilities || [];
   const extra = passives.length || abil.length ? `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2><div class="grid" style="--min:240px">
@@ -197,7 +233,7 @@ ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.
   const nu = needsUp(m, u.id);
   const up = nu?.up;
   const how = `<section class="panel" aria-labelledby="h-how"><h2 id="h-how" style="font-size:22px">How to get it</h2>
-${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${b.id === m.start ? ' (you start with it)' : ''}.</li>${up ? (nu.b.id === b.id ? `<li>Buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>` : `<li>Build the <a href="${nu.b.url}">${esc(nu.b.name)}</a> and buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>`) : ''}<li>Train the ${esc(u.name)} there.</li></ol>${u.built_inferred ? '<p class="small muted" style="margin:6px 0 0">The recording did not show where it is made. The building is our inference.</p>' : ''}` : '<p class="small muted" style="margin:0">Its building was not recorded yet.</p>'}</section>`;
+${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${b.id === m.start ? ' (you start with it)' : ''}.</li>${up ? (nu.b.id === b.id ? `<li>Buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>` : `<li>Build the <a href="${nu.b.url}">${esc(nu.b.name)}</a> and buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>`) : ''}<li>Train the ${esc(u.name)} there.</li></ol>${u.built_inferred ? '<p class="small muted" style="margin:6px 0 0">The recording did not show where it is made. The building is our inference.</p>' : ''}` : '<p class="small muted" style="margin:0">Its building: coming soon.</p>'}</section>`;
 
   // HP breakdown.
   let hpBox = '';
@@ -234,7 +270,7 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
   const sim = m.units.filter((x) => isInf(x) === isInf(u));
   const sc = (x) => (x == null ? '<td class="n muted" data-v="">—</td>' : `<td class="n" data-v="${x}">${fmt(x)}</td>`);
   const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
-  const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base not recorded yet)' : ''}. Click a column to sort.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th(m.h1, 1)}${th(m.h2, 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(m.c1(x))}${sc(m.c2(x))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
+  const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base values coming soon)' : ''}. Click a column to sort.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th(m.h1, 1)}${th(m.h2, 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(m.c1(x))}${sc(m.c2(x))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
 
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
@@ -245,8 +281,8 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
 ${hasAfter ? `<div class="seg" role="group" aria-label="Hit points view" data-sv-toggle><span class="small muted" style="padding:0 8px;align-self:center">HP</span><button type="button" aria-pressed="true" data-mode="b">Base</button><button type="button" aria-pressed="false" data-mode="a">After all research</button></div>` : ''}
 </div>
 <section class="tiles" aria-label="Cost and core stats">${tiles}</section>
-${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below were read after all research. The base values are not recorded yet.</span></p>' : ''}
-<p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Not recorded yet: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
+${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below were read after all research. The base values are coming soon.</span></p>' : ''}
+<p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
 <div class="cols"><div class="main">${wargear}${bestBox}${extra}${simBox}</div>
 <aside class="side">${armourBox}${resBox}${how}</aside></div>`, u.name);
@@ -269,7 +305,7 @@ export function renderLoadout(W, i, j, scale) {
 ${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}
 <div class="dmg">${rows}</div>
 <div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div>
-<p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'not recorded')}`} · Scale 0–${scale} · Source ${srcLink(c.src)}</p>`;
+<p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale} · Source ${srcLink(c.src)}</p>`;
 }
 
 /* ---------- Building page ---------- */

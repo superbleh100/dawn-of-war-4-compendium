@@ -152,7 +152,7 @@
       "src": "V1 1:00, 2:26"
     },
     "outrider-squad": {
-      "about": "Very fast melee bikes. Their building was not recorded yet.",
+      "about": "Very fast melee bikes. Their building: coming soon.",
       "src": "V1 2:59"
     },
     "eliminator-squad": {
@@ -244,7 +244,7 @@
     "armoury": {
       "group": "Production",
       "about": "Your vehicle factory. It builds the Redemptor Dreadnought once the Sanctum has its Heavy Elites Attachment. Upgrade the Armoury itself to unlock the heavier vehicles.",
-      "builds_more": "1 more unit that we have not recorded yet",
+      "builds_more": "1 more unit, whose data is coming soon",
       "src": "V1 0:07, 2:17",
       "upgrade": {
         "name": "Heavy Armour Attachment",
@@ -424,7 +424,7 @@
       "term": "Stratagem",
       "abbr": "",
       "def": "A strong one-off power on keys F1 to F3. Your Commander decides which stratagems you get.",
-      "ex": "The Captain's stratagems are not recorded yet."
+      "ex": "The Captain's stratagems are coming soon."
     },
     {
       "term": "Command Points",
@@ -565,17 +565,17 @@
     },
     {
       "name": "Domination",
-      "about": "Name seen in the Skirmish map filter. The rules are not recorded yet.",
+      "about": "Name seen in the Skirmish map filter. The rules are coming soon.",
       "label": "Not recorded yet"
     },
     {
       "name": "Maelstrom",
-      "about": "Name seen in the Skirmish map filter. The rules are not recorded yet.",
+      "about": "Name seen in the Skirmish map filter. The rules are coming soon.",
       "label": "Not recorded yet"
     },
     {
       "name": "Defence",
-      "about": "Name seen in the Skirmish map filter. The rules are not recorded yet.",
+      "about": "Name seen in the Skirmish map filter. The rules are coming soon.",
       "label": "Not recorded yet"
     }
   ],

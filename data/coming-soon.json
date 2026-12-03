@@ -1,0 +1,42 @@
+{
+  "note": "Items we know exist (seen in the Painter lists, the Last Stand loadout or Skirmish settings in the game tour recording T) but have no stats for yet. Each gets a placeholder page that says data is coming.",
+  "space-marines": {
+    "units": [
+      { "id": "chief-librarian", "name": "Chief Librarian", "role": "Commander", "seen": "Painter unit list and Skirmish Commanders setting (T)", "commander": true },
+      { "id": "company-master", "name": "Company Master", "role": "Commander", "seen": "Painter unit list and Skirmish Commanders setting (T)", "commander": true },
+      { "id": "chaplain", "name": "Chaplain", "role": "Commander", "seen": "Painter unit list and Last Stand loadout (T)", "commander": true },
+      { "id": "thunderhawk", "name": "Thunderhawk", "role": "Not known yet", "seen": "Painter unit list (T)", "about": "Our inference: it is linked to the Thunderhawk Relay building and the Airborne Insertion badge." },
+      { "id": "drop-pod", "name": "Drop Pod", "role": "Not known yet", "seen": "Painter unit list (T)", "about": "Our inference: it is linked to the Deep Strike and Death From Above badges." }
+    ],
+    "buildings": [
+      { "id": "auspex-shrine", "name": "Auspex Shrine", "seen": "Painter building list (T)", "about": "The Reinforced Bulwarks research gives it more HP." }
+    ]
+  },
+  "orks": {
+    "units": [
+      { "id": "beastboss", "name": "Beastboss", "role": "Commander", "seen": "Painter unit list (T)", "commander": true },
+      { "id": "beastboss-on-squigosaur", "name": "Beastboss on Squigosaur", "role": "Not known yet", "seen": "Painter unit list (T)" },
+      { "id": "nob", "name": "Nob", "role": "Not known yet", "seen": "Painter unit list (T)" },
+      { "id": "buzzsnap", "name": "Buzzsnap", "role": "Not known yet", "seen": "Painter unit list (T)" }
+    ],
+    "buildings": [
+      { "id": "listenin-shack", "name": "Listenin' Shack", "seen": "Painter building list (T)" }
+    ]
+  },
+  "necrons": {
+    "units": [
+      { "id": "skorpekh-lord", "name": "Skorpekh Lord", "role": "Not known yet", "seen": "Painter unit list (T)" }
+    ],
+    "buildings": [
+      { "id": "protocol-relay", "name": "Protocol Relay", "seen": "Painter building list (T)" }
+    ]
+  },
+  "adeptus-mechanicus": {
+    "units": [
+      { "id": "technoarcheologist", "name": "Technoarcheologist", "role": "Commander", "seen": "Painter unit list and Last Stand loadout (T)", "commander": true }
+    ],
+    "buildings": [
+      { "id": "sensorium", "name": "Sensorium", "seen": "Painter building list (T)" }
+    ]
+  }
+}
