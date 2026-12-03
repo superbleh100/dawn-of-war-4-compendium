@@ -327,20 +327,26 @@ ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.
       if (un) { about = about.replace(un[0], '').trim(); c = un[1]; }
       return { k, about, raw: c, cost: costRow(c, lead) || (c ? `<div class="gt-cost"><span class="gt-lead">${esc(c)}</span></div>` : '') };
     };
-    wgData.forEach((w) => add('w:' + w.id, { g: 'gun', name: w.name, card: gtCard({ title: w.name, kind: w.def ? 'Default loadout' : 'Weapon loadout', desc: w.note ? w.note + '.' : '', body: dmgBody(w), cost: w.def ? '' : costRow(w.swap || '', 'Swap') }) }));
+    // Column entries: 'w:<wargear id>' for a weapon upgrade, else an ability name. { items, n } repeats a column n times (one per member, as in the game).
+    const colSpec = (L.columns || []).flatMap((c) => { const o = Array.isArray(c) ? { items: c, n: 1 } : c; return Array.from({ length: o.n || 1 }, () => o.items); });
+    const inCol = new Set(colSpec.flat().filter((x) => x.startsWith('w:')).map((x) => x.slice(2)));
+    wgData.forEach((w) => add('w:' + w.id, { g: 'gun', name: w.name, raw: inCol.has(w.id) ? w.swap || '' : '', card: gtCard({ title: w.name, kind: w.def ? 'Default loadout' : inCol.has(w.id) ? 'Weapon upgrade' : 'Weapon loadout', desc: w.note ? w.note + '.' : '', body: dmgBody(w), cost: w.def ? '' : costRow(w.swap || '', inCol.has(w.id) ? 'Cost' : 'Swap') }) }));
     abil.forEach((p) => { const x = split(p, 'Active ability'); add('a:' + p.name, { g: x.k === 'Equipment' ? 'equip' : 'abil', name: p.name, raw: x.raw, card: gtCard({ title: p.name, kind: x.k, desc: x.about, cost: x.cost }) }); });
     passives.forEach((p) => { const x = split(p, 'Passive ability'); add('a:' + p.name, { g: x.k === 'Equipment' ? 'equip' : 'up', name: p.name, raw: x.raw, card: gtCard({ title: p.name, kind: x.k, desc: x.about, cost: x.cost }) }); });
     if (!order.length) return '';
-    const N = (n) => (items['a:' + n] ? 'a:' + n : null);
+    const N = (n) => (n.startsWith('w:') ? (items[n] ? n : null) : items['a:' + n] ? 'a:' + n : null);
     // Game icons cut from in-game footage, when we have them.
     const wgIcon = (id) => { const n = id.startsWith('w:') ? 'w-' + id.slice(2) : slug(id.slice(2)); const own = `/assets/icons/${m.id}/wg/${u.id}/${n}.webp`, f = `/assets/icons/${m.id}/wg/${n}.webp`; return existsSync('.' + own) ? own : existsSync('.' + f) ? f : ''; };
-    const lo = wgData.map((w) => 'w:' + w.id);
+    const lo = (L.loadouts || wgData.filter((w) => !inCol.has(w.id)).map((w) => w.id)).map((id) => 'w:' + id).filter((id) => items[id]);
+    const loIdx = lo.map((id) => wgData.findIndex((w) => 'w:' + w.id === id));
     const grants = Object.fromEntries(Object.entries(L.grants || {}).map(([w, n]) => ['w:' + w, N(n)]).filter(([, x]) => x));
-    const cols = (L.columns || []).map((c) => c.map(N).filter(Boolean)).filter((c) => c.length);
+    const cols = colSpec.map((c) => c.map(N).filter(Boolean)).filter((c) => c.length);
     const used = new Set([...lo, ...Object.values(grants), ...cols.flat()]);
-    const fixed = [...(L.fixed || []).map(N).filter(Boolean), ...order.filter((id) => !used.has(id) && !(L.fixed || []).map(N).includes(id))];
-    const def = Math.max(0, wgData.findIndex((w) => w.def));
-    const data = { lo, def, grants, fixed, cols, known: !!L.columns, items: Object.fromEntries(order.map((id) => [id, { g: items[id].g, n: items[id].name, c: items[id].raw || '', i: wgIcon(id) }])) };
+    const byPick = new Set(Object.values(L.colGrants || {}).map(N).filter(Boolean)); // abilities that come with a column pick are not always there
+    const fixed = [...(L.fixed || []).map(N).filter(Boolean), ...order.filter((id) => !used.has(id) && !byPick.has(id) && !(L.fixed || []).map(N).includes(id))];
+    const def = Math.max(0, lo.findIndex((id) => wgData[loIdx[lo.indexOf(id)]]?.def));
+    const wIdx = Object.fromEntries(wgData.map((w, i) => ['w:' + w.id, i]));
+    const data = { lo, loIdx, wIdx, def, grants, fixed, cols, known: !!L.columns, items: Object.fromEntries(order.map((id) => [id, { g: items[id].g, n: items[id].name, c: items[id].raw || '', i: wgIcon(id) }])) };
     const pic = artPath(m.id, 'units', u.id);
     return `<section aria-labelledby="h-hud"><h2 id="h-hud">In-game panel</h2>
 <p class="small muted">Laid out like the unit panel in the game. Open <b>Wargear</b> to pick a loadout and upgrades. ${L.columns ? 'Each column fills one slot, so you can pick only one item from each column.' : ''} Click any slot to see what it does.</p>

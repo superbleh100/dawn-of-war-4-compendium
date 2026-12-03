@@ -322,8 +322,8 @@
      }
     },
     {
-     "id": "eat-dakka",
-     "name": "Eat Dakka!",
+     "id": "twin-big-shoota",
+     "name": "Twin Big Shoota",
      "kind": "equipment",
      "default": false,
      "swap_cost": {
@@ -333,7 +333,7 @@
        "source": [
         {
          "video": "Ork-Units-Upgraded.mp4",
-         "time": "2:31",
+         "time": "2:30",
          "method": "in-game tooltip"
         }
        ],
@@ -345,7 +345,7 @@
        "source": [
         {
          "video": "Ork-Units-Upgraded.mp4",
-         "time": "2:31",
+         "time": "2:30",
          "method": "in-game tooltip"
         }
        ],
@@ -357,14 +357,14 @@
        "source": [
         {
          "video": "Ork-Units-Upgraded.mp4",
-         "time": "2:31",
+         "time": "2:30",
          "method": "in-game tooltip"
         }
        ],
        "confidence": "FACT"
       }
      },
-     "note": "Fires a hail of bullets at a target area",
+     "note": "Upgrades the default weaponry. Excels against infantry. Grants Eat Dakka!",
      "damage": {
       "light": {
        "value": {
@@ -375,7 +375,7 @@
        "source": [
         {
          "video": "Ork-Units-Upgraded.mp4",
-         "time": "2:31",
+         "time": "2:30",
          "method": "in-game tooltip"
         }
        ],
@@ -390,7 +390,7 @@
        "source": [
         {
          "video": "Ork-Units-Upgraded.mp4",
-         "time": "2:31",
+         "time": "2:30",
          "method": "in-game tooltip"
         }
        ],
@@ -405,7 +405,7 @@
        "source": [
         {
          "video": "Ork-Units-Upgraded.mp4",
-         "time": "2:31",
+         "time": "2:30",
          "method": "in-game tooltip"
         }
        ],
@@ -420,7 +420,221 @@
        "source": [
         {
          "video": "Ork-Units-Upgraded.mp4",
-         "time": "2:31",
+         "time": "2:30",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "kustom-mega-blasta",
+     "name": "Kustom Mega-Blasta",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 150,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Upgrades the default weaponry. Good against vehicles and structures",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 146,
+        "max": 156
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 187,
+        "max": 196
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 149,
+        "max": 197
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 105,
+        "max": 149
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:34",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "kustom-shokk-rifle",
+     "name": "Kustom Shokk Rifle",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 200,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Upgrades the default weaponry. Excels against vehicles, good against most targets",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 123,
+        "max": 137
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 194,
+        "max": 236
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 182,
+        "max": 214
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:28",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 130,
+        "max": 146
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:28",
          "method": "in-game tooltip"
         }
        ],
@@ -437,6 +651,23 @@
       "name": "I'm Outta 'Ere",
       "about": "Sets off explosives around the Warboss, then teleports it to a random building you own.",
       "src": "O1 2:26"
+     },
+     {
+      "name": "Eat Dakka!",
+      "about": "Fires a hail of bullets at a target location. Area damage.",
+      "src": "O1 2:30"
+     },
+     {
+      "name": "Flashy Stikkbombz",
+      "about": "Throws explosives at a target enemy. Area damage. Ignores cover.",
+      "src": "O1 2:38",
+      "cost": "230 R, 20 P, 15 s"
+     },
+     {
+      "name": "Might is Right",
+      "about": "A powerful melee attack on a target enemy. Area damage.",
+      "src": "O1 2:41",
+      "cost": "150 R, 30 P, 15 s"
      }
     ],
     "passives": [
@@ -445,8 +676,45 @@
       "about": "The Warboss and the unit it joins deal more damage to enemies that retreat.",
       "cost": "200 R, 10 P, 15 s",
       "src": "O1 2:39"
+     },
+     {
+      "name": "Ded 'Ard Armour",
+      "about": "Equipment. More maximum HP for the Commander.",
+      "src": "O1 2:36",
+      "cost": "200 R, 15 s"
+     },
+     {
+      "name": "'Ard as Nails",
+      "about": "More maximum HP for the attached unit. Some damage the Commander takes goes to the attached unit instead.",
+      "src": "O1 2:42",
+      "cost": "100 R, 10 P, 15 s"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "loadouts": [
+      "warboss-default",
+      "kustom-mega-blasta",
+      "twin-big-shoota",
+      "kustom-shokk-rifle"
+     ],
+     "grants": {
+      "twin-big-shoota": "Eat Dakka!"
+     },
+     "fixed": [
+      "I'm Outta 'Ere"
+     ],
+     "columns": [
+      [
+       "Flashy Stikkbombz",
+       "Ded 'Ard Armour"
+      ],
+      [
+       "'Ard as Nails",
+       "Might is Right",
+       "Kunnin' but Brutal"
+      ]
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -1129,12 +1397,36 @@
     "abilities": [],
     "passives": [
      {
+      "name": "Mobbin' Up I",
+      "about": "Adds more members. Needs Veterancy 3.",
+      "src": "O1 0:21"
+     },
+     {
       "name": "Mobbin' Up II",
       "about": "Adds 4 more members. Needs Veterancy 6.",
       "cost": "50 R, 10 s",
       "src": "O1 0:23"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "w:big-shoota"
+      ],
+      [
+       "w:shoota-boss-nob"
+      ],
+      [
+       "Mobbin' Up I"
+      ],
+      [
+       "Mobbin' Up II"
+      ]
+     ],
+     "loadouts": [
+      "shoota-default"
+     ]
+    }
    }
   },
   {
@@ -1514,8 +1806,38 @@
       "about": "Adds a leader with more damage and the stikkbomb throw. Needs Veterancy 1.",
       "cost": "10 R, 5 P, 10 s",
       "src": "O1 0:55"
+     },
+     {
+      "name": "Mobbin' Up I",
+      "about": "Adds more members. Needs Veterancy 3.",
+      "src": "O1 0:52"
+     },
+     {
+      "name": "Mobbin' Up II",
+      "about": "Adds more members. Needs Veterancy 6.",
+      "src": "O1 0:52"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "w:burna"
+      ],
+      [
+       "Boss Nob"
+      ],
+      [
+       "Mobbin' Up I"
+      ],
+      [
+       "Mobbin' Up II"
+      ]
+     ],
+     "fixed": [],
+     "loadouts": [
+      "slugga-default"
+     ]
+    }
    }
   },
   {
@@ -1761,8 +2083,29 @@
       "about": "Adds 5 more members. Needs Veterancy 3.",
       "cost": "50 R, 10 s",
       "src": "O1 2:11"
+     },
+     {
+      "name": "Mobbin' Up II",
+      "about": "Adds more members. Needs Veterancy 6.",
+      "src": "O1 2:12"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "fixed": [
+      "Rokkit Jump"
+     ],
+     "columns": [
+      [
+       "Mobbin' Up I"
+      ],
+      [
+       "Mobbin' Up II"
+      ]
+     ],
+     "loadouts": [
+      "stormboyz-default"
+     ]
+    }
    }
   },
   {
@@ -1948,12 +2291,30 @@
     "abilities": [],
     "passives": [
      {
+      "name": "Mobbin' Up I",
+      "about": "Adds more members. Needs Veterancy 3.",
+      "src": "O1 0:31"
+     },
+     {
       "name": "Mobbin' Up II",
       "about": "Adds 3 more members. Needs Veterancy 6.",
       "cost": "250 R, 10 s",
       "src": "O1 0:33"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "Mobbin' Up I"
+      ],
+      [
+       "Mobbin' Up II"
+      ]
+     ],
+     "loadouts": [
+      "gitz-default"
+     ]
+    }
    }
   },
   {
@@ -2296,8 +2657,33 @@
       "about": "Adds 1 more member. Needs Veterancy 3.",
       "cost": "100 R, 10 P, 10 s",
       "src": "O1 1:30"
+     },
+     {
+      "name": "Mobbin' Up II",
+      "about": "Adds more members. Needs Veterancy 6.",
+      "src": "O1 1:31"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      {
+       "items": [
+        "w:kombi-skorcha",
+        "w:kombi-rokkit"
+       ],
+       "n": 3
+      },
+      [
+       "Mobbin' Up I"
+      ],
+      [
+       "Mobbin' Up II"
+      ]
+     ],
+     "loadouts": [
+      "meganobz-default"
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -2825,12 +3211,37 @@
     "abilities": [],
     "passives": [
      {
+      "name": "Mobbin' Up I",
+      "about": "Adds 5 more members. Needs Veterancy 3.",
+      "src": "O1 1:50",
+      "cost": "70 R, 10 s"
+     },
+     {
       "name": "Mobbin' Up II",
       "about": "Adds 5 more members. Needs Veterancy 6.",
       "cost": "70 R, 10 s",
       "src": "O1 1:51"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      {
+       "items": [
+        "w:thump-gun"
+       ],
+       "n": 2
+      },
+      [
+       "Mobbin' Up I"
+      ],
+      [
+       "Mobbin' Up II"
+      ]
+     ],
+     "loadouts": [
+      "bsb-default"
+     ]
+    }
    }
   },
   {
@@ -2977,8 +3388,29 @@
       "about": "Adds 1 more member. Needs Veterancy 3.",
       "cost": "90 R, 5 P, 10 s",
       "src": "O1 0:43"
+     },
+     {
+      "name": "Mobbin' Up II",
+      "about": "Adds more members. Needs Veterancy 6.",
+      "src": "O1 0:44"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "fixed": [
+      "Stikka Throw"
+     ],
+     "columns": [
+      [
+       "Mobbin' Up I"
+      ],
+      [
+       "Mobbin' Up II"
+      ]
+     ],
+     "loadouts": [
+      "squighog-default"
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -3311,7 +3743,17 @@
       "cost": "80 R, 5 P, 10 s",
       "src": "O1 3:02"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "Mobbin' Up I"
+      ]
+     ],
+     "loadouts": [
+      "koptas-default"
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -3548,20 +3990,323 @@
        "confidence": "FACT"
       }
      }
+    },
+    {
+     "id": "killsaws",
+     "name": "Killsaws",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 90,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Excels in melee, good against all targets, cannot attack at range",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 286,
+        "max": 312
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 312,
+        "max": 321
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 321,
+        "max": 332
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 225,
+        "max": 225
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:02",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "skorchas",
+     "name": "Skorchas",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 60,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Good against infantry, area damage, ignores cover and garrisons",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 340,
+        "max": 564
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 231,
+        "max": 340
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 111,
+        "max": 135
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 87,
+        "max": 113
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "2:01",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    },
+    {
+     "id": "kustom-mega-blastas",
+     "name": "Kustom Mega-Blastas",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 90,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 10,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Effective at short range, good against all targets, low accuracy",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 189,
+        "max": 212
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 210,
+        "max": 220
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 212,
+        "max": 256
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 142,
+        "max": 154
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:59",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
     }
    ],
    "text": {
     "about": "A walker that fights at every range and is good against infantry.",
     "src": "O1 1:54",
     "abilities": [],
-    "passives": [
-     {
-      "name": "Kustom Mega-Blastas",
-      "about": "Weapon swap: strong at short range against every target, low accuracy. Damage not shown.",
-      "cost": "70 R, 20 s",
-      "src": "O1 1:57"
-     }
-    ]
+    "passives": [],
+    "wargear_layout": {
+     "columns": [
+      [
+       "w:killsaws",
+       "w:skorchas",
+       "w:rokkit-launchas",
+       "w:kustom-mega-blastas"
+      ]
+     ],
+     "loadouts": [
+      "dread-default"
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -3847,6 +4592,113 @@
        "confidence": "FACT"
       }
      }
+    },
+    {
+     "id": "killkannon",
+     "name": "Killkannon",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 70,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:41",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:41",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 20,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:41",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Upgrades weaponry for the unit. Excels against infantry, area damage",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 112,
+        "max": 235
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:41",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 116,
+        "max": 208
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:41",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 114,
+        "max": 125
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:41",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 111,
+        "max": 112
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ork-Units-Upgraded.mp4",
+         "time": "1:41",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
     }
    ],
    "text": {
@@ -3860,7 +4712,18 @@
       "cost": "Always on",
       "src": "O1 1:37"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "w:killkannon",
+       "w:zzap-gun"
+      ]
+     ],
+     "loadouts": [
+      "gunwagon-default"
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -4025,9 +4888,23 @@
       "name": "Superfuelled Boiler",
       "about": "Charges to a target spot, damaging and knocking down enemies it hits.",
       "src": "O1 2:49"
+     },
+     {
+      "name": "Try Dat Button!",
+      "about": "More damage dealt for a time. Damages this unit when used.",
+      "src": "O1 2:51"
      }
     ],
-    "passives": []
+    "passives": [],
+    "wargear_layout": {
+     "fixed": [
+      "Superfuelled Boiler",
+      "Try Dat Button!"
+     ],
+     "loadouts": [
+      "gork-default"
+     ]
+    }
    },
    "built_inferred": true
   }

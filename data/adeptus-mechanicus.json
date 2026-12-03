@@ -520,6 +520,113 @@
        "confidence": "FACT"
       }
      }
+    },
+    {
+     "id": "marshal-plasma-caliver",
+     "name": "Plasma Caliver",
+     "kind": "equipment",
+     "default": false,
+     "swap_cost": {
+      "requisition": {
+       "value": 150,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "power": {
+       "value": 35,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "time_s": {
+       "value": 15,
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     },
+     "note": "Effective at range, good against armour, low rate of fire",
+     "damage": {
+      "light": {
+       "value": {
+        "min": 66,
+        "max": 74
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 60,
+        "max": 70
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 46,
+        "max": 64
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 32,
+        "max": 49
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "Ad-Mech-Units.mp4",
+         "time": "0:13",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
     }
    ],
    "text": {
@@ -563,7 +670,29 @@
       "cost": "80 R, 10 P, 15 s",
       "src": "A1 0:20"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "loadouts": [
+      "marshal-default",
+      "taser-goad",
+      "arc-rifle",
+      "marshal-plasma-caliver"
+     ],
+     "fixed": [
+      "Control Edict"
+     ],
+     "columns": [
+      [
+       "Multi-Tasking Cortex",
+       "Directed Binharic Entanglement",
+       "Battlefield Processing Cortex"
+      ],
+      [
+       "Cantic Thrallnet",
+       "Hardened Commander"
+      ]
+     ]
+    }
    }
   },
   {
@@ -910,7 +1039,20 @@
       "src": "A1 2:25"
      }
     ],
-    "passives": []
+    "passives": [],
+    "wargear_layout": {
+     "fixed": [
+      "Repair"
+     ],
+     "columns": [
+      [
+       "w:doctrina-wafer-exchange"
+      ]
+     ],
+     "loadouts": [
+      "datasmith-default"
+     ]
+    }
    }
   },
   {
@@ -1207,8 +1349,32 @@
       "about": "Adds 5 more members. Needs the research Battle Maniple Mobilisation.",
       "cost": "70 R, 10 s",
       "src": "A1 2:20"
+     },
+     {
+      "name": "Force Augmentation II",
+      "about": "Adds more members.",
+      "src": "A1 2:21"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      {
+       "items": [
+        "w:transuranic-arquebus"
+       ],
+       "n": 3
+      },
+      [
+       "Force Augmentation I"
+      ],
+      [
+       "Force Augmentation II"
+      ]
+     ],
+     "loadouts": [
+      "rangers-default"
+     ]
+    }
    }
   },
   {
@@ -1505,8 +1671,32 @@
       "about": "Adds 5 more members. Needs the research Battle Maniple Mobilisation.",
       "cost": "70 R, 10 s",
       "src": "A1 2:11"
+     },
+     {
+      "name": "Force Augmentation II",
+      "about": "Adds more members.",
+      "src": "A1 2:12"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      {
+       "items": [
+        "w:plasma-caliver"
+       ],
+       "n": 3
+      },
+      [
+       "Force Augmentation I"
+      ],
+      [
+       "Force Augmentation II"
+      ]
+     ],
+     "loadouts": [
+      "vanguards-default"
+     ]
+    }
    }
   },
   {
@@ -1665,8 +1855,29 @@
       "about": "Adds 2 more members. Needs the research Sicarian Cohort Expansion.",
       "cost": "50 R, 5 P, 15 s",
       "src": "A1 2:02"
+     },
+     {
+      "name": "Force Augmentation II",
+      "about": "Adds more members.",
+      "src": "A1 2:03"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "fixed": [
+      "Stealth"
+     ],
+     "columns": [
+      [
+       "Force Augmentation I"
+      ],
+      [
+       "Force Augmentation II"
+      ]
+     ],
+     "loadouts": [
+      "ruststalkers-default"
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -1921,7 +2132,13 @@
     "about": "A fast walker that shoots at long range. Good against infantry.",
     "src": "A1 1:32",
     "abilities": [],
-    "passives": []
+    "passives": [],
+    "wargear_layout": {
+     "loadouts": [
+      "twin-cognis-lascannon",
+      "twin-cognis-autocannon"
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -2131,7 +2348,20 @@
       "cost": "90 R, 10 P, 15 s",
       "src": "A1 1:30"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "Force Augmentation I"
+      ],
+      [
+       "Force Augmentation II"
+      ]
+     ],
+     "loadouts": [
+      "electro-priests-default"
+     ]
+    }
    }
   },
   {
@@ -2468,7 +2698,24 @@
       "cost": "90 R, 5 P, 10 s",
       "src": "A1 1:23"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "loadouts": [
+      "incendine-combustor",
+      "heavy-phosphor-blaster"
+     ],
+     "columns": [
+      [
+       "w:protector-protocol"
+      ],
+      [
+       "Force Augmentation I"
+      ],
+      [
+       "Force Augmentation II"
+      ]
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -2717,8 +2964,33 @@
       "about": "Adds 1 more member. Needs the research Battle Servitor Production.",
       "cost": "70 R, 10 s",
       "src": "A1 1:48"
+     },
+     {
+      "name": "Force Augmentation II",
+      "about": "Equipment. Adds 2 more members. Needs the research Greater Battle Servitor Production.",
+      "src": "A1 1:58",
+      "cost": "100 R, 10 s"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      {
+       "items": [
+        "w:torsion-cannon"
+       ],
+       "n": 3
+      },
+      [
+       "Force Augmentation I"
+      ],
+      [
+       "Force Augmentation II"
+      ]
+     ],
+     "loadouts": [
+      "breachers-default"
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -3062,8 +3334,33 @@
       "about": "Adds 1 more member. Needs the research Battle Servitor Production.",
       "cost": "70 R, 10 s",
       "src": "A1 1:56"
+     },
+     {
+      "name": "Force Augmentation II",
+      "about": "Equipment. Adds 2 more members. Needs the research Greater Battle Servitor Production.",
+      "src": "A1 1:58",
+      "cost": "100 R, 10 s"
      }
-    ]
+    ],
+    "wargear_layout": {
+     "columns": [
+      [
+       "w:cognis-flamers"
+      ],
+      [
+       "w:plasma-culverins"
+      ],
+      [
+       "Force Augmentation I"
+      ],
+      [
+       "Force Augmentation II"
+      ]
+     ],
+     "loadouts": [
+      "destroyers-default"
+     ]
+    }
    },
    "built_inferred": true
   },
@@ -3474,7 +3771,14 @@
     "about": "A walker that shoots at range and is good against infantry. It cannot fight in melee. Cost read at Network Strength VIII, with its discount.",
     "src": "A2 3:09",
     "abilities": [],
-    "passives": []
+    "passives": [],
+    "wargear_layout": {
+     "loadouts": [
+      "neutron-laser",
+      "daedalus-missile-launcher",
+      "eradication-beamer"
+     ]
+    }
    }
   },
   {
@@ -3771,7 +4075,16 @@
       "src": "A1 0:44"
      }
     ],
-    "passives": []
+    "passives": [],
+    "wargear_layout": {
+     "loadouts": [
+      "belleros-energy-cannon",
+      "ferrumite-cannon"
+     ],
+     "fixed": [
+      "Disruptor Missile Salvo"
+     ]
+    }
    }
   },
   {
