@@ -28,12 +28,17 @@ colors:
     bg: "#f4efe4"
     page: "#fbf8f1"
     panel: "#efe8d9"
+    panel-2: "#f7f2e7"
+    well: "#ebe3d1"
     line: "#d6ccb6"
     line-2: "#b9ad93"
     text: "#211d16"
     text-2: "#4a4233"
     text-3: "#6b604c"
     brass: "#7d5a12"
+    brass-2: "#5e430c"
+    good: "#2f6b2a"
+    bad: "#a33a2a"
     blood: "#7a2a22"
     on-blood: "#fbf3ea"
     faction:
@@ -106,6 +111,8 @@ components:
 # DoW IV Compendium design system
 
 This file is the one source for the look of everything in this project: the site, claude.ai pages, slide decks, diagrams, charts and documents. Read it before any visual work. When a value here and a value somewhere else disagree, this file wins, and the other place gets fixed.
+
+A browsable copy for claude.ai pages, decks and mockups is the Design System page "DoW IV Compendium" (https://claude.ai/artifact/AMt8NqTwijXDqZKofzmXWa). It mirrors this file.
 
 The site's live tokens are in `assets/site.css` (`:root`). They match the dark colors above. Faction colors are not in the CSS yet.
 
