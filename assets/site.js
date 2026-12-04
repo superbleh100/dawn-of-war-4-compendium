@@ -314,6 +314,11 @@
     const q = new URLSearchParams(location.search);
     const from = q.get('from');
     if (from && /^\/[\w\-./]*$/.test(from) && from.length <= 200) rf.page.value = from;
+    // ?kind= picks the kind of problem; ?topic= starts the message (used by the "Coming soon" boxes).
+    const kind = q.get('kind'), kbox = kind && rf.querySelector(`input[name="kind"][value="${CSS.escape(kind)}"]`);
+    if (kbox) kbox.checked = true;
+    const topic = (q.get('topic') || '').replace(/[^\w '!,.:()-]/g, '').slice(0, 100);
+    if (topic && !rf.message.value) rf.message.value = `${topic}: `;
     const MSG = { short: 'Please write at least 10 characters.', long: 'Please keep the report under 2,000 characters.', email: 'That email address does not look right.', kind: 'Please pick a kind of problem.', old: 'The form was open too long. Please send it again.', limit: 'Too many reports from you in one minute. Please wait a minute and try again.', busy: 'Many reports are coming in. Please try again in a minute.', fail: 'The report could not be sent. Please try again later, or email feedback@dow4compendium.com.' };
     const m = MSG[q.get('e')];
     if (m) { const box = $('#report-msg'); box.textContent = m; box.hidden = false; }

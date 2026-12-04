@@ -338,6 +338,17 @@ ul.fac-list .chips { font-size: 14px; }
 .soon-box { margin: 14px 0 8px; }
 .soon-box h3 { margin: 0 0 4px; }
 ul.soon-list { margin: 6px 0 0; }
+.soon-ask h3 { font-size: 17px; margin: 0 0 4px; }
+table.soon-table { margin: 4px 0 0; }
+table.soon-table td { text-align: center; }
+
+/* Game modes: tabs under the title (brass underline marks the current page) */
+.subnav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; border-bottom: 1px solid var(--line); margin: 0 0 16px; font-size: 14px; }
+.subnav a { color: var(--text-2); padding: 7px 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.subnav a:hover { color: var(--brass-2); text-decoration: none; }
+.subnav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--brass); font-weight: 600; }
+.subnav .sep { width: 1px; height: 16px; background: var(--line-2); }
+ol.steps li + li { margin-top: 4px; }
 
 /* Art banners (official press-kit art) */
 .banner { margin: 0 -26px 18px; position: relative; overflow: hidden; background: var(--well); height: clamp(150px, 22vw, 280px); }

@@ -2,9 +2,10 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout, SITE_URL } from './src/layout.mjs';
+import { modesHub, skirmishPage, multiplayerPage, lastStandPage, matchTypePage, modeUrl } from './src/modes.mjs';
 import { banner, v } from './src/lib.mjs';
 import { model, factionPage, unitPage, buildingPage, researchPage, soonPage, artPath } from './src/faction.mjs';
-import { factionsPage, homePage, modesPage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, reportPage, reportSentPage, notFound } from './src/pages.mjs';
+import { factionsPage, homePage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, reportPage, reportSentPage, notFound } from './src/pages.mjs';
 
 const OUT = 'dist';
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -12,6 +13,8 @@ const sm = read('data/space-marines.json');
 const content = read('data/content.json');
 content.coming = read('data/coming-soon.json');
 const maps = read('data/maps.json').maps;
+const modes = read('data/modes.json');
+content.modeData = modes;
 const m = model(sm, content);
 const orks = model(read('data/orks.json'), content);
 const necrons = model(read('data/necrons.json'), content);
@@ -38,7 +41,12 @@ for (const f of facs) {
   for (const x of f.soonBuildings) page(x.url, { title: `${x.name} (${f.name} building)`, desc: `${x.name}: a ${f.adj} building in Dawn of War IV. Stats coming soon.`, nav: 'factions', body: strip(f) + soonPage(f, x, 'building') });
   for (const r of f.research) page(r.url, { title: `${r.name} (${f.name} research)`, desc: `${r.name}: ${r.text.effect || ''}`, nav: 'factions', body: strip(f) + researchPage(f, r) });
 }
-page('/modes/', { title: 'Game modes', desc: 'Campaign, Skirmish, Last Stand and Multiplayer in Dawn of War IV: settings, match types and resources.', nav: 'modes', body: modesPage(content, maps) });
+page('/modes/', { title: 'Game modes', desc: 'Skirmish, Last Stand and Multiplayer in Dawn of War IV: what each mode uses, the four match types, the Campaign and resources.', nav: 'modes', body: modesHub(modes, content, maps) });
+page(modeUrl('skirmish'), { title: 'Skirmish', desc: 'Dawn of War IV Skirmish against AI: how to set up a match, every match setting, match types and maps.', nav: 'modes', body: skirmishPage(modes, maps) });
+page(modeUrl('multiplayer'), { title: 'Multiplayer', desc: 'Dawn of War IV Multiplayer: custom lobbies, ranked matchmaking, team sizes, match types and the leaderboard.', nav: 'modes', body: multiplayerPage(modes, maps) });
+const allUnits = facs.flatMap((f) => [...f.units, ...f.soonUnits]);
+page(modeUrl('last-stand'), { title: 'Last Stand', desc: 'Dawn of War IV Last Stand: how a run works, the five Commanders, loadout slots, waves, levels, terms and badges.', nav: 'modes', body: lastStandPage(modes, (n) => allUnits.find((u) => u.name === n)?.url, (id) => facs.find((f) => f.id === id)?.name || id) });
+for (const t of modes.match_types) page(modeUrl(t.id), { title: `${t.name} (match type)`, desc: `${t.name} in Dawn of War IV Skirmish and Multiplayer: how you win and all ${t.name} maps.`, nav: 'modes', body: matchTypePage(modes, t, maps) });
 page('/maps/', { title: 'Maps', desc: `All ${maps.length} Dawn of War IV Skirmish maps with layout drawings, start positions, match type and player count.`, nav: 'maps', body: mapsPage(maps) });
 for (const mp of maps) page(`/maps/${mp.id}/`, { title: `${mp.name} (map)`, desc: `${mp.name}: ${mp.type} map for ${mp.players} players. Layout drawing and start positions.`, nav: 'maps', body: mapPage(mp, maps) });
 page('/badges/', { title: 'Badges', desc: 'Dawn of War IV badges: what each one asks, which mode it needs, and tips.', nav: 'badges', body: badgesPage(content) });
@@ -62,7 +70,9 @@ const index = [
   ]),
   ...maps.map((mp) => ({ n: mp.name, k: `Map · ${mp.type}`, u: `/maps/${mp.id}/`, x: '' })),
   ...content.rules.map((t) => ({ n: t.term, k: 'Rule', u: `/rules/#${t.term.toLowerCase().replace(/[^a-z]+/g, '-')}`, x: t.abbr })),
-  ...content.modes.map((md) => ({ n: md.name, k: 'Game mode', u: `/modes/#${md.id}`, x: '' })),
+  ...modes.modes.map((md) => ({ n: md.name, k: 'Game mode', u: modeUrl(md.id), x: md.short })),
+  ...modes.match_types.map((t) => ({ n: t.name, k: 'Match type', u: modeUrl(t.id), x: 'skirmish multiplayer' })),
+  { n: 'Campaign', k: 'Game mode', u: '/modes/#campaign', x: 'story missions' },
   { n: 'Factions', k: 'Page', u: '/factions/', x: 'orks necrons adeptus mechanicus space marines' },
   ...content.other_factions.filter((f) => !facs.some((x) => x.id === f.id)).map((f) => ({ n: f.name, k: 'Faction · stats later', u: '/factions/#h-' + f.id, x: [...f.units, ...f.buildings].join(' ') })),
   { n: 'Badges', k: 'Page', u: '/badges/', x: 'achievements' },
