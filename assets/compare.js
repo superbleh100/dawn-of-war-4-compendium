@@ -21,12 +21,23 @@
     return { d, gap, cut, inv, eff, hits };
   }
 
+  // The unit with the picked loadout: a loadout that is not the default adds its cost.
+  function withLo(u, w) {
+    const c = w && w.c;
+    if (!c) return u;
+    const add = (x, y) => (x == null ? x : x + y);
+    return { ...u, req: add(u.req, c.req), pow: add(u.req == null ? u.pow : u.pow || 0, c.pow), res: add(u.res, c.res), lo: c };
+  }
+  const loCost = (c) => [c.req && `${num(c.req)} R`, c.res && `${num(c.res)} D`, c.pow && `${num(c.pow)} P`].filter(Boolean).join(' ');
+  // A Commander is picked once per match, so it is never stepped like a squad.
+  const maxN = (u) => (u.cmd ? 1 : 20);
+
   // Squad counts that spend about the same: Requisition when both use it, Dominion when both use it.
   function match(A, B) {
     const key = A.req != null && B.req != null ? 'req' : A.res != null && B.res != null ? 'res' : null;
     if (!key || !A[key] || !B[key]) return { n: [1, 1], key: null };
     let best = null;
-    for (let n = 1; n <= 10; n++) for (let m = 1; m <= 10; m++) {
+    for (let n = 1; n <= Math.min(10, maxN(A)); n++) for (let m = 1; m <= Math.min(10, maxN(B)); m++) {
       const x = n * A[key], y = m * B[key], d = Math.abs(x - y) / Math.max(x, y);
       if (!best || d < best.d - 0.02 || (Math.abs(d - best.d) <= 0.02 && n + m < best.n + best.m)) best = { n, m, d };
     }
@@ -50,12 +61,13 @@
 
   // The duel, both ways: shared by the verdict at the top and the details below.
   function duel(D, s) {
-    const A = D.units.find((u) => u.id === s.a), B = D.units.find((u) => u.id === s.b);
-    if (!A || !B) return null;
-    const wA = A.wg[s.wa] || A.wg[0], wB = B.wg[s.wb] || B.wg[0];
+    const A0 = D.units.find((u) => u.id === s.a), B0 = D.units.find((u) => u.id === s.b);
+    if (!A0 || !B0) return null;
+    const wA = A0.wg[s.wa] || A0.wg[0], wB = B0.wg[s.wb] || B0.wg[0];
+    const A = withLo(A0, wA), B = withLo(B0, wB);
     const armOn = s.arm !== false;
     const mt = match(A, B);
-    const na = s.na || mt.n[0], nb = s.nb || mt.n[1];
+    const na = Math.min(maxN(A), s.na || mt.n[0]), nb = Math.min(maxN(B), s.nb || mt.n[1]);
     const nm = (u) => esc(u.n);
     const ab = hit(A, wA, B, B.tt, armOn), ba = hit(B, wB, A, A.tt, armOn);
     const va = volleys(ab, A, na, B, nb), vb = volleys(ba, B, nb, A, na);
@@ -68,7 +80,8 @@
       : Math.abs(spendA - spendB) / Math.max(spendA, spendB) <= 0.05 ? `At about equal ${cur === 'D' ? 'Dominion' : 'Requisition'} (${num(spendA)} ${cur} against ${num(spendB)} ${cur})`
       : `At ${num(spendA)} ${cur} against ${num(spendB)} ${cur}`;
     const pA = na * (A.pow || 0), pB = nb * (B.pow || 0);
-    const at = at0 + (mt.key === 'req' && pA !== pB ? `; Power is not matched (${num(pA)} P against ${num(pB)} P)` : '');
+    const los = [[A, wA], [B, wB]].filter(([u]) => u.lo).map(([u, w]) => `${esc(w.n)} ${loCost(u.lo)}`);
+    const at = at0 + (los.length ? `, loadout cost included (${los.join('; ')})` : '') + (mt.key === 'req' && pA !== pB ? `; Power is not matched (${num(pA)} P against ${num(pB)} P)` : '');
     const winner = aFirst ? A : bFirst ? B : ma < mb / 1.25 ? A : mb < ma / 1.25 ? B : null;
     const wn = winner === A ? na : nb, ln = winner === A ? nb : na, loser = winner === A ? B : A;
     const verdict = winner ? `${at}, <strong>${sq(wn, winner)}</strong> should ${aFirst || bFirst ? 'beat' : 'probably beat'} ${sq(ln, loser)}${aFirst || bFirst ? '' : ', but the ranges overlap'}.`
@@ -96,7 +109,7 @@
     const pct = (x) => (x >= 0.995 ? 'all' : x > 0 && x < 0.05 ? 'almost none' : `about ${Math.round(x * 100)}%`);
     const head = !h ? `Neither side can damage the other with these loadouts.`
       : winner ? `<strong>${sq(winner === A ? na : nb, winner)}</strong> should win, with ${pct(h.left)} of their hit points left.`
-      : `Too close to call: ${sq(na, A)} against ${sq(nb, B)}.`;
+      : `Too close to call: ${sq(na, A)} against ${sq(nb, B)}. ${h.left > 0 ? `At the middle of the damage ranges the last side standing is ${sq(h.w === A ? na : nb, h.w)}, with ${pct(h.left)} of their hit points left` : 'At the middle of the damage ranges both sides are destroyed at about the same time'}, but the ranges overlap, so either side could win.`;
     const hpBar = (u, n, x) => `<div class="duel-hp" data-fac="${u.f}"><span class="duel-hp-n">${sq(n, u)}</span><div class="duel-track" aria-hidden="true"><div class="duel-lo" style="width:${(x * 100).toFixed(1)}%"></div></div><span class="duel-hp-v">${x <= 0 ? 'destroyed' : `${pct(x).replace('about ', '')} left`}</span></div>`;
     const after = [A, B].filter((u) => u.after);
     const stage = after.length === 1 ? ` ${esc(after[0].n)} stats are after all research; ${esc((after[0] === A ? B : A).n)} stats are base stats, so the result may lean their way.`
@@ -119,14 +132,15 @@ ${h ? hpBar(A, na, h.a) + hpBar(B, nb, h.b) : ''}
     const rows = [], wins = [];
     const add = (r, what) => { rows.push(r.html); if (r.win && what) wins.push([r.win, what]); };
     const sameCur = !!A.res === !!B.res;
+    const ln = A.lo || B.lo ? 'with loadout' : '';
     if (sameCur && !A.res) {
-      add(row('Requisition', A.req, B.req, 'lo', (x) => `${num(x)} R`), 'costs less Requisition');
-      add(row('Power', A.req == null ? null : A.pow || 0, B.req == null ? null : B.pow || 0, 'lo', (x) => `${num(x)} P`), 'costs less Power');
+      add(row('Requisition', A.req, B.req, 'lo', (x) => `${num(x)} R`, ln), 'costs less Requisition');
+      add(row('Power', A.req == null ? null : A.pow || 0, B.req == null ? null : B.pow || 0, 'lo', (x) => `${num(x)} P`, ln), 'costs less Power');
     } else if (sameCur) {
-      add(row('Dominion', A.res, B.res, 'lo', (x) => `${num(x)} D`), 'costs less Dominion');
+      add(row('Dominion', A.res, B.res, 'lo', (x) => `${num(x)} D`, ln), 'costs less Dominion');
     } else {
       const c = (u) => (u.res != null ? `${num(u.res)} D` : u.req != null ? `${num(u.req)} R · ${num(u.pow || 0)} P` : null);
-      add(row('Cost', c(A), c(B), null, String));
+      add(row('Cost', c(A), c(B), null, String, ln));
     }
     add(row('Build time', A.time, B.time, 'lo', (x) => `${num(x)} s`), 'builds faster');
     add(row('Upkeep', A.up, B.up, sameCur ? 'lo' : null, (x) => `${num(x)} ${A.res || B.res ? '' : 'R '}per min`), 'has less upkeep');
@@ -152,7 +166,7 @@ ${h ? hpBar(A, na, h.a) + hpBar(B, nb, h.b) : ''}
     const side = (u, w, l) => `<div class="duel-card" data-fac="${u.f}">
 ${u.img ? `<img src="${u.img}" width="72" height="72" alt="" decoding="async">` : ''}
 <div><div class="small muted">Unit ${l}</div><h2 class="duel-name"><a href="${u.url}">${nm(u)}</a></h2>
-<div class="small">${esc(u.role)} · ${esc(u.fn)}</div><div class="small muted">Loadout: ${esc(w.n)}${u.after ? ' · stats after all research †' : ''}${u.disc ? ' · cost read with a discount ‡' : ''}</div></div></div>`;
+<div class="small">${esc(u.role)} · ${esc(u.fn)}</div><div class="small muted">Loadout: ${esc(w.n)}${u.lo ? ` (+${loCost(u.lo)})` : ''}${u.after ? ' · stats after all research †' : ''}${u.disc ? ' · cost read with a discount ‡' : ''}</div></div></div>`;
 
     const winList = (k, u) => { const all = wins.filter((w) => w[0] === k).map((w) => w[1]); const dm = all.filter((x) => x.startsWith('dmg:')).map((x) => x.slice(4)); const l = all.filter((x) => !x.startsWith('dmg:')); const ni = l.findIndex((x) => x.startsWith('needs')); if (dm.length) l.splice(ni < 0 ? l.length : ni, 0, `does more damage per hit against ${dm.length > 1 ? dm.slice(0, -1).join(', ') + ' and ' + dm[dm.length - 1] : dm[0]}`); return `<li data-fac="${u.f}"><strong>${nm(u)}</strong> ${l.length ? esc(l.join(', ')) + '.' : 'is not ahead on any of these numbers.'}</li>`; };
 
@@ -194,7 +208,7 @@ ${inRow('<strong>Volleys to destroy</strong>', (r, x) => `<strong>${hitsTxt((x =
 </section>`;
   }
 
-  const api = { render, top, match };
+  const api = { render, top, match, withLo, maxN };
   globalThis.DowCompare = api;
   if (typeof document === 'undefined') return;
 
@@ -213,8 +227,10 @@ ${inRow('<strong>Volleys to destroy</strong>', (r, x) => `<strong>${hitsTxt((x =
     wa: +q.get('wa') || 0, wb: +q.get('wb') || 0, arm: q.get('arm') !== '0',
     na: Math.min(20, Math.max(0, Math.round(+q.get('na') || 0))), nb: Math.min(20, Math.max(0, Math.round(+q.get('nb') || 0))),
   };
-  const rematch = () => { const m = match(byId[s.a], byId[s.b]).n; [s.na, s.nb] = m; };
+  const lo = (k) => { const u = byId[s[k]]; return withLo(u, u.wg[s['w' + k]] || u.wg[0]); };
+  const rematch = () => { const m = match(lo('a'), lo('b')).n; [s.na, s.nb] = m; };
   if (!s.na || !s.nb) rematch();
+  const cap = () => { s.na = Math.min(s.na, maxN(byId[s.a])); s.nb = Math.min(s.nb, maxN(byId[s.b])); };
   if (q.get('a') && !q.get('b') && s.a === s.b) s.b = D.def[0];
   const f = form.elements;
   const fillLo = (k) => {
@@ -226,8 +242,14 @@ ${inRow('<strong>Volleys to destroy</strong>', (r, x) => `<strong>${hitsTxt((x =
     sel.closest('[data-fac]').dataset.fac = u.f;
   };
   const sync = () => {
+    fillLo('a'); fillLo('b'); cap();
     f.a.value = s.a; f.b.value = s.b; f.arm.checked = s.arm; f.na.value = s.na; f.nb.value = s.nb;
-    fillLo('a'); fillLo('b');
+    ['a', 'b'].forEach((k) => {
+      const m = maxN(byId[s[k]]), inp = f['n' + k];
+      inp.max = String(m); inp.readOnly = m === 1;
+      form.querySelectorAll(`[data-step="n${k}"]`).forEach((b) => { b.disabled = m === 1; });
+      inp.title = m === 1 ? 'A Commander is picked once per match' : '';
+    });
     const p = new URLSearchParams({ a: s.a, b: s.b, na: s.na, nb: s.nb });
     if (s.wa) p.set('wa', s.wa);
     if (s.wb) p.set('wb', s.wb);
@@ -241,7 +263,7 @@ ${inRow('<strong>Volleys to destroy</strong>', (r, x) => `<strong>${hitsTxt((x =
     const n = e.target.name;
     if (n === 'a' || n === 'b') { s[n] = e.target.value; s['w' + n] = 0; rematch(); }
     if (n === 'na' || n === 'nb') s[n] = Math.min(20, Math.max(1, Math.round(+e.target.value) || 1));
-    if (n === 'wa' || n === 'wb') s[n] = +e.target.value;
+    if (n === 'wa' || n === 'wb') { s[n] = +e.target.value; rematch(); }
     if (n === 'arm') s.arm = e.target.checked;
     sync();
   });
@@ -252,7 +274,7 @@ ${inRow('<strong>Volleys to destroy</strong>', (r, x) => `<strong>${hitsTxt((x =
   });
   form.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.step;
-    s[k] = Math.min(20, Math.max(1, s[k] + +b.dataset.d));
+    s[k] = Math.min(maxN(byId[s[k.slice(1)]]), Math.max(1, s[k] + +b.dataset.d));
     sync();
   }));
   form.querySelector('[data-duel-match]').addEventListener('click', () => { rematch(); sync(); });
