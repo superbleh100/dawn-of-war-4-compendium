@@ -260,7 +260,8 @@
       lab.textContent = k;
       $$('td.u-dmg').forEach((td) => {
         const r = (td.dataset[k] || '').split(' ').map(Number), ok = r.length === 2 && r.every((x) => !isNaN(x));
-        td.dataset.v = ok ? (r[0] + r[1]) / 2 : ''; const f = (x) => x.toLocaleString('en-US').replace(/,/g, ' '); td.textContent = ok ? (r[0] === r[1] ? f(r[0]) : `${f(r[0])}–${f(r[1])}`) : '—'; td.classList.toggle('muted', !ok);
+        td.dataset.v = ok ? (r[0] + r[1]) / 2 : ''; const f = (x) => x.toLocaleString('en-US').replace(/,/g, ' '); td.textContent = ok ? (r[0] === r[1] ? f(r[0]) : `${f(r[0])}–${f(r[1])}`) : '—';
+        if (ok && td.hasAttribute('data-approx')) { const ax = document.createElement('span'); ax.className = 'u'; ax.title = 'Calculated back from the research text'; ax.textContent = '≈'; td.prepend(ax); } td.classList.toggle('muted', !ok);
       });
       const dir = th.getAttribute('aria-sort');
       if (dir !== 'none') { th.setAttribute('aria-sort', dir === 'ascending' ? 'descending' : 'ascending'); $('button', th).click(); }

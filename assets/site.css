@@ -680,6 +680,9 @@ label.ly-row::before { content: ''; width: 16px; height: 16px; border: 1px solid
 .u-notes ul { padding-left: 20px; color: var(--text-2); }
 .u-table abbr { text-decoration: none; }
 .u-cmp { font-size: 13px; }
+@media (max-width: 900px) {
+  .u-table td.u-name { white-space: normal; min-width: 200px; }
+}
 @media (max-width: 640px) {
   .u-lab { width: 100%; }
   .u-row[role="group"] { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
