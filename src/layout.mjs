@@ -34,6 +34,7 @@ const NAV = [
   ['factions', 'Factions', '/factions/'],
   ['modes', 'Game modes', '/modes/'],
   ['maps', 'Maps', '/maps/'],
+  ['abilities', 'Abilities and stratagems', '/abilities/'],
   ['badges', 'Badges', '/badges/'],
   ['rules', 'Rules and glossary', '/rules/'],
 ];
