@@ -615,3 +615,47 @@ tr.me .muted { color: var(--text-2); }
 .sw { display: inline-flex; flex: none; border: 1px solid var(--line-2); }
 .sw i { display: block; width: 10px; height: 18px; }
 @media (pointer: coarse) { .pal-btn { width: 44px; height: 44px; } .pal-menu button { min-height: 44px; } }
+
+/* gauntlet: compare */
+.duel-pick { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: end; margin: 16px 0; }
+.duel-pick[hidden] { display: none; }
+.duel-pick-side { display: grid; gap: 8px; border-left: 5px solid var(--fac); padding-left: 12px; min-width: 0; }
+.duel-pick-side label { display: grid; gap: 4px; }
+.duel-pick-side select { width: 100%; border-radius: 2px; }
+.duel-pick button { padding: 6px 12px; min-height: 36px; border: 1px solid var(--line-2); background: var(--panel-2); font-weight: 600; font-size: 14px; border-radius: 0; }
+.duel-pick button:hover { background: var(--hover); }
+.duel-swap { align-self: center; }
+.duel-opts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 12px; }
+.duel-opts label { display: inline-flex; gap: 8px; align-items: center; }
+.duel-head { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; margin: 16px 0; }
+.duel-card { display: flex; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--fac); padding: 12px; min-width: 0; }
+.duel-card img { width: 72px; height: 72px; object-fit: cover; background: var(--img-bg); flex: none; }
+.duel-name { font-size: 20px !important; margin: 2px 0 !important; border: 0 !important; padding: 0 !important; }
+.duel-vs { align-self: center; font-family: var(--head); font-size: 23px; font-weight: 600; color: var(--text-3); }
+.duel-res h2 { margin-bottom: 12px !important; }
+.duel-line + .duel-line { margin-top: 12px; }
+.duel-txt { margin-bottom: 4px; }
+.duel-big { font-family: var(--head); font-size: 20px; }
+.duel-track { position: relative; height: 12px; background: var(--well); border: 1px solid var(--line); }
+.duel-track .small { position: absolute; top: -3px; left: 6px; font-size: 11px; }
+.duel-lo, .duel-hi { position: absolute; top: 0; bottom: 0; left: 0; }
+.duel-lo { background: var(--fac); }
+.duel-hi { background: color-mix(in srgb, var(--fac) 40%, transparent); }
+ul.duel-wins { list-style: none; padding: 0; margin: 0 0 12px; }
+ul.duel-wins li { border-left: 5px solid var(--fac); padding: 4px 0 4px 10px; }
+ul.duel-wins li + li { margin-top: 6px; }
+table.duel-table { width: 100%; position: relative; }
+table.duel-table th, table.duel-table td { white-space: normal; }
+table.duel-table th[scope="row"] { text-align: left; font-weight: 600; background: transparent; }
+td.duel-win { font-weight: 700; color: var(--text); }
+.duel-mk { color: var(--good); }
+@media (max-width: 640px) {
+  .duel-pick, .duel-head { grid-template-columns: 1fr; }
+  .duel-swap { justify-self: start; }
+  .duel-vs { display: none; }
+  .duel-card img { width: 56px; height: 56px; }
+}
+@media (max-width: 640px) {
+  .table-wrap table.duel-table th:first-child, .table-wrap table.duel-table td:first-child { position: static; box-shadow: none; max-width: none; }
+  table.duel-table th, table.duel-table td { padding: 8px 6px; }
+}

@@ -5,6 +5,7 @@ import { layout, SITE_URL, setMissing } from './src/layout.mjs';
 import { modesHub, skirmishPage, multiplayerPage, lastStandPage, matchTypePage, modeUrl } from './src/modes.mjs';
 import { banner, v } from './src/lib.mjs';
 import { model, factionPage, unitPage, buildingPage, researchPage, soonPage, artPath } from './src/faction.mjs';
+import { comparePage } from './src/compare.mjs';
 import { factionsPage, homePage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, reportPage, reportSentPage, notFound, missingList, missingAsk, missingPage } from './src/pages.mjs';
 
 const OUT = 'dist';
@@ -43,6 +44,7 @@ for (const f of facs) {
   for (const x of f.soonBuildings) page(x.url, { title: `${x.name} (${f.name} building)`, desc: `${x.name}: a ${f.adj} building in Dawn of War IV. Stats coming soon.`, nav: 'factions', body: strip(f) + soonPage(f, x, 'building') });
   for (const r of f.research) page(r.url, { title: `${r.name} (${f.name} research)`, desc: `${r.name}: ${r.text.effect || ''}`, nav: 'factions', body: strip(f) + researchPage(f, r) });
 }
+page('/compare/', { title: 'Compare units', desc: 'Compare any two Dawn of War IV units side by side: cost, hit points, Armour, damage per hit against each target type, and an estimate of hits to destroy each other.', nav: 'compare', body: comparePage(facs) });
 page('/modes/', { title: 'Game modes', desc: 'Skirmish, Last Stand and Multiplayer in Dawn of War IV: what each mode uses, the four match types, the Campaign and resources.', nav: 'modes', body: modesHub(modes, content, maps) });
 page(modeUrl('skirmish'), { title: 'Skirmish', desc: 'Dawn of War IV Skirmish against AI: how to set up a match, every match setting, match types and maps.', nav: 'modes', body: skirmishPage(modes, maps) });
 page(modeUrl('multiplayer'), { title: 'Multiplayer', desc: 'Dawn of War IV Multiplayer: custom lobbies, ranked matchmaking, team sizes, match types and the leaderboard.', nav: 'modes', body: multiplayerPage(modes, maps) });
@@ -78,6 +80,7 @@ const index = [
   { n: 'Campaign', k: 'Game mode', u: '/modes/#campaign', x: 'story missions' },
   { n: 'Factions', k: 'Page', u: '/factions/', x: 'orks necrons adeptus mechanicus space marines' },
   ...content.other_factions.filter((f) => !facs.some((x) => x.id === f.id)).map((f) => ({ n: f.name, k: 'Faction · stats later', u: '/factions/#h-' + f.id, x: [...f.units, ...f.buildings].join(' ') })),
+  { n: 'Compare units', k: 'Page', u: '/compare/', x: 'versus vs duel matchup which unit wins' },
   { n: 'Badges', k: 'Page', u: '/badges/', x: 'achievements' },
   { n: 'About', k: 'Page', u: '/about/', x: 'patch version art credits' },
 ];
@@ -123,6 +126,8 @@ writeFileSync(join(OUT, '_headers'), `/*
 /assets/site.css
   Cache-Control: public, max-age=31536000, immutable
 /assets/site.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/compare.js
   Cache-Control: public, max-age=31536000, immutable
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
