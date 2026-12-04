@@ -1,0 +1,450 @@
+{
+  "_note": "Game modes and match types. Skirmish and Multiplayer share the four match types. Last Stand has its own page. Facts come from the game tour (menu screens) and the badge goals. Each 'soon' entry is a stand-in that asks readers to send the data with the report form.",
+  "modes": [
+    {
+      "id": "skirmish",
+      "name": "Skirmish",
+      "short": "A match against AI players. You pick the map, the teams, the AI difficulty and the match rules.",
+      "about": "Skirmish is a match against AI players. You choose the map, set up the teams and AI slots, and change many match rules. You can also save a Skirmish and load it later.",
+      "facts": [
+        [
+          "Opponents",
+          "AI players"
+        ],
+        [
+          "Players",
+          "2, 4 or 6 start positions"
+        ],
+        [
+          "Match types",
+          "Annihilation, Domination, Maelstrom, Defence"
+        ],
+        [
+          "Save and load",
+          "Yes"
+        ]
+      ],
+      "match_types": true,
+      "setup": [
+        "Pick a map. You can filter the map list by match type, biome and number of players.",
+        "Put players and AI into the team slots, and set each AI's difficulty (for example Medium AI).",
+        "Change the match settings below, then start the match."
+      ],
+      "settings": [
+        {
+          "title": "General",
+          "items": [
+            "Commanders",
+            "Population cap",
+            "Unit supply cost",
+            "Unit lost refund",
+            "Unit XP gain",
+            "Research speed",
+            "Capture speed",
+            "Time limit",
+            "Destroy all HQs to win"
+          ]
+        },
+        {
+          "title": "Economy",
+          "items": [
+            "Starting Requisition",
+            "Requisition income",
+            "Starting Power",
+            "Power income",
+            "Starting Waaagh!",
+            "Waaagh! growth",
+            "Starting Dominion",
+            "Dominion income"
+          ]
+        },
+        {
+          "title": "Combat",
+          "items": [],
+          "partial": "Five settings. Their names start with Maximum, Damage, Reinforce, Stratagem and Ability."
+        }
+      ],
+      "soon": [
+        {
+          "id": "setting-values",
+          "title": "Values and defaults for each setting",
+          "what": "We know the slider steps None, Low, Medium and High, but not the default for each setting or what each step changes."
+        },
+        {
+          "id": "combat-settings",
+          "title": "The full Combat settings",
+          "what": "The setting names were cut off on the screen."
+        },
+        {
+          "id": "ai-levels",
+          "title": "All AI difficulty levels",
+          "what": "We have seen Medium AI. We do not have the full list."
+        }
+      ]
+    },
+    {
+      "id": "last-stand",
+      "name": "Last Stand",
+      "short": "Hold out against waves of enemies with your Commander. Your Commander levels up and unlocks gear between matches.",
+      "about": "In Last Stand you hold out against waves of enemies on one map, The Crucible of Blood. You bring one Commander, fill its gear slots, and add companion units. Your Commander gains XP and unlocks equipment from match to match. You can play in a public or a private lobby.",
+      "facts": [
+        [
+          "Map",
+          "The Crucible of Blood"
+        ],
+        [
+          "Commanders",
+          "5"
+        ],
+        [
+          "Gear slots",
+          "4, plus companion units"
+        ],
+        [
+          "Companion units",
+          "Up to 10"
+        ],
+        [
+          "Lobbies",
+          "Public or private"
+        ],
+        [
+          "Leaderboard",
+          "Yes"
+        ]
+      ],
+      "match_types": false
+    },
+    {
+      "id": "multiplayer",
+      "name": "Multiplayer",
+      "short": "Play against other people, in a custom lobby or in the ranked queue.",
+      "about": "Multiplayer is a match against other people. You can join or make a custom lobby, or join the ranked queue. Multiplayer uses the same match types as Skirmish.",
+      "facts": [
+        [
+          "Opponents",
+          "Other players"
+        ],
+        [
+          "Team sizes",
+          "1v1, 2v2, 3v3, free for all"
+        ],
+        [
+          "Match types",
+          "Annihilation, Domination, Maelstrom, Defence"
+        ],
+        [
+          "Ranked queue",
+          "Yes"
+        ],
+        [
+          "Leaderboard",
+          "Yes"
+        ]
+      ],
+      "match_types": true,
+      "ways": [
+        {
+          "name": "Custom lobby",
+          "about": "Find a lobby in the lobby browser and join it, or make your own."
+        },
+        {
+          "name": "Ranked matchmaking",
+          "about": "Pick a team size and join the queue. The game finds the other players."
+        },
+        {
+          "name": "Leaderboard",
+          "about": "Shows the overall list, the top players and your own rank, with wins, losses and MMR (matchmaking rating, a number for your skill)."
+        }
+      ],
+      "soon": [
+        {
+          "id": "ranked-pool",
+          "title": "Ranked map pool",
+          "what": "Which maps and match types the ranked queue uses for each team size."
+        },
+        {
+          "id": "ranked-rules",
+          "title": "Ranked rules",
+          "what": "How MMR changes after a match, ranks or leagues, and seasons."
+        },
+        {
+          "id": "ffa",
+          "title": "Free for all",
+          "what": "How many players a free-for-all match has, and which maps it uses."
+        },
+        {
+          "id": "lobby-settings",
+          "title": "Custom lobby settings",
+          "what": "Which match settings a custom lobby can change."
+        }
+      ]
+    }
+  ],
+  "campaign": {
+    "id": "campaign",
+    "name": "Campaign",
+    "about": "The story, played alone, one mission at a time. Each faction has its own missions. Missions we know from the badges: Cold Front, Frozen Dominion, Tundra Raid and Grand Engagement.",
+    "soon": "The mission list, the story and the difficulty levels."
+  },
+  "match_types": [
+    {
+      "id": "annihilation",
+      "name": "Annihilation",
+      "win": "Destroy all enemies. The map text says this. The Skirmish setting \"Destroy all HQs to win\" may change it.",
+      "known": true
+    },
+    {
+      "id": "domination",
+      "name": "Domination",
+      "win": "",
+      "known": false
+    },
+    {
+      "id": "maelstrom",
+      "name": "Maelstrom",
+      "win": "",
+      "known": false
+    },
+    {
+      "id": "defence",
+      "name": "Defence",
+      "win": "",
+      "known": false
+    }
+  ],
+  "match_soon": [
+    {
+      "id": "win",
+      "title": "How you win",
+      "what": "The goal of the match, and anything that ends it early."
+    },
+    {
+      "id": "score",
+      "title": "Points and objectives",
+      "what": "What gives points or control, and how much you need."
+    },
+    {
+      "id": "map-objects",
+      "title": "Special objects on the map",
+      "what": "Points, relics or other objects that only this match type has."
+    },
+    {
+      "id": "tips",
+      "title": "Tips",
+      "what": "How to play this match type well."
+    }
+  ],
+  "last_stand": {
+    "commanders": [
+      {
+        "name": "Captain",
+        "faction": "space-marines"
+      },
+      {
+        "name": "Chaplain",
+        "faction": "space-marines"
+      },
+      {
+        "name": "Warboss",
+        "faction": "orks"
+      },
+      {
+        "name": "Chronomancer",
+        "faction": "necrons"
+      },
+      {
+        "name": "Technoarcheologist",
+        "faction": "adeptus-mechanicus"
+      }
+    ],
+    "slots": [
+      {
+        "name": "Weaponry",
+        "about": "The Commander's weapons."
+      },
+      {
+        "name": "Armour",
+        "about": "The Commander's armour."
+      },
+      {
+        "name": "Wargear",
+        "about": "Extra gear for the Commander."
+      },
+      {
+        "name": "Command items",
+        "about": "Items for the Commander's team."
+      },
+      {
+        "name": "Companion units",
+        "about": "Units that fight with your Commander. Up to 10."
+      }
+    ],
+    "steps": [
+      {
+        "name": "Pick a Commander",
+        "about": "Choose one of five Commanders in the Loadout screen."
+      },
+      {
+        "name": "Fill the loadout",
+        "about": "Put unlocked items in the gear slots and add companion units."
+      },
+      {
+        "name": "Survive the waves",
+        "about": "Fight wave after wave on The Crucible of Blood. Capture Strategic Locations and collect Medicae Supplies."
+      },
+      {
+        "name": "Level up",
+        "about": "Your Commander gains XP and unlocks more equipment for the next match."
+      }
+    ],
+    "terms": [
+      {
+        "name": "Waves",
+        "about": "Enemies come in waves. Badges count waves across many matches, so long runs matter."
+      },
+      {
+        "name": "Wave multiplier",
+        "about": "A number that goes up during a run. A badge asks for waves survived with a multiplier of 20 or more."
+      },
+      {
+        "name": "Strategic Locations",
+        "about": "Points on the map you can capture as early as Wave 1, and must keep."
+      },
+      {
+        "name": "Deployment Points",
+        "about": "Points you spend during a match."
+      },
+      {
+        "name": "Medicae Supplies",
+        "about": "Items you collect during a match."
+      },
+      {
+        "name": "Incapacitated",
+        "about": "A Commander can be incapacitated instead of killed."
+      },
+      {
+        "name": "Doppelgangers",
+        "about": "Each Commander has a doppelganger: an enemy copy of it that you can fight and kill."
+      },
+      {
+        "name": "Convergences of Dominion",
+        "about": "Events that can finish if you do not stop them. A Necrons badge asks you to stop all of them up to Wave 8."
+      },
+      {
+        "name": "Commander XP",
+        "about": "Each Commander has its own XP. A new Commander shows 0 of 600 XP."
+      }
+    ],
+    "term_soon": {
+      "Deployment Points": "What they buy, and how you earn them.",
+      "Medicae Supplies": "What they heal, and where they appear.",
+      "Incapacitated": "How a Commander comes back.",
+      "Wave multiplier": "What raises it, and what it changes.",
+      "Doppelgangers": "When they appear, and what they drop.",
+      "Convergences of Dominion": "When they start, and what happens if one finishes."
+    },
+    "badges": [
+      {
+        "name": "Expanded Strike Force",
+        "goal": "Spend 150 Deployment Points in total."
+      },
+      {
+        "name": "Hard-Won Vitality",
+        "goal": "Collect 45 Medicae Supplies in total."
+      },
+      {
+        "name": "Ruthless Efficiency",
+        "goal": "Survive 80 waves in total with a wave multiplier of 20 or more."
+      },
+      {
+        "name": "Heroic Resilience",
+        "goal": "Survive 12 waves with no Commander incapacitated."
+      },
+      {
+        "name": "Survivalist",
+        "goal": "Win a Last Stand with only one Commander in the team."
+      },
+      {
+        "name": "No Mercy, No Respite",
+        "goal": "Survive 150 waves in total."
+      },
+      {
+        "name": "Capture And Control",
+        "goal": "Capture every Strategic Location in Wave 1 and keep them all."
+      },
+      {
+        "name": "Foul Reflections",
+        "goal": "Kill the doppelganger of every Commander."
+      },
+      {
+        "name": "Armed And Armoured",
+        "goal": "With one Commander, unlock all equipment or reach the top level."
+      },
+      {
+        "name": "Shattered Edifices",
+        "goal": "Necrons badge. Survive Wave 8 and let no Convergence of Dominion finish."
+      }
+    ],
+    "soon": [
+      {
+        "id": "players",
+        "title": "Team size",
+        "what": "How many players can join one Last Stand lobby."
+      },
+      {
+        "id": "map",
+        "title": "The Crucible of Blood map",
+        "what": "A picture and a layout drawing of the map, with enemy spawn points and Strategic Locations."
+      },
+      {
+        "id": "waves",
+        "title": "Wave list",
+        "what": "The enemies in each wave, special waves, and how many waves a full run has.",
+        "cols": [
+          "Wave",
+          "Enemies",
+          "Special event",
+          "Reward"
+        ]
+      },
+      {
+        "id": "levels",
+        "title": "Commander levels",
+        "what": "XP needed for each level, the top level, and what each level unlocks.",
+        "cols": [
+          "Level",
+          "XP needed",
+          "Unlocks"
+        ]
+      },
+      {
+        "id": "gear",
+        "title": "Gear for each Commander",
+        "what": "Every item in each gear slot, what it does, and the level that unlocks it.",
+        "cols": [
+          "Item",
+          "Slot",
+          "What it does",
+          "Unlocks at"
+        ]
+      },
+      {
+        "id": "companions",
+        "title": "Companion units",
+        "what": "Which units each Commander can bring, and what they cost.",
+        "cols": [
+          "Unit",
+          "Commander",
+          "Cost",
+          "Notes"
+        ]
+      },
+      {
+        "id": "rewards",
+        "title": "Rewards and scoring",
+        "what": "How the leaderboard score works, and what a run gives you."
+      }
+    ]
+  }
+}

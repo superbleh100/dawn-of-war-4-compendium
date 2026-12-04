@@ -3,7 +3,7 @@ import { banner } from './lib.mjs';
 import { existsSync } from 'node:fs';
 const has = (p) => existsSync('.' + p);
 const slug = (n) => n.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const modeIco = (t, n = 22) => { const p = `/assets/icons/modes/${t.toLowerCase()}.webp`; return has(p) ? `<img class="mode-ico" src="${p}" width="${n}" height="${n}" alt="" loading="lazy">` : ''; };
+export const modeIco = (t, n = 22) => { const p = `/assets/icons/modes/${t.toLowerCase()}.webp`; return has(p) ? `<img class="mode-ico" src="${p}" width="${n}" height="${n}" alt="" loading="lazy">` : ''; };
 const badgeIco = (name, init) => { const p = `/assets/icons/badges/${slug(name)}.webp`; return has(p) ? `<img class="ic ic-img" src="${p}" width="56" height="56" alt="" loading="lazy">` : `<div class="ic" aria-hidden="true">${init}</div>`; };
 const mapShot = (mp) => `/assets/art/maps/${mp.id}.webp`;
 import { searchBox, PATCH } from './layout.mjs';
@@ -56,7 +56,7 @@ ${box('h-st', 'New to the game?', `<ul><li><a href="/rules/#armour">How Armour w
 </div>
 <div class="pcol">
 ${box('h-rec', 'Records', `${records}<p class="small muted">Base stats only.</p>`)}
-${box('h-m', 'Ways to play', `<ul>${content.modes.map((md) => `<li><a href="/modes/#${md.id}">${esc(md.name)}</a></li>`).join('')}<li><a href="/modes/#match-types">Match types</a></li><li><a href="/maps/">All ${maps.length} maps</a></li><li><a href="/badges/">Badges</a></li></ul>`)}
+${box('h-m', 'Ways to play', `<ul>${content.modeData.modes.map((md) => `<li><a href="/modes/${md.id}/">${esc(md.name)}</a></li>`).join('')}<li>Match types: ${content.modeData.match_types.map((t) => `<a href="/modes/${t.id}/">${esc(t.name)}</a>`).join(', ')}</li><li><a href="/maps/">All ${maps.length} maps</a></li><li><a href="/badges/">Badges</a></li></ul>`)}
 
 </div>
 </div>
@@ -69,36 +69,14 @@ ${box('h-m', 'Ways to play', `<ul>${content.modes.map((md) => `<li><a href="/mod
 <div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th('Faction')}${th('Role')}${th('Req.', 1)}${th('Power', 1)}${th('HP', 1)}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
 
-const TEAM = { 2: '1v1', 4: '2v2', 6: '3v3' };
+export const TEAM = { 2: '1v1', 4: '2v2', 6: '3v3' };
 const compass = (x, y) => {
   const v = y < 266 / 3 ? 'north' : y > (266 * 2) / 3 ? 'south' : '';
   const h = x < 262 / 3 ? 'west' : x > (262 * 2) / 3 ? 'east' : '';
   return v && h ? `${v}-${h}` : v || h || 'centre';
 };
 
-export function modesPage(content, maps) {
-  const byType = (t) => maps.filter((x) => x.type === t).sort((a, b) => a.name.localeCompare(b.name));
-  const link = (md, item) => {
-    if (md.id === 'multiplayer' && /^\dv\d$/.test(item)) return `<li>${esc(item)}: <a href="/maps/?players=${+item[0] * 2}">${+item[0] * 2}-player maps</a></li>`;
-    if (item === 'The Crucible of Blood') return `<li>${esc(item)} (Last Stand only)</li>`;
-    return `<li>${esc(item)}</li>`;
-  };
-  return `${banner('battle-admech-necrons', 'Adeptus Mechanicus walkers fight Necron warriors in the desert')}<h1>Game modes</h1>
-<p class="lead">Four ways to play, and four types of match. Jump to: ${content.modes.map((md) => `<a href="#${md.id}">${esc(md.name)}</a>`).join(' · ')} · <a href="#match-types">Match types</a> · <a href="#resources">Resources</a></p>
-${content.modes.map((md) => `<section class="panel section" id="${md.id}" aria-labelledby="h-${md.id}"><div class="cols"><div class="main" style="gap:4px">
-<h2 id="h-${md.id}" style="font-size:32px">${esc(md.name)}</h2><p style="color:var(--text-2)">${esc(md.about)}</p>
-${md.groups.map((g) => `<h3 style="font:500 13px var(--body);color:var(--text-3);margin:10px 0 8px">${esc(g.title)}</h3><ul class="modelist small">${g.items.map((x) => link(md, x)).join('')}</ul>`).join('')}
-${md.id === 'multiplayer' ? '<p class="small muted" style="margin-top:6px">Team size to map size (2, 4 and 6 start positions).</p>' : ''}
-</div><div class="side" style="border-left:1px solid var(--line);padding-left:22px;gap:10px"><div><div class="small muted">Coming soon</div><div class="small" style="color:var(--text-2)">${esc(md.gap)}</div></div></div></div></section>`).join('')}
-<section class="section" id="match-types" aria-labelledby="h-mt"><h2 id="h-mt">Match types: how you win</h2><div class="grid" style="--min:260px">
-${content.match_types.map((t) => `<div class="card"><h3 class="mode-h">${modeIco(t.name, 36)}${esc(t.name)}</h3><p class="small" style="margin:0 0 8px;color:var(--text-2)">${esc(t.about)}</p>${t.label !== 'Not recorded yet' ? `<div class="meta" style="margin-bottom:8px">${esc(t.label)}</div>` : ''}<div class="mt-thumbs">${byType(t.name).slice(0, 6).map((x) => `<a href="/maps/${x.id}/" title="${esc(x.name)}">${mapThumb(x)}<span>${esc(x.name)}</span></a>`).join('')}</div><a class="small" href="/maps/?type=${encodeURIComponent(t.name)}">All ${byType(t.name).length} ${esc(t.name)} maps</a></div>`).join('')}
-</div></section>
-<section class="section" id="resources" aria-labelledby="h-rs"><h2 id="h-rs">Resources</h2><div class="table-wrap"><table><thead><tr><th>Resource</th><th>Used by</th><th>What we know</th></tr></thead><tbody>
-${content.resources.map((r) => `<tr><td><strong>${esc(r.name)}</strong></td><td style="color:var(--text-2)">${esc(r.who)}</td><td style="color:var(--text-2)">${esc(r.about)}</td></tr>`).join('')}
-</tbody></table></div></section>`;
-}
-
-const mapThumb = (mp) => (has(mapShot(mp)) ? `<div class="mapbox shot"><img src="${mapShot(mp)}" width="269" height="268" alt="" loading="lazy" decoding="async"></div>` : mapSvg(mp, false));
+export const mapThumb = (mp) => (has(mapShot(mp)) ? `<div class="mapbox shot"><img src="${mapShot(mp)}" width="269" height="268" alt="" loading="lazy" decoding="async"></div>` : mapSvg(mp, false));
 const mapSvg = (mp, big) => `<div class="mapbox${big ? ' big' : ''}"><svg viewBox="0 0 262 266" ${big ? `role="img" aria-label="Layout drawing of ${esc(mp.name)}"` : 'aria-hidden="true"'}><path d="${mp.path}"/></svg>${mp.starts.map(([l, x, y]) => `<span class="st" style="left:${((x / 262) * 100).toFixed(1)}%;top:${((y / 266) * 100).toFixed(1)}%">${l}</span>`).join('')}</div>`;
 
 export function mapsPage(maps) {
@@ -118,7 +96,7 @@ export function mapsPage(maps) {
 ${sorted.map((mp) => { const tw = twin(mp, maps); return `<a class="mcard" href="/maps/${mp.id}/" data-name="${esc(mp.name.toLowerCase())}" data-type="${mp.type}" data-players="${mp.players}">${mapThumb(mp)}<div class="t"><div style="font-weight:600">${esc(mp.name)}</div><div class="small muted">${modeIco(mp.type, 16)}${mp.type} · ${mp.players} players · ${TEAM[mp.players]}</div>${tw ? `<div class="small" style="color:var(--brass);margin-top:2px">Same layout as ${esc(tw.name)}</div>` : ''}</div></a>`; }).join('')}
 </div>
 <section class="panel" style="margin-top:20px"><h2 style="font-size:22px">Maps that share a layout</h2><p class="small" style="color:var(--text-2)">${pairs.length} pairs (${pairs.length * 2} maps) use the same layout with a different match type:</p><ul class="plain small">${pairs.map(([a, b]) => `<li><a href="/maps/${a.id}/">${esc(a.name)}</a> (${a.type}) = <a href="/maps/${b.id}/">${esc(b.name)}</a> (${b.type})</li>`).join('')}</ul></section>
-<p class="small muted" style="margin-top:16px">Biome: coming soon. Team sizes (1v1, 2v2, 3v3) come from the number of start positions. The Last Stand map, The Crucible of Blood, is on the <a href="/modes/#last-stand">Game modes</a> page.</p>`;
+<p class="small muted" style="margin-top:16px">Biome: coming soon. Team sizes (1v1, 2v2, 3v3) come from the number of start positions. The Last Stand map, The Crucible of Blood, is on the <a href="/modes/last-stand/">Last Stand</a> page.</p>`;
 }
 
 const twin = (mp, maps) => maps.find((x) => x.id !== mp.id && (x.name === mp.same || x.same === mp.name));
@@ -139,7 +117,7 @@ export function mapPage(mp, maps) {
 <nav class="small" aria-label="Other maps"><a href="/maps/${prev.id}/">← ${esc(prev.name)}</a> · <a href="/maps/${next.id}/">${esc(next.name)} →</a></nav></div>
 <div class="cols"><div class="main" style="flex-basis:420px;max-width:560px">${has(mapShot(mp)) ? `<figure class="mapfig"><img class="mapshot" src="${mapShot(mp)}" width="269" height="268" alt="${esc(mp.name)}: the map preview from the game, with the start positions"><figcaption class="small muted">The map as the game shows it</figcaption></figure><figure class="mapfig">${mapSvg(mp, true)}<figcaption class="small muted">Our layout drawing: grey is open ground</figcaption></figure>` : mapSvg(mp, true)}</div>
 <aside class="side"><section class="panel"><dl class="facts">
-<dt>Match type</dt><dd>${modeIco(mp.type, 20)}<a href="/modes/#match-types">${mp.type}</a></dd>
+<dt>Match type</dt><dd>${modeIco(mp.type, 20)}<a href="/modes/${mp.type.toLowerCase()}/">${mp.type}</a></dd>
 <dt>Players</dt><dd>${mp.players} (${TEAM[mp.players]})</dd>
 <dt>Biome</dt><dd class="muted">Coming soon</dd>
 <dt>Same layout as</dt><dd>${tw ? `<a href="/maps/${tw.id}/">${esc(tw.name)}</a> (${tw.type})` : 'No other map we have seen'}</dd>
