@@ -49,6 +49,23 @@ for (const path of PAGES) {
   console.log(`${path}  ${kb} KB  ${v.length} serious accessibility issues`);
   await page.close();
 }
+// Color contrast in every palette (the default palette is checked above, on every page).
+const PAL_PAGES = ['/', '/factions/space-marines/', '/factions/space-marines/units/captain/', '/rules/', '/maps/'];
+const pal = readFileSync('assets/palette.js', 'utf8').match(/IDS = (\[[^\]]*\])/);
+for (const id of JSON.parse(pal[1]).slice(1)) {
+  let n = 0;
+  for (const path of PAL_PAGES) {
+    const ap = await axeCtx.newPage();
+    await ap.addInitScript((v) => localStorage.setItem('palette', v), id);
+    await ap.goto(base + path, { waitUntil: 'networkidle' });
+    await ap.addScriptTag({ content: AXE });
+    const v = await ap.evaluate(async () => (await window.axe.run(document, { runOnly: ['color-contrast'], resultTypes: ['violations'] })).violations.map((x) => `${x.id} (${x.nodes.length}): First: ${x.nodes[0].html.slice(0, 140)}`));
+    await ap.close();
+    v.forEach((x) => problems.push(`${path} (palette ${id}): ${x}`));
+    n += v.length;
+  }
+  console.log(`palette ${id}: ${PAL_PAGES.length} pages, ${n} contrast issues`);
+}
 await browser.close();
 server.close();
 console.log(`${PAGES.length} pages in a browser, ${problems.length} problems`);

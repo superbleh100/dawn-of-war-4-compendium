@@ -10,7 +10,7 @@ notes: Mirrors DESIGN.md. Faction colors are the series palette. No uppercase la
 
 **The single source of truth for colors, typography, and tokens.** Every diagram draws from this — not from hex values inlined in other reference files. If you want to change the visual skin of Diagram Design, change this file.
 
-This skin is the Dawn of War IV Compendium look (source of truth: `DESIGN.md` in the repo superbleh100/dawn-of-war-4-compendium): parchment paper and soot ink by day, soot paper and parchment ink by night, brass for the focal mark, blood red for links, Source Serif 4 and Source Sans 3. Square corners. Sentence case everywhere: no uppercase or tracked labels.
+This skin is the Dawn of War IV Compendium look (source of truth: `DESIGN.md` in the repo superbleh100/dawn-of-war-4-compendium): parchment paper and soot ink by day, gunmetal paper and light ink by night, brass for the focal mark, blood red for links, Source Serif 4 and Source Sans 3. Square corners. Sentence case everywhere: no uppercase or tracked labels.
 
 To generate your own from a website URL, see [`onboarding.md`](onboarding.md).
 
@@ -24,17 +24,17 @@ Every token is referred to by **semantic role**, not by its hex value. Type refe
 
 | Role | Purpose | Default (light) | Default (dark) |
 |---|---|---|---|
-| `paper` | Page background, default node fill | `#fbf8f1` (parchment) | `#1d1a15` (soot) |
-| `paper-2` | Diagram container bg, secondary fill | `#efe8d9` | `#221f19` |
-| `ink` | Primary text, primary stroke | `#211d16` | `#e8e1d1` (parchment) |
+| `paper` | Page background, default node fill | `#fbf8f1` (parchment) | `#161619` (gunmetal) |
+| `paper-2` | Diagram container bg, secondary fill | `#efe8d9` | `#1e1e22` |
+| `ink` | Primary text, primary stroke | `#211d16` | `#f4f4f5` |
 | `ink-strong` | High-contrast text on warm accent fills | `#ffffff` | `#111111` |
-| `muted` | Secondary text, default arrow stroke | `#4a4233` | `#c2b8a4` |
-| `soft` | Sublabels, boundary labels | `#6b604c` | `#938a77` |
-| `rule` | Hairline borders | `rgba(33,29,22,0.12)` | `rgba(232,225,209,0.12)` |
-| `rule-solid` | Stronger borders, baselines | `#b9ad93` | `#4c4535` |
-| `accent` | Focal / 1–2 max per diagram | `#7d5a12` (brass) | `#d6ad5c` (brass) |
-| `accent-tint` | Fill for accent-bordered boxes | `rgba(125,90,18,0.10)` | `rgba(214,173,92,0.12)` |
-| `link` | HTTP/API calls, external arrows | `#7a2a22` (blood) | `#e08a7a` (blood, lightened) |
+| `muted` | Secondary text, default arrow stroke | `#4a4233` | `#d3d3d4` |
+| `soft` | Sublabels, boundary labels | `#6b604c` | `#97979c` |
+| `rule` | Hairline borders | `rgba(33,29,22,0.12)` | `rgba(244,244,245,0.12)` |
+| `rule-solid` | Stronger borders, baselines | `#b9ad93` | `#41414a` |
+| `accent` | Focal / 1–2 max per diagram | `#7d5a12` (brass) | `#ffc441` (gold) |
+| `accent-tint` | Fill for accent-bordered boxes | `rgba(125,90,18,0.10)` | `rgba(255,196,65,0.12)` |
+| `link` | HTTP/API calls, external arrows | `#7a2a22` (blood) | `#d39a74` (bronze, lightened) |
 
 > **Brand palette source:** this skin maps to a five-color brand palette: `jet-black #2d3142`, `silver #bfc0c0`, `white-smoke #f5f5f5`, `atomic-tangerine`, `blue-slate #4f5d75`. The light `accent` is not the raw brand tangerine. Raw atomic-tangerine reads 2.86:1 on `paper`, too faint for an arrow or a label, so the skin uses `#bf4520`, the same hue darkened until it clears 4.5:1 as text. The `soft`, `rule`, and `link` tokens are derived (a darker slate, ink at opacity, and a saturated variant in the blue-slate hue family) to cover roles the brand palette doesn't name directly. Every derived value is held to the contrast contract below.
 
@@ -52,7 +52,7 @@ Every token must clear the threshold for each role it plays, against the backgro
 - **A token used in several roles must pass each one.** `accent` is a stroke in one place and a label in another, so it is held to 4.5:1, not the 3:1 its strokes alone would need. Don't assume a token is non-text because it usually is.
 - **Translucent colors are composited first.** An `rgba()` fill or stroke is blended over `paper` before its ratio is measured. A value that clears the bar at full strength can fail at 0.5 opacity.
 - **Surfaces other than `paper` cost contrast.** Inside an `accent-tint` box or on `paper-2` every ratio drops. Measure text placed there against that surface, not against `paper`.
-- **This skin:** light `accent` 5.92:1, `soft` 5.82:1, `link` 9.07:1, `muted` 9.35:1 on `#fbf8f1`; dark `accent` 8.25:1, `soft` 5.07:1, `link` 6.68:1 on `#1d1a15`. `ink-strong` on the 0.85 `accent` fill: 4.53:1 light, 6.86:1 dark.
+- **This skin:** light `accent` 5.92:1, `soft` 5.82:1, `link` 9.07:1, `muted` 9.35:1 on `#fbf8f1`; dark `accent` 11.37:1, `soft` 6.21:1, `link` 7.43:1 on `#161619`. `ink-strong` on the 0.85 `accent` fill: 4.53:1 light, about 10:1 dark.
 
 ### Inversion rule (light → dark)
 
@@ -68,7 +68,7 @@ A small set of desaturated, editorial-tone colors for chart types that genuinely
 | `series-2` | `#1f8783` (Necrons) | `#3fc7c0` | Faction series |
 | `series-3` | `#4d8420` (Orks) | `#8fca4a` | Faction series |
 | `series-4` | `#b85a1a` (Adeptus Mechanicus) | `#ef8a3c` | Faction series |
-| `series-5` | `#6b604c` (text-3) | `#938a77` | Non-faction series |
+| `series-5` | `#6b604c` (text-3) | `#97979c` | Non-faction series |
 
 Fills sit at `0.18` opacity light, `0.22` dark; strokes use the full color. **Don't backfill these tokens to non-chart types** — architecture, swimlane, etc. continue to use muted-ink variants. The series palette is opt-in for diagrams where overlapping shapes demand distinguishable color, not a license to add color elsewhere.
 

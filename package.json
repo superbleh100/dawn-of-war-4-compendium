@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "check": "node build.mjs && node scripts/check.mjs && node scripts/test-feedback.mjs",
+    "check": "node scripts/palettes.mjs && node build.mjs && node scripts/check.mjs && node scripts/test-feedback.mjs",
     "serve": "node scripts/serve.mjs",
     "browser-check": "node scripts/browser-check.mjs"
   },
