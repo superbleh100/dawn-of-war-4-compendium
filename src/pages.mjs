@@ -29,15 +29,8 @@ export function factionsPage(facs, content) {
 export function homePage(facs, content, maps) {
   const liveIds = facs.map((f) => f.id);
   const all = facs.flatMap((f) => f.units.map((u) => ({ ...u, fac: f })));
-  const m = { units: all.filter((u) => !u.onlyAfter) };
   const fac = [...facs.map((f) => ({ name: f.name, live: true, url: f.base, about: `${f.units.length} units, ${f.buildings.length} buildings, ${f.research.length} research.` })),
     ...content.other_factions.filter((f) => !liveIds.includes(f.id)).map((f) => ({ name: f.name, live: false, url: '/factions/#h-' + f.id, about: `Stats coming later. ${f.units.length} unit and ${f.buildings.length} building names so far.` }))];
-  const withV = (k) => m.units.filter((u) => v(k(u)) != null);
-  const top = (k, dir) => withV(k).reduce((p, u) => ((dir * v(k(u))) > (dir * v(k(p))) ? u : p));
-  const hiAp = top((u) => u.stats_base?.armour_penetration, 1), hiHp = top((u) => u.stats_base?.hp, 1), lowR = all.filter((u) => v(u.cost?.requisition) != null).reduce((p, u) => (v(u.cost.requisition) < v(p.cost.requisition) ? u : p)), hiArm = top((u) => u.stats_base?.armour, 1);
-  const lowAll = all.filter((u) => v(u.cost?.requisition) != null).filter((u) => v(u.cost.requisition) === v(lowR.cost.requisition));
-  const rec = (l, u, val, src) => `<li><b>${l}:</b> <a href="${u.url}">${esc(u.name)}</a>, ${val} ${srcLink(src)}</li>`;
-  const records = `<ul>${rec('Highest AP', hiAp, v(hiAp.stats_base.armour_penetration), srcText(hiAp.stats_base.armour_penetration))}${rec('Most HP', hiHp, fmt(v(hiHp.stats_base.hp)), srcText(hiHp.stats_base.hp))}${rec('Most Armour', hiArm, v(hiArm.stats_base.armour), srcText(hiArm.stats_base.armour))}<li><b>${lowAll.length > 1 ? 'Cheapest units' : 'Cheapest unit'}:</b> ${lowAll.map((u) => `<a href="${u.url}">${esc(u.name)}</a>`).join(', ')}, ${fmt(v(lowR.cost.requisition))} Requisition ${srcLink(srcText(lowR.cost.requisition))}</li></ul>`;
   const n = (k) => facs.reduce((t, f) => t + f[k].length, 0);
   const facRows = facs.map((f) => `<li data-fac="${f.id}"><a class="fac-name" href="${f.base}">${esc(f.name)}</a><span class="chips"><a href="${f.base}#units">${f.units.length} units</a> <a href="${f.base}#buildings">${f.buildings.length} buildings</a> <a href="${f.base}#research">${f.research.length} research</a> <a href="${f.base}#tech">Tech tree</a></span></li>`).join('');
   const box = (id, title, inner) => `<section class="portal" aria-labelledby="${id}"><h2 id="${id}">${title}</h2><div class="portal-body">${inner}</div></section>`;
@@ -52,11 +45,10 @@ ${searchBox(true)}
 <div class="portals">
 <div class="pcol">
 ${box('h-f', 'Factions', `<ul class="fac-list">${facRows}</ul><p class="small">Compare factions on the <a href="/factions/">Factions</a> page.</p>`)}
-${box('h-st', 'New to the game?', `<ul><li><a href="/rules/#armour">How Armour works</a>: each point of Armour above the attacker's AP cuts damage by 8%.</li><li><a href="/rules/#target-types">The four target types</a>: every weapon has a damage range against Light, Heavy, Vehicle and Structure.</li><li><a href="/modes/#resources">Resources</a>: Requisition and Power pay for almost everything. Necrons use Dominion.</li></ul>`)}
 </div>
 <div class="pcol">
-${box('h-rec', 'Records', `${records}<p class="small muted">Base stats only.</p>`)}
-${box('h-m', 'Ways to play', `<ul>${content.modeData.modes.map((md) => `<li><a href="/modes/${md.id}/">${esc(md.name)}</a></li>`).join('')}<li>Match types: ${content.modeData.match_types.map((t) => `<a href="/modes/${t.id}/">${esc(t.name)}</a>`).join(', ')}</li><li><a href="/maps/">All ${maps.length} maps</a></li><li><a href="/badges/">Badges</a></li></ul>`)}
+${box('h-m', 'Game modes', `<ul>${content.modeData.modes.map((md) => `<li><a href="/modes/${md.id}/">${esc(md.name)}</a></li>`).join('')}<li>Match types: ${content.modeData.match_types.map((t) => `<a href="/modes/${t.id}/">${esc(t.name)}</a>`).join(', ')}</li><li><a href="/maps/">All ${maps.length} maps</a></li><li><a href="/badges/">Badges</a></li></ul>`)}
+${box('h-st', 'New to the game?', `<ul><li><a href="/rules/#armour">How Armour works</a>: each point of Armour above the attacker's AP cuts damage by 8%.</li><li><a href="/rules/#target-types">The four target types</a>: every weapon has a damage range against Light, Heavy, Vehicle and Structure.</li><li><a href="/modes/#resources">Resources</a>: Requisition and Power pay for almost everything. Necrons use Dominion.</li></ul>`)}
 
 </div>
 </div>
