@@ -834,3 +834,64 @@ td.duel-win { font-weight: 700; color: var(--text); }
 .duel-step-row button { width: 40px; padding: 0 !important; }
 .duel-opt-btns { display: inline-flex; gap: 8px; flex-wrap: wrap; }
 .duel-verdict { font-family: var(--head); font-size: 17px; font-weight: 600; margin: 0 0 12px; }
+/* gauntlet: unit-page */
+.ug-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); border: 1px solid var(--line-2); background: var(--panel-2); margin-bottom: 18px; }
+.ug-stats .tile { padding: 8px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.ug-stats .l { font-size: 13px; color: var(--text-3); }
+.ug-stats .v { font: 600 23px/1.2 var(--head); font-variant-numeric: tabular-nums; }
+.ug-stats .v .u { font: 400 13px var(--body); color: var(--text-2); }
+.ug-stats .v.na { font: italic 400 14px var(--body); }
+.ug-stats .sub { font-size: 13px; color: var(--text-2); }
+.ug-stats .sv-delta { font-family: var(--body); }
+.ug-toc { font-size: 14px; margin: -6px 0 18px; line-height: 1.9; }
+.ug-lead { margin: 0 0 10px; color: var(--text-2); }
+table.dmx { font-size: 14px; }
+table.dmx th[scope="row"] { white-space: normal; font-weight: 400; background: transparent; min-width: 150px; }
+table.dmx th[scope="row"] .wn { font-weight: 700; }
+table.dmx tr.grp th { background: var(--panel); color: var(--text-2); font-weight: 600; }
+table.dmx tr.me th[scope="row"] { background: var(--me); }
+table.dmx td.dm { min-width: 96px; text-align: right; vertical-align: top; }
+table.dmx td.dm > span { display: block; }
+table.dmx td.dm .best { display: inline-block; margin-top: 5px; }
+table.dmx td.dm .dv { font-weight: 600; }
+table.dmx td.dm .track { display: block; height: 8px; margin-top: 5px; }
+table.dmx td.dm .track .bar { top: 0; bottom: 0; }
+table.dmx td.dm-c { white-space: nowrap; color: var(--text-2); vertical-align: top; }
+table.dmx th .gi { width: 16px; height: 16px; vertical-align: -3px; color: var(--text-2); }
+.best { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1.4; padding: 0 4px; border: 1px solid var(--brass); color: var(--brass); }
+td.top .track .bar { background: var(--brass-2); }
+@media (max-width: 900px) {
+  /* Unit pages: key stats sit in the strip under the title, so the infobox (picture and where it comes from) goes after the main column. */
+  .cols > .side > .infobox.ib-unit { order: 0; display: grid; grid-template-columns: minmax(0, 1fr) 160px; }
+  .infobox.ib-unit .ib-title { grid-column: 1 / -1; }
+  .infobox.ib-unit .ib-pic { grid-column: 2; grid-row: 2 / span 6; border-top: 0; border-left: 1px solid var(--line); }
+  .infobox.ib-unit .ib-pic img { max-height: 200px; }
+}
+@media (max-width: 640px) {
+  .ug-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ug-stats .v { font-size: 19px; }
+  .ug-stats .tile { padding: 6px 8px; }
+  .cols > .side > .infobox.ib-unit { grid-template-columns: minmax(0, 1fr) 120px; }
+  /* Damage table as one block per weapon choice: the name, then four armour rows. */
+  table.dmx, table.dmx tbody, table.dmx tr, table.dmx th, table.dmx td { display: block; }
+  table.dmx thead { display: none; }
+  table.dmx tr { border-bottom: 1px solid var(--line-2); }
+  table.dmx tr.grp th { border: 0; }
+  table.dmx th[scope="row"] { border: 0; border-bottom: 1px solid var(--line); }
+  table.dmx td { border: 0; border-bottom: 1px solid var(--line); }
+  table.dmx th, table.dmx td { min-width: 0 !important; max-width: none !important; width: auto; padding: 5px 10px; position: static !important; box-shadow: none !important; }
+  table.dmx td.dm { display: grid; grid-template-columns: 70px 76px minmax(0, 1fr); gap: 0 8px; align-items: center; text-align: left; }
+  table.dmx td.dm::before, table.dmx td.dm-c::before { content: attr(data-l); color: var(--text-3); font-size: 13px; }
+  table.dmx td.dm .dv { grid-column: 2; }
+  table.dmx td.dm .best { grid-column: 2; grid-row: 2; justify-self: start; margin: 2px 0 0; }
+  table.dmx td.dm .track { grid-column: 3; grid-row: 1; margin: 0; }
+  table.dmx td.dm-c { display: flex; gap: 8px; white-space: normal; }
+  table.dmx td.dm-c::before { width: 70px; flex: none; }
+}
+.pickable { cursor: pointer; }
+.pk-btn { display: block; margin-top: 6px; padding: 2px 10px; min-height: 28px; font-size: 13px; font-weight: 600; background: var(--panel); color: var(--text); border: 1px solid var(--line-2); border-radius: 0; }
+.pk-btn[aria-pressed="true"] { background: var(--brass); color: var(--on-brass); border-color: var(--brass); }
+.card.picked { border-color: var(--brass); background: var(--me); }
+.ab-grp { margin: 14px 0 8px; }
+.wg-total b { color: var(--text); }
+@media (pointer: coarse) { .pk-btn { min-height: 36px; } }

@@ -402,17 +402,31 @@ export function unitPage(m, u) {
   const rc = calcData(m, u, res);
   const K = (k, x) => (x == null ? null : `<span data-k="${k}">${fmt(x)}</span>`);
   const now = rc.now;
+  // Infobox: what the unit is and where it comes from. The numbers are in the strip under the title.
+  const nu0 = needsUp(m, u.id);
   const tiles = [
-    m.one ? tile('Cost', now.res != null ? `${K('res', now.res)}<span class="small"> Dominion</span>` : null, srcText(u.cost?.resource)) : tile('Requisition', K('req', now.req), srcText(u.cost?.requisition)),
-    m.one ? '' : tile('Power', now.pow != null ? K('pow', now.pow) : u.cost?.requisition ? '0' : null, srcText(u.cost?.power) || srcText(u.cost?.requisition)),
-    tile('Build time', now.time != null ? `${K('time', now.time)} s` : null, srcText(u.cost?.time_s)),
-    tile('Upkeep', now.upkeep != null ? `${K('upkeep', now.upkeep)}<span class="small"> ${m.one ? 'D' : 'R'}/min</span>` : null, srcText(u.supply_per_min)),
-    tile('Hit points', K('hp', now.hp), srcText(s.hp)),
-    tile('Models', fmt(v(s.models)), srcText(s.models)),
-    tile('Armour', K('armour', now.armour), srcText(s.armour)),
-    tile('Armour pen.', K('ap', now.ap), srcText(s.armour_penetration)),
-    rc.base.inv || rc.mods.some((x) => x.inv) ? tile('Invuln. save', `${K('inv', now.inv)}%`, srcText(s.invulnerable_save_pct)) : '',
+    tile('Faction', `<a href="${m.base}">${esc(m.name)}</a>`),
+    tile('Role', u.role ? esc(u.role) : null),
+    tile('Built at', b ? `<a href="${b.url}">${esc(b.name)}</a>` : null),
+    nu0 ? tile('Needs', `${esc(nu0.up.name)}${nu0.b.id === b?.id ? '' : ` <span class="small">(${esc(nu0.b.name)})</span>`}`) : '',
+    tile('Models', fmt(v(s.models))),
   ].join('');
+  // Key stats strip under the title: the numbers a player checks first, in one row.
+  const nM = v(s.models);
+  const per = now.hp != null && nM > 1 ? `<div class="sub">${nM} models, <span data-hpper="${nM}">${fmt(Math.round(now.hp / nM))}</span> each</div>` : nM === 1 ? '<div class="sub">1 model</div>' : '';
+  const st1 = (label, val, sub = '') => `<div class="tile"><div class="l">${label}</div>${val == null ? '<div class="v na"><span class="soon">Coming soon</span></div>' : `<div class="v">${val}</div>`}${sub}</div>`;
+  const costV = m.one ? (now.res != null ? `${K('res', now.res)}<span class="u"> Dominion</span>` : null)
+    : now.req != null ? `${K('req', now.req)}<span class="u"> Req.</span>` : null;
+  const costSub = !m.one && now.req != null ? `<div class="sub">and ${now.pow != null ? K('pow', now.pow) : '0'} Power</div>` : '';
+  const glance = `<section class="ug-stats" aria-label="Key stats">
+${st1('Cost', costV, costSub + `<div class="sub wg-total" data-wg-total data-u1="${m.one ? 'Dominion' : 'Req.'}" hidden></div>`)}
+${st1('Build time', now.time != null ? `${K('time', now.time)}<span class="u"> s</span>` : null)}
+${st1('Upkeep', now.upkeep != null ? `${K('upkeep', now.upkeep)}<span class="u"> ${m.one ? 'D' : 'R'}/min</span>` : null)}
+${st1('Hit points', K('hp', now.hp), per)}
+${st1('Armour', K('armour', now.armour))}
+${st1('Armour pen.', K('ap', now.ap))}
+${rc.base.inv || rc.mods.some((x) => x.inv) ? st1('Invuln. save', `${K('inv', now.inv)}%`) : ''}
+</section>`;
 
   const wg = (u.wargear || []).filter((w) => w.damage);
   const wgData = wg.map((w) => ({
@@ -422,22 +436,75 @@ export function unitPage(m, u) {
   }));
   const max = Math.max(1, ...wgData.flatMap((w) => w.d.map((x) => x[1]))) * (1 + rc.mods.reduce((t, x) => t + (x.dmg || 0), 0) / 100) / rc.f0;
   const scale = Math.ceil(max / 50) * 50;
-  const wargear = wgData.length ? `<section aria-labelledby="h-wg">
+  // Damage at a glance: every weapon choice against every target type in one table, grouped the way the Wargear menu groups them.
+  // Wargear picker and damage: every weapon choice against every target type, grouped the way the Wargear menu groups them.
+  // Without JS it shows the default loadout picked. assets/unit-page.js lets the reader pick one item per slot; the cost in the
+  // key stats strip and the "hits hardest" line follow the picks.
+  const L = u.text.wargear_layout || {};
+  const cols = (L.columns || []).map((c) => (Array.isArray(c) ? c : c.items));
+  const W = Object.fromEntries(wgData.map((w) => [w.id, w]));
+  const pc = (str) => { const g = (re) => +((String(str || '').match(re) || [])[1] || 0); return m.one ? [g(/(\d+)\s*D\b/) || g(/(\d+)\s*R\b/), 0] : [g(/(\d+)\s*R\b/), g(/(\d+)\s*P\b/)]; };
+  const mid = (x) => (x[0] + x[1]) / 2;
+  const hardest = (w) => { const ms = w.d.map(mid); const kb = ms.indexOf(Math.max(...ms)), kw = ms.indexOf(Math.min(...ms)); return `<strong>${esc(w.name)}</strong> hits hardest against <strong>${TYPES[kb][1]}</strong> targets (${w.d[kb][0]}–${w.d[kb][1]} per hit) and weakest against <strong>${TYPES[kw][1]}</strong> (${w.d[kw][0]}–${w.d[kw][1]}).`; };
+  const wargear = wgData.length ? (() => {
+    const inCol = new Set(cols.flat().filter((x) => x.startsWith('w:')).map((x) => x.slice(2)));
+    let lo = (L.loadouts || []).filter((id) => W[id]);
+    if (!lo.length) lo = wgData.filter((w) => !inCol.has(w.id)).map((w) => w.id);
+    const rest = wgData.filter((w) => !lo.includes(w.id) && !inCol.has(w.id)).map((w) => w.id);
+    const member = (ids) => ids.some((id) => /member/i.test(W[id].note));
+    const groups = [
+      { key: 'lo', req: true, label: lo.length > 1 ? 'Loadout: pick one' : 'Default loadout', ids: lo },
+      ...cols.map((c, i) => { const ids = c.filter((x) => x.startsWith('w:') && W[x.slice(2)]).map((x) => x.slice(2)); return { key: `s${i + 1}`, label: `Wargear slot ${i + 1}${member(ids) ? ": one model's weapon" : ''}${ids.length > 1 ? ', pick one' : ', optional'}`, ids }; }),
+      ...(rest.length ? [{ key: 'x', label: 'Other weapon choices', ids: rest }] : []),
+    ].filter((g) => g.ids.length);
+    const pct = (x) => ((x / scale) * 100).toFixed(1);
+    const cell = (w, k, isTop) => { const [a, b] = w.d[k];
+      return `<td class="dm${isTop ? ' top' : ''}" data-l="${TYPES[k][1]}" data-d="${a},${b}"><span class="dv">${a}–${b}</span><span class="track" aria-hidden="true"><span class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></span></span>${isTop ? '<span class="best">Most</span>' : ''}</td>`; };
+    const row = (g, w) => {
+      // "Most" compares choices in the same slot only, so a one-model weapon is never ranked against a whole-squad weapon.
+      const top = TYPES.map((_, k) => g.ids.length > 1 && mid(w.d[k]) === Math.max(...g.ids.map((id) => mid(W[id].d[k]))));
+      const [c1, c2] = w.def ? [0, 0] : pc(w.swap);
+      return `<tr data-wpick="${g.key}"${g.req ? ' data-req' : ''} data-pid="${w.id}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(w.name)}"${!g.req && /for the unit/i.test(w.note) ? ' data-swaps' : ''}${w.def ? ' class="me picked"' : ''}><th scope="row"><span class="wn">${esc(w.name)}</span>${w.def ? ' <span class="pk-state small">(picked)</span>' : ''}${w.likely ? `<br><span class="small muted">Name not shown in game, likely ${esc(w.likely)}</span>` : ''}${w.note ? `<br><span class="small" style="color:var(--text-2)">${esc(w.note)}</span>` : ''}</th>${TYPES.map((_, k) => cell(w, k, top[k])).join('')}<td class="dm-c" data-l="Cost">${w.def ? '<span class="muted">Included</span>' : w.swap ? esc(w.swap) : '<span class="soon">Coming soon</span>'}</td></tr>`;
+    };
+    const d0 = wgData.find((w) => w.def) || W[lo[0]];
+    return `<section aria-labelledby="h-wg">
 <h2 id="h-wg">Wargear and damage</h2>
-<p class="small muted">Damage for one hit, as a range, against each target type. ${wgData.length > 1 ? 'Pick a loadout. The grey bar shows another loadout so you can compare.' : ''}</p>
-${wgData.length > 1 ? `<div class="tabs" role="group" aria-label="Loadout" data-lo-tabs>${wgData.map((w, i) => `<button class="tab" type="button" aria-pressed="${i === 0}" data-lo="${i}">${esc(w.name)}</button>`).join('')}</div>
-${wgData.length > 2 ? `<div class="filters" role="group" aria-label="Compare with" data-cmp-tabs><span class="small muted">Compare with</span>${wgData.map((w, i) => `<button class="chip" type="button" aria-pressed="${i === 1}" data-cmp="${i}"${i === 0 ? ' hidden' : ''}>${esc(w.name)}</button>`).join('')}</div>` : ''}` : ''}
-<div class="panel" data-wargear data-scale="${scale}" data-f0="${rc.f0}">
-${renderLoadout(wgData, 0, wgData.length > 1 ? 1 : -1, scale)}
-</div>
-<script type="application/json" data-wargear-json>${JSON.stringify(wgData).replace(/</g, '\\u003c')}</script>
-</section>` : `<section class="panel gap"><h2>Wargear and damage</h2><p class="muted" style="margin:0">Coming soon.</p></section>`;
+<p class="ug-lead" data-hardest>${hardest(d0)}</p>
+<p class="small muted" data-pick-help>Default loadout shown. ${groups.length > 1 || lo.length > 1 ? '<span class="best">Most</span> marks the choice in each slot that hits hardest against a target type.' : ''}</p>
+<div class="table-wrap"><table class="dmx" data-dmx data-scale="${scale}" data-f0="${rc.f0}"><thead><tr><th scope="col">Weapon choice</th>${TYPES.map(([k, l]) => `<th scope="col" class="n">${gi(k)} ${l}</th>`).join('')}<th scope="col">Cost to equip</th></tr></thead>
+${groups.map((g) => `<tbody><tr class="grp"><th colspan="6" scope="colgroup">${esc(g.label)}</th></tr>${g.ids.map((id) => row(g, W[id])).join('')}</tbody>`).join('')}
+</table></div>
+<p class="small muted" style="margin:6px 0 0">Damage for one hit, as a low to high range. Bars share one scale, 0 to ${scale}.${rc.mods.some((x) => x.dmg) ? ' Ticks in the research calculator change these numbers.' : ''}</p>
+<script type="application/json" data-hardest-json>${JSON.stringify(Object.fromEntries(wgData.map((w) => [w.id, hardest(w)]))).replace(/</g, '\\u003c')}</script>
+</section>`;
+  })() : `<section class="panel gap" aria-labelledby="h-wg"><h2 id="h-wg">Damage by target type</h2><p class="muted" style="margin:0">Coming soon.</p></section>`;
 
   const passives = u.text.passives || [], abil = u.text.abilities || [];
-  const extra = passives.length || abil.length ? `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2><div class="grid" style="--min:240px">
-${passives.map((p) => `<div class="card"><div class="meta">Passive upgrade</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${esc(p.cost)}</div></div>`).join('')}
-${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${srcLink(p.src)}</div></div>`).join('')}
-</div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon. <a href="/abilities/#${m.id}">All ${esc(m.adj)} abilities</a></p></section>` : '';
+  // Abilities and upgrades, grouped like the Wargear menu: always there, comes with a weapon, or one pick per slot.
+  const extra = passives.length || abil.length ? (() => {
+    const all = [...passives.map((p) => ({ ...p, kind: 'Passive upgrade' })), ...abil.map((p) => ({ ...p, kind: 'Ability' }))].map((p) => {
+      let about = p.about || '', kind = p.kind, c = p.cost || '';
+      if (/^Equipment\.\s*/.test(about)) { kind = 'Equipment'; about = about.replace(/^Equipment\.\s*/, ''); }
+      const un = about.match(/\s*Costs ([^.]*?R[^.]*?) to unlock\.?/);
+      if (un) { about = about.replace(un[0], '').trim(); c = un[1]; }
+      return { ...p, about, kind, c };
+    });
+    const by = Object.fromEntries(all.map((p) => [p.name, p]));
+    const grant = {};
+    for (const [wid, n] of Object.entries({ ...(L.grants || {}), ...(L.colGrants || {}) })) if (by[n]) grant[n] = W[wid]?.name || wid;
+    const slots = cols.map((c, i) => ({ key: `s${i + 1}`, i, names: c.filter((x) => !x.startsWith('w:') && by[x] && !grant[x]) })).filter((g) => g.names.length);
+    const inSlot = new Set(slots.flatMap((g) => g.names));
+    const card = (p, key) => { const [c1, c2] = key ? pc(p.c) : [0, 0];
+      return `<div class="card"${key ? ` data-wpick="${key}" data-pid="${esc(slug(p.name))}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(p.name)}"` : ''}><div class="meta">${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p>${grant[p.name] ? `<div class="meta">Comes with ${esc(grant[p.name])}</div>` : ''}${p.c ? `<div class="meta">${esc(p.c)}</div>` : ''}</div>`; };
+    const always = all.filter((p) => !inSlot.has(p.name) && !grant[p.name]);
+    const withW = all.filter((p) => grant[p.name]);
+    const grp = (title, items, key) => (items.length ? `<h3 class="ab-grp">${esc(title)}</h3><div class="grid" style="--min:220px">${items.map((p) => card(p, key)).join('')}</div>` : '');
+    return `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2>
+${grp(slots.length || withW.length ? 'Always has' : 'Abilities and upgrades', always)}
+${grp('Comes with a weapon choice', withW)}
+${slots.map((g) => grp(`Wargear slot ${g.i + 1}: ${g.names.length > 1 ? 'pick one' : 'optional'}`, g.names.map((n) => by[n]), g.key)).join('')}
+<p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon. <a href="/abilities/#${m.id}">All ${esc(m.adj)} abilities</a></p></section>`;
+  })() : '';
 
   const st = stratsFor(m, u.id);
   // In-game unit panel, laid out like the game's unit panel and WARGEAR menu.
@@ -499,6 +566,8 @@ ${now.hp != null ? `<div class="hud-hp"><div class="hud-hpbar"></div><span>${K('
 ${order.map((id) => `<template data-card="${esc(id)}">${items[id].card}</template>`).join('')}
 </div></section>`;
   })();
+  // In-game unit panel, laid out like the game's unit panel and WARGEAR menu.
+  // Loadouts: pick one. Each column of the WARGEAR menu feeds one slot: pick one item per column.
 
   const stBox = st.length ? `<section aria-labelledby="h-st"><h2 id="h-st">Stratagems</h2><p class="small muted">Choosing the ${esc(u.name)} as your Commander gives these three stratagems. You pay for them with Command Points (CP).</p><div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">CP</th><th class="n">Cooldown</th></tr></thead><tbody>${st.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${x.cp}</td><td class="n">${x.time} s</td></tr>`).join('')}</tbody></table></div></section>` : '';
   const arm = v(s.armour);
@@ -534,14 +603,7 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
 <ul class="plain small"><li>Base HP: <strong>${fmt(hpB)}</strong> ${srcLink(srcText(s.hp))}</li>${lines.join('')}${inRange ? '' : `<li><span class="tag inf">Open question</span> <span class="muted">${hr.length ? `The game number is ${hpA < lo ? 'lower' : 'higher'} than the research alone gives. The reason is coming soon.` : 'No listed research adds HP to this unit. The reason for the change is coming soon.'} ${(() => { const k = hpA / hpB; return Math.abs(k * 100 - Math.round(k * 100)) < 0.01 ? `The after value is exactly ${fmt(hpB)} × ${(Math.round(k * 100) / 100).toFixed(2)}, so a percent bonus such as veterancy may cause it (guess).` : ''; })()}</span></li>`}<li>Game shows after all research: <strong>${fmt(hpA)}</strong> ${srcLink(srcText(a.hp) || srcText(s.hp))}</li></ul></section>`;
   }
 
-  // Best target type, from the default loadout.
-  const d0 = wgData.find((w) => w.def) || wgData[0];
-  let best = '';
-  if (d0) {
-    const mids = d0.d.map(([x, y]) => (x + y) / 2);
-    const k = mids.indexOf(Math.max(...mids)), lo = mids.indexOf(Math.min(...mids));
-    best = `<p class="small" style="margin:0 0 6px">With <strong>${esc(d0.name)}</strong> it is best against <strong>${TYPES[k][1]}</strong> targets (middle ${Math.round(mids[k])} per hit) and weakest against <strong>${TYPES[lo][1]}</strong> (middle ${Math.round(mids[lo])}). ${srcLink(d0.src)}</p>`;
-  }
+  const best = '';
   const myAp = v(s.armour_penetration);
   let apLine = '';
   if (myAp != null) {
@@ -551,7 +613,7 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
     const g = v(top.stats_base.armour) - myAp;
     apLine = `<p class="small" style="margin:0">Its AP ${myAp} does full damage to ${full.length} of ${others.length} other ${esc(m.adj)} units. Against the <a href="${top.url}">${esc(top.name)}</a> (Armour ${v(top.stats_base.armour)}) it does ${g > 0 ? `${g * 8}% less` : 'full'} damage. <span class="muted">(calculation from the Armour rule)</span></p>`;
   }
-  const bestBox = best || apLine ? `<section class="panel" aria-labelledby="h-be"><h2 id="h-be" style="font-size:20px">What it is good against</h2>${best}${apLine}</section>` : '';
+  const bestBox = best || apLine ? `<section class="panel" aria-labelledby="h-be"><h2 id="h-be" style="font-size:20px">Against other armour</h2>${best}${apLine}</section>` : '';
 
   // Similar units: same class (infantry or vehicle).
   const isInf = (x) => m.infantry.includes(x.id);
@@ -560,6 +622,11 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
   const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
   const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base values coming soon)' : ''}. Click a column to sort. <a href="/compare/?a=${u.id}">Compare it with any unit</a>.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th(m.h1, 1)}${th(m.h2, 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(m.c1(x))}${sc(m.c2(x))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
 
+  // Jump links to each part of the page, in page order.
+  const rcHtml = rcBox(m, u, rc);
+  const toc = `<nav class="ug-toc" aria-label="On this page"><span class="muted">On this page:</span> ${[
+    ['h-wg', 'Wargear and damage'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], hud && ['h-hud', 'In-game panel'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
+  ].filter(Boolean).map(([id, l]) => `<a href="#${id}">${l}</a>`).join(' · ')}</nav>`;
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
 <div class="eyebrow">${esc(u.role)}${b ? ' · ' + esc(b.name) : ''}</div>
@@ -567,32 +634,14 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
 <p class="lead" style="margin:0">${esc(u.text.about || '')}</p>
 </div>
 ${vetCtl}</div>
-<section class="tiles" aria-label="Cost and core stats">${tiles}</section>
+${glance}
+<section class="tiles" aria-label="Key facts">${tiles}</section>
 ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The research calculator shows the base values.</span></p>' : ''}
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
-<div class="cols"><div class="main">${hud}${rcBox(m, u, rc)}${vetOn && !rcBox(m, u, rc) ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${wargear}${bestBox}${extra}${stBox}${simBox}</div>
-<aside class="side">${vetBox}${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id));
-}
-
-// Same markup is made in the browser by site.js when the loadout changes.
-export function renderLoadout(W, i, j, scale) {
-  const c = W[i], o = j >= 0 ? W[j] : null;
-  const pct = (x) => ((x / scale) * 100).toFixed(1);
-  const rows = TYPES.map(([, label], k) => {
-    const [a, b] = c.d[k];
-    let delta = '';
-    if (o) {
-      const diff = Math.round((a + b) / 2 - (o.d[k][0] + o.d[k][1]) / 2);
-      delta = `<span class="delta ${diff >= 0 ? 'up' : 'down'}" title="Change in the middle value against ${esc(o.name)}">${diff >= 0 ? '+' : '−'}${Math.abs(diff)}</span>`;
-    }
-    return `<div class="dmg-row"><div class="t">${label}</div><div class="track" role="img" aria-label="${label}: ${a} to ${b}">${o ? `<div class="obar" style="left:${pct(o.d[k][0])}%;width:${pct(o.d[k][1] - o.d[k][0])}%"></div>` : ''}<div class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></div></div><div class="r">${a}–${b}${delta}</div></div>`;
-  }).join('');
-  return `<h3>${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">Name not shown · likely ${esc(c.likely)}</span>` : ''}</h3>
-${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}
-<div class="dmg">${rows}</div>
-<div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div>
-<p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale}</p>`;
+${toc}
+<div class="cols"><div class="main">${wargear}${bestBox}${extra}${stBox}${hud}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${simBox}</div>
+<aside class="side">${vetBox}${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id)).replace('<section class="infobox"', '<section class="infobox ib-unit"');
 }
 
 /* ---------- Building page ---------- */
