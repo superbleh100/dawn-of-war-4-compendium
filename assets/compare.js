@@ -21,6 +21,24 @@
     return { d, gap, cut, inv, eff, hits };
   }
 
+  // Squad counts that spend about the same: Requisition when both use it, Dominion when both use it.
+  function match(A, B) {
+    const key = A.req != null && B.req != null ? 'req' : A.res != null && B.res != null ? 'res' : null;
+    if (!key || !A[key] || !B[key]) return { n: [1, 1], key: null };
+    let best = null;
+    for (let n = 1; n <= 10; n++) for (let m = 1; m <= 10; m++) {
+      const x = n * A[key], y = m * B[key], d = Math.abs(x - y) / Math.max(x, y);
+      if (!best || d < best.d - 0.02 || (Math.abs(d - best.d) <= 0.02 && n + m < best.n + best.m)) best = { n, m, d };
+    }
+    return { n: [best.n, best.m], key };
+  }
+  // Volleys: every member of every squad hits once per volley, for the damage per hit.
+  function volleys(r, att, na, def, nb) {
+    const hp = def.hp * nb, firers = (att.models || 1) * na;
+    const per = [r.eff[0] * firers, r.eff[1] * firers];
+    return { hp, firers, per, v: [per[1] > 0 ? Math.ceil(hp / per[1]) : Infinity, per[0] > 0 ? Math.ceil(hp / per[0]) : Infinity] };
+  }
+
   // One stat row. better: 'hi' (more is better), 'lo' (less is better) or null (no winner shown).
   function row(label, a, b, better, show = num, note = '') {
     let wa = false, wb = false;
@@ -35,6 +53,8 @@
     if (!A || !B) return '<p>Pick two units.</p>';
     const wA = A.wg[s.wa] || A.wg[0], wB = B.wg[s.wb] || B.wg[0];
     const armOn = s.arm !== false;
+    const mt = match(A, B);
+    const na = s.na || mt.n[0], nb = s.nb || mt.n[1];
     const nm = (u) => esc(u.n);
 
     // Who is better at what.
@@ -63,19 +83,30 @@
 
     // The duel, both ways.
     const ab = hit(A, wA, B, B.tt, armOn), ba = hit(B, wB, A, A.tt, armOn);
-    const aFirst = ab.hits[1] < ba.hits[0], bFirst = ba.hits[1] < ab.hits[0];
-    const verdict = aFirst ? `<strong>${nm(A)}</strong> needs fewer hits in every case.`
-      : bFirst ? `<strong>${nm(B)}</strong> needs fewer hits in every case.`
-      : `The ranges overlap, so on these numbers neither side is clearly ahead.`;
-    if (aFirst || bFirst) wins.push([aFirst ? 'a' : 'b', 'needs fewer hits to destroy the other (estimate)']);
-    const finite = [ab.hits, ba.hits].flat().filter((x) => x !== Infinity);
+    const va = volleys(ab, A, na, B, nb), vb = volleys(ba, B, nb, A, na);
+    const aFirst = va.v[1] < vb.v[0], bFirst = vb.v[1] < va.v[0];
+    const ma = va.v[0] === Infinity ? Infinity : mid(va.v.map((x) => (x === Infinity ? va.v[0] * 4 : x))), mb = vb.v[0] === Infinity ? Infinity : mid(vb.v.map((x) => (x === Infinity ? vb.v[0] * 4 : x)));
+    const cur = mt.key === 'res' ? 'D' : 'R';
+    const spendA = mt.key ? na * A[mt.key] : null, spendB = mt.key ? nb * B[mt.key] : null;
+    const sq = (n, u) => `${n} × ${nm(u)}`;
+    const at0 = !mt.key ? `At ${na} squad${na > 1 ? 's' : ''} against ${nb} (their costs cannot be matched)`
+      : Math.abs(spendA - spendB) / Math.max(spendA, spendB) <= 0.05 ? `At about equal ${cur === 'D' ? 'Dominion' : 'Requisition'} (${num(spendA)} ${cur} against ${num(spendB)} ${cur})`
+      : `At ${num(spendA)} ${cur} against ${num(spendB)} ${cur}`;
+    const pA = na * (A.pow || 0), pB = nb * (B.pow || 0);
+    const at = at0 + (mt.key === 'req' && pA !== pB ? `; Power is not matched (${num(pA)} P against ${num(pB)} P)` : '');
+    const winner = aFirst ? A : bFirst ? B : ma < mb / 1.25 ? A : mb < ma / 1.25 ? B : null;
+    const wn = winner === A ? na : nb, ln = winner === A ? nb : na, loser = winner === A ? B : A;
+    const verdict = winner ? `${at}, <strong>${sq(wn, winner)}</strong> should ${aFirst || bFirst ? 'beat' : 'probably beat'} ${sq(ln, loser)}${aFirst || bFirst ? '' : ', but the ranges overlap'}.`
+      : `${at}, ${sq(na, A)} against ${sq(nb, B)} is too close to call.`;
+    if (aFirst || bFirst) wins.push([aFirst ? 'a' : 'b', `needs fewer volleys at ${mt.key ? 'this spend' : 'these counts'} (estimate)`]);
+    const finite = [va.v, vb.v].flat().filter((x) => x !== Infinity);
     const top = Math.max(1, ...finite);
     const bar = (h, u) => {
       if (h[0] === Infinity) return '<div class="duel-track"><span class="small muted">No damage against this type</span></div>';
       const lo = (h[0] / top) * 100, hi = h[1] === Infinity ? 100 : (h[1] / top) * 100;
       return `<div class="duel-track" data-fac="${u.f}" aria-hidden="true"><div class="duel-lo" style="width:${lo.toFixed(1)}%"></div><div class="duel-hi" style="left:${lo.toFixed(1)}%;width:${Math.max(0.5, hi - lo).toFixed(1)}%"></div></div>`;
     };
-    const duelLine = (x, y, r) => `<div class="duel-line"><div class="duel-txt"><strong>${nm(x)}</strong> needs <strong class="duel-big">${hitsTxt(r.hits)}</strong> hits to destroy <strong>${nm(y)}</strong></div>${bar(r.hits, x)}</div>`;
+    const duelLine = (x, nx, y, ny, r) => `<div class="duel-line"><div class="duel-txt"><strong>${sq(nx, x)}</strong> <span class="muted small">(${num(r.firers)} members)</span> need <strong class="duel-big">${hitsTxt(r.v)}</strong> volleys to destroy <strong>${sq(ny, y)}</strong></div>${bar(r.v, x)}</div>`;
 
     const side = (u, w, l) => `<div class="duel-card" data-fac="${u.f}">
 ${u.img ? `<img src="${u.img}" width="72" height="72" alt="" decoding="async">` : ''}
@@ -91,9 +122,10 @@ ${u.img ? `<img src="${u.img}" width="72" height="72" alt="" decoding="async">` 
 
     return `<div class="duel-head">${side(A, wA, 'A')}<div class="duel-vs" aria-hidden="true">vs</div>${side(B, wB, 'B')}</div>
 <section class="panel accent duel-res" aria-labelledby="h-duel" aria-live="polite">
-<h2 id="h-duel">Hits to destroy the other squad (estimate)</h2>
-${duelLine(A, B, ab)}${duelLine(B, A, ba)}
-<p class="small" style="margin:8px 0 0">${verdict} This counts hits, not time: we do not have rate of fire, weapon range or speed yet, and those decide real fights.</p>
+<h2 id="h-duel">Who should win (estimate)</h2>
+<p class="duel-verdict">${verdict}</p>
+${duelLine(A, na, B, nb, va)}${duelLine(B, nb, A, na, vb)}
+<p class="small muted" style="margin:8px 0 0">An estimate, not a fight simulation. A volley is one hit from every member. It assumes both sides fire at the same rate (we do not have rate of fire), that the damage per hit is for each member (our data does not say whether it is per member or per squad), and that every member keeps firing to the end. Range, speed and abilities are not counted.</p>
 </section>
 <section class="section" aria-labelledby="h-who"><h2 id="h-who">Who is better at what</h2>
 <ul class="duel-wins">${winList('a', A)}${winList('b', B)}</ul>
@@ -102,7 +134,7 @@ ${duelLine(A, B, ab)}${duelLine(B, A, ba)}
 <p class="small muted">▲ marks the better number. Damage is per hit, as a range, for the loadout picked above; ranges are compared by their middle. * Target type is our estimate from the unit’s role and Armour.${sameCur && !A.res ? ' Hit points per 100 R does not count Power.' : ''}${sameCur ? '' : ' Dominion and Requisition cannot be compared, so cost has no ▲.'}</p>${notes}
 </section>
 <section class="section" aria-labelledby="h-how"><h2 id="h-how">How the estimate is worked out</h2>
-<p class="small">Hits to destroy = the target’s hit points ÷ the damage per hit that gets through. The fewest hits use the top of the damage range, the most hits use the bottom. ${armOn ? 'Armour and the Invulnerable save are applied with the <a href="/rules/#armour">Armour rule</a>.' : 'Armour and the Invulnerable save are switched off.'}</p>
+<p class="small">Hits to destroy = the target’s hit points ÷ the damage per hit that gets through. Volleys = all targets’ hit points ÷ (damage that gets through × members firing). The fewest hits use the top of the damage range, the most hits use the bottom. ${armOn ? 'Armour and the Invulnerable save are applied with the <a href="/rules/#armour">Armour rule</a>.' : 'Armour and the Invulnerable save are switched off.'}</p>
 <div class="table-wrap"><table class="duel-table"><thead><tr><th scope="col">Input</th><th scope="col" class="n">${nm(A)} hits ${nm(B)}</th><th scope="col" class="n">${nm(B)} hits ${nm(A)}</th></tr></thead><tbody>
 ${inRow('Target type (our estimate)', (r, x, y) => TYPES[y.tt])}
 ${inRow('Damage per hit against it', (r) => rng(r.d))}
@@ -111,7 +143,10 @@ ${inRow('Armour cut', (r) => (armOn ? (r.cut ? `−${num(r.cut * 100)}%` : 'none
 ${inRow('Invulnerable save', (r) => (armOn ? `${num(r.inv * 100)}%` : 'off'))}
 ${inRow('Damage that gets through', (r) => rng(r.eff))}
 ${inRow('Target hit points', (r, x, y) => num(y.hp))}
-${inRow('<strong>Hits to destroy</strong>', (r) => `<strong>${hitsTxt(r.hits)}</strong>`)}
+${inRow('Hits to destroy one squad', (r) => hitsTxt(r.hits))}
+${inRow('Members firing (members × squads)', (r, x) => { const v = x === A ? va : vb; return `${num(x.models)} × ${x === A ? na : nb} = ${num(v.firers)}`; })}
+${inRow('Target hit points (hit points × squads)', (r, x, y) => { const v = x === A ? va : vb; return `${num(y.hp)} × ${y === A ? na : nb} = ${num(v.hp)}`; })}
+${inRow('<strong>Volleys to destroy</strong>', (r, x) => `<strong>${hitsTxt((x === A ? va : vb).v)}</strong>`)}
 </tbody></table></div>
 <h3 style="margin:16px 0 6px">If the target type is different</h3>
 <p class="small muted" style="margin:0 0 8px">The target type is our estimate from the unit’s role and Armour. Here are the hits for each type.</p>
@@ -119,7 +154,7 @@ ${inRow('<strong>Hits to destroy</strong>', (r) => `<strong>${hitsTxt(r.hits)}</
 </section>`;
   }
 
-  const api = { render };
+  const api = { render, match };
   globalThis.DowCompare = api;
   if (typeof document === 'undefined') return;
 
@@ -135,7 +170,10 @@ ${inRow('<strong>Hits to destroy</strong>', (r) => `<strong>${hitsTxt(r.hits)}</
     a: byId[q.get('a')] ? q.get('a') : D.def[0],
     b: byId[q.get('b')] ? q.get('b') : D.def[1],
     wa: +q.get('wa') || 0, wb: +q.get('wb') || 0, arm: q.get('arm') !== '0',
+    na: Math.min(20, Math.max(0, Math.round(+q.get('na') || 0))), nb: Math.min(20, Math.max(0, Math.round(+q.get('nb') || 0))),
   };
+  const rematch = () => { const m = match(byId[s.a], byId[s.b]).n; [s.na, s.nb] = m; };
+  if (!s.na || !s.nb) rematch();
   if (q.get('a') && !q.get('b') && s.a === s.b) s.b = D.def[0];
   const f = form.elements;
   const fillLo = (k) => {
@@ -147,9 +185,9 @@ ${inRow('<strong>Hits to destroy</strong>', (r) => `<strong>${hitsTxt(r.hits)}</
     sel.closest('[data-fac]').dataset.fac = u.f;
   };
   const sync = () => {
-    f.a.value = s.a; f.b.value = s.b; f.arm.checked = s.arm;
+    f.a.value = s.a; f.b.value = s.b; f.arm.checked = s.arm; f.na.value = s.na; f.nb.value = s.nb;
     fillLo('a'); fillLo('b');
-    const p = new URLSearchParams({ a: s.a, b: s.b });
+    const p = new URLSearchParams({ a: s.a, b: s.b, na: s.na, nb: s.nb });
     if (s.wa) p.set('wa', s.wa);
     if (s.wb) p.set('wb', s.wb);
     if (!s.arm) p.set('arm', '0');
@@ -159,16 +197,23 @@ ${inRow('<strong>Hits to destroy</strong>', (r) => `<strong>${hitsTxt(r.hits)}</
   };
   form.addEventListener('change', (e) => {
     const n = e.target.name;
-    if (n === 'a' || n === 'b') { s[n] = e.target.value; s['w' + n] = 0; }
+    if (n === 'a' || n === 'b') { s[n] = e.target.value; s['w' + n] = 0; rematch(); }
+    if (n === 'na' || n === 'nb') s[n] = Math.min(20, Math.max(1, Math.round(+e.target.value) || 1));
     if (n === 'wa' || n === 'wb') s[n] = +e.target.value;
     if (n === 'arm') s.arm = e.target.checked;
     sync();
   });
   form.addEventListener('submit', (e) => e.preventDefault());
   form.querySelector('[data-duel-swap]').addEventListener('click', () => {
-    [s.a, s.b, s.wa, s.wb] = [s.b, s.a, s.wb, s.wa];
+    [s.a, s.b, s.wa, s.wb, s.na, s.nb] = [s.b, s.a, s.wb, s.wa, s.nb, s.na];
     sync();
   });
+  form.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.step;
+    s[k] = Math.min(20, Math.max(1, s[k] + +b.dataset.d));
+    sync();
+  }));
+  form.querySelector('[data-duel-match]').addEventListener('click', () => { rematch(); sync(); });
   const copy = form.querySelector('[data-duel-copy]');
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(location.href); copy.textContent = 'Link copied'; }

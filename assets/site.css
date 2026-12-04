@@ -659,3 +659,9 @@ td.duel-win { font-weight: 700; color: var(--text); }
   .table-wrap table.duel-table th:first-child, .table-wrap table.duel-table td:first-child { position: static; box-shadow: none; max-width: none; }
   table.duel-table th, table.duel-table td { padding: 8px 6px; }
 }
+.duel-step-row { display: flex; }
+.duel-step-row input { width: 64px; text-align: center; background: var(--well); color: var(--text); border: 1px solid var(--line-2); border-left: 0; border-right: 0; font: inherit; font-variant-numeric: tabular-nums; min-height: 36px; border-radius: 0; -moz-appearance: textfield; }
+.duel-step-row input::-webkit-inner-spin-button, .duel-step-row input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.duel-step-row button { width: 40px; padding: 0 !important; }
+.duel-opt-btns { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.duel-verdict { font-family: var(--head); font-size: 17px; font-weight: 600; margin: 0 0 12px; }

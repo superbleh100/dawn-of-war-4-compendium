@@ -37,18 +37,19 @@ export function comparePage(facs) {
   const opts = (sel) => facs.map((f) => `<optgroup label="${esc(f.name)}">${f.units.filter((u) => inList.has(u.id)).map((u) => `<option value="${u.id}"${u.id === sel ? ' selected' : ''}>${esc(u.name)}</option>`).join('')}</optgroup>`).join('');
   const side = (k, sel) => { const u = D.units.find((x) => x.id === sel); return `<div class="duel-pick-side" data-fac="${u.f}">
 <label><span class="small muted">Unit ${k.toUpperCase()}</span><select name="${k}">${opts(sel)}</select></label>
-<label><span class="small muted">Loadout</span><select name="w${k}"><option value="0">${esc(u.wg[0].n)}</option></select></label></div>`; };
+<label><span class="small muted">Loadout</span><select name="w${k}"><option value="0">${esc(u.wg[0].n)}</option></select></label>
+<div class="duel-step"><label for="duel-n${k}" class="small muted">Squads</label><div class="duel-step-row"><button type="button" data-step="n${k}" data-d="-1" aria-label="One squad less">−</button><input id="duel-n${k}" name="n${k}" type="number" min="1" max="20" value="1" inputmode="numeric"><button type="button" data-step="n${k}" data-d="1" aria-label="One squad more">+</button></div></div></div>`; };
   const left = facs.reduce((t, f) => t + f.soonUnits.length + f.units.filter((u) => !inList.has(u.id)).length, 0);
   const json = JSON.stringify(D).replace(/</g, '\\u003c');
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Compare units</nav>
 <h1>Compare two units</h1>
-<p class="lead">Pick any two units, from any faction. See who costs less, who is tougher, who does more damage per hit, and about how many hits each needs to destroy the other.</p>
+<p class="lead">Pick any two units, from any faction. Squad counts start at about equal spend. See who should win, who costs less, who is tougher and who does more damage per hit.</p>
 <p class="panel small" data-duel-nojs>This is an example: ${esc(D.units.find((u) => u.id === D.def[0]).n)} against ${esc(D.units.find((u) => u.id === D.def[1]).n)}. Turn on JavaScript to pick other units, or open a unit below to see all its numbers.</p>
 <form class="duel-pick panel" data-duel-form hidden aria-label="Pick two units">
 ${side('a', D.def[0])}
 <button type="button" class="duel-swap" data-duel-swap>Swap</button>
 ${side('b', D.def[1])}
-<div class="duel-opts"><label class="small"><input type="checkbox" name="arm" checked> Apply Armour and the Invulnerable save</label><button type="button" data-duel-copy>Copy link</button></div>
+<div class="duel-opts"><label class="small"><input type="checkbox" name="arm" checked> Apply Armour and the Invulnerable save</label><span class="duel-opt-btns"><button type="button" data-duel-match>Match spend</button> <button type="button" data-duel-copy>Copy link</button></span></div>
 </form>
 <div data-duel-out>${globalThis.DowCompare.render(D, { a: D.def[0], b: D.def[1], wa: 0, wb: 0, arm: true })}</div>
 <section class="section" aria-labelledby="h-all"><h2 id="h-all">All units you can compare</h2>
