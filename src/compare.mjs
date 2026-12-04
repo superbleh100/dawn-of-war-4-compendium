@@ -20,12 +20,15 @@ export function compareData(facs) {
     const wg = u.wargear.filter((w) => w.damage).sort((a, b) => b.default - a.default).map((w) => ({
       n: w.name_confidence === 'GUESS' ? (w.default ? 'Default weapons' : 'Other weapons') : w.name.replace(/ \(name not recorded\)/, ''),
       d: TYPES.map(([k]) => [v(w.damage[k]).min, v(w.damage[k]).max]),
+      // What picking this loadout adds to the unit's cost (the default loadout is included).
+      ...(!w.default && w.swap_cost && ['requisition', 'power', 'resource'].some((k) => v(w.swap_cost[k]) != null)
+        ? { c: { req: v(w.swap_cost.requisition) || 0, pow: v(w.swap_cost.power) || 0, res: v(w.swap_cost.resource) || 0 } } : {}),
     }));
     return {
       id: u.id, n: u.name, f: f.id, fn: f.name, role: u.role || 'Unit', url: u.url, img: img(f.id, u.id),
       hp: v(s.hp), models: v(s.models), arm: v(s.armour), ap: v(s.armour_penetration), inv: v(s.invulnerable_save_pct) || 0,
       req: v(u.cost?.requisition), pow: v(u.cost?.power), res: v(u.cost?.resource), time: v(u.cost?.time_s), up: v(u.supply_per_min),
-      tt: targetType(f, u, v(s.armour)), after: !!u.onlyAfter, disc: /discount/i.test(u.text?.about || ''), wg,
+      tt: targetType(f, u, v(s.armour)), cmd: u.role === 'Commander', after: !!u.onlyAfter, disc: /discount/i.test(u.text?.about || ''), wg,
     };
   }));
   return { def: ['intercessor-squad', 'slugga-boyz'], units };
@@ -43,8 +46,9 @@ export function comparePage(facs) {
   const json = JSON.stringify(D).replace(/</g, '\\u003c');
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Compare units</nav>
 <h1>Compare two units</h1>
-<p class="lead">Pick any two units, from any faction. Squad counts start at about equal spend. See who should win, who costs less, who is tougher and who does more damage per hit.</p>
+<p class="lead">Pick any two units from any faction. Squad counts start at about equal spend.</p>
 <p class="panel small" data-duel-nojs>This is an example: ${esc(D.units.find((u) => u.id === D.def[0]).n)} against ${esc(D.units.find((u) => u.id === D.def[1]).n)}. Turn on JavaScript to pick other units, or open a unit below to see all its numbers.</p>
+<div data-duel-top>${globalThis.DowCompare.top(D, { a: D.def[0], b: D.def[1], wa: 0, wb: 0, arm: true })}</div>
 <form class="duel-pick panel" data-duel-form hidden aria-label="Pick two units">
 ${side('a', D.def[0])}
 <button type="button" class="duel-swap" data-duel-swap>Swap</button>
