@@ -319,7 +319,7 @@ ${renderLoadout(wgData, 0, wgData.length > 1 ? 1 : -1, scale)}
   const extra = passives.length || abil.length ? `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2><div class="grid" style="--min:240px">
 ${passives.map((p) => `<div class="card"><div class="meta">Passive upgrade</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${esc(p.cost)}</div></div>`).join('')}
 ${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${srcLink(p.src)}</div></div>`).join('')}
-</div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon.</p></section>` : '';
+</div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon. <a href="/abilities/#${m.id}">All ${esc(m.adj)} abilities</a></p></section>` : '';
 
   const st = stratsFor(m, u.id);
   // In-game unit panel, laid out like the game's unit panel and WARGEAR menu.

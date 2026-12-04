@@ -6,6 +6,7 @@ import { modesHub, skirmishPage, multiplayerPage, lastStandPage, matchTypePage, 
 import { banner, v } from './src/lib.mjs';
 import { model, factionPage, unitPage, buildingPage, researchPage, soonPage, artPath } from './src/faction.mjs';
 import { unitsPage } from './src/units.mjs';
+import { abilitiesPage, abilityIndex } from './src/abilities.mjs';
 import { factionsPage, homePage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, reportPage, reportSentPage, notFound, missingList, missingAsk, missingPage } from './src/pages.mjs';
 
 const OUT = 'dist';
@@ -53,6 +54,7 @@ page(modeUrl('last-stand'), { title: 'Last Stand', desc: 'Dawn of War IV Last St
 for (const t of modes.match_types) page(modeUrl(t.id), { title: `${t.name} (match type)`, desc: `${t.name} in Dawn of War IV Skirmish and Multiplayer: how you win and all ${t.name} maps.`, nav: 'modes', body: matchTypePage(modes, t, maps) });
 page('/maps/', { title: 'Maps', desc: `All ${maps.length} Dawn of War IV Skirmish maps with layout drawings, start positions, match type and player count.`, nav: 'maps', body: mapsPage(maps) });
 for (const mp of maps) page(`/maps/${mp.id}/`, { title: `${mp.name} (map)`, desc: `${mp.name}: ${mp.type} map for ${mp.players} players. Layout drawing and start positions.`, nav: 'maps', body: mapPage(mp, maps, modes) });
+page('/abilities/', { title: 'Abilities and stratagems', desc: 'Every Dawn of War IV unit ability, passive upgrade, equipment item and stratagem for Space Marines, Orks, Necrons and Adeptus Mechanicus, with unlock costs and effects.', nav: 'abilities', body: abilitiesPage(facs) });
 page('/badges/', { title: 'Badges', desc: 'Dawn of War IV badges: what each one asks, which mode it needs, and tips.', nav: 'badges', body: badgesPage(content) });
 page('/rules/', { title: 'Rules and glossary', desc: 'How Armour, AP, target types, wargear and Reserve work in Dawn of War IV. With an Armour calculator.', nav: 'rules', body: rulesPage(content, facs) });
 page('/about/', { title: 'About', desc: 'About the DoW IV Compendium: a fan-made, non-profit Dawn of War IV reference.', nav: '', body: aboutPage(facs, maps) });
@@ -81,6 +83,7 @@ const index = [
   { n: 'All units', k: 'Page', u: '/units/', x: 'unit table list stats compare sort filter hp armour cost' },
   { n: 'Factions', k: 'Page', u: '/factions/', x: 'orks necrons adeptus mechanicus space marines' },
   ...content.other_factions.filter((f) => !facs.some((x) => x.id === f.id)).map((f) => ({ n: f.name, k: 'Faction · stats later', u: '/factions/#h-' + f.id, x: [...f.units, ...f.buildings].join(' ') })),
+  ...abilityIndex(facs),
   { n: 'Badges', k: 'Page', u: '/badges/', x: 'achievements' },
   { n: 'About', k: 'Page', u: '/about/', x: 'patch version art credits' },
 ];
