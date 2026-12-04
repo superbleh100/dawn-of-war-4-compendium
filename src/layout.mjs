@@ -1,10 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { esc, giSprite } from './lib.mjs';
+import { PALETTES } from './palettes.mjs';
 
 // A short hash of each file, added to its link, so browsers fetch the new file after each update.
 const ver = (f) => createHash('sha1').update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
-const CSS_V = ver('site.css'), JS_V = ver('site.js');
+const CSS_V = ver('site.css'), JS_V = ver('site.js'), PAL_V = ver('palette.js');
+
+// The palette picker. assets/palette.js applies the stored choice before the page paints.
+const palettePick = `<label class="palette-pick">Colors <select data-palette-pick>${PALETTES.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`;
 
 export const PATCH = { name: 'Hotfix Update 1.0.3', short: '1.0.3' };
 
@@ -32,7 +36,7 @@ const NAV = [
 const SIDE_FACTIONS = [['space-marines', 'Space Marines'], ['orks', 'Orks'], ['necrons', 'Necrons'], ['adeptus-mechanicus', 'Adeptus Mechanicus']];
 
 export const searchBox = (big = false) => `<div class="search${big ? ' search-big' : ''}" data-search>
-<svg aria-hidden="true" width="${big ? 20 : 16}" height="${big ? 20 : 16}" viewBox="0 0 24 24" fill="none" stroke="#8d8a83" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<svg aria-hidden="true" width="${big ? 20 : 16}" height="${big ? 20 : 16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
 <label class="sr" for="q${big ? 'b' : 'h'}">Search the site</label>
 <input id="q${big ? 'b' : 'h'}" type="search" autocomplete="off" placeholder="${big ? 'Search units, weapons, research, maps' : 'Search'}" role="combobox" aria-expanded="false" aria-controls="r${big ? 'b' : 'h'}" aria-autocomplete="list">
 <ul class="search-results" id="r${big ? 'b' : 'h'}" role="listbox" hidden></ul>
@@ -58,6 +62,7 @@ ${path === '/404.html' || path === '/report/sent/' ? '<meta name="robots" conten
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/palette.js?v=${PAL_V}"></script>
 <link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
 <script src="/assets/site.js?v=${JS_V}" defer></script>
 </head>
@@ -66,7 +71,7 @@ ${body.includes('#gi-') ? giSprite : ''}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="in">
 <a class="brand" href="/"><img class="brand-logo" src="/assets/logo-96.webp" width="32" height="32" alt=""><span>DoW IV Compendium</span></a>
-${searchBox(false)}
+<div class="head-tools">${searchBox(false)}${palettePick}</div>
 </div></header>
 ${wipBar(path)}
 <div class="wrap">

@@ -12,7 +12,7 @@ colors:
   line-2: "#4c4535"
   text: "#e8e1d1"
   text-2: "#c2b8a4"
-  text-3: "#938a77"
+  text-3: "#9b927f"
   brass: "#d6ad5c"
   brass-2: "#f0cd84"
   blood: "#5a2620"
@@ -133,6 +133,24 @@ Dark is the main theme. The light set (`colors.light`) is for documents, print a
 - **Brass** is for links, the focus ring and pressed buttons. Do not use it for large fills.
 - **Blood** is for title bars (infobox titles, the header's bottom rule). Text on it uses **on-blood**.
 - **Good** and **bad** mark stat changes. They always come with a sign and an arrow (▲ +10, ▼ −5), because color must never carry meaning alone.
+
+### Palettes (trial)
+
+Readers can pick a color palette in the header. The choice stays in their browser (local storage). The palettes are on trial: Bob picks the default, then this file is updated to match it.
+
+| # | Id | Name | Idea | Kind |
+|---|---|---|---|---|
+| 1 | `soot` | Soot and brass | Dawn of War: soot pages, brass links, blood title bars (the default now) | Dark |
+| 2 | `codex` | Codex parchment | Dawn of War: parchment pages, dark ink, deep red title bars (the light set above) | Light |
+| 3 | `gunmetal` | Gunmetal and gold | Like AoE4 World: neutral near-black, gold links, bronze title bars | Dark |
+| 4 | `field` | Field grey | Like COH3 Stats: mid greys, blue links, steel-blue title bars | Dark |
+| 5 | `wiki` | Wiki light | Like Liquipedia: white pages, blue links, navy title bars | Light |
+
+- The palette values live in `src/palettes.mjs`. `node scripts/palettes.mjs --write` writes them into `assets/site.css`. Do not edit the palette block in `site.css` by hand.
+- `npm run check` fails if any text color is below 4.5:1 on any surface, or a faction color is below 3:1, in any palette. The browser check runs axe-core color contrast on five pages in each palette.
+- Each palette also sets these tokens: `on-brass` (text on brass), `head-bg` (header and footer), `hover`, `th` (table heads), `stripe` (even table rows), `me` (the picked row), `map` (map shapes) and `img-bg` (behind game art).
+- Dark palettes use the dark faction colors. Light palettes use `colors.light.faction`.
+- In `soot`, text-3 is now #9b927f (was #938a77), so it passes 4.5:1 on table heads and hover rows too.
 
 ### Faction colors
 
