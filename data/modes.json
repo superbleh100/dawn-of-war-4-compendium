@@ -61,24 +61,24 @@
         {
           "title": "Combat",
           "items": [],
-          "partial": "Five settings. Their names start with Maximum, Damage, Reinforce, Stratagem and Ability."
+          "partial": "Five settings. Their names and values are coming soon."
         }
       ],
       "soon": [
         {
           "id": "setting-values",
           "title": "Values and defaults for each setting",
-          "what": "We know the slider steps None, Low, Medium and High, but not the default for each setting or what each step changes."
+          "what": "The default for each setting, and what each step changes."
         },
         {
           "id": "combat-settings",
           "title": "The full Combat settings",
-          "what": "The setting names were cut off on the screen."
+          "what": "The names and values of the five Combat settings."
         },
         {
           "id": "ai-levels",
           "title": "All AI difficulty levels",
-          "what": "We have seen Medium AI. We do not have the full list."
+          "what": "Every AI difficulty level, from lowest to highest."
         }
       ]
     },
@@ -184,14 +184,14 @@
   "campaign": {
     "id": "campaign",
     "name": "Campaign",
-    "about": "The story, played alone, one mission at a time. Each faction has its own missions. Missions we know from the badges: Cold Front, Frozen Dominion, Tundra Raid and Grand Engagement.",
+    "about": "The story, played alone, one mission at a time. Each faction has its own missions. Missions include Cold Front, Frozen Dominion, Tundra Raid and Grand Engagement.",
     "soon": "The mission list, the story and the difficulty levels."
   },
   "match_types": [
     {
       "id": "annihilation",
       "name": "Annihilation",
-      "win": "Destroy all enemies. The map text says this. The Skirmish setting \"Destroy all HQs to win\" may change it.",
+      "win": "Destroy all enemies. In Skirmish, also see the setting \"Destroy all HQs to win\".",
       "known": true
     },
     {
@@ -301,15 +301,15 @@
     "terms": [
       {
         "name": "Waves",
-        "about": "Enemies come in waves. Badges count waves across many matches, so long runs matter."
+        "about": "Enemies attack in waves. Every wave you survive counts toward the wave badges."
       },
       {
         "name": "Wave multiplier",
-        "about": "A number that goes up during a run. A badge asks for waves survived with a multiplier of 20 or more."
+        "about": "A multiplier on your run. The Ruthless Efficiency badge counts waves survived with a multiplier of 20 or more."
       },
       {
         "name": "Strategic Locations",
-        "about": "Points on the map you can capture as early as Wave 1, and must keep."
+        "about": "Points on the map that you capture and hold, from Wave 1 on."
       },
       {
         "name": "Deployment Points",
@@ -329,11 +329,11 @@
       },
       {
         "name": "Convergences of Dominion",
-        "about": "Events that can finish if you do not stop them. A Necrons badge asks you to stop all of them up to Wave 8."
+        "about": "Events that finish if you do not stop them in time. The Shattered Edifices badge (Necrons) asks you to stop all of them up to Wave 8."
       },
       {
         "name": "Commander XP",
-        "about": "Each Commander has its own XP. A new Commander shows 0 of 600 XP."
+        "about": "Each Commander levels up on its own. The first level needs 600 XP."
       }
     ],
     "term_soon": {

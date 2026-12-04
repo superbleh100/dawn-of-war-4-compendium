@@ -48,7 +48,7 @@ ${subnav(D, '')}
 </tbody></table></div></section>
 <section class="section" id="match-types" aria-labelledby="h-mt"><h2 id="h-mt">Match types: how you win</h2><p class="small muted">In Skirmish and Multiplayer, each map has one match type.</p>${typeCards(D, maps, 3)}</section>
 <section class="section" id="campaign" aria-labelledby="h-camp"><h2 id="h-camp">Campaign</h2><p>${esc(D.campaign.about)}</p>${soonBox({ id: 'campaign', title: 'Campaign missions', what: D.campaign.soon }, BASE)}</section>
-<section class="section" id="resources" aria-labelledby="h-rs"><h2 id="h-rs">Resources</h2><div class="table-wrap"><table><thead><tr><th>Resource</th><th>Used by</th><th>What we know</th></tr></thead><tbody>
+<section class="section" id="resources" aria-labelledby="h-rs"><h2 id="h-rs">Resources</h2><div class="table-wrap"><table><thead><tr><th>Resource</th><th>Used by</th><th>What it is</th></tr></thead><tbody>
 ${content.resources.map((r) => `<tr><td><strong>${esc(r.name)}</strong></td><td style="color:var(--text-2)">${esc(r.who)}</td><td style="color:var(--text-2)">${esc(r.about)}</td></tr>`).join('')}
 </tbody></table></div></section>`;
 }
@@ -106,7 +106,7 @@ ${L.commanders.map((c) => `<tr data-fac="${c.faction}"><td>${unitLink(c.name) ? 
 <section class="section" id="loadout" aria-labelledby="h-load"><h2 id="h-load">Loadout</h2><p class="small muted">You fill these slots in the Loadout screen before a match.</p><div class="table-wrap"><table><thead><tr><th>Slot</th><th>What it holds</th><th>Items</th></tr></thead><tbody>
 ${L.slots.map((s) => `<tr><td><strong>${esc(s.name)}</strong></td><td>${esc(s.about)}</td><td>${SOON}</td></tr>`).join('')}
 </tbody></table></div>${soon('gear')}${soon('companions')}</section>
-<section class="section" id="terms" aria-labelledby="h-terms"><h2 id="h-terms">Terms</h2><p class="small muted">What we know comes from the game's menus and badge goals.</p><div class="table-wrap"><table><thead><tr><th>Term</th><th>What we know</th><th>Still to come</th></tr></thead><tbody>
+<section class="section" id="terms" aria-labelledby="h-terms"><h2 id="h-terms">Terms</h2><div class="table-wrap"><table><thead><tr><th>Term</th><th>What it is</th><th>Coming soon</th></tr></thead><tbody>
 ${L.terms.map((t) => `<tr id="${t.name.toLowerCase().replace(/[^a-z]+/g, '-')}"><td><strong>${esc(t.name)}</strong></td><td>${esc(t.about)}</td><td>${L.term_soon[t.name] ? `<span class="soon">${esc(L.term_soon[t.name])}</span>` : ''}</td></tr>`).join('')}
 </tbody></table></div><p class="small">Know more about one of these? <a href="${askUrl(from, 'Last Stand terms')}">Send it with Report a problem</a>.</p></section>
 <section class="section" id="waves" aria-labelledby="h-waves"><h2 id="h-waves">Waves</h2>${soon('waves')}</section>
@@ -127,7 +127,7 @@ export function matchTypePage(D, t, maps) {
   const sizeRows = [2, 4, 6].filter((p) => ms.some((x) => x.players === p)).map((p) => [`${p} players`, `<a href="/maps/?type=${encodeURIComponent(t.name)}&amp;players=${p}">${ms.filter((x) => x.players === p).length}</a>`]);
   return `${crumbs(`<a href="${BASE}#match-types">Match types</a>`, esc(t.name))}${subnav(D, t.id)}<div class="eyebrow">Match type</div><h1 class="mode-h">${modeIco(t.name, 36)}${esc(t.name)}</h1>
 <div class="cols"><div class="main">
-<section class="section" aria-labelledby="h-win"><h2 id="h-win">How you win</h2>${t.known ? `<p>${esc(t.win)}</p>` : `<p><span class="soon">Coming soon.</span> We know ${esc(t.name)} from the Skirmish map filter, but we have not recorded its rules yet.</p>`}</section>
+<section class="section" aria-labelledby="h-win"><h2 id="h-win">How you win</h2>${t.known ? `<p>${esc(t.win)}</p>` : `<p><span class="soon">Coming soon.</span></p>`}</section>
 <section class="section" aria-labelledby="h-soon"><h2 id="h-soon">Rules coming soon</h2>${soon.map((s) => soonBox({ ...s, id: s.id, title: `${t.name}: ${s.title.toLowerCase()}` }, from)).join('')}</section>
 <section class="section" aria-labelledby="h-maps"><h2 id="h-maps">${esc(t.name)} maps</h2><p class="small muted">${ms.length} map${ms.length === 1 ? '' : 's'}${twins ? `. ${twins} of them share a layout with a map of another match type` : ''}.</p><div class="grid maps-grid" style="--min:180px">${ms.map(mcard).join('')}</div></section>
 </div><aside class="side">${infobox(t.name, [['Played in', `<a href="${modeUrl('skirmish')}">Skirmish</a>, <a href="${modeUrl('multiplayer')}">Multiplayer</a>`], ['Maps', String(ms.length)], ...sizeRows])}

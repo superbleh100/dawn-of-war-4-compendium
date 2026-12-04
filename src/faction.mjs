@@ -137,7 +137,7 @@ function rcBox(m, u, rc) {
   const notes = [
     rc.calc ? 'We saw this unit only after all research. Its base combat values (≈) are calculated back from the research text. Costs and times are shown as we saw them.' : '',
     t.hpFlat && t.hpPct ? 'Hit points: we add the flat HP first, then the percent. The game does not say which comes first.' : '',
-    rc.seen ? 'In game = the value the game showed after all research. It can also include Veterancy, which we cannot calculate yet.' : '',
+    rc.seen ? 'In game = the value the game showed after all research. It can also include Veterancy, which this table does not add yet.' : '',
     'Values are calculated from the research text. Two bonuses of one kind are added together.',
   ].filter(Boolean);
   const json = { base: rc.base, mods: rc.mods.map(({ id, name, url, effect, ...x }) => ({ id, ...x })), f0: rc.f0 };
@@ -158,7 +158,7 @@ const SOON = '<span class="soon">Coming soon</span>';
 const cmdTable = (cmd, link, haveSome, strats = []) => `<h3>Stratagems by Commander</h3><div class="table-wrap"><table><thead><tr><th>Commander</th><th>Stratagems</th></tr></thead><tbody>${cmd.map((c) => { const mine = strats.filter((x) => (x.commanders || []).includes(c.id)); return `<tr><td>${link(c)}</td><td>${mine.length ? mine.map((x) => `${esc(x.key)} ${esc(x.name)}`).join(' · ') : haveSome && c.recorded ? 'In the table above' : SOON}</td></tr>`; }).join('')}</tbody></table></div>`;
 // Stratagems one Commander gives (Space Marines).
 export const stratsFor = (m, id) => (m.faction.stratagems || []).filter((x) => (x.commanders || []).includes(id));
-const soonList = (items, what) => (items.length ? `<div class="soon-box"><h3>Coming soon</h3><p class="small muted">We know these ${what} are in the game, but we have no data for them yet.</p><ul class="soon-list">${items.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a>${x.role && x.role !== 'Not known yet' ? ` <span class="muted">· ${esc(x.role)}</span>` : ''}</li>`).join('')}</ul></div>` : '');
+const soonList = (items, what) => (items.length ? `<div class="soon-box"><h3>Coming soon</h3><p class="small muted">These ${what} are in the game. Their data is coming soon.</p><ul class="soon-list">${items.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a>${x.role && x.role !== 'Not known yet' ? ` <span class="muted">· ${esc(x.role)}</span>` : ''}</li>`).join('')}</ul></div>` : '');
 
 /* ---------- Placeholder page for an item with no data yet ---------- */
 export function soonPage(m, x, kind) {
@@ -168,11 +168,11 @@ export function soonPage(m, x, kind) {
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#${list}">${isUnit ? 'Units' : 'Buildings'}</a> / ${esc(x.name)}</nav>
 <div class="eyebrow">${isUnit ? 'Unit' : 'Building'}${x.role && x.role !== 'Not known yet' ? ` · ${esc(x.role)}` : ''}</div>
 <h1>${esc(x.name)}</h1>
-<div class="notice soon-notice"><strong>Data coming soon.</strong> We know this ${isUnit ? 'unit' : 'building'} is in the game, but we have not recorded its stats yet. We will add them soon.</div>
+<div class="notice soon-notice"><strong>Data coming soon.</strong> This ${isUnit ? 'unit' : 'building'} is in the game. Its stats are coming soon.</div>
 <section class="tiles" aria-label="Key facts">${tiles}</section>
 <div class="cols"><div class="main">
-<section class="section"><h2>What we know</h2><ul>
-<li>It is a ${esc(m.adj)} ${isUnit ? 'unit' : 'building'}. Seen in: ${esc(x.seen)} ${srcLink('T')}.</li>
+<section class="section"><h2>About</h2><ul>
+<li>It is a ${esc(m.adj)} ${isUnit ? 'unit' : 'building'}.</li>
 ${x.commander ? `<li>It is a Commander. The Commander you pick decides which stratagems you get. Its stratagems: ${SOON}.</li>` : ''}
 ${x.about ? `<li>${esc(x.about)}</li>` : ''}
 </ul></section>
@@ -394,7 +394,7 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
     const lines = hr.map((r) => { const [flat, pc] = m.hpRes[r.id]; const k = 1 + pc / 100; const a1 = Math.round(lo * k + flat), a2 = Math.round((hi + flat) * k); lo = Math.min(a1, a2); hi = Math.max(a1, a2); return `<li><a href="${r.url}">${esc(r.name)}</a>: +${fmt(flat)} HP and +${pc}% HP → ${fmt(lo)} to ${fmt(hi)} <span class="muted">(calculated; the game does not say which comes first)</span></li>`; });
     const inRange = hpA >= lo && hpA <= hi;
     hpBox = `<section class="panel hpbox" aria-labelledby="h-hp"><h2 id="h-hp" style="font-size:20px">Why HP goes from ${fmt(hpB)} to ${fmt(hpA)}</h2>
-<ul class="plain small"><li>Base HP: <strong>${fmt(hpB)}</strong> ${srcLink(srcText(s.hp))}</li>${lines.join('')}${inRange ? '' : `<li><span class="tag inf">Open question</span> <span class="muted">${hr.length ? `The game number is ${hpA < lo ? 'lower' : 'higher'} than the research alone gives. We will check this in game.` : 'No research we recorded adds HP to this unit. We will check what causes the change in game.'} ${(() => { const k = hpA / hpB; return Math.abs(k * 100 - Math.round(k * 100)) < 0.01 ? `The after value is exactly ${fmt(hpB)} × ${(Math.round(k * 100) / 100).toFixed(2)}, so a percent bonus such as veterancy may cause it (guess).` : ''; })()}</span></li>`}<li>Game shows after all research: <strong>${fmt(hpA)}</strong> ${srcLink(srcText(a.hp) || srcText(s.hp))}</li></ul></section>`;
+<ul class="plain small"><li>Base HP: <strong>${fmt(hpB)}</strong> ${srcLink(srcText(s.hp))}</li>${lines.join('')}${inRange ? '' : `<li><span class="tag inf">Open question</span> <span class="muted">${hr.length ? `The game number is ${hpA < lo ? 'lower' : 'higher'} than the research alone gives. The reason is coming soon.` : 'No listed research adds HP to this unit. The reason for the change is coming soon.'} ${(() => { const k = hpA / hpB; return Math.abs(k * 100 - Math.round(k * 100)) < 0.01 ? `The after value is exactly ${fmt(hpB)} × ${(Math.round(k * 100) / 100).toFixed(2)}, so a percent bonus such as veterancy may cause it (guess).` : ''; })()}</span></li>`}<li>Game shows after all research: <strong>${fmt(hpA)}</strong> ${srcLink(srcText(a.hp) || srcText(s.hp))}</li></ul></section>`;
   }
 
   // Best target type, from the default loadout.
@@ -482,7 +482,7 @@ ${units.length ? `<section aria-labelledby="h-bu"><h2 id="h-bu">Units it builds<
 ${units.map((u) => `<tr${m.needs[u.id] ? ' class="locked" data-locked' : ''}><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a></td><td style="color:var(--text-2)">${(() => { const nu = needsUp(m, u.id); return nu ? `${esc(nu.up.name)}${nu.b.id !== b.id ? ` <span class="muted">(at the <a href="${nu.b.url}">${esc(nu.b.name)}</a>)</span>` : ''}` : 'Nothing'; })()}</td>${cell(v(u.stats_base?.hp))}${cell(v(u.stats_base?.armour))}${cell(m.c1(u))}${cell(m.c2(u))}</tr>`).join('')}
 </tbody></table></div>${b.text.builds_more ? `<p class="small muted">It also builds ${esc(b.text.builds_more)}.</p>` : ''}</section>` : ''}
 ${res.length ? `<section aria-labelledby="h-br"><h2 id="h-br">Research here</h2><div class="grid" style="--min:240px">${res.map((r) => `<a class="card" href="${r.url}"><h3>${esc(r.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 8px">${esc(r.text.effect)}</p><div class="meta">${v(r.time_s)} s · ${esc(r.text.src)}</div></a>`).join('')}</div></section>` : ''}
-${!units.length && !res.length ? '<section class="panel gap"><p class="muted" style="margin:0">This building makes no units and has no research that we recorded.</p></section>' : ''}
+${!units.length && !res.length ? '<section class="panel gap"><p class="muted" style="margin:0">This building makes no units and has no research.</p></section>' : ''}
 </div><aside class="side">
 ${up ? `<section class="panel accent" aria-labelledby="h-up"><h2 id="h-up" style="font-size:22px">Upgrade: ${esc(up.name)}</h2><p class="small" style="color:var(--text-2)">Unlocks ${esc(up.unlocks)}.</p><div class="mono">${esc(up.cost)}</div><div>${srcLink(up.src)}</div>${(() => { const nf = m.research.filter((r) => r.text.needs === up.name || (r.id === 'orbital-onslaught' && b.text.group === 'Production')); const un = m.units.filter((u) => m.needs[u.id] === b.id && u.built_at !== b.id); return nf.length || un.length ? `<p class="small" style="margin:10px 0 0"><strong>Needed for:</strong> ${[...un.map((u) => `<a href="${u.url}">${esc(u.name)}</a> (built at the ${esc(m.B[u.built_at].name)})`), ...nf.map((r) => `<a href="${r.url}">${esc(r.name)}</a>${r.id === 'orbital-onslaught' ? ' (needs two upgraded production buildings)' : ''}`)].join('; ')}.</p>` : ''; })()}</section>` : ''}
 ${v(sB.armour) != null ? `<section class="panel"><h2 style="font-size:22px">Armour ${v(sB.armour)} means</h2><p class="small" style="color:var(--text-2);margin:0">A weapon with AP 3 does ${Math.max(0, v(sB.armour) - 3) * 8}% less damage to it. <a href="/rules/#armour">How Armour works</a></p></section>` : ''}

@@ -16,7 +16,7 @@ export function factionsPage(facs, content) {
   const liveIds = facs.map((m) => m.id);
   const rest = content.other_factions.filter((f) => !liveIds.includes(f.id));
   const other = rest.map((f) => `<section class="card fhub" data-fac="${f.id}" aria-labelledby="h-${f.id}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h2 id="h-${f.id}" style="margin:0">${esc(f.name)}</h2><span class="tag">Stats coming later</span></div>
-<p class="small" style="color:var(--text-2);margin:8px 0">We have the names of its ${f.units.length} units and ${f.buildings.length} buildings. Stats come when we record them. ${srcLink(f.src)}</p>
+<p class="small" style="color:var(--text-2);margin:8px 0">${f.units.length} units and ${f.buildings.length} buildings. Stats are coming soon. ${srcLink(f.src)}</p>
 <details><summary class="small">${f.units.length} units</summary><p class="small" style="margin:6px 0 0">${f.units.map(esc).join(', ')}</p></details>
 <details><summary class="small">${f.buildings.length} buildings</summary><p class="small" style="margin:6px 0 0">${f.buildings.map(esc).join(', ')}</p></details></section>`).join('');
   const names = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0];
@@ -84,7 +84,7 @@ export function mapsPage(maps) {
   const pairs = maps.filter((x) => x.same).map((x) => [maps.find((y) => y.name === x.same), x]);
   const sorted = [...maps].sort((a, b) => a.name.localeCompare(b.name));
   return `${banner('battle-sm-orks', 'A Space Marine and Ork battle on a desert map', 'strip')}<h1>Maps</h1>
-<p class="lead">All ${maps.length} Skirmish maps we have seen, A to Z. Each card shows the map as the game previews it. Letters are the start positions. Each map page also has our layout drawing, where grey is ground that units can use.</p>
+<p class="lead">All ${maps.length} Skirmish maps, A to Z. Each card shows the map as the game previews it. Letters are the start positions. Each map page also has our layout drawing, where grey is ground that units can use.</p>
 <div class="filters" data-filter="maps">
 <label class="field" style="flex:1 1 220px;max-width:300px"><span class="small muted">Name</span><input type="search" data-f-text placeholder="Map name"></label>
 <button class="chip" type="button" data-f="type" data-val="" aria-pressed="true">All types</button>${types.map((t) => `<button class="chip" type="button" data-f="type" data-val="${t}" aria-pressed="false">${t} (${maps.filter((x) => x.type === t).length})</button>`).join('')}
@@ -120,7 +120,7 @@ export function mapPage(mp, maps) {
 <dt>Match type</dt><dd>${modeIco(mp.type, 20)}<a href="/modes/${mp.type.toLowerCase()}/">${mp.type}</a></dd>
 <dt>Players</dt><dd>${mp.players} (${TEAM[mp.players]})</dd>
 <dt>Biome</dt><dd class="muted">Coming soon</dd>
-<dt>Same layout as</dt><dd>${tw ? `<a href="/maps/${tw.id}/">${esc(tw.name)}</a> (${tw.type})` : 'No other map we have seen'}</dd>
+<dt>Same layout as</dt><dd>${tw ? `<a href="/maps/${tw.id}/">${esc(tw.name)}</a> (${tw.type})` : 'None'}</dd>
 
 </dl></section>
 <section class="panel"><h2 style="font-size:22px">Start positions</h2><div class="table-wrap"><table><thead><tr><th>Start</th><th>Where</th><th>Nearest</th><th>Farthest</th></tr></thead><tbody>${starts.map((p) => { const n = near(p), f = far(p); return `<tr><td class="mono" style="color:var(--brass)">${p[0]}</td><td>${compass(p[1], p[2])}</td><td>${n[0]} <span class="muted">${Math.round((dist(p, n) / diag) * 100)}%</span></td><td>${f[0]} <span class="muted">${Math.round((dist(p, f) / diag) * 100)}%</span></td></tr>`; }).join('')}</tbody></table></div><p class="small muted" style="margin:8px 0 0">Distance is a percent of the map's corner-to-corner length. The game does not show which starts are allies.</p></section>
