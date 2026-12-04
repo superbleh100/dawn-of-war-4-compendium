@@ -109,12 +109,33 @@ export const mapLayers = (mp) => {
   return { rings: rs, holes: holes.length, pieces: ground.length, share: Math.round((area / (262 * 266)) * 100), holePath: d(holes) };
 };
 
+// Ground route length for a 2-player map, as a percent of the corner-to-corner length (worked out once per map).
+const walkMemo = new Map();
+const walkOf = (mp) => {
+  if (mp.starts.length !== 2) return null;
+  if (!walkMemo.has(mp.id)) {
+    const s = [...mp.starts].sort((a, b) => a[0].localeCompare(b[0]));
+    const r = groundRoute(mapLayers(mp).rings, s[0].slice(1), s[1].slice(1));
+    walkMemo.set(mp.id, r ? r.length / Math.hypot(262, 266) : null);
+  }
+  return walkMemo.get(mp.id);
+};
+// Rank of this map's walk among all 1v1 layouts (a map and its same-layout twin count once), shortest first.
+const walkRank = (mp, maps) => {
+  const own = walkOf(mp);
+  if (own == null) return null;
+  const layouts = maps.filter((x) => x.players === 2 && walkOf(x) != null && !(x.same && maps.some((y) => y.name === x.same && y.players === 2)));
+  return { n: layouts.filter((x) => walkOf(x) < own - 1e-9).length + 1, of: layouts.length };
+};
+const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+
 export function mapPage(mp, maps, modes) {
   const tw = twin(mp, maps);
   const sorted = [...maps].sort((a, b) => a.name.localeCompare(b.name));
   const i = sorted.findIndex((x) => x.id === mp.id);
   const prev = sorted[(i - 1 + sorted.length) % sorted.length], next = sorted[(i + 1) % sorted.length];
   const alike = maps.filter((x) => x.id !== mp.id && x.players === mp.players && x !== tw).sort((a, b) => (b.type === mp.type) - (a.type === mp.type) || a.name.localeCompare(b.name)).slice(0, 4);
+  if (mp.players === 2) alike.sort((a, b) => (b.type === mp.type) - (a.type === mp.type) || (walkOf(a) ?? 9) - (walkOf(b) ?? 9));
   const dist = (p, q) => Math.hypot(p[1] - q[1], p[2] - q[2]);
   const near = (p) => mp.starts.filter((q) => q !== p).reduce((a, q) => (dist(p, q) < dist(p, a) ? q : a));
   const far = (p) => mp.starts.filter((q) => q !== p).reduce((a, q) => (dist(p, q) > dist(p, a) ? q : a));
@@ -126,6 +147,7 @@ export function mapPage(mp, maps, modes) {
   // Ground route: the shortest walk from start A to start B over the traced open ground (1v1 maps only).
   const route = starts.length === 2 ? groundRoute(L.rings, starts[0].slice(1), starts[1].slice(1)) : null;
   const routePct = route ? Math.round((route.length / diag) * 100) : 0;
+  const rank = route ? walkRank(mp, maps) : null;
   // Modes whose match types include this map's type.
   const playedIn = (modes?.modes || []).filter((m) => m.match_types === true && (m.facts.find((f) => f[0] === 'Match types')?.[1] || '').includes(mp.type));
   const modeLinks = playedIn.map((m) => `<a href="/modes/${m.id}/">${esc(m.name)}</a>`).join(' and ');
@@ -153,13 +175,14 @@ ${layers}
 <dt>Match type</dt><dd>${modeIco(mp.type, 20)}<a href="/modes/${mp.type.toLowerCase()}/">${mp.type}</a></dd>
 <dt>Played in</dt><dd>${modeLinks || '<span class="muted">Coming soon</span>'}</dd>
 <dt>Same layout as</dt><dd>${tw ? `<a href="/maps/${tw.id}/">${esc(tw.name)}</a> (${tw.type})` : 'None'}</dd>
+${route && rank ? `<dt>Walk to enemy</dt><dd>${routePct}%, ${rank.n === rank.of ? 'the longest' : rank.n === 1 ? 'the shortest' : `${ordinal(rank.n)} shortest`} of ${rank.of} 1v1 layouts</dd>` : ''}
 <dt>Biome</dt><dd class="muted">Coming soon</dd>
 <dt>Size</dt><dd class="muted">Coming soon</dd>
 </dl></section>
 <section class="panel"><h2 style="font-size:22px">Start positions</h2>${startInfo}</section>
 </aside></div>
 ${tw ? `<section class="section" style="margin-top:28px"><h2>Same layout, other match type</h2><div class="grid" style="--min:180px;max-width:420px"><a class="mcard" href="/maps/${tw.id}/">${mapThumb(tw)}<div class="t"><div style="font-weight:600">${esc(tw.name)}</div><div class="small muted">${tw.type} · ${tw.players} players</div></div></a></div></section>` : ''}
-${alike.length ? `<section class="section" style="margin-top:28px"><h2>Other ${TEAM[mp.players]} maps</h2><p class="small muted">${esc(mp.type)} first.</p><div class="grid maps-grid" style="--min:180px">${alike.map((x) => `<a class="mcard" href="/maps/${x.id}/">${mapThumb(x)}<div class="t"><div style="font-weight:600">${esc(x.name)}</div><div class="small muted">${x.type} · ${x.players} players</div></div></a>`).join('')}</div><p class="small" style="margin-top:8px"><a href="/maps/?players=${mp.players}">All ${mp.players}-player maps</a></p></section>` : ''}`;
+${alike.length ? `<section class="section" style="margin-top:28px"><h2>Other ${TEAM[mp.players]} maps</h2><p class="small muted">${esc(mp.type)} maps first${mp.players === 2 ? ', then ordered by walk to enemy, shortest first' : ''}.</p><div class="grid maps-grid" style="--min:180px">${alike.map((x) => `<a class="mcard" href="/maps/${x.id}/">${mapThumb(x)}<div class="t"><div style="font-weight:600">${esc(x.name)}</div><div class="small muted">${x.type} · ${x.players} players</div>${walkOf(x) != null ? `<div class="small">Walk to enemy <strong>${Math.round(walkOf(x) * 100)}%</strong></div>` : ''}</div></a>`).join('')}</div><p class="small" style="margin-top:8px"><a href="/maps/?players=${mp.players}">All ${mp.players}-player maps</a></p></section>` : ''}`;
 }
 
 export function badgesPage(content) {

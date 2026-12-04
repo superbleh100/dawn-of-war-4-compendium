@@ -631,8 +631,9 @@ tr.me .muted { color: var(--text-2); }
 .mapwrap:has(#ly-bl:not(:checked)) .mapview path.ly-bl,
 .mapwrap:has(#ly-pv:not(:checked)) .mapview .ly-pv { display: none; }
 .mapwrap:has(#ly-pv:not(:checked)) .mapview.has-pv path.ly-gr { fill: var(--map); }
-.ly-set { margin: 0; padding: 6px 14px 10px; background: var(--panel); border: 1px solid var(--line); min-width: 0; max-width: 800px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
-.ly-set legend { float: left; margin-right: 4px; }
+.ly-set { margin: 0; padding: 6px 14px 10px; background: var(--panel); border: 1px solid var(--line); min-width: 0; max-width: 800px; box-sizing: border-box; display: block; }
+/* One row per layer at every width. */
+.ly-set .ly-row { width: 100%; }
 .ly-set legend { padding: 0 4px; font-family: var(--head); font-weight: 700; font-size: 15px; color: var(--text); }
 .ly-in { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ly-row { display: grid; grid-template-columns: 16px 16px 1fr auto; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; color: var(--text-2); cursor: pointer; }
