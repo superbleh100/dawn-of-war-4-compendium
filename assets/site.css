@@ -676,6 +676,7 @@ label.ly-row::before { content: ''; width: 16px; height: 16px; border: 1px solid
 .u-cell > div:only-child { margin-left: 38px; }
 .u-sub { font-size: 13px; color: var(--text-3); }
 .u-empty { margin: 8px 0 0; }
+.u-key { margin: 12px 0 6px; }
 .u-notes ul { padding-left: 20px; color: var(--text-2); }
 @media (max-width: 640px) {
   .u-lab { width: 100%; }

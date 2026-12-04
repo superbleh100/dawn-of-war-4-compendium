@@ -27,7 +27,7 @@ export function unitsPage(facs) {
     const type = typeOf(role), job = jobOf(role);
     const b = !soon && m.B[u.built_at];
     const ico = icon(m.id, 'u', u.id, 28);
-    const name = `<td class="u-name"><div class="u-cell">${ico}<div><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}<div class="u-sub">${role ? esc(role) : 'Coming soon'} · ${esc(m.name)}</div></div></div></td>`;
+    const name = `<td class="u-name"><div class="u-cell">${ico}<div><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="HP, Armour, AP and damage after all research">†</span>' : ''}<div class="u-sub">${role ? esc(role) : 'Coming soon'} · ${esc(m.name)}</div></div></div></td>`;
     let stats;
     if (soon) stats = '<td class="n muted" data-v="">—</td>'.repeat(11) + '<td class="muted">—</td>';
     else {
@@ -59,16 +59,17 @@ export function unitsPage(facs) {
 <span class="u-dmgpick" data-dmg-pick hidden><label class="small muted" for="u-dmg">Damage vs</label> <select id="u-dmg" class="u-select">${DMG.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select></span>
 <span class="small muted u-count" data-f-count aria-live="polite">${all.length} of ${all.length}</span></div>
 </div>
+<p class="small muted u-key">† marks the ${live.filter((x) => x.u.onlyAfter).length} units for which we only have HP, Armour, AP and damage after all research, not base stats yet. Unmarked rows show base stats.</p>
 <div class="table-wrap u-wrap"><table data-sort class="u-table">
 <thead><tr>${th('Unit')}${th('HP', 1, 'Hit points of the whole squad')}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1, 'Armour penetration')}<th class="n" aria-sort="none" title="Damage per hit of the default weapon, lowest to highest. Sorts by the middle value."><button type="button">Damage vs <span data-dmg-label>light</span></button></th>${th('Inv. save', 1, 'Invulnerable save')}${th('Req.', 1, 'Requisition')}${th('Power', 1)}${th('Dominion', 1, 'Dominion, the one Necron resource')}${th('Build time', 1)}${th('Upkeep /min', 1, 'Upkeep per minute: R = Requisition, D = Dominion')}${th('Built at')}</tr></thead>
 <tbody data-f-list="units">${rows.join('\n')}</tbody></table></div>
 <p class="small muted u-empty" data-f-empty="units" hidden>No unit matches. Clear the search or pick All.</p>
 <section class="section u-notes" aria-labelledby="h-un"><h2 id="h-un">How to read the table</h2>
 <ul class="small">
-<li>Stats are base stats, before research and Veterancy. † = we have only the stats after all research for this unit so far; its page shows the base values calculated back.</li>
+<li>Stats are base stats, before research and Veterancy. † = HP, Armour, AP and damage are after all research, as we have only those stats for this unit so far. Sorting mixes them with the base stats of other units. Its page shows the base values calculated back.</li>
 <li>— = coming soon. Inv. save is blank when the unit has none.</li>
 <li>Necrons pay in Dominion and have no Requisition or Power, so they sort apart from the other factions in the cost columns. Upkeep is per minute: R = Requisition, D = Dominion.</li>
-<li>Damage is per hit of the unit's default weapon, lowest to highest, against the target type you pick (Light without JavaScript). It is not damage per second. Each unit page has all its weapons. † rows show damage after all research.</li>
+<li>Damage is per hit of the unit's default weapon, lowest to highest, against the target type you pick (Light without JavaScript). It is not damage per second. Each unit page has all its weapons.</li>
 <li>HP is for the whole squad. Armour cuts damage by 8% for each point above the attacker's AP: see <a href="/rules/#armour">how Armour works</a>.</li>
 <li>Speed, weapon range and sight range are coming soon.</li>
 </ul></section>`;
