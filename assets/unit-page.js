@@ -27,18 +27,38 @@
       const same = items.filter((x) => x.dataset.wpick === el.dataset.wpick);
       const on = el.classList.contains('picked');
       if (on && el.hasAttribute('data-req')) return;
+      // Picking a loadout again ends a pick that swaps the whole unit's weapons.
+      if (el.hasAttribute('data-req')) items.forEach((x) => { if (x.hasAttribute('data-swaps')) x.classList.remove('picked'); });
       same.forEach((x) => x.classList.remove('picked'));
       if (!on) el.classList.add('picked');
+      swapFix(el.hasAttribute('data-req') ? el : null);
       update();
       // The in-game panel (site.js) shares these picks.
       document.dispatchEvent(new CustomEvent('wg:set', { detail: { src: 'table', ids: items.filter((x) => x.classList.contains('picked')).map((x) => x.dataset.hid) } }));
     });
   });
   $$('.pk-state').forEach((n) => n.remove());
+  // A pick that swaps the whole unit's weapons replaces the loadout: the loadout row is then not picked.
+  // The replaced loadout comes back when the swap is taken off.
+  const saved = {};
+  items.filter((x) => x.hasAttribute('data-req') && x.classList.contains('picked')).forEach((x) => { saved[x.dataset.wpick] = x; });
+  const swapFix = (keep) => {
+    const swap = items.some((x) => x.hasAttribute('data-swaps') && x.classList.contains('picked'));
+    const reqs = items.filter((x) => x.hasAttribute('data-req'));
+    [...new Set(reqs.map((x) => x.dataset.wpick))].forEach((g) => {
+      const same = reqs.filter((x) => x.dataset.wpick === g);
+      const cur = same.find((x) => x.classList.contains('picked'));
+      if (keep && keep.dataset.wpick === g) saved[g] = keep;
+      else if (cur) saved[g] = cur;
+      if (swap) same.forEach((x) => x.classList.remove('picked'));
+      else if (!cur && saved[g]) saved[g].classList.add('picked');
+      same.forEach((x) => x.classList.toggle('swapped', swap && x === saved[g]));
+    });
+  };
 
   const update = () => {
     const picked = items.filter((x) => x.classList.contains('picked'));
-    items.forEach((x) => { const b = x.querySelector('.pk-btn'); const on = x.classList.contains('picked'); b.textContent = on ? 'Picked' : 'Pick'; b.setAttribute('aria-pressed', String(on)); x.classList.toggle('me', on); });
+    items.forEach((x) => { const b = x.querySelector('.pk-btn'); const on = x.classList.contains('picked'); b.textContent = on ? 'Picked' : x.classList.contains('swapped') ? 'Replaced' : 'Pick'; b.setAttribute('aria-pressed', String(on)); x.classList.toggle('me', on); });
     // A pick that swaps the whole unit's weapons replaces the loadout in the line.
     const swap = picked.some((x) => x.hasAttribute('data-swaps'));
     const weapons = picked.filter((x) => x.tagName === 'TR' && H[x.dataset.pid] && !(swap && x.hasAttribute('data-req')));
@@ -73,6 +93,7 @@
       if (!hit && same[0].hasAttribute('data-req')) return;
       same.forEach((x) => x.classList.toggle('picked', x === hit));
     });
+    swapFix(null);
     update();
   });
   // Research can change the unit's cost: the research calculator sends this event after each change.

@@ -642,6 +642,35 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
 <details class="ar-more"><summary class="small">Every enemy unit (${foes.reduce((n, g) => n + g.us.length, 0)})</summary><div class="table-wrap"><table data-sort class="ar-table"><thead><tr>${th('Unit')}${th('Faction')}${th('Armour', 1)}${myAp != null ? th(`Its AP ${myAp} does`, 1) : ''}${th('AP', 1)}${arm != null ? th(`Against its Armour ${arm}`, 1) : ''}</tr></thead><tbody>${rows}</tbody></table></div></details>
 <p class="small muted" style="margin:6px 0 0">Calculation from the Armour rule, before Invulnerable saves.${anyAfter ? ' † = after all research; base values coming soon.' : ''}</p>`;
   }
+  // Against its counterparts: the other factions' units with the same role, side by side with this one.
+  // Cost, HP, HP per 100 Req. (Power not counted), Armour, AP, and the Armour cut both ways.
+  let cpBox = '';
+  const cps = u.role ? foes.flatMap(({ f, us }) => us.filter((r) => r.x.role === u.role).map((r) => ({ f, ...r }))) : [];
+  if (cps.length && arm != null && myAp != null) {
+    const hpOf = (r) => v((r.after ? r.x.stats_after_all_research : r.x.stats_base)?.hp) ?? v(r.x.stats_base?.hp);
+    const costOf = (f, x) => { const c1 = f.c1(x), c2 = f.c2(x); return c1 == null ? null : f.one ? `${fmt(c1)} Dominion` : `${fmt(c1)} Req.${c2 ? ` + ${fmt(c2)} Power` : ''}`; };
+    const per100 = (f, x, hp) => (f.one || hp == null || !f.c1(x) ? null : Math.round((hp / f.c1(x)) * 100));
+    const me = { f: m, x: u, ea: arm, ep: myAp, after: !!u.onlyAfter, self: true };
+    const td = (l, val, dv, cls = 'n') => `<td class="${cls}" data-l="${l}"${dv != null ? ` data-v="${dv}"` : ''}>${val == null ? '<span class="muted">—</span>' : `<span>${val}</span>`}</td>`;
+    const cutCell = (c) => (c == null ? null : c ? `${c}% less` : '<strong>full</strong>');
+    const rowsCp = [me, ...cps].map((r) => {
+      const hp = r.self ? hpB : hpOf(r), p = per100(r.f, r.x, hp), nMx = v(r.x.stats_base?.models);
+      const c1 = r.self ? null : cut(r.ea, myAp), c2 = r.self ? null : cut(arm, r.ep);
+      return `<tr${r.self ? ' class="me"' : ''}><th scope="row">${r.self ? `<strong>${esc(u.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${r.x.url}">${esc(r.x.name)}</a>${r.after ? '<span class="muted" title="After all research">†</span>' : ''}`}<br><span class="small muted">${esc(r.f.name)}</span></th>${td('Cost', costOf(r.f, r.x), r.f.c1(r.x), 'cp-c')}${td('HP', hp == null ? null : `${fmt(hp)}${nMx ? ` <span class="small muted">(${nMx} models)</span>` : ''}`, hp)}${td('HP per 100 Req.', p == null ? null : fmt(p), p)}${td('Armour', fmt(r.ea), r.ea)}${td('AP', fmt(r.ep), r.ep)}${td(`Its AP ${myAp} does`, cutCell(c1), c1, r.self ? 'n cp-x' : 'n')}${td(`Their AP on its Armour ${arm}`, cutCell(c2), c2, r.self ? 'n cp-x' : 'n')}</tr>`;
+    }).join('');
+    const myP = per100(m, u, hpB);
+    const thru = cps.filter((r) => r.ea <= myAp).length, inn = cps.filter((r) => r.ep >= arm).length;
+    const tough = cps.filter((r) => per100(r.f, r.x, hpOf(r)) != null).sort((x, y) => per100(y.f, y.x, hpOf(y)) - per100(x.f, x.x, hpOf(x)))[0];
+    const sum = [
+      myP != null && tough ? `It has <strong>${fmt(myP)} HP per 100 Req.</strong>, against ${fmt(per100(tough.f, tough.x, hpOf(tough)))} for the ${esc(tough.x.name)}, the most here.` : '',
+      `Its AP ${myAp} does full damage to ${thru} of ${cps.length}; ${inn} of ${cps.length} have the AP to do full damage to its Armour ${arm}.`,
+    ].filter(Boolean).join(' ');
+    cpBox = `<section aria-labelledby="h-cp"><h2 id="h-cp">Against its counterparts</h2>
+<p class="ug-lead">The other factions' ${esc(u.role)}. ${sum}</p>
+<div class="table-wrap"><table class="cp-table"><thead><tr><th scope="col">Unit</th><th scope="col">Cost</th><th scope="col" class="n">HP</th><th scope="col" class="n">HP per 100 R</th><th scope="col" class="n">Armour</th><th scope="col" class="n">AP</th><th scope="col" class="n">Its AP ${myAp} does</th><th scope="col" class="n">Their AP on its Armour ${arm}</th></tr></thead><tbody>${rowsCp}</tbody></table></div>
+<p class="small muted" style="margin:6px 0 0">Base values. HP per 100 Req. does not count Power; Dominion cannot be compared with Req., so Necron units show —. Damage cut from the Armour rule, before Invulnerable saves.${cps.some((r) => r.after) ? ' † = after all research; base values coming soon.' : ''}</p>
+</section>`;
+  }
   // One Armour panel: what this unit's Armour stops, then what its own AP does to other units.
   const bestBox = arm != null || apLine ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar">Armour and AP</h2>
 ${arm != null ? `<p class="small" style="margin:0 0 6px">Armour ${arm}: each point above the attacker's AP cuts damage by 8%. ${[...new Set([1, Math.ceil(arm / 2), arm])].map((ap) => `AP ${ap} ${arm - ap > 0 ? `does <strong>${(arm - ap) * 8}% less</strong>` : 'does <strong>full</strong> damage'}`).join(', ')}. <a href="/rules/#armour">Armour calculator</a></p>` : ''}${best}${apLine}${foeBox}</section>` : '';
@@ -658,7 +687,7 @@ ${arm != null ? `<p class="small" style="margin:0 0 6px">Armour ${arm}: each poi
   const rcRaw = rcBox(m, u, rc);
   const rcHtml = rcRaw && fold('h-rc', rcRaw, `${rc.mods.length + rc.other.length} research change this unit`);
   const toc = `<nav class="ug-toc" aria-label="On this page"><span class="muted">On this page:</span> ${[
-    ['h-wg', 'Wargear and damage'], bestBox && ['h-ar', 'Armour'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], hud && ['h-hud', 'In-game panel'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
+    ['h-wg', 'Wargear and damage'], cpBox && ['h-cp', 'Counterparts'], bestBox && ['h-ar', 'Armour'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], hud && ['h-hud', 'In-game panel'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
   ].filter(Boolean).map(([id, l]) => `<a href="#${id}">${l}</a>`).join(' · ')}</nav>`;
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
@@ -672,7 +701,7 @@ ${glance}
 ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The research calculator shows the base values.</span></p>' : ''}
 ${hpBox}
 ${toc}
-<div class="cols"><div class="main">${wargear}${bestBox}${extra}${stBox}${hud}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${fold('h-sim', simBox, `${sim.length - 1} other ${isInf(u) ? 'infantry' : 'vehicles'}`)}</div>
+<div class="cols"><div class="main">${wargear}${cpBox}${bestBox}${extra}${stBox}${hud}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${fold('h-sim', simBox, `${sim.length - 1} other ${isInf(u) ? 'infantry' : 'vehicles'}`)}</div>
 <aside class="side">${vetBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id)).replace('<section class="infobox"', '<section class="infobox ib-unit"');
 }
 
