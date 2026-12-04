@@ -670,6 +670,10 @@ label.ly-row::before { content: ''; width: 16px; height: 16px; border: 1px solid
   .ly-note { margin-top: 8px; }
   .mapwrap > .map-side { grid-column: 1 / -1; }
 }
+.mp-rank { max-width: 640px; }
+.mp-rank .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mp-rank tr.mp-me td { background: var(--me); }
+.mp-rank tr.mp-me td:first-child { box-shadow: inset 3px 0 0 var(--brass); }
 /* gauntlet: unit-table */
 .u-filters { display: grid; gap: 8px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
 .u-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
