@@ -297,8 +297,48 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
     ...m.buildings.map((x) => ({ ...x, kind: 'building', say: sayOf(x.text.about) })),
     ...S.map((x) => ({ name: `${x.key} ${x.name}`, url: '#stratagems', kind: 'stratagem', say: (x.name + ' ' + x.about).includes(key) ? x.about : '' })),
   ].filter((x) => x.say);
+  // How the faction plays, in a few lines: what fills its mechanic, what that pays off, what it unlocks,
+  // then one strength and one weakness from the Best against tally. All from our own data and text.
+  const sents = (t) => (t || '').split(/(?<=\.)\s+/).filter(Boolean);
+  const andList = (xs, w = 'and') => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${w} ${xs[xs.length - 1]}`);
+  const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  const keyWord = key.split(' ')[0];
+  const aboutKey = key ? sents(m.faction.about).filter((x) => x.includes(keyWord)) : [];
+  const unitUps = ups.filter((b) => m.units.some((u) => m.needs[u.id] === b.id));
+  const fuel = myRes[0] ? [myRes[0].name, sents(myRes[0].about)[0]]
+    : aboutKey[0] ? [key, aboutKey[0]]
+    : ['Requisition and Power', 'The two resources every faction uses. No extra faction resource.'];
+  const tieGroups = {};
+  ties.filter((x) => x.kind === 'unit').forEach((x) => { (tieGroups[x.say] ||= []).push(`<a href="${x.url}">${esc(x.name)}</a>`); });
+  const keyStrat = key ? S.filter((x) => x.name.includes(key)) : [];
+  const payoff = Object.keys(tieGroups).length || keyStrat.length
+    ? [...Object.entries(tieGroups).map(([say, us]) => `${andList(us)}: ${esc(lc1(say))}`), ...keyStrat.map((x) => `<a href="#stratagems">${esc(x.key)} ${esc(x.name)}</a>: ${esc(lc1(x.about))}`)].join(' ')
+    : aboutKey[1] ? esc(aboutKey[1])
+    : m.one ? `It pays for everything: every unit, building and research costs ${esc(m.faction.currency)}.`
+    : unitUps.length ? `Buy the upgrade at the ${andList(unitUps.map((b) => `<a href="${b.url}">${esc(b.name)}</a>`), 'or')} to make more of that building's units.` : '';
+  const gU = m.units.filter((u) => uGate(u)), gB = m.buildings.filter((b) => bGate(b)), gR = m.research.filter((r) => rGate(r));
+  const gateName = gateWord.length === 1 ? esc(gateWord[0]) : gateWord.every((g) => rank(g) < 100) ? `${esc(gateWord[0])} to ${esc(gateWord[gateWord.length - 1].split(' ').pop())}` : 'The building upgrades';
+  const unlocks = gateWord.length ? `${gateName} ${gateWord.length === 1 || gateWord.every((g) => rank(g) < 100) ? 'unlocks' : 'unlock'} ${andList([
+    gU.length ? `${n(gU.length, 'unit')} (${gU.map((u) => `<a href="${u.url}">${esc(u.name)}</a>`).join(', ')})` : '',
+    gB.length ? `${n(gB.length, 'building')} (${gB.map((b) => `<a href="${b.url}">${esc(b.name)}</a>`).join(', ')})` : '',
+    gR.length ? `${gR.length} research` : '',
+  ].filter(Boolean))}.` : '';
+  const SPEC = byBest.filter(([k]) => k !== 'All targets'), allT = byBest.find(([k]) => k === 'All targets')[1].length;
+  const hi = Math.max(...SPEC.map(([, us]) => us.length)), lo = Math.min(...SPEC.map(([, us]) => us.length));
+  const pick = (c) => SPEC.filter(([, us]) => us.length === c).map(([k]) => k);
+  const hiK = pick(hi), loK = pick(lo), loU = SPEC.filter(([, us]) => us.length === lo).flatMap(([, us]) => us);
+  const strength = hi ? `${andList(hiK.map((k, i) => (i ? k.toLowerCase() : k)))}. ${hiK.length > 1 ? `${hi} of ${m.units.length} units each` : `${hi} of ${m.units.length} units`} hit them hardest${allT ? `, plus ${allT} that ${allT === 1 ? 'hits' : 'hit'} all targets well` : ''}.` : '';
+  const weakness = hi > lo ? `${andList(loK.map((k, i) => (i ? k.toLowerCase() : k)))}. ${lo ? `Only ${lo} of ${m.units.length} units${loK.length > 1 ? ' each' : ''} hit${lo === 1 && loK.length === 1 ? 's' : ''} them hardest (${uLinks(loU)})` : 'No unit hits them hardest'}.` : '';
+  const how = `<div class="fx-how"><h3>How ${esc(m.name)} play</h3><dl>
+<dt>${esc(fuel[0])}</dt><dd>${esc(fuel[1])}</dd>
+${payoff ? `<dt>What it does</dt><dd>${payoff}</dd>` : ''}
+${unlocks ? `<dt>What it unlocks</dt><dd>${unlocks}</dd>` : ''}
+${strength ? `<dt>Strength</dt><dd>${strength}</dd>` : ''}
+${weakness ? `<dt>Weakness</dt><dd>${weakness}</dd>` : ''}
+</dl><p class="small muted fx-rule">Strength and weakness: the target types the most and fewest units hit hardest with their default weapons.</p></div>`;
   const mech = `<section class="section" id="mechanic" aria-labelledby="h-mx"><h2 id="h-mx">What makes ${esc(m.name)} different</h2>
-<div class="fx-res">${kills}${myRes.map((r) => `<div class="fx-r"><h3>${esc(r.name)}</h3><p class="small">${esc(r.about)}</p></div>`).join('')}${ups.length ? `<div class="fx-r"><h3>Building upgrades (${ups.length})</h3><ul class="plain small">${ups.map((b) => `<li><strong>${esc(b.text.upgrade.name)}</strong> at the <a href="${b.url}">${esc(b.name)}</a>: unlocks ${esc(b.text.upgrade.unlocks)}.</li>`).join('')}</ul></div>` : ''}</div>
+${how}
+<div class="fx-res">${myRes.map((r) => `<div class="fx-r"><h3>${esc(r.name)}</h3><p class="small">${esc(r.about)}</p></div>`).join('')}${ups.length ? `<div class="fx-r"><h3>Building upgrades (${ups.length})</h3><ul class="plain small">${ups.map((b) => `<li><strong>${esc(b.text.upgrade.name)}</strong> at the <a href="${b.url}">${esc(b.name)}</a>: unlocks ${esc(b.text.upgrade.unlocks)}.</li>`).join('')}</ul></div>` : ''}${kills}</div>
 ${ties.length ? `<h3 class="fx-h">Other things tied to ${esc(key)} (${ties.length})</h3><ul class="plain small fx-ties">${ties.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a> <span class="muted">${x.kind}</span>: ${esc(x.say)}</li>`).join('')}</ul>` : ''}
 ${ladder ? `<h3 class="fx-h">How the army unlocks</h3><p class="small muted">${gateWord.length === 1 ? `${n(m.units.filter((u) => uGate(u)).length, 'unit')}, ${n(m.buildings.filter((b) => bGate(b)).length, 'building')} and ${m.research.filter((r) => rGate(r)).length} research need ${esc(gateWord[0])}.` : gateWord.every((g) => rank(g) < 100) ? `Each step needs the one before it. A unit made at a locked building needs that building's step.` : `Each step opens when you buy that upgrade. A unit made at a locked building needs that building's step.`}</p>${ladder}` : ''}
 </section>`;
