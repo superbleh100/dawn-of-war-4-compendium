@@ -759,7 +759,27 @@ span.ab-uico { display: inline-flex; align-items: center; justify-content: cente
   .ab-tools .seg button + button { border-left: 0; }
   .ab-tools .seg button:first-child { grid-column: 1 / -1; }
   .ab-search { max-width: none; }
+  .ab-tools .seg.ab-view button:first-child { grid-column: auto; }
 }
+.ab-table .ab-tsub { display: none; }
+@media (max-width: 1100px) {
+  .ab-table th:nth-child(2), .ab-table td:nth-child(2), .ab-table th:nth-child(3), .ab-table td:nth-child(3) { display: none; }
+  .ab-table td:first-child { min-width: 120px; border-left: 5px solid var(--fac); }
+  .ab-table .ab-tsub { display: block; font-size: 13px; color: var(--text-3); }
+  .ab-table th, .ab-table td { padding: 6px; }
+  .ab-table td.ab-te { min-width: 180px; }
+}
+.ab-uses { list-style: none; margin: 4px 0 0; padding: 0; border-top: 1px solid var(--line); font-size: 14px; }
+.ab-uses li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.ab-uses li:last-child { border-bottom: 0; }
+.ab-ucost { font-size: 13px; color: var(--text-3); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.ab-unote { grid-column: 1 / -1; font-size: 13px; color: var(--text-2); }
+.ab-also { margin: 0; padding: 6px 12px 8px; border-top: 1px solid var(--line); }
+.ab-also a { text-decoration: underline; text-underline-offset: 2px; }
+.ab-thsub { display: block; font-size: 12px; font-weight: 400; color: var(--text-3); }
+.ab-facts { margin: 4px 0 0; font-size: 13px; color: var(--text-2); }
+.ab-facts .ab-fk { color: var(--text-3); }
+.ab-table td .ab-thsub { white-space: nowrap; }
 /* gauntlet: faction-page */
 .fx-h1[data-fac] { border-left: 5px solid var(--fac); padding-left: 12px; }
 .fx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); border: 1px solid var(--line-2); margin: 16px 0 8px; background: var(--panel); }
