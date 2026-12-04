@@ -15,7 +15,7 @@ Each faction starts with one row for every unit.
 | none (Power) | The tooltip showed a Requisition cost and no Power cost. |
 | none shown (Invuln. save) | The unit card showed no invulnerable save. We think that means 0. Confirm once for each faction. |
 | after research | The value was read after research. It can be higher than the base value. |
-| Base stats | HP, models, Armour and armour penetration before any research. |
+| Base stats | HP, models, Armour and armour penetration before any research, at veterancy level 0. |
 
 The Notes column says when research or a building upgrade changes the cost or time. Read those values **before** that research.
 
@@ -243,6 +243,8 @@ Do these during each faction session. The site has none of them yet.
 - [ ] Weapon range of each unit.
 - [ ] Sight range of each unit.
 - [ ] Ability cooldown, energy cost and range. No tooltip has shown these yet. Check if a longer hover or a key (for example Alt) shows more.
+- [ ] Veterancy: for each unit, the stats at each veterancy level (HP, Armour, damage, and anything else that changes). Select the unit at level 0, then again at each new level. Note how many levels there are and what XP each needs.
+- [ ] Veterancy and research: keep veterancy and research apart. A unit at level 1 after research shows both changes at once. Space Marines: the every-research video shows all units at level 1.
 - [ ] Upkeep change: does upkeep go up when you have more of the same unit? (Seen on the Canoptek Spyder.)
 - [ ] Waaagh!: how Orks gain and spend it.
 - [ ] Dominion: how Necrons gain it.
