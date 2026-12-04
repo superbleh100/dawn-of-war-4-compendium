@@ -50,6 +50,20 @@ const stItem = (s, allCmd) => {
 <p>${esc(s.about)}</p><p class="ab-meta">${meta}</p></div></li>`;
 };
 
+// Unlock cost text -> numbers. A number with no unit is the faction's one resource (Dominion).
+const costNums = (c) => {
+  const o = {};
+  for (const [, n, u] of String(c || '').matchAll(/(\d+)\s*(R|P|s)?\b/g)) o[u || 'D'] = +n;
+  return o;
+};
+const td = (x, unit = '') => `<td class="n" data-v="${x ?? ''}">${x == null ? '<span class="muted">—</span>' : `${x}${unit}`}</td>`;
+const tableView = (all, strats, cmdsOf) => {
+  const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
+  const rowA = (a) => { const c = costNums(a.cost); return `<tr data-fac="${a.f.id}" data-type="${a.type}" data-q="${q(a.name, a.about, a.u.name, a.f.name, TYPE_NAMES[a.type])}"><td><b>${esc(a.name)}</b></td><td><a href="${a.u.url}">${esc(a.u.name)}</a></td><td data-fac="${a.f.id}" class="ab-tf">${esc(a.f.name)}</td><td>${TYPE_NAMES[a.type]}</td>${td(c.R)}${td(c.P)}${td(c.D)}${td(c.s, ' s')}${td(null)}${td(null)}<td class="ab-te">${esc(a.about)}${a.always ? ' <span class="muted">Always on.</span>' : ''}</td></tr>`; };
+  const rowS = (x) => { const cm = cmdsOf(x.f), who = x.cmd.length === cm.length && cm.length > 1 ? 'Every Commander' : x.cmd.map((c) => (c.url ? `<a href="${c.url}">${esc(c.name)}</a>` : esc(c.name))).join(', ') || '<span class="muted">—</span>'; return `<tr data-fac="${x.f.id}" data-type="stratagem" data-q="${q(x.name, x.about, x.f.name, 'stratagem', x.key, ...x.cmd.map((c) => c.name))}"><td><b>${esc(x.name)}</b> <span class="muted">${esc(x.key)}</span></td><td>${who}</td><td data-fac="${x.f.id}" class="ab-tf">${esc(x.f.name)}</td><td>Stratagem</td>${td(null)}${td(null)}${td(null)}${td(null)}${td(x.cp)}${td(typeof x.time === 'number' ? x.time : null, ' s')}<td class="ab-te">${esc(x.about)}</td></tr>`; };
+  return `<div data-ab-table hidden><p class="small muted">Click a column to sort. Req., Power, Dominion and Time are the unlock cost. A dash means none, or not known yet.</p><div class="table-wrap"><table data-sort class="ab-table"><thead><tr>${th('Ability')}${th('Unit or Commander')}${th('Faction')}${th('Type')}${th('Req.', 1)}${th('Power', 1)}${th('Dominion', 1)}${th('Time', 1)}${th('CP', 1)}${th('Cooldown', 1)}${th('Effect')}</tr></thead><tbody>${all.map(rowA).join('')}${strats.map(rowS).join('')}</tbody></table></div></div>`;
+};
+
 export function abilitiesPage(facs) {
   const data = facs.map((f) => ({ f, groups: abilitiesOf(f), strats: stratagemsOf(f) }));
   const all = data.flatMap((d) => d.groups.flatMap((g) => g.list));
@@ -85,13 +99,15 @@ ${none.length ? `<p class="small muted ab-none">No abilities in our data yet: ${
 <label class="field ab-search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Search abilities</span><input type="search" data-ab-q placeholder="Ability, unit or effect" autocomplete="off"></label>
 <div class="seg" role="group" aria-label="Faction">${btn('fac', '', 'All', total, true)}${data.map(({ f, groups, strats: S }) => btn('fac', f.id, esc(f.name), groups.reduce((t, g) => t + g.list.length, 0) + S.length, false)).join('')}</div>
 <div class="seg" role="group" aria-label="Type">${btn('type', '', 'All types', total, true)}${['active', 'passive', 'equipment'].map((t) => btn('type', t, TYPE_NAMES[t], count(t), false)).join('')}${btn('type', 'stratagem', 'Stratagem', strats.length, false)}</div>
+<div class="seg" role="group" aria-label="View"><button type="button" data-ab-view="cards" aria-pressed="true">By unit</button><button type="button" data-ab-view="table" aria-pressed="false">Table</button></div>
 <p class="small muted ab-count" data-ab-count aria-live="polite">${total} of ${total} shown</p>
 </div>
 <p class="small muted">Unlock is what it costs to buy, as on the unit's Wargear menu (R = Requisition, P = Power, s = seconds). Necron costs are in Dominion. CP = Command Points. Ability cooldowns, energy cost and range are <a href="/missing/">not on the site yet</a>.</p>
 <div data-ab-list>
 ${data.map(facSection).join('')}
-<p class="panel gap" data-ab-empty hidden>No ability matches. Try fewer words, or pick All.</p>
 </div>
+${tableView(all, strats, (f) => f.commanders.filter((c) => c.recorded !== false))}
+<p class="panel gap" data-ab-empty hidden>No ability matches. Try fewer words, or pick All.</p>
 <script src="/assets/abilities.js" defer></script>`;
 }
 

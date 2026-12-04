@@ -7,6 +7,9 @@
   const input = tools.querySelector('[data-ab-q]'), countEl = tools.querySelector('[data-ab-count]');
   const items = $$('[data-ab-list] li.ab'), groups = $$('[data-ab-group]'), facs = $$('[data-ab-fac]');
   const empty = document.querySelector('[data-ab-empty]');
+  const list = document.querySelector('[data-ab-list]'), table = document.querySelector('[data-ab-table]');
+  const rows = $$('tbody tr', table), viewBtns = $$('[data-ab-view]', tools);
+  let view = 'cards';
   const state = { fac: '', type: '' };
   const params = new URLSearchParams(location.search);
   const btns = (k) => $$(`[data-ab="${k}"]`, tools);
@@ -19,6 +22,9 @@
       const ok = (!state.fac || el.dataset.fac === state.fac) && (!state.type || el.dataset.type === state.type) && words.every((w) => el.dataset.q.includes(w));
       el.hidden = !ok; if (ok) n++;
     });
+    rows.forEach((el) => { el.hidden = !((!state.fac || el.dataset.fac === state.fac) && (!state.type || el.dataset.type === state.type) && words.every((w) => el.dataset.q.includes(w))); });
+    list.hidden = view !== 'cards'; table.hidden = view !== 'table' || n === 0;
+    viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.abView === view)));
     groups.forEach((g) => {
       const shown = g.querySelectorAll('li.ab:not([hidden])').length, nEl = g.querySelector('[data-ab-n]');
       g.hidden = !shown;
@@ -41,6 +47,7 @@
       if (state.fac) p.set('faction', state.fac);
       if (state.type) p.set('type', state.type);
       if (input.value.trim()) p.set('q', input.value.trim());
+      if (view === 'table') p.set('view', 'table');
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
     }
   };
@@ -51,6 +58,8 @@
     if (pre && btns(k).some((b) => b.dataset.val === pre)) { state[k] = pre; press(k, pre); }
   });
   if (params.get('q')) input.value = params.get('q');
+  if (params.get('view') === 'table') view = 'table';
+  viewBtns.forEach((b) => b.addEventListener('click', () => { view = b.dataset.abView; apply(true); dispatchEvent(new Event('resize')); }));
   input.addEventListener('input', () => apply(true));
   input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; apply(true); } });
   apply(false);
