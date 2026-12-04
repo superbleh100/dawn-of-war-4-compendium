@@ -1,10 +1,10 @@
 // Unit pages: the wargear picker. Without this file the page shows the default loadout.
-// Each weapon row and each wargear card with data-pick="<slot>" can be picked: one per slot.
+// Each weapon row and each wargear card with data-wpick="<slot>" can be picked: one per slot.
 // Slots with data-req (the loadout) always keep one pick. Picks update the cost in the key stats strip
 // and the "hits hardest" line.
 (function () {
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const items = $$('[data-pick]');
+  const items = $$('[data-wpick]');
   if (!items.length) return;
   const H = JSON.parse(document.querySelector('[data-hardest-json]')?.textContent || '{}');
   const lead = document.querySelector('[data-hardest]');
@@ -23,7 +23,7 @@
     el.classList.add('pickable');
     el.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
-      const same = items.filter((x) => x.dataset.pick === el.dataset.pick);
+      const same = items.filter((x) => x.dataset.wpick === el.dataset.wpick);
       const on = el.classList.contains('picked');
       if (on && el.hasAttribute('data-req')) return;
       same.forEach((x) => x.classList.remove('picked'));

@@ -69,7 +69,7 @@ ${path === '/404.html' || path === '/report/sent/' ? '<meta name="robots" conten
 <script src="/assets/palette.js?v=${PAL_V}"></script>
 <link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
 <script src="/assets/site.js?v=${JS_V}" defer></script>
-${body.includes('data-pick=') ? `<script src="/assets/unit-page.js?v=${UP_V}" defer></script>\n` : ''}</head>
+${body.includes('data-wpick=') ? `<script src="/assets/unit-page.js?v=${UP_V}" defer></script>\n` : ''}</head>
 <body>
 ${body.includes('#gi-') ? giSprite : ''}
 <a class="skip" href="#main">Skip to content</a>

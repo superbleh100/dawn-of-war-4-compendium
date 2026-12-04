@@ -346,7 +346,7 @@ ${rc.base.inv || rc.mods.some((x) => x.inv) ? st1('Invuln. save', `${K('inv', no
       // "Most" compares choices in the same slot only, so a one-model weapon is never ranked against a whole-squad weapon.
       const top = TYPES.map((_, k) => g.ids.length > 1 && mid(w.d[k]) === Math.max(...g.ids.map((id) => mid(W[id].d[k]))));
       const [c1, c2] = w.def ? [0, 0] : pc(w.swap);
-      return `<tr data-pick="${g.key}"${g.req ? ' data-req' : ''} data-pid="${w.id}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(w.name)}"${!g.req && /for the unit/i.test(w.note) ? ' data-swaps' : ''}${w.def ? ' class="me picked"' : ''}><th scope="row"><span class="wn">${esc(w.name)}</span>${w.def ? ' <span class="pk-state small">(picked)</span>' : ''}${w.likely ? `<br><span class="small muted">Name not shown in game, likely ${esc(w.likely)}</span>` : ''}${w.note ? `<br><span class="small" style="color:var(--text-2)">${esc(w.note)}</span>` : ''}</th>${TYPES.map((_, k) => cell(w, k, top[k])).join('')}<td class="dm-c" data-l="Cost">${w.def ? '<span class="muted">Included</span>' : w.swap ? esc(w.swap) : '<span class="soon">Coming soon</span>'}</td></tr>`;
+      return `<tr data-wpick="${g.key}"${g.req ? ' data-req' : ''} data-pid="${w.id}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(w.name)}"${!g.req && /for the unit/i.test(w.note) ? ' data-swaps' : ''}${w.def ? ' class="me picked"' : ''}><th scope="row"><span class="wn">${esc(w.name)}</span>${w.def ? ' <span class="pk-state small">(picked)</span>' : ''}${w.likely ? `<br><span class="small muted">Name not shown in game, likely ${esc(w.likely)}</span>` : ''}${w.note ? `<br><span class="small" style="color:var(--text-2)">${esc(w.note)}</span>` : ''}</th>${TYPES.map((_, k) => cell(w, k, top[k])).join('')}<td class="dm-c" data-l="Cost">${w.def ? '<span class="muted">Included</span>' : w.swap ? esc(w.swap) : '<span class="soon">Coming soon</span>'}</td></tr>`;
     };
     const d0 = wgData.find((w) => w.def) || W[lo[0]];
     return `<section aria-labelledby="h-wg">
@@ -377,7 +377,7 @@ ${groups.map((g) => `<tbody><tr class="grp"><th colspan="6" scope="colgroup">${e
     const slots = cols.map((c, i) => ({ key: `s${i + 1}`, i, names: c.filter((x) => !x.startsWith('w:') && by[x] && !grant[x]) })).filter((g) => g.names.length);
     const inSlot = new Set(slots.flatMap((g) => g.names));
     const card = (p, key) => { const [c1, c2] = key ? pc(p.c) : [0, 0];
-      return `<div class="card"${key ? ` data-pick="${key}" data-pid="${esc(slug(p.name))}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(p.name)}"` : ''}><div class="meta">${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p>${grant[p.name] ? `<div class="meta">Comes with ${esc(grant[p.name])}</div>` : ''}${p.c ? `<div class="meta">${esc(p.c)}</div>` : ''}</div>`; };
+      return `<div class="card"${key ? ` data-wpick="${key}" data-pid="${esc(slug(p.name))}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(p.name)}"` : ''}><div class="meta">${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p>${grant[p.name] ? `<div class="meta">Comes with ${esc(grant[p.name])}</div>` : ''}${p.c ? `<div class="meta">${esc(p.c)}</div>` : ''}</div>`; };
     const always = all.filter((p) => !inSlot.has(p.name) && !grant[p.name]);
     const withW = all.filter((p) => grant[p.name]);
     const grp = (title, items, key) => (items.length ? `<h3 class="ab-grp">${esc(title)}</h3><div class="grid" style="--min:220px">${items.map((p) => card(p, key)).join('')}</div>` : '');
@@ -389,6 +389,65 @@ ${slots.map((g) => grp(`Wargear slot ${g.i + 1}: ${g.names.length > 1 ? 'pick on
   })() : '';
 
   const st = stratsFor(m, u.id);
+  // In-game unit panel, laid out like the game's unit panel and WARGEAR menu.
+  // Loadouts: pick one. Each column of the WARGEAR menu feeds one slot: pick one item per column.
+  const hud = (() => {
+    const L = u.text.wargear_layout || {};
+    const items = {}, order = [];
+    const add = (id, x) => { items[id] = x; order.push(id); };
+    const dmgBody = (w) => `<div class="hud-dmg">${TYPES.map(([, label], k) => `<div>${gi(['light', 'heavy', 'vehicle', 'structure'][k])}<span>${label}</span><b>${w.d[k][0]}–${w.d[k][1]}</b></div>`).join('')}</div>`;
+    const split = (p, kind) => {
+      let about = p.about || '', k = kind, c = p.cost || '', lead = '';
+      if (/^Equipment\.\s*/.test(about)) { k = 'Equipment'; about = about.replace(/^Equipment\.\s*/, ''); }
+      const un = about.match(/\s*Costs ([^.]*?R[^.]*?) to unlock\.?/);
+      if (un) { about = about.replace(un[0], '').trim(); c = un[1]; }
+      return { k, about, raw: c, cost: costRow(c, lead) || (c ? `<div class="gt-cost"><span class="gt-lead">${esc(c)}</span></div>` : '') };
+    };
+    // Column entries: 'w:<wargear id>' for a weapon upgrade, else an ability name. { items, n } repeats a column n times (one per member, as in the game).
+    const colSpec = (L.columns || []).flatMap((c) => { const o = Array.isArray(c) ? { items: c, n: 1 } : c; return Array.from({ length: o.n || 1 }, () => o.items); });
+    const inCol = new Set(colSpec.flat().filter((x) => x.startsWith('w:')).map((x) => x.slice(2)));
+    wgData.forEach((w) => add('w:' + w.id, { g: 'gun', name: w.name, raw: inCol.has(w.id) ? w.swap || '' : '', card: gtCard({ title: w.name, kind: w.def ? 'Default loadout' : inCol.has(w.id) ? 'Weapon upgrade' : 'Weapon loadout', desc: w.note ? w.note + '.' : '', body: dmgBody(w), cost: w.def ? '' : costRow(w.swap || '', inCol.has(w.id) ? 'Cost' : 'Swap') }) }));
+    abil.forEach((p) => { const x = split(p, 'Active ability'); add('a:' + p.name, { g: x.k === 'Equipment' ? 'equip' : 'abil', name: p.name, raw: x.raw, card: gtCard({ title: p.name, kind: x.k, desc: x.about, cost: x.cost }) }); });
+    passives.forEach((p) => { const x = split(p, 'Passive ability'); add('a:' + p.name, { g: x.k === 'Equipment' ? 'equip' : 'up', name: p.name, raw: x.raw, card: gtCard({ title: p.name, kind: x.k, desc: x.about, cost: x.cost }) }); });
+    if (!order.length) return '';
+    const N = (n) => (n.startsWith('w:') ? (items[n] ? n : null) : items['a:' + n] ? 'a:' + n : null);
+    // Game icons cut from in-game footage, when we have them.
+    const wgIcon = (id) => { const n = id.startsWith('w:') ? 'w-' + id.slice(2) : slug(id.slice(2)); const own = `/assets/icons/${m.id}/wg/${u.id}/${n}.webp`, f = `/assets/icons/${m.id}/wg/${n}.webp`; return existsSync('.' + own) ? own : existsSync('.' + f) ? f : ''; };
+    const lo = (L.loadouts || wgData.filter((w) => !inCol.has(w.id)).map((w) => w.id)).map((id) => 'w:' + id).filter((id) => items[id]);
+    const loIdx = lo.map((id) => wgData.findIndex((w) => 'w:' + w.id === id));
+    const grants = Object.fromEntries(Object.entries(L.grants || {}).map(([w, n]) => ['w:' + w, N(n)]).filter(([, x]) => x));
+    const cols = colSpec.map((c) => c.map(N).filter(Boolean)).filter((c) => c.length);
+    const used = new Set([...lo, ...Object.values(grants), ...cols.flat()]);
+    const byPick = new Set(Object.values(L.colGrants || {}).map(N).filter(Boolean)); // abilities that come with a column pick are not always there
+    const fixed = [...(L.fixed || []).map(N).filter(Boolean), ...order.filter((id) => !used.has(id) && !byPick.has(id) && !(L.fixed || []).map(N).includes(id))];
+    const def = Math.max(0, lo.findIndex((id) => wgData[loIdx[lo.indexOf(id)]]?.def));
+    const wIdx = Object.fromEntries(wgData.map((w, i) => ['w:' + w.id, i]));
+    const data = { lo, loIdx, wIdx, def, grants, fixed, cols, known: !!L.columns, items: Object.fromEntries(order.map((id) => [id, { g: items[id].g, n: items[id].name, c: items[id].raw || '', i: wgIcon(id) }])) };
+    const pic = artPath(m.id, 'units', u.id);
+    return `<section aria-labelledby="h-hud"><h2 id="h-hud">In-game panel</h2>
+<p class="small muted">Laid out like the unit panel in the game. Open <b>Wargear</b> to pick a loadout and upgrades. ${L.columns ? 'Each column fills one slot, so you can pick only one item from each column.' : ''} Click any slot to see what it does.</p>
+<div class="hud" data-hud>
+<div class="hud-tip" data-hud-tip aria-live="polite">${items[lo[def] || order[0]].card}</div>
+<div class="hud-panel">
+<div class="hud-card">
+<div class="hud-name">${esc(u.name)}</div>
+<div class="hud-top">${pic ? `<img src="${pic}" alt="" loading="lazy" decoding="async">` : ''}
+<div class="hud-role">${gi(/vehicle|walker|tank|dreadnought|transport|knight|naut|gargant|construct|engine|artillery|aircraft|flyer/i.test((u.role || '') + ' ' + u.name) ? 'vehicle' : (now.armour ?? 0) >= 5 ? 'heavy' : 'light')}<span>${esc(u.role || 'Unit')}</span></div>
+${u.text.about ? `<ul class="hud-traits">${u.text.about.split(/(?<=\.)\s+/).slice(0, 2).map((t) => `<li>${esc(t.replace(/\.$/, ''))}</li>`).join('')}</ul>` : ''}</div>
+${now.hp != null ? `<div class="hud-hp"><div class="hud-hpbar"></div><span>${K('hp', now.hp)} / ${K('hp', now.hp)}</span></div>` : ''}
+<div class="hud-stats">${v(s.models) != null ? `<span title="Members">${gi('man')}${v(s.models)}/${v(s.models)}</span>` : ''}${now.armour != null ? `<span title="Armour">${gi('shield')}${K('armour', now.armour)}</span>` : ''}${now.ap != null ? `<span title="Armour penetration">${gi('ap')}${K('ap', now.ap)}</span>` : ''}</div>
+</div>
+<div class="hud-wg">
+<div class="hud-bar"><span class="hud-u">U</span><b>Wargear</b><button type="button" class="hud-tog" data-hud-tog aria-expanded="false" aria-label="Open the Wargear menu">+</button></div>
+<div class="hud-menu" data-hud-menu hidden></div>
+<div class="hud-slots" data-hud-slots></div>
+<p class="hud-sum" data-hud-sum></p>
+</div>
+</div>
+<script type="application/json" data-hud-json>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+${order.map((id) => `<template data-card="${esc(id)}">${items[id].card}</template>`).join('')}
+</div></section>`;
+  })();
   // In-game unit panel, laid out like the game's unit panel and WARGEAR menu.
   // Loadouts: pick one. Each column of the WARGEAR menu feeds one slot: pick one item per column.
 
@@ -448,7 +507,7 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
   // Jump links to each part of the page, in page order.
   const rcHtml = rcBox(m, u, rc);
   const toc = `<nav class="ug-toc" aria-label="On this page"><span class="muted">On this page:</span> ${[
-    ['h-wg', 'Wargear and damage'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
+    ['h-wg', 'Wargear and damage'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], hud && ['h-hud', 'In-game panel'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
   ].filter(Boolean).map(([id, l]) => `<a href="#${id}">${l}</a>`).join(' · ')}</nav>`;
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
@@ -463,7 +522,7 @@ ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag in
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
 ${toc}
-<div class="cols"><div class="main">${wargear}${bestBox}${extra}${stBox}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${simBox}</div>
+<div class="cols"><div class="main">${wargear}${bestBox}${extra}${stBox}${hud}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${simBox}</div>
 <aside class="side">${vetBox}${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id)).replace('<section class="infobox"', '<section class="infobox ib-unit"');
 }
 
