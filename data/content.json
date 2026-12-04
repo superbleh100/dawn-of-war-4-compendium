@@ -60,6 +60,18 @@
       "file": "Ad-Mech-Buildings-Upgrades.mp4",
       "length": "4:52",
       "what": "A skirmish match from the start. Every building, unit costs as Network Strength rises, and research."
+    },
+    "A": {
+      "title": "Space Marine units at Veterancy 1 after all research",
+      "file": "SM-All-Units-Every-Research.mp4",
+      "length": "4:00",
+      "what": "Every unit selected at Veterancy 1 after all research: unit cards, damage and wargear."
+    },
+    "D": {
+      "title": "Space Marine Drop Pod and Thunderhawk",
+      "file": "SM-Droppod-Thunderhawk.mp4",
+      "length": "0:41",
+      "what": "A Thunderhawk and a Storm Bolter Drop Pod; one Intercessor Squad at Veterancy 0 and 1."
     }
   },
   "faction": {
@@ -321,6 +333,18 @@
           "about": "Equipment. Hidden from enemies at a distance.",
           "src": "V1 3:12",
           "cost": "Always on"
+        },
+        {
+          "name": "Helix Gauntlet",
+          "about": "Brings back lost members over time. Needs Veterancy 2.",
+          "src": "A 3:53",
+          "cost": "140 R, 15 P, 20 s"
+        },
+        {
+          "name": "Infiltrator Comms Array",
+          "about": "You get Command Points faster.",
+          "src": "A 3:56",
+          "cost": "60 R, 10 P, 10 s"
         }
       ],
       "wargear_layout": {
@@ -329,11 +353,18 @@
         ],
         "loadouts": [
           "default"
-        ]
+        ],
+        "columns": [
+          [
+            "Helix Gauntlet",
+            "Infiltrator Comms Array"
+          ]
+        ],
+        "src": "A 3:53"
       }
     },
     "outrider-squad": {
-      "about": "Very fast melee bikes. Their building: coming soon.",
+      "about": "Very fast melee bikes, good against infantry. Their building: coming soon.",
       "src": "V1 2:59"
     },
     "eliminator-squad": {
@@ -757,9 +788,9 @@
       "src": "V2 0:11"
     },
     "reinforced-bulwarks": {
-      "effect": "+1000 HP and +10% HP for vehicles and Auspex Shrines.",
+      "effect": "+10% HP for vehicles. Auspex Shrines get +1000 HP.",
       "needs": "",
-      "src": "V1 1:42"
+      "src": "V1 1:42, A 1:33"
     },
     "armoured-wrath": {
       "effect": "Units from the Armoury start at Veterancy 1.",

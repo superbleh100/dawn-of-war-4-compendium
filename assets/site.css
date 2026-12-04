@@ -568,3 +568,11 @@ tr.me .muted { color: var(--text-2); }
   .chips a, th button, .hud-tog { min-height: 28px; }
   .hud-tog { min-width: 28px; }
 }
+
+/* Veterancy level picker on unit pages. */
+.vet-ctl { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.vet-ctl > span { color: var(--text-2); }
+.vet-ctl .seg button { min-width: 40px; }
+.vet-ctl .seg button:disabled { color: var(--text-3); cursor: not-allowed; }
+.vet-table tr.me td { background: rgba(214, 173, 92, 0.10); }
+.vet-table { width: 100%; }

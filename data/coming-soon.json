@@ -3,7 +3,7 @@
   "space-marines": {
     "units": [
       { "id": "thunderhawk", "name": "Thunderhawk", "role": "Not known yet", "seen": "Painter unit list (T)", "about": "It is linked to the Thunderhawk Relay building and the Airborne Insertion badge." },
-      { "id": "drop-pod", "name": "Drop Pod", "role": "Not known yet", "seen": "Painter unit list (T)", "about": "It is linked to the Deep Strike and Death From Above badges." }
+      { "id": "drop-pod", "name": "Drop Pod", "role": "Not known yet", "seen": "Painter unit list (T)", "about": "The Storm Bolter Drop Pod lands as a small fortification with a storm bolter. It is good against infantry and has 1000 HP and Armour 4." }
     ],
     "buildings": [
       { "id": "auspex-shrine", "name": "Auspex Shrine", "seen": "Painter building list (T)", "about": "The Reinforced Bulwarks research gives it more HP." }

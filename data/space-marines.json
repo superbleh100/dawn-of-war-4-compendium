@@ -626,7 +626,45 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 2000,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:27",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:27",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:27",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "company-master",
@@ -1822,7 +1860,45 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 1540,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "assault-intercessor-squad",
@@ -2288,7 +2364,45 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 1870,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 2,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "infiltrator-squad",
@@ -2469,7 +2583,45 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 1320,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:44",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 4,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:44",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 1,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:44",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "outrider-squad",
@@ -2590,7 +2742,116 @@
      "confidence": "FACT"
     }
    },
-   "wargear": []
+   "wargear": [
+    {
+     "id": "default",
+     "name": "Twin Bolt Rifles (GUESS name)",
+     "name_confidence": "GUESS",
+     "kind": "equipment",
+     "default": true,
+     "swap_cost": {},
+     "damage": {
+      "light": {
+       "value": {
+        "min": 318,
+        "max": 318
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-All-Units-Every-Research.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "heavy": {
+       "value": {
+        "min": 312,
+        "max": 315
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-All-Units-Every-Research.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "vehicle": {
+       "value": {
+        "min": 216,
+        "max": 312
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-All-Units-Every-Research.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      },
+      "structure": {
+       "value": {
+        "min": 123,
+        "max": 180
+       },
+       "patch": "1.0.3",
+       "source": [
+        {
+         "video": "SM-All-Units-Every-Research.mp4",
+         "time": "0:56",
+         "method": "in-game tooltip"
+        }
+       ],
+       "confidence": "FACT"
+      }
+     }
+    }
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 2340,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:56",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:56",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:56",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "eliminator-squad",
@@ -2973,7 +3234,45 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 1080,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 3,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:01",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "invictor-tactical-warsuit",
@@ -3249,7 +3548,45 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 5510,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:51",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "bladeguard-veteran-squad",
@@ -3360,12 +3697,12 @@
      "patch": "1.0.3",
      "source": [
       {
-       "video": "SM-Building-Research-Units-Weapons.mp4",
-       "time": "3:14",
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:24",
        "method": "in-game tooltip"
       }
      ],
-     "confidence": "INFERENCE"
+     "confidence": "FACT"
     }
    },
    "stats_after_all_research": {
@@ -3454,7 +3791,57 @@
      },
      "name_confidence": "GUESS"
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 2640,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 7,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 50,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:24",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "eradicator-squad",
@@ -3740,7 +4127,45 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 1980,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:40",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 5,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:40",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "0:40",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "terminator-squad",
@@ -3803,12 +4228,12 @@
      "patch": "1.0.3",
      "source": [
       {
-       "video": "SM-Building-Research-Units-Weapons.mp4",
-       "time": "3:46",
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:06",
        "method": "in-game tooltip"
       }
      ],
-     "confidence": "INFERENCE"
+     "confidence": "FACT"
     }
    },
    "stats_after_all_research": {
@@ -4099,7 +4524,57 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 3410,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "2:06",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "redemptor-dreadnought",
@@ -4423,7 +4898,57 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 7425,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:10",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "gladiator-reaper",
@@ -4733,7 +5258,57 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 8160,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 9,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 6,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:33",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   },
   {
    "id": "repulsor-executioner",
@@ -5009,7 +5584,57 @@
       }
      }
     }
-   ]
+   ],
+   "stats_vet1_all_research": {
+    "hp": {
+     "value": 11400,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:48",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:48",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "armour_penetration": {
+     "value": 8,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:48",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "invulnerable_save_pct": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "1:48",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
   }
  ],
  "buildings": [
@@ -5719,5 +6344,40 @@
     "confidence": "FACT"
    }
   }
- ]
+ ],
+ "veterancy": {
+  "note": "Each level adds a percent of the unit's base HP. Research HP percents add to it (Gladiator: 6800 x (1 + 10% Reinforced Bulwarks + 10% level 1) = 8160). Damage also goes up each level; the tooltip damage numbers do not show it.",
+  "levels": [
+   {
+    "level": 1,
+    "hp_pct": {
+     "value": 10,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Droppod-Thunderhawk.mp4",
+       "time": "0:23 and 0:34",
+       "method": "in-game unit card: Intercessor Squad 1400 HP at level 0, 1540 HP at level 1"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   {
+    "level": 2,
+    "exists": {
+     "value": true,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-All-Units-Every-Research.mp4",
+       "time": "3:53",
+       "method": "Helix Gauntlet tooltip: Requires Veterancy Level 2"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   }
+  ]
+ }
 }

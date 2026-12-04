@@ -15,8 +15,8 @@ export const NEEDS_UPGRADE = {
 
 // The upgrade a unit needs, and the building that has it.
 export const needsUp = (m, id) => { const nb = m.B[m.needs[id]]; return nb && nb.text.upgrade ? { b: nb, up: nb.text.upgrade } : null; };
-// HP research: [research id, flat HP, percent].
-const HP_RESEARCH = { 'reinforced-bulwarks': [1000, 10] };
+// HP research: [research id, flat HP, percent]. Reinforced Bulwarks gives vehicles +10% only: Gladiator 6800 → 8160 and Repulsor 9500 → 11400 at Veterancy 1 (+10%) show no flat +1000.
+const HP_RESEARCH = { 'reinforced-bulwarks': [0, 10] };
 
 const INFANTRY = ['intercessor-squad', 'assault-intercessor-squad', 'infiltrator-squad', 'outrider-squad', 'eliminator-squad', 'bladeguard-veteran-squad', 'eradicator-squad', 'terminator-squad', 'captain', 'chief-librarian', 'company-master', 'chaplain'];
 // Which research changes which unit (from the research tooltips).
@@ -82,9 +82,16 @@ export function model(fd, content) {
     one: !!f.currency, c1: (x) => (f.currency ? v(x?.cost?.resource) : v(x?.cost?.requisition)), c2: (x) => (f.currency ? v(x?.supply_per_min) : v(x?.cost?.power) ?? (v(x?.cost?.requisition) != null ? 0 : null)),
     h1: f.currency ? 'Dominion' : 'Req.', h2: f.currency ? 'Upkeep' : 'Power',
     units, buildings, research, U: byId(units), B: byId(buildings), R: byId(research),
+    vet: vetLevels(fd.veterancy || f.veterancy), vetDmg: !!(fd.veterancy || f.veterancy)?.damage_up,
   };
 }
 const inf = () => '';
+
+// Veterancy levels: [{ lv, hp }] with hp = percent of base HP added at that level, or null when the number is coming soon.
+function vetLevels(vt) {
+  if (!vt?.levels?.length) return [];
+  return [{ lv: 0, hp: 0 }, ...vt.levels.map((x) => ({ lv: x.level, hp: x.hp_pct ? v(x.hp_pct) : null }))];
+}
 
 // Research calculator data for one unit. Units seen only after all research get base values calculated back.
 const STAT = [['hp', 'Hit points'], ['armour', 'Armour'], ['ap', 'Armour penetration'], ['inv', 'Invulnerable save', '%'], ['dmg', 'Weapon damage', '%'], ['req', 'Requisition'], ['pow', 'Power'], ['res', 'Dominion'], ['time', 'Build time', ' s'], ['upkeep', 'Upkeep', '/min']];
@@ -94,7 +101,7 @@ const isCombat = (x) => ['hpFlat', 'hpPct', 'armour', 'ap', 'inv', 'dmg'].some((
 export function applyMods(b, t) {
   const p = (x, k) => (x == null ? null : r1(x * (1 + (t[k] || 0) / 100)));
   return {
-    hp: b.hp == null ? null : Math.round((b.hp + (t.hpFlat || 0)) * (1 + (t.hpPct || 0) / 100)),
+    hp: b.hp == null ? null : Math.round((b.hp + (t.hpFlat || 0)) * (1 + ((t.hpPct || 0) + (t.vetHp || 0)) / 100)),
     armour: b.armour == null ? null : b.armour + (t.armour || 0), ap: b.ap == null ? null : b.ap + (t.ap || 0),
     inv: (b.inv || 0) + (t.inv || 0), dmg: 100 + (t.dmg || 0),
     req: p(b.req, 'cost'), pow: p(b.pow, 'cost'), res: p(b.res, 'cost'), time: p(b.time, 'time'), upkeep: p(b.upkeep, 'upkeep'),
@@ -137,7 +144,7 @@ function rcBox(m, u, rc) {
   const notes = [
     rc.calc ? 'We saw this unit only after all research. Its base combat values (≈) are calculated back from the research text. Costs and times are shown as we saw them.' : '',
     t.hpFlat && t.hpPct ? 'Hit points: we add the flat HP first, then the percent. The game does not say which comes first.' : '',
-    rc.seen ? 'In game = the value the game showed after all research. It can also include Veterancy, which this table does not add yet.' : '',
+    rc.seen ? 'In game = the value the game showed after all research. It can also include Veterancy: pick a level at the top of the page to add it.' : '',
     'Values are calculated from the research text. Two bonuses of one kind are added together.',
   ].filter(Boolean);
   const json = { base: rc.base, mods: rc.mods.map(({ id, name, url, effect, ...x }) => ({ id, ...x })), f0: rc.f0 };
@@ -386,12 +393,22 @@ ${order.map((id) => `<template data-card="${esc(id)}">${items[id].card}</templat
   const how = `<section class="panel" aria-labelledby="h-how"><h2 id="h-how" style="font-size:22px">How to get it</h2>
 ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${b.id === m.start ? ' (you start with it)' : ''}.</li>${up ? (nu.b.id === b.id ? `<li>Buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>` : `<li>Build the <a href="${nu.b.url}">${esc(nu.b.name)}</a> and buy its upgrade, ${esc(up.name)} (${esc(up.cost)}) ${srcLink(up.src)}.</li>`) : ''}<li>Train the ${esc(u.name)} there.</li></ol>` : '<p class="small muted" style="margin:0">Its building: coming soon.</p>'}</section>`;
 
+  // Veterancy: a level picker at the top, and a table of HP at each level in the side column.
+  const vetOn = m.vet.length > 1 && hpB != null;
+  const vetUnlocks = [...passives, ...abil].map((p) => ({ n: p.name, lv: +((p.about || '').match(/Needs Veterancy (\d+)/) || [])[1] })).filter((x) => x.lv);
+  const vetCtl = vetOn ? `<div class="vet-ctl"><span class="small" id="vet-l">Veterancy level</span><div class="seg" role="group" aria-labelledby="vet-l" data-vet>${m.vet.map((l) => `<button type="button" aria-pressed="${l.lv === 0}" data-lv="${l.lv}" data-hp="${l.hp ?? ''}"${l.hp == null ? ' disabled title="Numbers for this level are coming soon"' : ''}>${l.lv}</button>`).join('')}</div></div>` : '';
+  const vetBox = vetOn ? `<section class="panel" aria-labelledby="h-vet"><h2 id="h-vet" style="font-size:22px">Veterancy</h2>
+<p class="small" style="color:var(--text-2)">Units earn XP in combat and go up a level at set XP amounts. Each level adds hit points${m.vetDmg ? ' and damage' : ''}. Pick a level at the top of the page: changed numbers show the old value.</p>
+<table class="vet-table"><thead><tr><th>Level</th><th class="n">Hit points</th><th class="n">Change</th></tr></thead><tbody>${m.vet.map((l) => { const x = l.hp == null ? null : Math.round(hpB * (1 + l.hp / 100)); return `<tr data-vet-row="${l.lv}"${l.lv === 0 ? ' class="me"' : ''}><td>${l.lv}</td><td class="n">${x == null ? SOON : fmt(x)}</td><td class="n">${l.lv === 0 ? '—' : x == null ? '' : `<b class="up">+${fmt(x - hpB)}</b> <span class="muted">(+${l.hp}%)</span>`}</td></tr>`; }).join('')}</tbody></table>
+${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map((y) => `Level ${y.lv} unlocks <strong>${esc(y.n)}</strong>.`).join(' ')}</p>` : ''}
+<p class="small muted" style="margin:8px 0 0">Before research. Research that adds a percent of HP adds to the level's percent.${m.vetDmg ? ' Damage at each level: coming soon.' : ''}</p></section>` : '';
+
   // HP breakdown.
   let hpBox = '';
   if (hasAfter) {
     const hr = res.filter((r) => m.hpRes[r.id]);
     let lo = hpB, hi = hpB;
-    const lines = hr.map((r) => { const [flat, pc] = m.hpRes[r.id]; const k = 1 + pc / 100; const a1 = Math.round(lo * k + flat), a2 = Math.round((hi + flat) * k); lo = Math.min(a1, a2); hi = Math.max(a1, a2); return `<li><a href="${r.url}">${esc(r.name)}</a>: +${fmt(flat)} HP and +${pc}% HP → ${fmt(lo)} to ${fmt(hi)} <span class="muted">(calculated; the game does not say which comes first)</span></li>`; });
+    const lines = hr.map((r) => { const [flat, pc] = m.hpRes[r.id]; const k = 1 + pc / 100; const a1 = Math.round(lo * k + flat), a2 = Math.round((hi + flat) * k); lo = Math.min(a1, a2); hi = Math.max(a1, a2); return `<li><a href="${r.url}">${esc(r.name)}</a>: ${flat ? `+${fmt(flat)} HP and ` : ''}+${pc}% HP → ${lo === hi ? fmt(lo) : `${fmt(lo)} to ${fmt(hi)} <span class="muted">(calculated; the game does not say which comes first)</span>`}</li>`; });
     const inRange = hpA >= lo && hpA <= hi;
     hpBox = `<section class="panel hpbox" aria-labelledby="h-hp"><h2 id="h-hp" style="font-size:20px">Why HP goes from ${fmt(hpB)} to ${fmt(hpA)}</h2>
 <ul class="plain small"><li>Base HP: <strong>${fmt(hpB)}</strong> ${srcLink(srcText(s.hp))}</li>${lines.join('')}${inRange ? '' : `<li><span class="tag inf">Open question</span> <span class="muted">${hr.length ? `The game number is ${hpA < lo ? 'lower' : 'higher'} than the research alone gives. The reason is coming soon.` : 'No listed research adds HP to this unit. The reason for the change is coming soon.'} ${(() => { const k = hpA / hpB; return Math.abs(k * 100 - Math.round(k * 100)) < 0.01 ? `The after value is exactly ${fmt(hpB)} × ${(Math.round(k * 100) / 100).toFixed(2)}, so a percent bonus such as veterancy may cause it (guess).` : ''; })()}</span></li>`}<li>Game shows after all research: <strong>${fmt(hpA)}</strong> ${srcLink(srcText(a.hp) || srcText(s.hp))}</li></ul></section>`;
@@ -429,13 +446,13 @@ ${b ? `<ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</
 <h1 class="with-ico">${I(m, 'u', u, 64)}<span>${esc(u.name)}</span></h1>
 <p class="lead" style="margin:0">${esc(u.text.about || '')}</p>
 </div>
-</div>
+${vetCtl}</div>
 <section class="tiles" aria-label="Cost and core stats">${tiles}</section>
 ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The research calculator shows the base values.</span></p>' : ''}
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
-<div class="cols"><div class="main">${hud}${rcBox(m, u, rc)}${wargear}${bestBox}${extra}${stBox}${simBox}</div>
-<aside class="side">${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id));
+<div class="cols"><div class="main">${hud}${rcBox(m, u, rc)}${vetOn && !rcBox(m, u, rc) ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${wargear}${bestBox}${extra}${stBox}${simBox}</div>
+<aside class="side">${vetBox}${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id));
 }
 
 // Same markup is made in the browser by site.js when the loadout changes.
@@ -511,7 +528,7 @@ ${tile('Cost', null, '')}
 </section>
 <div class="cols"><div class="main">
 ${reserve}
-${r.id === 'orbital-onslaught' || r.id === 'rapid-embarkation' ? '' : `<section aria-labelledby="h-wh"><h2 id="h-wh">Units it changes</h2>${units ? `<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Built at</th><th class="n">HP</th><th class="n">Armour</th>${m.hpRes[r.id] ? '<th class="n">HP with it*</th>' : ''}</tr></thead><tbody>${units.map((u) => { const hp = v(u.stats_base?.hp); const hr = m.hpRes[r.id]; const ub = m.B[u.built_at]; return `<tr><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a></td><td>${ub ? `<a href="${ub.url}">${esc(ub.name)}</a>` : '—'}</td><td class="n">${hp != null ? fmt(hp) : '—'}</td><td class="n">${v(u.stats_base?.armour) ?? '—'}</td>${hr ? `<td class="n">${hp != null ? `${fmt(Math.round(hp * (1 + hr[1] / 100) + hr[0]))}–${fmt(Math.round((hp + hr[0]) * (1 + hr[1] / 100)))}` : '—'}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>${m.hpRes[r.id] ? '<p class="small muted">* Calculated. The range is there because the game does not say if +HP or +% comes first.</p>' : ''}` : '<p style="color:var(--text-2)">It applies to all of your units.</p>'}</section>`}
+${r.id === 'orbital-onslaught' || r.id === 'rapid-embarkation' ? '' : `<section aria-labelledby="h-wh"><h2 id="h-wh">Units it changes</h2>${units ? `<div class="table-wrap"><table><thead><tr><th>Unit</th><th>Built at</th><th class="n">HP</th><th class="n">Armour</th>${m.hpRes[r.id] ? '<th class="n">HP with it*</th>' : ''}</tr></thead><tbody>${units.map((u) => { const hp = v(u.stats_base?.hp); const hr = m.hpRes[r.id]; const ub = m.B[u.built_at]; return `<tr><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a></td><td>${ub ? `<a href="${ub.url}">${esc(ub.name)}</a>` : '—'}</td><td class="n">${hp != null ? fmt(hp) : '—'}</td><td class="n">${v(u.stats_base?.armour) ?? '—'}</td>${hr ? `<td class="n">${hp != null ? (() => { const a = Math.round(hp * (1 + hr[1] / 100) + hr[0]), b = Math.round((hp + hr[0]) * (1 + hr[1] / 100)); return a === b ? fmt(a) : `${fmt(a)}–${fmt(b)}`; })() : '—'}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>${m.hpRes[r.id] ? `<p class="small muted">* Calculated, at Veterancy 0.${m.hpRes[r.id][0] ? ' The range is there because the game does not say if +HP or +% comes first.' : ''}</p>` : ''}` : '<p style="color:var(--text-2)">It applies to all of your units.</p>'}</section>`}
 ${same.length ? `<section aria-labelledby="h-sm"><h2 id="h-sm">Other research at the ${esc(b.name)}</h2><div class="grid" style="--min:240px">${same.map((x) => `<a class="card" href="${x.url}"><h3>${esc(x.name)}</h3><p class="small" style="color:var(--text-2);margin:0">${esc(x.text.effect)}</p></a>`).join('')}</div></section>` : ''}
 </div><aside class="side">
 <section class="panel"><h2 style="font-size:22px">How to unlock it</h2><ol class="steps small"><li>Build the <a href="${b.url}">${esc(b.name)}</a>${r.building_inferred ? '' : ''}.</li>${r.text.needs ? `<li>Get: ${esc(r.text.needs)}${m.sm && r.text.needs.length > 24 ? ' (two of: Vanguard Attachment, Heavy Elites Attachment, Heavy Armour Attachment)' : ''}.</li>` : ''}<li>Start the research there. It takes ${v(r.time_s)} s.</li></ol></section>

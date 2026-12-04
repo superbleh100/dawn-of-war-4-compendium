@@ -39,18 +39,18 @@ The Notes column says when research or a building upgrade changes the cost or ti
 | Chaplain | **MISSING** | **MISSING** | **MISSING** | **MISSING** | 20% | have |  |
 | Intercessor Squad | 400 | none | 15 s | 32/min | none shown | have |  |
 | Assault Intercessor Squad | **MISSING** | **MISSING** | **MISSING** | **MISSING** | none shown | have |  |
-| Infiltrator Squad | 350 | none | 10 s | 24/min | none shown | have |  |
+| Infiltrator Squad | 350 | none | 10 s | 24/min | none shown | have | Armour: base data has 3, the unit card at Veterancy 1 after all research shows 4. Check the base value. |
 | Outrider Squad | 450 | 15 | 20 s | 36/min | none shown | have | Which building makes it is MISSING. |
 | Eliminator Squad | 450 | none | 20 s | 36/min | none shown | have |  |
 | Invictor Tactical Warsuit | **MISSING** | **MISSING** | **MISSING** | **MISSING** | none shown | have |  |
-| Bladeguard Veteran Squad | 500 | 20 | 25 s | 40/min | 50% (CHECK) | have | Invulnerable save 50% is not sure. Check. |
+| Bladeguard Veteran Squad | 500 | 20 | 25 s | 40/min | 50% | have |  |
 | Eradicator Squad | 450 | 20 | 25 s | 36/min | none shown | have |  |
-| Terminator Squad | **MISSING** | **MISSING** | **MISSING** | **MISSING** | 15% (CHECK) | have | Read the time **before** Fury of the First Company. That research halves Terminator build time. |
+| Terminator Squad | **MISSING** | **MISSING** | **MISSING** | **MISSING** | 15% | have | Read the time **before** Fury of the First Company. That research halves Terminator build time. |
 | Redemptor Dreadnought | 550 | 55 | 30 s | 50/min | 0 base (15% after Armoured Spearhead) | have |  |
 | Gladiator Reaper | 600 | 65 | 30 s | 48/min | 0 base (15% after Armoured Spearhead) | have |  |
 | Repulsor Executioner | **MISSING** | **MISSING** | **MISSING** | **MISSING** | 0 base (15% after Armoured Spearhead) | have |  |
-| Drop Pod | **MISSING** | **MISSING** | **MISSING** | **MISSING** | **MISSING** | **MISSING** | Everything is MISSING: no video shows it. Also which building makes it, and its wargear. |
-| Thunderhawk | **MISSING** | **MISSING** | **MISSING** | **MISSING** | **MISSING** | **MISSING** | Everything is MISSING: no video shows it. Also which building makes it, and its wargear. |
+| Drop Pod | **MISSING** | **MISSING** | **MISSING** | **MISSING** | none shown | 1000 HP, Armour 4 (Storm Bolter Drop Pod) | How you call it in, its cost and its weapon damage are MISSING. |
+| Thunderhawk | **MISSING** | **MISSING** | **MISSING** | **MISSING** | **MISSING** | **MISSING** | The Drop Pod video shows it fly in, but no tooltip. Hover it or its button. |
 
 
 Research that changes cost or time: only Fury of the First Company (Terminator build time -50%). Building upgrades unlock units but do not change their cost.
@@ -65,17 +65,21 @@ Research that changes cost or time: only Fury of the First Company (Terminator b
 - [ ] Drop Pod and Thunderhawk: how you get them (unit, stratagem or building).
 
 **Unit card**
-- [ ] Default weapon names. We guessed them for Intercessor, Assault Intercessor, Infiltrator, Eliminator, Bladeguard Veteran, Eradicator and Terminator. Hover the weapon to get the real name.
+- [ ] Default weapon names. We guessed them for Intercessor, Assault Intercessor, Infiltrator, Outrider, Eliminator, Bladeguard Veteran, Eradicator and Terminator. Hover the weapon to get the real name.
+- [ ] Armour of Contempt: what the second number means (for example 400/600 on Bladeguard, 400/450 on Outriders, 400/750 on Assault Intercessors).
 
 **Wargear menu**
-- [ ] Infiltrator Squad: what its one wargear column holds.
+- [ ] Redemptor Dreadnought: the Anti-Infantry Pattern shows 150 R, 25 P, 15 s in the every-research video. The data has 70 R, 15 s for swapping back. Check both.
 - [ ] Captain: name of the third loadout (rifle and ability).
 
 **Research tooltips**
 - [ ] Research cost in Requisition and Power, if any. Only the time was seen.
+- [ ] Research we do not have. The Chapel Barracks research menu shows 5 items; the site has 1 (Take And Hold). Hover every research at every building.
+- [ ] HP research we cannot explain yet: after all research, Eliminators, Infiltrators and Outriders have +10% HP, the Redemptor +15% more than Reinforced Bulwarks gives, and the Invictor +35%. One of the missing research items likely causes it.
 
-**Clean test (one short match)**
-- [ ] Veterancy: make one fresh Intercessor Squad. Note its HP. Do one research. Note its HP again.
+**Veterancy (one short match)**
+- [ ] Level 1 is done: +10% of base HP (Intercessor 1400 to 1540). Get one unit to level 2 and higher. Note its HP at each level and the highest level.
+- [ ] Damage: Space Marines deal more damage at each level, but the damage tooltip does not change. Look for the amount in any tooltip.
 
 ---
 
