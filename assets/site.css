@@ -690,6 +690,7 @@ label.ly-row::before { content: ''; width: 16px; height: 16px; border: 1px solid
   .u-table td.u-name { white-space: normal; min-width: 130px; }
   .u-table .ico { display: none; }
   .u-table td.u-name { max-width: 160px; }
+}
 /* gauntlet: abilities */
 .ab-jump { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0; }
 .ab-jump a { border-left: 5px solid var(--fac); padding-left: 6px; }
@@ -735,6 +736,7 @@ span.ab-uico { display: inline-flex; align-items: center; justify-content: cente
   .ab-tools .seg button + button { border-left: 0; }
   .ab-tools .seg button:first-child { grid-column: 1 / -1; }
   .ab-search { max-width: none; }
+}
 /* gauntlet: faction-page */
 .fx-h1[data-fac] { border-left: 5px solid var(--fac); padding-left: 12px; }
 .fx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); border: 1px solid var(--line-2); margin: 16px 0 8px; background: var(--panel); }
@@ -785,6 +787,8 @@ tbody[id] { scroll-margin-top: 12px; }
   .fx-tile:last-child:nth-child(3n + 2) { grid-column: span 2; }
   .fx-tile { padding: 8px 10px; }
 }
+/* Links in faction-page text and in the unlock ladder's building rows need an underline, not only a color (axe link-in-text-block). */
+.fx-r a, .fx-res a, .fx-gate a, tr.fx-grp th a { text-decoration: underline; text-underline-offset: 2px; }
 /* gauntlet: compare */
 .duel-pick { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: end; margin: 16px 0; }
 .duel-pick[hidden] { display: none; }

@@ -4,6 +4,7 @@
 // and the "hits hardest" line.
 (function () {
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const $ = (s, r = document) => r.querySelector(s);
   const items = $$('[data-wpick]');
   if (!items.length) return;
   const H = JSON.parse(document.querySelector('[data-hardest-json]')?.textContent || '{}');
@@ -29,6 +30,8 @@
       same.forEach((x) => x.classList.remove('picked'));
       if (!on) el.classList.add('picked');
       update();
+      // The in-game panel (site.js) shares these picks.
+      document.dispatchEvent(new CustomEvent('wg:set', { detail: { src: 'table', ids: items.filter((x) => x.classList.contains('picked')).map((x) => x.dataset.hid) } }));
     });
   });
   $$('.pk-state').forEach((n) => n.remove());
@@ -39,7 +42,19 @@
     // A pick that swaps the whole unit's weapons replaces the loadout in the line.
     const swap = picked.some((x) => x.hasAttribute('data-swaps'));
     const weapons = picked.filter((x) => x.tagName === 'TR' && H[x.dataset.pid] && !(swap && x.hasAttribute('data-req')));
-    if (lead) lead.innerHTML = weapons.map((x) => H[x.dataset.pid]).join(' ');
+    if (lead) {
+      if (weapons.length < 2) lead.innerHTML = weapons.map((x) => H[x.dataset.pid]).join('');
+      else {
+        // Several weapons: for each target type, the picked weapon that hits hardest.
+        const E = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const per = $$('td[data-d]', weapons[0]).map((td0, k) => {
+          const best = weapons.map((w) => { const td = $$('td[data-d]', w)[k]; const r = $('.dv', td).textContent; const [a, b] = r.split('–').map(Number); return { w, r, m: (a + b) / 2 }; }).sort((x, y) => y.m - x.m)[0];
+          return { l: td0.dataset.l, ...best };
+        });
+        const top = per.reduce((x, y) => (y.m > x.m ? y : x));
+        lead.innerHTML = `This loadout hits hardest against <strong>${E(top.l)}</strong> targets. Best pick per target: ${per.map((x) => `${E(x.l)} ${x.r} (${E(x.w.dataset.name)})`).join(' · ')}.`;
+      }
+    }
     if (total) {
       const c1 = picked.reduce((t, x) => t + Number(x.dataset.c1 || 0), 0), c2 = picked.reduce((t, x) => t + Number(x.dataset.c2 || 0), 0);
       total.hidden = !(c1 || c2);
@@ -47,6 +62,19 @@
       total.innerHTML = `With wargear: <b>${fmt(num(total.dataset.u1 === 'Dominion' ? 'res' : 'req') + c1)} ${total.dataset.u1}</b>${total.dataset.u1 === 'Dominion' ? '' : ` and <b>${fmt(p + c2)} Power</b>`}`;
     }
   };
+  // Picks made in the in-game panel.
+  document.addEventListener('wg:set', (e) => {
+    if (e.detail.src !== 'hud') return;
+    const ids = e.detail.ids;
+    const groups = [...new Set(items.map((x) => x.dataset.wpick))];
+    groups.forEach((g) => {
+      const same = items.filter((x) => x.dataset.wpick === g);
+      const hit = same.find((x) => ids.includes(x.dataset.hid));
+      if (!hit && same[0].hasAttribute('data-req')) return;
+      same.forEach((x) => x.classList.toggle('picked', x === hit));
+    });
+    update();
+  });
   // Research can change the unit's cost: the research calculator sends this event after each change.
   document.addEventListener('rcalc:dmg', () => setTimeout(update, 0));
   update();

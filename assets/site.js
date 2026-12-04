@@ -111,7 +111,17 @@
       if (b.dataset.tog != null) { shown = b.dataset.id; show(shown); open(menu.hidden); return; }
       if (b.dataset.loI != null) { cur = +b.dataset.loI; tab(D.loIdx[cur]); }
       else if (b.dataset.pick != null) { const k = +b.dataset.pick; pick[k] = pick[k] === b.dataset.id ? null : b.dataset.id; tab(pick[k] && D.wIdx[pick[k]] != null ? D.wIdx[pick[k]] : D.loIdx[cur]); }
+      if (b.dataset.loI != null || b.dataset.pick != null) document.dispatchEvent(new CustomEvent('wg:set', { detail: { src: 'hud', ids: [D.lo[cur], ...pick].filter(Boolean) } }));
       if (b.dataset.id) { shown = b.dataset.id; render(); card(shown); }
+    });
+    // The damage table (assets/unit-page.js) shares the same picks: one loadout for the whole page.
+    document.addEventListener('wg:set', (e) => {
+      if (e.detail.src === 'hud') return;
+      const ids = e.detail.ids, i = D.lo.findIndex((id) => ids.includes(id));
+      if (i >= 0) cur = i;
+      const used = new Set();
+      D.cols.forEach((c, k) => { const id = c.find((x) => ids.includes(x) && !used.has(x)); pick[k] = id || null; if (id) used.add(id); });
+      render(); card(shown);
     });
     hud.addEventListener('mouseover', (e) => { const b = e.target.closest('[data-id]'); if (b) card(b.dataset.id); });
     hud.addEventListener('mouseleave', () => card(shown));
