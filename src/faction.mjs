@@ -212,6 +212,9 @@ function armyNums(f) {
     cost: med(f.units.map(req)),
     hpPer: med(base.map((u) => { const c = req(u), h = v(u.stats_base?.hp); return c && h != null ? (h / c) * 100 : null; })),
     armour: med(base.map((u) => v(u.stats_base?.armour))),
+    // The same two after all research: we have these for many more units than the base values.
+    hpPerA: med(f.units.map((u) => { const c = req(u), h = v(u.stats_after_all_research?.hp); return c && h != null ? (h / c) * 100 : null; })),
+    armourA: med(f.units.map((u) => v(u.stats_after_all_research?.armour))),
     vs: rated.length >= 3 ? [rated.filter((u) => bestAgainst(u) === 'Vehicles').length / rated.length, rated.length] : null,
   };
 }
@@ -249,7 +252,7 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li class="has-ico">${
     const s = u.stats_base || {};
     const b = m.B[u.built_at];
     const cell = (x, sort) => (x == null ? `<td class="n muted" data-v="">—</td>` : `<td class="n" data-v="${sort ?? x}">${fmt(x)}</td>`);
-    return `<tr><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}` : '<span class="soon">Coming soon</span>'}</td>${cell(m.c1(u))}${cell(m.c2(u))}<td>${best(u) || '<span class="muted">—</span>'}</td>${statCell(stat(u, 'hp'))}${statCell(stat(u, 'models'))}${statCell(stat(u, 'armour'))}${statCell(stat(u, 'ap'))}</tr>`;
+    return `<tr><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}` : '<span class="soon">Coming soon</span>'}</td>${cell(m.c1(u))}${cell(m.one ? m.c2(u) : v(u.cost?.power))}<td>${best(u) || '<span class="muted">—</span>'}</td>${statCell(stat(u, 'hp'))}${statCell(stat(u, 'models'))}${statCell(stat(u, 'armour'))}${statCell(stat(u, 'ap'))}</tr>`;
   });
   // Tech tree: one lane per building. Building → what it makes now → its upgrade → what the upgrade unlocks.
   const chip = (x, kind) => `<a href="${x.url}" class="tt-${kind}">${icon(m.id, kind, x.id, 20)}${esc(x.name)}</a>`;
@@ -314,14 +317,22 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
     ['armour', 'Median Armour', (x) => fmt(Math.round(x * 10) / 10), ['Light', 'Average', 'Heavy']],
     ['vs', 'Units best against vehicles', (x) => `${Math.round(x * 100)}%`, ['Few', 'Average', 'Many']],
   ];
-  const vsRows = ROWS.map(([k, label, f, words]) => {
+  // HP and Armour: compare after-research values when we and at least one other army have them, else base values.
+  const AFTER = { hpPer: 'hpPerA', armour: 'armourA' };
+  const usedAfter = new Set(), usedBase = new Set();
+  const said = (xs, verb) => (xs.size ? `${[...xs].join(' and ')} ${xs.size > 1 ? 'are' : 'is'} ${verb}.` : '');
+  const vsRows = ROWS.map(([k0, label0, f, words]) => {
+    const kA = AFTER[k0], useA = kA && me[kA] && them.some(([, t]) => t[kA]);
+    const k = useA ? kA : k0;
+    if (kA && me[k] && them.some(([, t]) => t[k])) (useA ? usedAfter : usedBase).add(k0 === 'hpPer' ? 'HP' : 'Armour');
+    const label = kA ? `${label0}${useA ? ' after all research' : ', base'}` : label0;
     const mine = me[k], xs = them.filter(([, t]) => t[k]);
     if (!mine || !xs.length) return '';
     const vals = xs.map(([, t]) => t[k][0]), lo = Math.min(...vals), hi = Math.max(...vals);
     const word = mine[0] < lo ? words[0] : mine[0] > hi ? words[2] : words[1];
     return `<tr><th scope="row">${label}</th><td class="n">${f(mine[0])} <span class="fx-vn">${mine[1]} units</span></td><td class="n">${lo === hi ? f(lo) : `${f(lo)} to ${f(hi)}`} <span class="fx-vn">${xs.map(([o]) => esc(o.name)).join(', ')}</span></td><td>${word}</td></tr>`;
   }).filter(Boolean);
-  const kills = vsRows.length ? `<div class="fx-r fx-vs"><h3>${esc(m.name)} against the other armies</h3><div class="fx-vw"><table class="fx-vt"><thead><tr><th scope="col"><span class="sr">Measure</span></th><th scope="col" class="n">${esc(m.name)}</th><th scope="col" class="n">Other armies</th><th scope="col">Read</th></tr></thead><tbody>${vsRows.join('')}</tbody></table></div><p class="small muted fx-rule">Medians over units we have the number for. HP and Armour are base stats, before research. An army with fewer than 3 such units is left out of that row. Read: below, inside or above the range of the other armies.${one.length ? ` ${one.join(' and ')} pay in ${esc(others.find((f) => f.one).faction.currency)}, not Requisition.` : ''} Best against vehicles comes from default weapons.</p></div>` : '';
+  const kills = vsRows.length ? `<div class="fx-r fx-vs"><h3>${esc(m.name)} against the other armies</h3><div class="fx-vw"><table class="fx-vt"><thead><tr><th scope="col"><span class="sr">Measure</span></th><th scope="col" class="n">${esc(m.name)}</th><th scope="col" class="n">Other armies</th><th scope="col">Read</th></tr></thead><tbody>${vsRows.join('')}</tbody></table></div><p class="small muted fx-rule">Medians over units we have the number for. ${[said(usedAfter, 'after all research'), said(usedBase, 'base, before research')].filter(Boolean).join(' ')} An army with fewer than 3 such units is left out of that row. Read: below, inside or above the range of the other armies.${one.length ? ` ${one.join(' and ')} pay in ${esc(others.find((f) => f.one).faction.currency)}, not Requisition.` : ''} Best against vehicles comes from default weapons.</p></div>` : '';
   const ups = m.buildings.filter((b) => b.text.upgrade);
   const gateWord = gates.filter(Boolean);
   // Other places the faction's own mechanic shows up in our text (not the "Needs ..." lines, which are in the steps below).
