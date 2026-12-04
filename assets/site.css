@@ -657,6 +657,19 @@ label.ly-row::before { content: ''; width: 16px; height: 16px; border: 1px solid
 .ly-n { padding-left: 2px; }
 /* Over the game preview, our start discs are sized to cover the game's own start icons, so each start has one marker. */
 .mapwrap:has(#ly-pv:checked) .mapview .st { width: 11.5cqw; height: 11.5cqw; font-size: 5.5cqw; line-height: 11.5cqw; box-shadow: 0 0 0 1.6cqw var(--bg); }
+/* Start markers stay fully inside the map: the centre is held at least one marker radius (plus its ring) from each edge. */
+.mapview .st { --h: 16px; left: clamp(var(--h), var(--x), calc(100% - var(--h))); top: clamp(var(--h), var(--y), calc(100% - var(--h))); }
+.mapwrap:has(#ly-pv:checked) .mapview .st { --h: 7.4cqw; }
+/* From 700px wide, the layer bar sits beside the map so both are in view together. */
+@media (min-width: 700px) {
+  .mapwrap { display: grid; grid-template-columns: minmax(0, 800px) minmax(210px, 250px); justify-content: start; align-items: start; gap: 14px 20px; }
+  .mapwrap > .mapview { grid-column: 1; grid-row: 1; }
+  .mapwrap > .ly-set { grid-column: 2; grid-row: 1; display: block; max-width: none; padding: 6px 12px 10px; }
+  .ly-set legend { float: none; }
+  .ly-set .ly-row { width: 100%; }
+  .ly-note { margin-top: 8px; }
+  .mapwrap > .map-side { grid-column: 1 / -1; }
+}
 /* gauntlet: unit-table */
 .u-filters { display: grid; gap: 8px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
 .u-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
