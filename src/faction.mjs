@@ -108,6 +108,12 @@ export function applyMods(b, t) {
     req: p(b.req, 'cost'), pow: p(b.pow, 'cost'), res: p(b.res, 'cost'), time: p(b.time, 'time'), upkeep: p(b.upkeep, 'upkeep'),
   };
 }
+// Base HP, Armour, AP, Inv. save and damage factor for a unit, as its unit page shows them (calculated back for after-research units).
+export function unitBase(m, u) {
+  const res = m.research.filter((r) => m.applies[r.id] === '*' || (m.applies[r.id] || []).includes(u.id));
+  const rc = calcData(m, u, res);
+  return { ...rc.base, f0: rc.f0, calc: rc.calc };
+}
 function calcData(m, u, res) {
   const s = u.stats_base || {}, a = u.stats_after_all_research || {};
   const rec = { hp: v(s.hp), armour: v(s.armour), ap: v(s.armour_penetration), inv: v(s.invulnerable_save_pct) || 0, req: v(u.cost?.requisition), pow: v(u.cost?.power), res: v(u.cost?.resource), time: v(u.cost?.time_s), upkeep: v(u.supply_per_min) };
