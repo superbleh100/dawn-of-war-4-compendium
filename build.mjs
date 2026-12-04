@@ -124,6 +124,8 @@ writeFileSync(join(OUT, '_headers'), `/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/site.js
   Cache-Control: public, max-age=31536000, immutable
+/assets/unit-page.js
+  Cache-Control: public, max-age=31536000, immutable
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /assets/art/*

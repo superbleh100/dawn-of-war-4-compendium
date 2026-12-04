@@ -670,3 +670,10 @@ td.top .track .bar { background: var(--brass-2); }
   table.dmx td.dm-c { display: flex; gap: 8px; white-space: normal; }
   table.dmx td.dm-c::before { width: 70px; flex: none; }
 }
+.pickable { cursor: pointer; }
+.pk-btn { display: block; margin-top: 6px; padding: 2px 10px; min-height: 28px; font-size: 13px; font-weight: 600; background: var(--panel); color: var(--text); border: 1px solid var(--line-2); border-radius: 0; }
+.pk-btn[aria-pressed="true"] { background: var(--brass); color: var(--on-brass); border-color: var(--brass); }
+.card.picked { border-color: var(--brass); background: var(--me); }
+.ab-grp { margin: 14px 0 8px; }
+.wg-total b { color: var(--text); }
+@media (pointer: coarse) { .pk-btn { min-height: 36px; } }

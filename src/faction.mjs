@@ -301,7 +301,7 @@ export function unitPage(m, u) {
     : now.req != null ? `${K('req', now.req)}<span class="u"> Req.</span>` : null;
   const costSub = !m.one && now.req != null ? `<div class="sub">and ${now.pow != null ? K('pow', now.pow) : '0'} Power</div>` : '';
   const glance = `<section class="ug-stats" aria-label="Key stats">
-${st1('Cost', costV, costSub)}
+${st1('Cost', costV, costSub + `<div class="sub wg-total" data-wg-total data-u1="${m.one ? 'Dominion' : 'Req.'}" hidden></div>`)}
 ${st1('Build time', now.time != null ? `${K('time', now.time)}<span class="u"> s</span>` : null)}
 ${st1('Upkeep', now.upkeep != null ? `${K('upkeep', now.upkeep)}<span class="u"> ${m.one ? 'D' : 'R'}/min</span>` : null)}
 ${st1('Hit points', K('hp', now.hp), per)}
@@ -319,107 +319,78 @@ ${rc.base.inv || rc.mods.some((x) => x.inv) ? st1('Invuln. save', `${K('inv', no
   const max = Math.max(1, ...wgData.flatMap((w) => w.d.map((x) => x[1]))) * (1 + rc.mods.reduce((t, x) => t + (x.dmg || 0), 0) / 100) / rc.f0;
   const scale = Math.ceil(max / 50) * 50;
   // Damage at a glance: every weapon choice against every target type in one table, grouped the way the Wargear menu groups them.
+  // Wargear picker and damage: every weapon choice against every target type, grouped the way the Wargear menu groups them.
+  // Without JS it shows the default loadout picked. assets/unit-page.js lets the reader pick one item per slot; the cost in the
+  // key stats strip and the "hits hardest" line follow the picks.
+  const L = u.text.wargear_layout || {};
+  const cols = (L.columns || []).map((c) => (Array.isArray(c) ? c : c.items));
+  const W = Object.fromEntries(wgData.map((w) => [w.id, w]));
+  const pc = (str) => { const g = (re) => +((String(str || '').match(re) || [])[1] || 0); return m.one ? [g(/(\d+)\s*D\b/) || g(/(\d+)\s*R\b/), 0] : [g(/(\d+)\s*R\b/), g(/(\d+)\s*P\b/)]; };
+  const mid = (x) => (x[0] + x[1]) / 2;
+  const hardest = (w) => { const ms = w.d.map(mid); const kb = ms.indexOf(Math.max(...ms)), kw = ms.indexOf(Math.min(...ms)); return `<strong>${esc(w.name)}</strong> hits hardest against <strong>${TYPES[kb][1]}</strong> targets (${w.d[kb][0]}–${w.d[kb][1]} per hit) and weakest against <strong>${TYPES[kw][1]}</strong> (${w.d[kw][0]}–${w.d[kw][1]}).`; };
   const wargear = wgData.length ? (() => {
-    const L = u.text.wargear_layout || {};
-    const has = (id) => wgData.some((w) => w.id === id);
-    const colsW = (L.columns || []).map((c) => (Array.isArray(c) ? c : c.items)).map((c) => c.filter((x) => x.startsWith('w:') && has(x.slice(2))).map((x) => x.slice(2))).filter((c) => c.length);
-    const inCol = new Set(colsW.flat());
-    let lo = (L.loadouts || []).filter(has);
+    const inCol = new Set(cols.flat().filter((x) => x.startsWith('w:')).map((x) => x.slice(2)));
+    let lo = (L.loadouts || []).filter((id) => W[id]);
     if (!lo.length) lo = wgData.filter((w) => !inCol.has(w.id)).map((w) => w.id);
     const rest = wgData.filter((w) => !lo.includes(w.id) && !inCol.has(w.id)).map((w) => w.id);
+    const member = (ids) => ids.some((id) => /member/i.test(W[id].note));
     const groups = [
-      { label: lo.length > 1 ? 'Loadouts: pick one' : 'Default loadout', ids: lo },
-      ...colsW.map((ids, i) => ({ label: `Upgrade slot ${i + 1}${ids.length > 1 ? ': pick one' : ''}`, ids })),
-      ...(rest.length ? [{ label: 'Other weapon choices', ids: rest }] : []),
+      { key: 'lo', req: true, label: lo.length > 1 ? 'Loadout: pick one' : 'Default loadout', ids: lo },
+      ...cols.map((c, i) => { const ids = c.filter((x) => x.startsWith('w:') && W[x.slice(2)]).map((x) => x.slice(2)); return { key: `s${i + 1}`, label: `Wargear slot ${i + 1}${member(ids) ? ": one model's weapon" : ''}${ids.length > 1 ? ', pick one' : ', optional'}`, ids }; }),
+      ...(rest.length ? [{ key: 'x', label: 'Other weapon choices', ids: rest }] : []),
     ].filter((g) => g.ids.length);
-    const W = Object.fromEntries(wgData.map((w) => [w.id, w]));
-    const mid = (x) => (x[0] + x[1]) / 2;
-    const top = TYPES.map((_, k) => Math.max(...wgData.map((w) => mid(w.d[k]))));
-    const many = wgData.length > 1;
     const pct = (x) => ((x / scale) * 100).toFixed(1);
-    const cell = (w, k) => { const [a, b] = w.d[k]; const isTop = many && mid(w.d[k]) === top[k];
+    const cell = (w, k, isTop) => { const [a, b] = w.d[k];
       return `<td class="dm${isTop ? ' top' : ''}" data-l="${TYPES[k][1]}" data-d="${a},${b}"><span class="dv">${a}–${b}</span><span class="track" aria-hidden="true"><span class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></span></span>${isTop ? '<span class="best">Most</span>' : ''}</td>`; };
-    const row = (w) => `<tr${w.def ? ' class="me"' : ''}><th scope="row"><span class="wn">${esc(w.name)}</span>${w.def && !/^Default/.test(w.name) ? ' <span class="muted small">(default)</span>' : ''}${w.likely ? `<br><span class="small muted">Name not shown in game, likely ${esc(w.likely)}</span>` : ''}${w.note ? `<br><span class="small" style="color:var(--text-2)">${esc(w.note)}</span>` : ''}</th>${TYPES.map((_, k) => cell(w, k)).join('')}<td class="dm-c" data-l="Cost">${w.def ? '<span class="muted">Included</span>' : w.swap ? esc(w.swap) : '<span class="soon">Coming soon</span>'}</td></tr>`;
-    const d0 = wgData.find((w) => w.def) || wgData[0];
-    const mids = d0.d.map(mid);
-    const kb = mids.indexOf(Math.max(...mids)), kw = mids.indexOf(Math.min(...mids));
-    const lead = `<p class="ug-lead">With <strong>${esc(d0.name)}</strong> it hits hardest against <strong>${TYPES[kb][1]}</strong> targets (${d0.d[kb][0]}–${d0.d[kb][1]} per hit) and weakest against <strong>${TYPES[kw][1]}</strong> (${d0.d[kw][0]}–${d0.d[kw][1]}).${many ? ' <span class="best">Most</span> marks the choice that hits hardest against each target type.' : ''}</p>`;
+    const row = (g, w) => {
+      // "Most" compares choices in the same slot only, so a one-model weapon is never ranked against a whole-squad weapon.
+      const top = TYPES.map((_, k) => g.ids.length > 1 && mid(w.d[k]) === Math.max(...g.ids.map((id) => mid(W[id].d[k]))));
+      const [c1, c2] = w.def ? [0, 0] : pc(w.swap);
+      return `<tr data-pick="${g.key}"${g.req ? ' data-req' : ''} data-pid="${w.id}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(w.name)}"${!g.req && /for the unit/i.test(w.note) ? ' data-swaps' : ''}${w.def ? ' class="me picked"' : ''}><th scope="row"><span class="wn">${esc(w.name)}</span>${w.def ? ' <span class="pk-state small">(picked)</span>' : ''}${w.likely ? `<br><span class="small muted">Name not shown in game, likely ${esc(w.likely)}</span>` : ''}${w.note ? `<br><span class="small" style="color:var(--text-2)">${esc(w.note)}</span>` : ''}</th>${TYPES.map((_, k) => cell(w, k, top[k])).join('')}<td class="dm-c" data-l="Cost">${w.def ? '<span class="muted">Included</span>' : w.swap ? esc(w.swap) : '<span class="soon">Coming soon</span>'}</td></tr>`;
+    };
+    const d0 = wgData.find((w) => w.def) || W[lo[0]];
     return `<section aria-labelledby="h-wg">
-<h2 id="h-wg">Damage by target type</h2>
-${lead}
+<h2 id="h-wg">Wargear and damage</h2>
+<p class="ug-lead" data-hardest>${hardest(d0)}</p>
+<p class="small muted" data-pick-help>Default loadout shown. ${groups.length > 1 || lo.length > 1 ? '<span class="best">Most</span> marks the choice in each slot that hits hardest against a target type.' : ''}</p>
 <div class="table-wrap"><table class="dmx" data-dmx data-scale="${scale}" data-f0="${rc.f0}"><thead><tr><th scope="col">Weapon choice</th>${TYPES.map(([k, l]) => `<th scope="col" class="n">${gi(k)} ${l}</th>`).join('')}<th scope="col">Cost to equip</th></tr></thead>
-${groups.map((g) => `<tbody><tr class="grp"><th colspan="6" scope="colgroup">${esc(g.label)}</th></tr>${g.ids.map((id) => row(W[id])).join('')}</tbody>`).join('')}
+${groups.map((g) => `<tbody><tr class="grp"><th colspan="6" scope="colgroup">${esc(g.label)}</th></tr>${g.ids.map((id) => row(g, W[id])).join('')}</tbody>`).join('')}
 </table></div>
 <p class="small muted" style="margin:6px 0 0">Damage for one hit, as a low to high range. Bars share one scale, 0 to ${scale}.${rc.mods.some((x) => x.dmg) ? ' Ticks in the research calculator change these numbers.' : ''}</p>
-</section>` ;
+<script type="application/json" data-hardest-json>${JSON.stringify(Object.fromEntries(wgData.map((w) => [w.id, hardest(w)]))).replace(/</g, '\\u003c')}</script>
+</section>`;
   })() : `<section class="panel gap" aria-labelledby="h-wg"><h2 id="h-wg">Damage by target type</h2><p class="muted" style="margin:0">Coming soon.</p></section>`;
 
   const passives = u.text.passives || [], abil = u.text.abilities || [];
-  const extra = passives.length || abil.length ? `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2><div class="grid" style="--min:240px">
-${passives.map((p) => `<div class="card"><div class="meta">Passive upgrade</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${esc(p.cost)}</div></div>`).join('')}
-${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${srcLink(p.src)}</div></div>`).join('')}
-</div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon.</p></section>` : '';
+  // Abilities and upgrades, grouped like the Wargear menu: always there, comes with a weapon, or one pick per slot.
+  const extra = passives.length || abil.length ? (() => {
+    const all = [...passives.map((p) => ({ ...p, kind: 'Passive upgrade' })), ...abil.map((p) => ({ ...p, kind: 'Ability' }))].map((p) => {
+      let about = p.about || '', kind = p.kind, c = p.cost || '';
+      if (/^Equipment\.\s*/.test(about)) { kind = 'Equipment'; about = about.replace(/^Equipment\.\s*/, ''); }
+      const un = about.match(/\s*Costs ([^.]*?R[^.]*?) to unlock\.?/);
+      if (un) { about = about.replace(un[0], '').trim(); c = un[1]; }
+      return { ...p, about, kind, c };
+    });
+    const by = Object.fromEntries(all.map((p) => [p.name, p]));
+    const grant = {};
+    for (const [wid, n] of Object.entries({ ...(L.grants || {}), ...(L.colGrants || {}) })) if (by[n]) grant[n] = W[wid]?.name || wid;
+    const slots = cols.map((c, i) => ({ key: `s${i + 1}`, i, names: c.filter((x) => !x.startsWith('w:') && by[x] && !grant[x]) })).filter((g) => g.names.length);
+    const inSlot = new Set(slots.flatMap((g) => g.names));
+    const card = (p, key) => { const [c1, c2] = key ? pc(p.c) : [0, 0];
+      return `<div class="card"${key ? ` data-pick="${key}" data-pid="${esc(slug(p.name))}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(p.name)}"` : ''}><div class="meta">${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p>${grant[p.name] ? `<div class="meta">Comes with ${esc(grant[p.name])}</div>` : ''}${p.c ? `<div class="meta">${esc(p.c)}</div>` : ''}</div>`; };
+    const always = all.filter((p) => !inSlot.has(p.name) && !grant[p.name]);
+    const withW = all.filter((p) => grant[p.name]);
+    const grp = (title, items, key) => (items.length ? `<h3 class="ab-grp">${esc(title)}</h3><div class="grid" style="--min:220px">${items.map((p) => card(p, key)).join('')}</div>` : '');
+    return `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2>
+${grp(slots.length || withW.length ? 'Always has' : 'Abilities and upgrades', always)}
+${grp('Comes with a weapon choice', withW)}
+${slots.map((g) => grp(`Wargear slot ${g.i + 1}: ${g.names.length > 1 ? 'pick one' : 'optional'}`, g.names.map((n) => by[n]), g.key)).join('')}
+<p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon.</p></section>`;
+  })() : '';
 
   const st = stratsFor(m, u.id);
   // In-game unit panel, laid out like the game's unit panel and WARGEAR menu.
   // Loadouts: pick one. Each column of the WARGEAR menu feeds one slot: pick one item per column.
-  const hud = (() => {
-    const L = u.text.wargear_layout || {};
-    const items = {}, order = [];
-    const add = (id, x) => { items[id] = x; order.push(id); };
-    const dmgBody = (w) => `<div class="hud-dmg">${TYPES.map(([, label], k) => `<div>${gi(['light', 'heavy', 'vehicle', 'structure'][k])}<span>${label}</span><b>${w.d[k][0]}–${w.d[k][1]}</b></div>`).join('')}</div>`;
-    const split = (p, kind) => {
-      let about = p.about || '', k = kind, c = p.cost || '', lead = '';
-      if (/^Equipment\.\s*/.test(about)) { k = 'Equipment'; about = about.replace(/^Equipment\.\s*/, ''); }
-      const un = about.match(/\s*Costs ([^.]*?R[^.]*?) to unlock\.?/);
-      if (un) { about = about.replace(un[0], '').trim(); c = un[1]; }
-      return { k, about, raw: c, cost: costRow(c, lead) || (c ? `<div class="gt-cost"><span class="gt-lead">${esc(c)}</span></div>` : '') };
-    };
-    // Column entries: 'w:<wargear id>' for a weapon upgrade, else an ability name. { items, n } repeats a column n times (one per member, as in the game).
-    const colSpec = (L.columns || []).flatMap((c) => { const o = Array.isArray(c) ? { items: c, n: 1 } : c; return Array.from({ length: o.n || 1 }, () => o.items); });
-    const inCol = new Set(colSpec.flat().filter((x) => x.startsWith('w:')).map((x) => x.slice(2)));
-    wgData.forEach((w) => add('w:' + w.id, { g: 'gun', name: w.name, raw: inCol.has(w.id) ? w.swap || '' : '', card: gtCard({ title: w.name, kind: w.def ? 'Default loadout' : inCol.has(w.id) ? 'Weapon upgrade' : 'Weapon loadout', desc: w.note ? w.note + '.' : '', body: dmgBody(w), cost: w.def ? '' : costRow(w.swap || '', inCol.has(w.id) ? 'Cost' : 'Swap') }) }));
-    abil.forEach((p) => { const x = split(p, 'Active ability'); add('a:' + p.name, { g: x.k === 'Equipment' ? 'equip' : 'abil', name: p.name, raw: x.raw, card: gtCard({ title: p.name, kind: x.k, desc: x.about, cost: x.cost }) }); });
-    passives.forEach((p) => { const x = split(p, 'Passive ability'); add('a:' + p.name, { g: x.k === 'Equipment' ? 'equip' : 'up', name: p.name, raw: x.raw, card: gtCard({ title: p.name, kind: x.k, desc: x.about, cost: x.cost }) }); });
-    if (!order.length) return '';
-    const N = (n) => (n.startsWith('w:') ? (items[n] ? n : null) : items['a:' + n] ? 'a:' + n : null);
-    // Game icons cut from in-game footage, when we have them.
-    const wgIcon = (id) => { const n = id.startsWith('w:') ? 'w-' + id.slice(2) : slug(id.slice(2)); const own = `/assets/icons/${m.id}/wg/${u.id}/${n}.webp`, f = `/assets/icons/${m.id}/wg/${n}.webp`; return existsSync('.' + own) ? own : existsSync('.' + f) ? f : ''; };
-    const lo = (L.loadouts || wgData.filter((w) => !inCol.has(w.id)).map((w) => w.id)).map((id) => 'w:' + id).filter((id) => items[id]);
-    const loIdx = lo.map((id) => wgData.findIndex((w) => 'w:' + w.id === id));
-    const grants = Object.fromEntries(Object.entries(L.grants || {}).map(([w, n]) => ['w:' + w, N(n)]).filter(([, x]) => x));
-    const cols = colSpec.map((c) => c.map(N).filter(Boolean)).filter((c) => c.length);
-    const used = new Set([...lo, ...Object.values(grants), ...cols.flat()]);
-    const byPick = new Set(Object.values(L.colGrants || {}).map(N).filter(Boolean)); // abilities that come with a column pick are not always there
-    const fixed = [...(L.fixed || []).map(N).filter(Boolean), ...order.filter((id) => !used.has(id) && !byPick.has(id) && !(L.fixed || []).map(N).includes(id))];
-    const def = Math.max(0, lo.findIndex((id) => wgData[loIdx[lo.indexOf(id)]]?.def));
-    const wIdx = Object.fromEntries(wgData.map((w, i) => ['w:' + w.id, i]));
-    const data = { lo, loIdx, wIdx, def, grants, fixed, cols, known: !!L.columns, items: Object.fromEntries(order.map((id) => [id, { g: items[id].g, n: items[id].name, c: items[id].raw || '', i: wgIcon(id) }])) };
-    const pic = artPath(m.id, 'units', u.id);
-    return `<section aria-labelledby="h-hud"><h2 id="h-hud">In-game panel</h2>
-<p class="small muted">Laid out like the unit panel in the game. Open <b>Wargear</b> to pick a loadout and upgrades. ${L.columns ? 'Each column fills one slot, so you can pick only one item from each column.' : ''} Click any slot to see what it does.</p>
-<div class="hud" data-hud>
-<div class="hud-tip" data-hud-tip aria-live="polite">${items[lo[def] || order[0]].card}</div>
-<div class="hud-panel">
-<div class="hud-card">
-<div class="hud-name">${esc(u.name)}</div>
-<div class="hud-top">${pic ? `<img src="${pic}" alt="" loading="lazy" decoding="async">` : ''}
-<div class="hud-role">${gi(/vehicle|walker|tank|dreadnought|transport|knight|naut|gargant|construct|engine|artillery|aircraft|flyer/i.test((u.role || '') + ' ' + u.name) ? 'vehicle' : (now.armour ?? 0) >= 5 ? 'heavy' : 'light')}<span>${esc(u.role || 'Unit')}</span></div>
-${u.text.about ? `<ul class="hud-traits">${u.text.about.split(/(?<=\.)\s+/).slice(0, 2).map((t) => `<li>${esc(t.replace(/\.$/, ''))}</li>`).join('')}</ul>` : ''}</div>
-${now.hp != null ? `<div class="hud-hp"><div class="hud-hpbar"></div><span>${K('hp', now.hp)} / ${K('hp', now.hp)}</span></div>` : ''}
-<div class="hud-stats">${v(s.models) != null ? `<span title="Members">${gi('man')}${v(s.models)}/${v(s.models)}</span>` : ''}${now.armour != null ? `<span title="Armour">${gi('shield')}${K('armour', now.armour)}</span>` : ''}${now.ap != null ? `<span title="Armour penetration">${gi('ap')}${K('ap', now.ap)}</span>` : ''}</div>
-</div>
-<div class="hud-wg">
-<div class="hud-bar"><span class="hud-u">U</span><b>Wargear</b><button type="button" class="hud-tog" data-hud-tog aria-expanded="false" aria-label="Open the Wargear menu">+</button></div>
-<div class="hud-menu" data-hud-menu hidden></div>
-<div class="hud-slots" data-hud-slots></div>
-<p class="hud-sum" data-hud-sum></p>
-</div>
-</div>
-<script type="application/json" data-hud-json>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
-${order.map((id) => `<template data-card="${esc(id)}">${items[id].card}</template>`).join('')}
-</div></section>`;
-  })();
 
   const stBox = st.length ? `<section aria-labelledby="h-st"><h2 id="h-st">Stratagems</h2><p class="small muted">Choosing the ${esc(u.name)} as your Commander gives these three stratagems. You pay for them with Command Points (CP).</p><div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">CP</th><th class="n">Cooldown</th></tr></thead><tbody>${st.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${x.cp}</td><td class="n">${x.time} s</td></tr>`).join('')}</tbody></table></div></section>` : '';
   const arm = v(s.armour);
@@ -477,7 +448,7 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
   // Jump links to each part of the page, in page order.
   const rcHtml = rcBox(m, u, rc);
   const toc = `<nav class="ug-toc" aria-label="On this page"><span class="muted">On this page:</span> ${[
-    ['h-wg', 'Damage'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], hud && ['h-hud', 'In-game panel'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
+    ['h-wg', 'Wargear and damage'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
   ].filter(Boolean).map(([id, l]) => `<a href="#${id}">${l}</a>`).join(' · ')}</nav>`;
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
@@ -492,7 +463,7 @@ ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag in
 <p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
 ${toc}
-<div class="cols"><div class="main">${wargear}${bestBox}${extra}${stBox}${hud}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${simBox}</div>
+<div class="cols"><div class="main">${wargear}${bestBox}${extra}${stBox}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${simBox}</div>
 <aside class="side">${vetBox}${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id)).replace('<section class="infobox"', '<section class="infobox ib-unit"');
 }
 
