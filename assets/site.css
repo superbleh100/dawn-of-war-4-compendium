@@ -618,8 +618,9 @@ tr.me .muted { color: var(--text-2); }
 
 /* gauntlet: map page */
 .map-lead { max-width: 760px; }
-.mapwrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 16px 24px; align-items: start; }
-.map-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.mapwrap { display: flex; flex-direction: column; gap: 14px; }
+.mapwrap > .mapview { width: 100%; max-width: 800px; container-type: inline-size; }
+.map-side { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 24px; align-items: start; }
 .mapview { border: 1px solid var(--line); }
 .mapview .ly-pv { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mapview path.ly-bl { fill: var(--well); stroke: var(--bad); stroke-width: 1.5; }
@@ -630,10 +631,11 @@ tr.me .muted { color: var(--text-2); }
 .mapwrap:has(#ly-bl:not(:checked)) .mapview path.ly-bl,
 .mapwrap:has(#ly-pv:not(:checked)) .mapview .ly-pv { display: none; }
 .mapwrap:has(#ly-pv:not(:checked)) .mapview.has-pv path.ly-gr { fill: var(--map); }
-.ly-set { margin: 0; padding: 10px 14px 12px; background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+.ly-set { margin: 0; padding: 6px 14px 10px; background: var(--panel); border: 1px solid var(--line); min-width: 0; max-width: 800px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.ly-set legend { float: left; margin-right: 4px; }
 .ly-set legend { padding: 0 4px; font-family: var(--head); font-weight: 700; font-size: 15px; color: var(--text); }
 .ly-in { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.ly-row { display: grid; grid-template-columns: 16px 16px 1fr auto; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; color: var(--text-2); cursor: pointer; border-bottom: 1px solid var(--line); }
+.ly-row { display: grid; grid-template-columns: 16px 16px 1fr auto; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; color: var(--text-2); cursor: pointer; }
 label.ly-row::before { content: ''; width: 16px; height: 16px; border: 1px solid var(--line-2); background: var(--well); grid-column: 1; grid-row: 1; box-sizing: border-box; font: 700 12px/14px var(--body); text-align: center; color: var(--on-brass); }
 .ly-in:checked + label.ly-row::before { content: '✓'; background: var(--brass); border-color: var(--brass); }
 .ly-in:checked + label.ly-row { color: var(--text); }
@@ -647,9 +649,11 @@ label.ly-row::before { content: ''; width: 16px; height: 16px; border: 1px solid
 .sw-bl { background: var(--well); border: 1.5px solid var(--bad); }
 .sw-pv { background: var(--img-bg) center / cover; border: 1px solid var(--line-2); }
 .sw-rq, .sw-pw { border: 1px dashed var(--line-2); border-radius: 50%; }
-.ly-more { margin: 0; padding: 0; }
+.ly-more { margin: 0; padding: 0; display: contents; }
 .ly-soon { cursor: default; color: var(--text-3); }
 .ly-soon::before { content: ''; grid-column: 1; }
 .ly-soon .soon { grid-column: 4; font-size: 13px; }
-.ly-note { margin: 8px 0 0; }
-@media (max-width: 720px) { .mapwrap { grid-template-columns: 1fr; } }
+.ly-note { margin: 4px 0 0; flex-basis: 100%; }
+.ly-n { padding-left: 2px; }
+/* Over the game preview, our start discs are sized to cover the game's own start icons, so each start has one marker. */
+.mapwrap:has(#ly-pv:checked) .mapview .st { width: 11.5cqw; height: 11.5cqw; font-size: 5.5cqw; line-height: 11.5cqw; box-shadow: 0 0 0 1.6cqw var(--bg); }

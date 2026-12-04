@@ -143,7 +143,8 @@ ${shot ? box('pv', true, `<span class="ly-sw sw-pv" aria-hidden="true" style="ba
 <p class="lead map-lead">${esc(mp.name)} is a ${TEAM[mp.players]} map for ${mp.players} players, with ${mp.starts.length} start positions. It is played as ${esc(mp.type)}${modeLinks ? ` in ${modeLinks}` : ''}.${tw ? ` The same layout is played as ${esc(tw.type)} on <a href="/maps/${tw.id}/">${esc(tw.name)}</a>.` : ''}</p>
 <div class="mapwrap">
 ${view}
-<aside class="map-side">${layers}<section class="panel"><dl class="facts">
+${layers}
+<aside class="map-side"><section class="panel"><dl class="facts">
 <dt>Players</dt><dd>${mp.players} (${TEAM[mp.players]})</dd>
 <dt>Match type</dt><dd>${modeIco(mp.type, 20)}<a href="/modes/${mp.type.toLowerCase()}/">${mp.type}</a></dd>
 <dt>Played in</dt><dd>${modeLinks || '<span class="muted">Coming soon</span>'}</dd>
