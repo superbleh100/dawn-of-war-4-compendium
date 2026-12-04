@@ -914,3 +914,12 @@ details.ug-more > summary:focus-visible { outline: 2px solid var(--brass); outli
   table.dmx td.dm .best { grid-column: 3; grid-row: 1; margin: 0; }
   table.dmx td.dm .track { grid-column: 4; }
 }
+/* Armour panel: matchups against the other factions. */
+.ar-h { font-size: 18px; margin: 14px 0 6px; }
+details.ar-more > summary { cursor: pointer; color: var(--brass); }
+details.ar-more > summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+details.ar-more .table-wrap { margin-top: 8px; }
+@media (max-width: 640px) {
+  .table-wrap table.ar-table th:first-child, .table-wrap table.ar-table td:first-child { position: static; box-shadow: none; max-width: none; }
+  table.ar-table th, table.ar-table td { padding: 8px 6px; }
+}

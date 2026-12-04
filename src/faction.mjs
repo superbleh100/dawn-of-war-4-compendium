@@ -393,7 +393,7 @@ ${S.length ? `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratage
 }
 
 /* ---------- Unit page ---------- */
-export function unitPage(m, u) {
+export function unitPage(m, u, facs = []) {
   const s = u.stats_base || {}, a = u.stats_after_all_research || {};
   const b = m.B[u.built_at];
   const hasAfter = a.hp && v(a.hp) !== v(s.hp);
@@ -608,15 +608,48 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
     const g = v(top.stats_base.armour) - myAp;
     apLine = `<p class="small" style="margin:0">Its AP ${myAp} does full damage to ${full.length} of ${others.length} other ${esc(m.adj)} units. Against the <a href="${top.url}">${esc(top.name)}</a> (Armour ${v(top.stats_base.armour)}) it does ${g > 0 ? `${g * 8}% less` : 'full'} damage. <span class="muted">(calculation from the Armour rule)</span></p>`;
   }
+  const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
+  // Against the enemy: each other faction's units, with base Armour/AP where known, else after all research (†).
+  const cut = (armX, apX) => Math.min(100, Math.max(0, armX - apX) * 8);
+  const cutTxt = (c) => (c ? `${c}% less` : 'full');
+  const foes = facs.filter((f) => f.id !== m.id).map((f) => ({ f, us: f.units.map((x) => {
+    const sb = x.stats_base || {}, sa = x.stats_after_all_research || {};
+    const useB = v(sb.armour) != null && v(sb.armour_penetration) != null;
+    const ea = v(useB ? sb.armour : sa.armour), ep = v(useB ? sb.armour_penetration : sa.armour_penetration);
+    return ea == null || ep == null ? null : { x, ea, ep, after: !!x.onlyAfter || !useB };
+  }).filter(Boolean) })).filter((g) => g.us.length);
+  let foeBox = '';
+  if (foes.length && (arm != null || myAp != null)) {
+    const nm = (r) => `<a href="${r.x.url}">${esc(r.x.name)}</a>${r.after ? '<span class="muted" title="After all research">†</span>' : ''}`;
+    const lines = foes.map(({ f, us }) => {
+      const parts = [];
+      if (myAp != null) {
+        const full = us.filter((r) => r.ea <= myAp).length;
+        const top = us.reduce((p, r) => (r.ea > p.ea ? r : p), us[0]);
+        parts.push(`its AP ${myAp} does full damage to ${full}${top.ea > myAp ? `; it is cut most against the ${nm(top)} (Armour ${top.ea}, <strong>${cutTxt(cut(top.ea, myAp))}</strong>)` : ''}`);
+      }
+      if (arm != null) {
+        const thru = us.filter((r) => r.ep >= arm);
+        const low = us.reduce((p, r) => (r.ep < p.ep ? r : p), us[0]);
+        parts.push(`${thru.length} have AP ${arm} or more and get through its Armour ${arm} at full damage${low.ep < arm ? `; lowest is the ${nm(low)} (AP ${low.ep}): <strong>${cutTxt(cut(arm, low.ep))}</strong>` : ''}`);
+      }
+      return `<li><strong>${esc(f.name)}</strong> <span class="muted">(${us.length} units)</span>: ${parts.join('. ')}.</li>`;
+    }).join('');
+    const rows = foes.flatMap(({ f, us }) => us.map((r) => { const c1 = myAp == null ? null : cut(r.ea, myAp), c2 = arm == null ? null : cut(arm, r.ep);
+      return `<tr><td>${nm(r)}</td><td>${esc(f.name)}</td><td class="n" data-v="${r.ea}">${r.ea}</td>${myAp != null ? `<td class="n" data-v="${c1}">${c1 ? `${c1}% less` : '<strong>full</strong>'}</td>` : ''}<td class="n" data-v="${r.ep}">${r.ep}</td>${arm != null ? `<td class="n" data-v="${c2}">${c2 ? `${c2}% less` : '<strong>full</strong>'}</td>` : ''}</tr>`; })).join('');
+    const anyAfter = foes.some((g) => g.us.some((r) => r.after));
+    foeBox = `<h3 class="ar-h">Against the other factions</h3><ul class="plain small ar-foes">${lines}</ul>
+<details class="ar-more"><summary class="small">Every enemy unit (${foes.reduce((n, g) => n + g.us.length, 0)})</summary><div class="table-wrap"><table data-sort class="ar-table"><thead><tr>${th('Unit')}${th('Faction')}${th('Armour', 1)}${myAp != null ? th(`Its AP ${myAp} does`, 1) : ''}${th('AP', 1)}${arm != null ? th(`Against its Armour ${arm}`, 1) : ''}</tr></thead><tbody>${rows}</tbody></table></div></details>
+<p class="small muted" style="margin:6px 0 0">Calculation from the Armour rule, before Invulnerable saves.${anyAfter ? ' † = after all research; base values coming soon.' : ''}</p>`;
+  }
   // One Armour panel: what this unit's Armour stops, then what its own AP does to other units.
   const bestBox = arm != null || apLine ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar">Armour and AP</h2>
-${arm != null ? `<p class="small" style="margin:0 0 6px">Armour ${arm}: each point above the attacker's AP cuts damage by 8%. ${[...new Set([1, Math.ceil(arm / 2), arm])].map((ap) => `AP ${ap} ${arm - ap > 0 ? `does <strong>${(arm - ap) * 8}% less</strong>` : 'does <strong>full</strong> damage'}`).join(', ')}. <a href="/rules/#armour">Armour calculator</a></p>` : ''}${best}${apLine}</section>` : '';
+${arm != null ? `<p class="small" style="margin:0 0 6px">Armour ${arm}: each point above the attacker's AP cuts damage by 8%. ${[...new Set([1, Math.ceil(arm / 2), arm])].map((ap) => `AP ${ap} ${arm - ap > 0 ? `does <strong>${(arm - ap) * 8}% less</strong>` : 'does <strong>full</strong> damage'}`).join(', ')}. <a href="/rules/#armour">Armour calculator</a></p>` : ''}${best}${apLine}${foeBox}</section>` : '';
 
   // Similar units: same class (infantry or vehicle).
   const isInf = (x) => m.infantry.includes(x.id);
   const sim = m.units.filter((x) => isInf(x) === isInf(u));
   const sc = (x) => (x == null ? '<td class="n muted" data-v="">—</td>' : `<td class="n" data-v="${x}">${fmt(x)}</td>`);
-  const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
   const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base values coming soon)' : ''}. Click a column to sort. <a href="/compare/?a=${u.id}">Compare it with any unit</a>.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th(m.h1, 1)}${th(m.h2, 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(m.c1(x))}${sc(m.c2(x))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
 
   // Jump links to each part of the page, in page order.

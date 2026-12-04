@@ -40,7 +40,7 @@ page('/factions/', { title: 'Factions', desc: 'The 4 factions of Dawn of War IV:
 const strip = (f) => banner(`faction-${f.id}`, `${f.name} army in battle`, 'strip');
 for (const f of facs) {
   page(f.base, { title: f.name, desc: `${f.adj} buildings, units, research and stratagems in Dawn of War IV, with costs, HP, Armour and sources.`, nav: 'factions', body: factionPage(f, content) });
-  for (const u of f.units) page(u.url, { title: `${u.name} (${f.name})`, desc: `${u.name}: cost, HP, Armour, weapon loadouts and damage, abilities and research. Dawn of War IV.`, nav: 'factions', body: strip(f) + unitPage(f, u) });
+  for (const u of f.units) page(u.url, { title: `${u.name} (${f.name})`, desc: `${u.name}: cost, HP, Armour, weapon loadouts and damage, abilities and research. Dawn of War IV.`, nav: 'factions', body: strip(f) + unitPage(f, u, facs) });
   for (const b of f.buildings) page(b.url, { title: `${b.name} (${f.name} building)`, desc: `${b.name}: cost, HP, Armour, units it builds and research. Dawn of War IV.`, nav: 'factions', body: strip(f) + buildingPage(f, b) });
   for (const x of f.soonUnits) page(x.url, { title: `${x.name} (${f.name})`, desc: `${x.name}: a ${f.adj} unit in Dawn of War IV. Stats coming soon.`, nav: 'factions', body: strip(f) + soonPage(f, x, 'unit') });
   for (const x of f.soonBuildings) page(x.url, { title: `${x.name} (${f.name} building)`, desc: `${x.name}: a ${f.adj} building in Dawn of War IV. Stats coming soon.`, nav: 'factions', body: strip(f) + soonPage(f, x, 'building') });
