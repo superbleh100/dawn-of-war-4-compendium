@@ -7,6 +7,7 @@ export const modeIco = (t, n = 22) => { const p = `/assets/icons/modes/${t.toLow
 const badgeIco = (name, init) => { const p = `/assets/icons/badges/${slug(name)}.webp`; return has(p) ? `<img class="ic ic-img" src="${p}" width="56" height="56" alt="" loading="lazy">` : `<div class="ic" aria-hidden="true">${init}</div>`; };
 const mapShot = (mp) => `/assets/art/maps/${mp.id}.webp`;
 import { searchBox, PATCH } from './layout.mjs';
+import { groundRoute } from './route.mjs';
 
 export function factionsPage(facs, content) {
   const ready = '<span class="tag" style="color:var(--good);border-color:rgba(127,209,139,0.4)">Ready</span>';
@@ -105,8 +106,28 @@ export const mapLayers = (mp) => {
   rs.forEach((r, i) => ((rs.filter((o, j) => j !== i && inside(r[0], o)).length % 2 ? holes : ground).push(r)));
   const area = ground.reduce((a, r) => a + ringArea(r), 0) - holes.reduce((a, r) => a + ringArea(r), 0);
   const d = (list) => list.map((r) => 'M' + r.map((p) => p.join(',')).join(' ') + 'Z').join(' ');
-  return { holes: holes.length, pieces: ground.length, share: Math.round((area / (262 * 266)) * 100), holePath: d(holes) };
+  return { rings: rs, holes: holes.length, pieces: ground.length, share: Math.round((area / (262 * 266)) * 100), holePath: d(holes) };
 };
+
+// Ground route length for a 2-player map, as a percent of the corner-to-corner length (worked out once per map).
+const walkMemo = new Map();
+const walkOf = (mp) => {
+  if (mp.starts.length !== 2) return null;
+  if (!walkMemo.has(mp.id)) {
+    const s = [...mp.starts].sort((a, b) => a[0].localeCompare(b[0]));
+    const r = groundRoute(mapLayers(mp).rings, s[0].slice(1), s[1].slice(1));
+    walkMemo.set(mp.id, r ? r.length / Math.hypot(262, 266) : null);
+  }
+  return walkMemo.get(mp.id);
+};
+// Rank of this map's walk among all 1v1 layouts (a map and its same-layout twin count once), shortest first.
+const walkRank = (mp, maps) => {
+  const own = walkOf(mp);
+  if (own == null) return null;
+  const layouts = maps.filter((x) => x.players === 2 && walkOf(x) != null && !(x.same && maps.some((y) => y.name === x.same && y.players === 2)));
+  return { n: layouts.filter((x) => walkOf(x) < own - 1e-9).length + 1, of: layouts.length };
+};
+const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 
 export function mapPage(mp, maps, modes) {
   const tw = twin(mp, maps);
@@ -114,6 +135,12 @@ export function mapPage(mp, maps, modes) {
   const i = sorted.findIndex((x) => x.id === mp.id);
   const prev = sorted[(i - 1 + sorted.length) % sorted.length], next = sorted[(i + 1) % sorted.length];
   const alike = maps.filter((x) => x.id !== mp.id && x.players === mp.players && x !== tw).sort((a, b) => (b.type === mp.type) - (a.type === mp.type) || a.name.localeCompare(b.name)).slice(0, 4);
+  // 1v1: one entry per layout (a twin pair counts once), ranked by walk to enemy, shortest first.
+  const layouts = mp.players === 2 ? maps.filter((x) => x.players === 2 && walkOf(x) != null && !(x.same && maps.some((y) => y.name === x.same && y.players === 2))).sort((a, b) => walkOf(a) - walkOf(b) || a.name.localeCompare(b.name)) : [];
+  const ownLayout = layouts.find((x) => x === mp || x === tw);
+  const nearest = ownLayout ? layouts.filter((x) => x !== ownLayout).sort((a, b) => Math.abs(walkOf(a) - walkOf(mp)) - Math.abs(walkOf(b) - walkOf(mp)) || walkOf(a) - walkOf(b)).slice(0, 4).sort((a, b) => walkOf(a) - walkOf(b)) : [];
+  const layoutRank = (x) => layouts.filter((y) => walkOf(y) < walkOf(x) - 1e-9).length + 1;
+  const layoutTwin = (x) => twin(x, maps);
   const dist = (p, q) => Math.hypot(p[1] - q[1], p[2] - q[2]);
   const near = (p) => mp.starts.filter((q) => q !== p).reduce((a, q) => (dist(p, q) < dist(p, a) ? q : a));
   const far = (p) => mp.starts.filter((q) => q !== p).reduce((a, q) => (dist(p, q) > dist(p, a) ? q : a));
@@ -122,21 +149,24 @@ export function mapPage(mp, maps, modes) {
   const starts = [...mp.starts].sort((a, b) => a[0].localeCompare(b[0]));
   const L = mapLayers(mp);
   const shot = has(mapShot(mp));
+  // Ground route: the shortest walk from start A to start B over the traced open ground (1v1 maps only).
+  const route = starts.length === 2 ? groundRoute(L.rings, starts[0].slice(1), starts[1].slice(1)) : null;
+  const routePct = route ? Math.round((route.length / diag) * 100) : 0;
+  const rank = route ? walkRank(mp, maps) : null;
   // Modes whose match types include this map's type.
   const playedIn = (modes?.modes || []).filter((m) => m.match_types === true && (m.facts.find((f) => f[0] === 'Match types')?.[1] || '').includes(mp.type));
   const modeLinks = playedIn.map((m) => `<a href="/modes/${m.id}/">${esc(m.name)}</a>`).join(' and ');
   const box = (id, on, label) => `<input type="checkbox" id="ly-${id}" class="ly-in"${on ? ' checked' : ''}><label for="ly-${id}" class="ly-row">${label}</label>`;
-  const soonRow = (sw, label) => `<li class="ly-row ly-soon"><span class="ly-sw ${sw}" aria-hidden="true"></span><span>${label}</span><span class="soon">Coming soon</span></li>`;
   const layers = `<fieldset class="ly-set"><legend>Layers</legend>
 ${box('st', true, `<span class="ly-sw sw-st" aria-hidden="true"></span><span>Start positions</span><span class="ly-n">${mp.starts.length}</span>`)}
 ${box('gr', true, `<span class="ly-sw sw-gr" aria-hidden="true"></span><span>Open ground</span><span class="ly-n">${L.share}%</span>`)}
 ${L.holes ? box('bl', false, `<span class="ly-sw sw-bl" aria-hidden="true"></span><span>Blocked areas</span><span class="ly-n">${L.holes}</span>`) : ''}
 ${shot ? box('pv', true, `<span class="ly-sw sw-pv" aria-hidden="true" style="background-image:url(${mapShot(mp)})"></span><span>Game preview</span><span class="ly-n"></span>`) : ''}
-<ul class="plain ly-more">${soonRow('sw-rq', 'Requisition points')}${soonRow('sw-pw', 'Power nodes')}</ul>
-<p class="small muted ly-note">Open ground is the share of the square that units can walk on. Blocked areas are cliffs, buildings or pits inside it.</p></fieldset>`;
-  const view = `<div class="mapview mapbox big${shot ? ' has-pv' : ''}">${shot ? `<img class="ly-pv" src="${mapShot(mp)}" width="269" height="268" alt="" decoding="async">` : ''}<svg viewBox="0 0 262 266" preserveAspectRatio="none" role="img" aria-label="Layout drawing of ${esc(mp.name)} with ${mp.starts.length} start positions"><path class="ly-gr" d="${mp.path}"/>${L.holes ? `<path class="ly-bl" d="${L.holePath}"/>` : ''}</svg>${mp.starts.map(([l, x, y]) => `<span class="st" style="left:${((x / 262) * 100).toFixed(1)}%;top:${((y / 266) * 100).toFixed(1)}%">${l}</span>`).join('')}</div>`;
+${route ? box('rt', true, `<span class="ly-sw sw-rt" aria-hidden="true"></span><span>Ground route</span><span class="ly-n">${routePct}%</span>`) : ''}
+<p class="small muted ly-note">Open ground is the share of the square that units can walk on. Blocked areas are cliffs, buildings or pits inside it.${route ? ` Ground route is the shortest walk from ${starts[0][0]} to ${starts[1][0]} on open ground, as a percent of the map's corner-to-corner length.` : ''}</p></fieldset>`;
+  const view = `<div class="mapview mapbox big${shot ? ' has-pv' : ''}">${shot ? `<img class="ly-pv" src="${mapShot(mp)}" width="269" height="268" alt="" decoding="async">` : ''}<svg viewBox="0 0 262 266" preserveAspectRatio="none" role="img" aria-label="Layout drawing of ${esc(mp.name)} with ${mp.starts.length} start positions"><path class="ly-gr" d="${mp.path}"/>${L.holes ? `<path class="ly-bl" d="${L.holePath}"/>` : ''}${route ? `<polyline class="ly-rt ly-rt-c" points="${route.points.map((p) => p.join(',')).join(' ')}"/><polyline class="ly-rt" points="${route.points.map((p) => p.join(',')).join(' ')}"/>` : ''}</svg>${mp.starts.map(([l, x, y]) => `<span class="st" style="--x:${((x / 262) * 100).toFixed(1)}%;--y:${((y / 266) * 100).toFixed(1)}%">${l}</span>`).join('')}</div>`;
   const startInfo = mp.starts.length === 2
-    ? `<p style="margin:0">${starts.map((p) => `<span class="mono" style="color:var(--brass)">${p[0]}</span> ${compass(p[1], p[2])}`).join(', ')}. The two starts are ${pct(starts[0], starts[1])}% of the map's corner-to-corner length apart.</p>`
+    ? `<p style="margin:0">${starts.map((p) => `<span class="mono" style="color:var(--brass)">${p[0]}</span> ${compass(p[1], p[2])}`).join(', ')}. The two starts are ${pct(starts[0], starts[1])}% of the map's corner-to-corner length apart in a straight line.${route ? ` The shortest walk on open ground is ${routePct}%, about ${(route.length / dist(starts[0], starts[1])).toFixed(1)} times the straight line.` : ''}</p>`
     : `<div class="table-wrap"><table><thead><tr><th>Start</th><th>Where</th><th>Nearest</th><th>Farthest</th></tr></thead><tbody>${starts.map((p) => { const n = near(p), f = far(p); return `<tr><td class="mono" style="color:var(--brass)">${p[0]}</td><td>${compass(p[1], p[2])}</td><td>${n[0]} <span class="muted">${pct(p, n)}%</span></td><td>${f[0]} <span class="muted">${pct(p, f)}%</span></td></tr>`; }).join('')}</tbody></table></div><p class="small muted" style="margin:8px 0 0">Distance is a percent of the map's corner-to-corner length. The game does not show which starts are allies.</p>`;
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/maps/">Maps</a> / ${esc(mp.name)}</nav>
 <div class="title-row"><div><div class="eyebrow">${TEAM[mp.players]} map · ${mp.type}</div><h1>${esc(mp.name)}</h1></div>
@@ -150,13 +180,16 @@ ${layers}
 <dt>Match type</dt><dd>${modeIco(mp.type, 20)}<a href="/modes/${mp.type.toLowerCase()}/">${mp.type}</a></dd>
 <dt>Played in</dt><dd>${modeLinks || '<span class="muted">Coming soon</span>'}</dd>
 <dt>Same layout as</dt><dd>${tw ? `<a href="/maps/${tw.id}/">${esc(tw.name)}</a> (${tw.type})` : 'None'}</dd>
+${route && rank ? `<dt>Walk to enemy</dt><dd>${routePct}%, ${rank.n === rank.of ? 'the longest' : rank.n === 1 ? 'the shortest' : `${ordinal(rank.n)} shortest`} of ${rank.of} 1v1 layouts</dd>` : ''}
 <dt>Biome</dt><dd class="muted">Coming soon</dd>
 <dt>Size</dt><dd class="muted">Coming soon</dd>
 </dl></section>
 <section class="panel"><h2 style="font-size:22px">Start positions</h2>${startInfo}</section>
 </aside></div>
 ${tw ? `<section class="section" style="margin-top:28px"><h2>Same layout, other match type</h2><div class="grid" style="--min:180px;max-width:420px"><a class="mcard" href="/maps/${tw.id}/">${mapThumb(tw)}<div class="t"><div style="font-weight:600">${esc(tw.name)}</div><div class="small muted">${tw.type} · ${tw.players} players</div></div></a></div></section>` : ''}
-${alike.length ? `<section class="section" style="margin-top:28px"><h2>Other ${TEAM[mp.players]} maps</h2><p class="small muted">${esc(mp.type)} first.</p><div class="grid maps-grid" style="--min:180px">${alike.map((x) => `<a class="mcard" href="/maps/${x.id}/">${mapThumb(x)}<div class="t"><div style="font-weight:600">${esc(x.name)}</div><div class="small muted">${x.type} · ${x.players} players</div></div></a>`).join('')}</div><p class="small" style="margin-top:8px"><a href="/maps/?players=${mp.players}">All ${mp.players}-player maps</a></p></section>` : ''}`;
+${nearest.length ? `<section class="section" style="margin-top:28px"><h2>1v1 maps with a similar walk</h2><p class="small muted">The ${nearest.length} other 1v1 layouts whose walk to enemy is nearest to this map's ${Math.round(walkOf(mp) * 100)}%, shortest walk first.</p><div class="grid maps-grid" style="--min:180px">${nearest.map((x) => `<a class="mcard" href="/maps/${x.id}/">${mapThumb(x)}<div class="t"><div style="font-weight:600">${esc(x.name)}</div><div class="small muted">${x.type} · ${x.players} players</div><div class="small">Walk to enemy <strong>${Math.round(walkOf(x) * 100)}%</strong></div></div></a>`).join('')}</div>
+<h3 id="walk-rank" style="margin:22px 0 8px">All ${layouts.length} 1v1 layouts by walk to enemy</h3><div class="table-wrap"><table class="mp-rank"><thead><tr><th class="num">Rank</th><th>Map</th><th>Match type</th><th class="num">Walk to enemy</th></tr></thead><tbody>${layouts.map((x) => { const t = layoutTwin(x), me = x === ownLayout; const nm = (y) => (y === mp ? `<strong>${esc(y.name)}</strong>` : `<a href="/maps/${y.id}/">${esc(y.name)}</a>`); return `<tr${me ? ' class="mp-me" aria-current="page"' : ''}><td class="num">${layoutRank(x)}</td><td>${nm(x)}${t ? ` / ${nm(t)}` : ''}${me ? ' <span class="small muted">(this map)</span>' : ''}</td><td>${x.type}${t ? ` / ${t.type}` : ''}</td><td class="num">${Math.round(walkOf(x) * 100)}%</td></tr>`; }).join('')}</tbody></table></div><p class="small muted" style="margin-top:6px">Rank 1 is the shortest walk. Maps that share a layout share a row.</p><p class="small" style="margin-top:8px"><a href="/maps/?players=2">All 2-player maps</a></p></section>` : ''}
+${!nearest.length && alike.length ? `<section class="section" style="margin-top:28px"><h2>Other ${TEAM[mp.players]} maps</h2><p class="small muted">${esc(mp.type)} maps first${mp.players === 2 ? ', then ordered by walk to enemy, shortest first' : ''}.</p><div class="grid maps-grid" style="--min:180px">${alike.map((x) => `<a class="mcard" href="/maps/${x.id}/">${mapThumb(x)}<div class="t"><div style="font-weight:600">${esc(x.name)}</div><div class="small muted">${x.type} · ${x.players} players</div>${walkOf(x) != null ? `<div class="small">Walk to enemy <strong>${Math.round(walkOf(x) * 100)}%</strong></div>` : ''}</div></a>`).join('')}</div><p class="small" style="margin-top:8px"><a href="/maps/?players=${mp.players}">All ${mp.players}-player maps</a></p></section>` : ''}`;
 }
 
 export function badgesPage(content) {
