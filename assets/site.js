@@ -140,37 +140,66 @@
     render();
   }
 
-  // Research calculator on unit pages.
-  const rc = $('[data-rcalc]');
-  if (rc) {
-    const C = JSON.parse($('[data-rcalc-json]', rc).textContent);
-    const boxes = $$('input[type=checkbox]', rc);
+  // Research calculator and Veterancy level on unit pages.
+  const rcJ = $('[data-rcalc-json]');
+  if (rcJ) {
+    const rc = $('[data-rcalc]');
+    const C = JSON.parse(rcJ.textContent);
+    const boxes = rc ? $$('input[type=checkbox]', rc) : [];
+    const vetBtns = $$('[data-vet] button');
+    let vetHp = 0, vetLv = 0;
     const r1 = (x) => Math.round(x * 10) / 10;
     const fmt = (x) => (x >= 10000 ? x.toLocaleString('en-US') : String(x));
-    const calc = () => {
-      const on = boxes.filter((b) => b.checked).map((b) => b.value);
-      const t = {};
-      C.mods.filter((x) => on.includes(x.id)).forEach((x) => { for (const k in x) if (typeof x[k] === 'number') t[k] = (t[k] || 0) + x[k]; });
+    const compute = (t, vh) => {
       const b = C.base, p = (x, k) => (x == null ? null : r1(x * (1 + (t[k] || 0) / 100)));
-      const now = {
-        hp: b.hp == null ? null : Math.round((b.hp + (t.hpFlat || 0)) * (1 + (t.hpPct || 0) / 100)),
+      return {
+        hp: b.hp == null ? null : Math.round((b.hp + (t.hpFlat || 0)) * (1 + ((t.hpPct || 0) + vh) / 100)),
         armour: b.armour == null ? null : b.armour + (t.armour || 0), ap: b.ap == null ? null : b.ap + (t.ap || 0),
         inv: (b.inv || 0) + (t.inv || 0), dmg: 100 + (t.dmg || 0),
         req: p(b.req, 'cost'), pow: p(b.pow, 'cost'), res: p(b.res, 'cost'), time: p(b.time, 'time'), upkeep: p(b.upkeep, 'upkeep'),
       };
-      $$('[data-k]').forEach((el) => { const x = now[el.dataset.k]; if (x != null) { el.textContent = fmt(x); const b0 = applyBase(el.dataset.k); el.classList.toggle('rc-up', b0 != null && String(x) !== b0); } });
-      $$('[data-rk]', rc).forEach((el) => {
-        const k = el.dataset.rk, x = now[k];
-        el.textContent = x == null ? '—' : k === 'dmg' || k === 'inv' ? `${x}%` : k === 'time' ? `${fmt(x)} s` : k === 'upkeep' ? `${fmt(x)}/min` : fmt(x);
-        el.classList.toggle('rc-up', String(x) !== el.dataset.b);
+    };
+    const setVet = (btn) => { press(vetBtns, btn); vetLv = Number(btn.dataset.lv); vetHp = Number(btn.dataset.hp) || 0; };
+    const calc = () => {
+      // Research such as Armoured Wrath starts the unit at a Veterancy level: never show it below that level.
+      const min = Math.max(0, ...boxes.filter((b) => b.checked && b.dataset.vetMin).map((b) => Number(b.dataset.vetMin)));
+      const vb = vetBtns.find((b) => Number(b.dataset.lv) === min && !b.disabled);
+      if (vetLv < min && vb) setVet(vb);
+      vetBtns.forEach((b) => { if (b.dataset.hp !== '') b.disabled = Number(b.dataset.lv) < min; });
+      const on = boxes.filter((b) => b.checked).map((b) => b.value);
+      const t = {};
+      C.mods.filter((x) => on.includes(x.id)).forEach((x) => { for (const k in x) if (typeof x[k] === 'number') t[k] = (t[k] || 0) + x[k]; });
+      const was = compute(t, 0), now = compute(t, vetHp);
+      $$('[data-k]').forEach((el) => {
+        const k = el.dataset.k, x = now[k];
+        if (x == null) return;
+        el.textContent = fmt(x);
+        const b0 = applyBase(k);
+        el.classList.toggle('rc-up', b0 != null && String(was[k]) !== b0);
+        // Veterancy: in a key-facts tile, show the change and the value at level 0, struck through.
+        const v = el.closest('.tile .v');
+        if (!v) return;
+        $$('.vet-d', v).forEach((n) => n.parentNode.removeChild(n));
+        const d = x - was[k];
+        v.classList.toggle('sv-on', vetLv > 0 && d !== 0);
+        if (vetLv > 0 && d) v.insertAdjacentHTML('beforeend', `<span class="sv-delta vet-d ${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲ +' : '▼ −'}${fmt(Math.abs(d))}</span><span class="sv-was vet-d">was <s>${fmt(was[k])}</s></span>`);
       });
+      if (rc) {
+        $$('[data-rk]', rc).forEach((el) => {
+          const k = el.dataset.rk, x = was[k];
+          el.textContent = x == null ? '—' : k === 'dmg' || k === 'inv' ? `${x}%` : k === 'time' ? `${fmt(x)} s` : k === 'upkeep' ? `${fmt(x)}/min` : fmt(x);
+          el.classList.toggle('rc-up', String(x) !== el.dataset.b);
+        });
+      }
+      $$('[data-vet-row]').forEach((r) => r.classList.toggle('me', Number(r.dataset.vetRow) === vetLv));
       document.dispatchEvent(new CustomEvent('rcalc:dmg', { detail: now.dmg / 100 }));
     };
     const base0 = {};
-    $$('[data-rk]', rc).forEach((el) => { base0[el.dataset.rk] = el.dataset.b; });
+    if (rc) $$('[data-rk]', rc).forEach((el) => { base0[el.dataset.rk] = el.dataset.b; });
     const applyBase = (k) => (k in base0 ? base0[k] : null);
     boxes.forEach((b) => b.addEventListener('change', calc));
-    $$('[data-rc-all]', rc).forEach((btn) => btn.addEventListener('click', () => { boxes.forEach((b) => { b.checked = btn.dataset.rcAll === '1'; }); calc(); }));
+    if (rc) $$('[data-rc-all]', rc).forEach((btn) => btn.addEventListener('click', () => { boxes.forEach((b) => { b.checked = btn.dataset.rcAll === '1'; }); calc(); }));
+    vetBtns.forEach((b) => b.addEventListener('click', () => { setVet(b); calc(); }));
     calc();
   }
 
@@ -324,5 +353,13 @@
     if (m) { const box = $('#report-msg'); box.textContent = m; box.hidden = false; }
     rf.t.value = String(Date.now());
     rf.addEventListener('submit', () => { const b = $('.send', rf); setTimeout(() => { b.disabled = true; b.textContent = 'Sending…'; }, 0); });
+  }
+
+  // Work-in-progress banner: open the missing-data list as a pop-up. Without JavaScript the link opens the /missing/ page.
+  const dlg = $('[data-missing-dlg]');
+  if (dlg && dlg.showModal) {
+    $$('[data-missing-open]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); dlg.showModal(); }));
+    $$('[data-missing-close]', dlg).forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   }
 })();

@@ -226,3 +226,26 @@ export const reportSentPage = () => `<h1>Report sent</h1>
 <p><a href="/">Go to the home page</a> or <a href="/report/">send another report</a>.</p>`;
 
 export const notFound = () => `<h1>Page not found</h1><p class="lead">This page does not exist, or it moved.</p><p><a href="/">Go to the home page</a> or use the search above.</p>`;
+
+// Missing data: one list for the banner pop-up and the /missing/ page. Parts come from the data, so they stay up to date.
+export function missingList(facs, md) {
+  const li = (x) => `<li>${esc(x)}</li>`;
+  const names = (xs) => xs.map((x) => x.name).join(', ');
+  const groups = [['All factions', md.all || []], ...facs.map((f) => {
+    const noCost = f.units.filter((u) => f.c1(u) == null);
+    const soon = [...f.soonUnits, ...f.soonBuildings];
+    const after = f.units.filter((u) => u.onlyAfter);
+    return [f.name, [
+      noCost.length ? `Build cost of ${noCost.length} ${noCost.length === 1 ? 'unit' : 'units'}: ${names(noCost)}` : '',
+      soon.length ? `All stats for ${names(soon)}` : '',
+      after.length ? `Stats before research for ${after.length} units` : '',
+      ...(md.factions?.[f.id] || []),
+    ].filter(Boolean)];
+  })].filter(([, xs]) => xs.length);
+  return groups.map(([h, xs]) => `<h3>${esc(h)}</h3><ul>${xs.map(li).join('')}</ul>`).join('');
+}
+export const missingAsk = (from) => `<p class="small" style="margin:8px 0 0">Do you have any of these numbers from the game? <a href="/report/?from=${encodeURIComponent(from)}&amp;kind=missing&amp;topic=${encodeURIComponent('Missing data: ')}">Send them to us</a>. Something else wrong? <a href="/report/?from=${encodeURIComponent(from)}">Report a problem</a>.</p>`;
+export const missingPage = (list) => `<h1>Missing data</h1>
+<p class="lead">This site is a work in progress. These game numbers are not on the site yet.</p>
+${missingAsk('/missing/')}
+<section class="section missing-list">${list}</section>`;

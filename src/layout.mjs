@@ -14,6 +14,14 @@ export const SITE_URL = (process.env.SITE_URL || 'https://dow4compendium.com').r
 export const NOTICE = 'Fan-made, not associated with Games Workshop, Deep Silver or KING Art.';
 const SHARE_IMG = '/assets/art/battle-sm-orks.webp';
 
+// The missing-data list for the work-in-progress banner. build.mjs sets it once.
+let MISSING = { list: '', ask: () => '' };
+export const setMissing = (list, ask) => { MISSING = { list, ask }; };
+const wipBar = (path) => (MISSING.list ? `<div class="wip"><div class="in"><span>This site is a work in progress. Some game data is still missing.</span> <a href="/missing/" data-missing-open>See what is missing</a></div></div>
+<dialog class="missing-dlg" aria-labelledby="md-h" data-missing-dlg><div class="md-head"><h2 id="md-h">Missing data</h2><button type="button" class="md-x" data-missing-close aria-label="Close">×</button></div>
+<p class="small" style="margin:0;color:var(--text-2)">These game numbers are not on the site yet.</p>${MISSING.ask(path)}
+<div class="missing-list">${MISSING.list}</div></dialog>` : '');
+
 const NAV = [
   ['factions', 'Factions', '/factions/'],
   ['modes', 'Game modes', '/modes/'],
@@ -60,6 +68,7 @@ ${body.includes('#gi-') ? giSprite : ''}
 <a class="brand" href="/"><img class="brand-logo" src="/assets/logo-96.webp" width="32" height="32" alt=""><span>DoW IV Compendium</span></a>
 ${searchBox(false)}
 </div></header>
+${wipBar(path)}
 <div class="wrap">
 <details class="side-nav" open><summary>Menu</summary>
 <nav aria-label="Main">

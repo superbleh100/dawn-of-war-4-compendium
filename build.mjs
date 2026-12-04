@@ -1,11 +1,11 @@
 // Builds the static site into dist/. No packages needed: run `node build.mjs`.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { layout, SITE_URL } from './src/layout.mjs';
+import { layout, SITE_URL, setMissing } from './src/layout.mjs';
 import { modesHub, skirmishPage, multiplayerPage, lastStandPage, matchTypePage, modeUrl } from './src/modes.mjs';
 import { banner, v } from './src/lib.mjs';
 import { model, factionPage, unitPage, buildingPage, researchPage, soonPage, artPath } from './src/faction.mjs';
-import { factionsPage, homePage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, reportPage, reportSentPage, notFound } from './src/pages.mjs';
+import { factionsPage, homePage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, reportPage, reportSentPage, notFound, missingList, missingAsk, missingPage } from './src/pages.mjs';
 
 const OUT = 'dist';
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -20,6 +20,8 @@ const orks = model(read('data/orks.json'), content);
 const necrons = model(read('data/necrons.json'), content);
 const admech = model(read('data/adeptus-mechanicus.json'), content);
 const facs = [m, orks, necrons, admech];
+const missing = missingList(facs, read('data/missing.json'));
+setMissing(missing, missingAsk);
 
 rmSync(OUT, { recursive: true, force: true });
 const pages = [];
@@ -54,6 +56,7 @@ page('/rules/', { title: 'Rules and glossary', desc: 'How Armour, AP, target typ
 page('/about/', { title: 'About', desc: 'About the DoW IV Compendium: a fan-made, non-profit Dawn of War IV reference.', nav: '', body: aboutPage(facs, maps) });
 page('/privacy/', { title: 'Privacy', desc: 'Privacy at the DoW IV Compendium: no cookies, no ads, no tracking.', nav: '', body: privacyPage() });
 page('/report/', { title: 'Report a problem', desc: 'Report a wrong number, missing data or a broken page on the DoW IV Compendium.', nav: '', body: reportPage() });
+page('/missing/', { title: 'Missing data', desc: 'Dawn of War IV game data the DoW IV Compendium does not have yet. Send it if you have it.', nav: '', body: missingPage(missing) });
 page('/report/sent/', { title: 'Report sent', desc: 'Your report was sent.', nav: '', body: reportSentPage() });
 page('/404.html', { title: 'Page not found', desc: 'Page not found.', nav: '', body: notFound() });
 
