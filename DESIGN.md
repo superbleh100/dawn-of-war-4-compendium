@@ -1,24 +1,24 @@
 ---
 version: alpha
 name: DoW IV Compendium
-description: Dark wiki look for a Dawn of War IV fan reference. Worn parchment text on soot-dark pages, brass links, blood-red title bars, square corners. One color per faction.
+description: Dark wiki look for a Dawn of War IV fan reference. Gunmetal pages, gold links, bronze title bars, square corners. One color per faction, and one reader theme per faction.
 colors:
-  bg: "#14120e"
-  page: "#1d1a15"
-  panel: "#221f19"
-  panel-2: "#1a1813"
-  well: "#12100c"
-  line: "#3a3429"
-  line-2: "#4c4535"
-  text: "#e8e1d1"
-  text-2: "#c2b8a4"
-  text-3: "#9b927f"
-  brass: "#d6ad5c"
-  brass-2: "#f0cd84"
-  blood: "#5a2620"
-  on-blood: "#f3e6cf"
-  good: "#8fc98a"
-  bad: "#e08a7a"
+  bg: "#0f0f11"
+  page: "#161619"
+  panel: "#1e1e22"
+  panel-2: "#19191c"
+  well: "#0b0b0d"
+  line: "#2e2e34"
+  line-2: "#41414a"
+  text: "#f4f4f5"
+  text-2: "#d3d3d4"
+  text-3: "#97979c"
+  brass: "#ffc441"
+  brass-2: "#ffd97f"
+  blood: "#824f34"
+  on-blood: "#ffffff"
+  good: "#8fd18a"
+  bad: "#f0877a"
   faction:
     space-marines: "#d94a63"
     necrons: "#3fc7c0"
@@ -123,34 +123,35 @@ The site's live tokens are in `assets/site.css` (`:root`). They match the dark c
 
 ## Feel
 
-The site looks like a well-kept fan wiki for a grim war game: dark soot pages, parchment text, brass links, blood-red title bars. It is a reference tool, so it is dense, calm and exact. It is not a marketing page.
+The site looks like a well-kept fan wiki for a grim war game: dark gunmetal pages, light text, gold links, bronze title bars. Readers can switch to a theme for their faction. It is a reference tool, so it is dense, calm and exact. It is not a marketing page.
 
 ## Colors
 
-Dark is the main theme. The light set (`colors.light`) is for documents, print and readers who ask for light mode.
+Dark is the main theme. The light set (`colors.light`) is for documents and print.
 
-- **Text** on page is 13.3:1, **text-2** 8.8:1, **text-3** 5.1:1. All pass WCAG AA (4.5:1) for body text.
+- **Text** on page is 16.4:1, **text-2** 12.1:1, **text-3** 6.2:1. All pass WCAG AA (4.5:1) for body text.
 - **Brass** is for links, the focus ring and pressed buttons. Do not use it for large fills.
 - **Blood** is for title bars (infobox titles, the header's bottom rule). Text on it uses **on-blood**.
 - **Good** and **bad** mark stat changes. They always come with a sign and an arrow (▲ +10, ▼ −5), because color must never carry meaning alone.
 
-### Palettes (trial)
+### Palettes and faction themes
 
-Readers can pick a color palette in the header. The choice stays in their browser (local storage). The palettes are on trial: Bob picks the default, then this file is updated to match it.
+The default palette is **Gunmetal and gold** (Bob's choice, 2026-12-04). The colors at the top of this file are that palette. Readers can switch to one theme per faction with the palette icon in the header. The choice stays in their browser (local storage).
 
-| # | Id | Name | Idea | Kind |
+| # | Id | Name | Colors | Comes from |
 |---|---|---|---|---|
-| 1 | `soot` | Soot and brass | Dawn of War: soot pages, brass links, blood title bars (the default now) | Dark |
-| 2 | `codex` | Codex parchment | Dawn of War: parchment pages, dark ink, deep red title bars (the light set above) | Light |
-| 3 | `gunmetal` | Gunmetal and gold | Like AoE4 World: neutral near-black, gold links, bronze title bars | Dark |
-| 4 | `field` | Field grey | Like COH3 Stats: mid greys, blue links, steel-blue title bars | Dark |
-| 5 | `wiki` | Wiki light | Like Liquipedia: white pages, blue links, navy title bars | Light |
+| 1 | `gunmetal` | Gunmetal and gold | Near-black, gold links, bronze title bars | Default. Inspired by AoE4 World |
+| 2 | `space-marines` | Space Marines | Red-black, bone-gold links, crimson title bars | Blood Ravens: red armour, bone trim |
+| 3 | `necrons` | Necrons | Green-black, glow-green links, deep green title bars | The green glow in the Necron art |
+| 4 | `orks` | Orks | Brown-black, hazard-yellow links, Ork-green title bars | Amber fire and green skin in the Ork art |
+| 5 | `adeptus-mechanicus` | Adeptus Mechanicus | Purple-black, brass links, Mars-red title bars | Red robes and dusk sky in the AdMech art |
 
+- Token names stay the same in every palette: **brass** is the link and accent color, **blood** is the title bar color, even when they are not brass or red.
 - The palette values live in `src/palettes.mjs`. `node scripts/palettes.mjs --write` writes them into `assets/site.css`. Do not edit the palette block in `site.css` by hand.
 - `npm run check` fails if any text color is below 4.5:1 on any surface, or a faction color is below 3:1, in any palette. The browser check runs axe-core color contrast on five pages in each palette.
 - Each palette also sets these tokens: `on-brass` (text on brass), `head-bg` (header and footer), `hover`, `th` (table heads), `stripe` (even table rows), `me` (the picked row), `map` (map shapes) and `img-bg` (behind game art).
-- Dark palettes use the dark faction colors. Light palettes use `colors.light.faction`.
-- In `soot`, text-3 is now #9b927f (was #938a77), so it passes 4.5:1 on table heads and hover rows too.
+- Faction marker colors (below) are the same in every palette.
+- The old Soot and brass palette is retired from the site. Its colors stay in the Design System page history.
 
 ### Faction colors
 

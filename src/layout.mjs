@@ -8,7 +8,11 @@ const ver = (f) => createHash('sha1').update(readFileSync(new URL(`../assets/${f
 const CSS_V = ver('site.css'), JS_V = ver('site.js'), PAL_V = ver('palette.js');
 
 // The palette picker. assets/palette.js applies the stored choice before the page paints.
-const palettePick = `<label class="palette-pick">Colors <select data-palette-pick>${PALETTES.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label>`;
+const palettePick = `<div class="pal" data-pal>
+<button type="button" class="pal-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pal-menu" title="Colors"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.3-1-1.6-1-2.8 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/></svg><span class="sr">Colors</span></button>
+<div class="pal-menu" id="pal-menu" role="menu" aria-label="Colors" hidden>
+${PALETTES.map((p, i) => `<button type="button" role="menuitemradio" aria-checked="${i === 0}" data-palette-set="${p.id}"><span class="sw" aria-hidden="true"><i></i><i></i><i></i></span>${esc(p.name)}${i === 0 ? ' <span class="muted">(default)</span>' : ''}</button>`).join('')}
+</div></div>`;
 
 export const PATCH = { name: 'Hotfix Update 1.0.3', short: '1.0.3' };
 

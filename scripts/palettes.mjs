@@ -6,11 +6,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { PALETTES, checks } from '../src/palettes.mjs';
 
 const css = () => PALETTES.map((p, i) => {
-  const sel = i === 0 ? ':root, :root[data-palette="soot"]' : `:root[data-palette="${p.id}"]`;
+  const sel = i === 0 ? `:root, :root[data-palette="${p.id}"]` : `:root[data-palette="${p.id}"]`;
   const vars = Object.entries(p.c).map(([k, v]) => `--${k}: ${v};`).join(' ');
   const fac = Object.entries(p.fac).map(([k, v]) => `--fac-${k}: ${v};`).join(' ');
   return `${sel} { color-scheme: ${p.scheme}; ${vars} ${fac} }`;
-}).join('\n');
+}).join('\n') + '\n' + PALETTES.map((p) => [p.c.page, p.c.brass, p.c.blood].map((v, k) => `[data-palette-set="${p.id}"] .sw i:nth-child(${k + 1}) { background: ${v}; }`).join(' ')).join('\n');
 
 let fails = 0;
 // assets/palette.js lists the palette ids too (it runs before the page paints, so it cannot import them).

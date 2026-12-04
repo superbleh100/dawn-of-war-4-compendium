@@ -1,39 +1,40 @@
 // Site color palettes: the one source for the palette CSS in assets/site.css,
 // the picker in the header (src/layout.mjs) and the contrast check (scripts/palettes.mjs).
 const DARK_FAC = { 'space-marines': '#d94a63', necrons: '#3fc7c0', orks: '#8fca4a', 'adeptus-mechanicus': '#ef8a3c' };
-const LIGHT_FAC = { 'space-marines': '#b8324c', necrons: '#1f8783', orks: '#4d8420', 'adeptus-mechanicus': '#b85a1a' };
 
+// Gunmetal and gold is the default. Each faction theme takes its colors from that faction's
+// press-kit art: Blood Ravens red and bone, Necron green glow, Ork amber and green, Mars red and dusk purple.
 export const PALETTES = [
-  { id: 'soot', name: 'Soot and brass', scheme: 'dark', fac: DARK_FAC, c: {
-    bg: '#14120e', page: '#1d1a15', panel: '#221f19', 'panel-2': '#1a1813', well: '#12100c',
-    line: '#3a3429', 'line-2': '#4c4535', text: '#e8e1d1', 'text-2': '#c2b8a4', 'text-3': '#9b927f',
-    brass: '#d6ad5c', 'brass-2': '#f0cd84', good: '#8fc98a', bad: '#e08a7a', blood: '#5a2620', 'on-blood': '#f3e6cf',
-    'on-brass': '#14120e', 'head-bg': '#0f0d0a', hover: '#2c271e', th: '#2a251c', stripe: '#1f1c16', me: '#2e2819',
-    map: '#3b3528', 'img-bg': '#0c0d0b' } },
-  { id: 'codex', name: 'Codex parchment', scheme: 'light', fac: LIGHT_FAC, c: {
-    bg: '#ece4d3', page: '#fbf8f1', panel: '#f3ede0', 'panel-2': '#f7f2e7', well: '#efe8d9',
-    line: '#d6ccb6', 'line-2': '#b9ad93', text: '#211d16', 'text-2': '#4a4233', 'text-3': '#6b604c',
-    brass: '#7d5a12', 'brass-2': '#5e430c', good: '#2f6b2a', bad: '#a33a2a', blood: '#7a2a22', 'on-blood': '#fbf3ea',
-    'on-brass': '#fbf8f1', 'head-bg': '#e9e0cc', hover: '#ebe1cb', th: '#e8dfcb', stripe: '#f6f1e6', me: '#f0e2bd',
-    map: '#d9ceb4', 'img-bg': '#1a1813' } },
   { id: 'gunmetal', name: 'Gunmetal and gold', scheme: 'dark', fac: DARK_FAC, c: {
     bg: '#0f0f11', page: '#161619', panel: '#1e1e22', 'panel-2': '#19191c', well: '#0b0b0d',
     line: '#2e2e34', 'line-2': '#41414a', text: '#f4f4f5', 'text-2': '#d3d3d4', 'text-3': '#97979c',
     brass: '#ffc441', 'brass-2': '#ffd97f', good: '#8fd18a', bad: '#f0877a', blood: '#824f34', 'on-blood': '#ffffff',
     'on-brass': '#0f0f11', 'head-bg': '#070708', hover: '#29292e', th: '#26262b', stripe: '#1a1a1e', me: '#2c2718',
     map: '#33333a', 'img-bg': '#070708' } },
-  { id: 'field', name: 'Field grey', scheme: 'dark', fac: DARK_FAC, c: {
-    bg: '#1c1c1c', page: '#242424', panel: '#2e2e2e', 'panel-2': '#282828', well: '#1a1a1a',
-    line: '#3b3b3b', 'line-2': '#4d4d4d', text: '#f1f1f1', 'text-2': '#c9c9c9', 'text-3': '#a0a0a0',
-    brass: '#66b6f8', 'brass-2': '#9fd0fb', good: '#8fd18a', bad: '#f0877a', blood: '#1f4f80', 'on-blood': '#ffffff',
-    'on-brass': '#141414', 'head-bg': '#161616', hover: '#373737', th: '#353535', stripe: '#292929', me: '#203246',
-    map: '#3a3a3a', 'img-bg': '#111111' } },
-  { id: 'wiki', name: 'Wiki light', scheme: 'light', fac: LIGHT_FAC, c: {
-    bg: '#eceff3', page: '#ffffff', panel: '#f6f7f9', 'panel-2': '#fafbfc', well: '#f1f3f6',
-    line: '#d5dae1', 'line-2': '#b8c0cb', text: '#1b1f24', 'text-2': '#3d4550', 'text-3': '#5d6672',
-    brass: '#1f5fb5', 'brass-2': '#123f7e', good: '#2f6b2a', bad: '#a33a2a', blood: '#2b4a72', 'on-blood': '#ffffff',
-    'on-brass': '#ffffff', 'head-bg': '#dfe4ea', hover: '#e8edf4', th: '#e9edf2', stripe: '#f7f8fa', me: '#e3ecf8',
-    map: '#d3d9e1', 'img-bg': '#15171a' } },
+  { id: 'space-marines', name: 'Space Marines', scheme: 'dark', fac: DARK_FAC, c: {
+    bg: '#130d0c', page: '#1b1312', panel: '#241918', 'panel-2': '#1e1514', well: '#0e0909',
+    line: '#3b2a28', 'line-2': '#513a37', text: '#f1e8dc', 'text-2': '#d4c6b6', 'text-3': '#a99a8a',
+    brass: '#e8cc92', 'brass-2': '#f5e1b8', good: '#8fd18a', bad: '#f28f82', blood: '#8e1b22', 'on-blood': '#fff3e6',
+    'on-brass': '#130d0c', 'head-bg': '#0b0707', hover: '#2f211f', th: '#2d1f1d', stripe: '#1f1615', me: '#3a2722',
+    map: '#3d2c29', 'img-bg': '#0b0707' } },
+  { id: 'necrons', name: 'Necrons', scheme: 'dark', fac: DARK_FAC, c: {
+    bg: '#0a0f0c', page: '#101713', panel: '#16201a', 'panel-2': '#131b16', well: '#080c0a',
+    line: '#243328', 'line-2': '#34493b', text: '#e6efe8', 'text-2': '#c0cfc4', 'text-3': '#8fa395',
+    brass: '#62e08c', 'brass-2': '#a0f2b9', good: '#b9e89a', bad: '#f0877a', blood: '#1d5c38', 'on-blood': '#ffffff',
+    'on-brass': '#0a0f0c', 'head-bg': '#060907', hover: '#1f2c24', th: '#1c2821', stripe: '#131c17', me: '#1f3326',
+    map: '#24332a', 'img-bg': '#050806' } },
+  { id: 'orks', name: 'Orks', scheme: 'dark', fac: DARK_FAC, c: {
+    bg: '#110e09', page: '#18140d', panel: '#211b12', 'panel-2': '#1c170f', well: '#0c0a06',
+    line: '#3a3020', 'line-2': '#4f422b', text: '#f1e9d6', 'text-2': '#d3c7ad', 'text-3': '#a69978',
+    brass: '#f5c542', 'brass-2': '#ffdc7a', good: '#a9d98a', bad: '#f0877a', blood: '#3f6420', 'on-blood': '#ffffff',
+    'on-brass': '#110e09', 'head-bg': '#0a0805', hover: '#2d2518', th: '#2a2216', stripe: '#1c170f', me: '#372b14',
+    map: '#3d3322', 'img-bg': '#0a0805' } },
+  { id: 'adeptus-mechanicus', name: 'Adeptus Mechanicus', scheme: 'dark', fac: DARK_FAC, c: {
+    bg: '#110c13', page: '#18111a', panel: '#211724', 'panel-2': '#1b131e', well: '#0c080e',
+    line: '#3a2a3e', 'line-2': '#503b55', text: '#f2e8ee', 'text-2': '#d2c2cc', 'text-3': '#a693a1',
+    brass: '#eab565', 'brass-2': '#f6d29c', good: '#8fd18a', bad: '#f28f82', blood: '#9a2a22', 'on-blood': '#ffffff',
+    'on-brass': '#110c13', 'head-bg': '#09060a', hover: '#2d2030', th: '#2a1e2d', stripe: '#1d1420', me: '#372421',
+    map: '#3a2c3e', 'img-bg': '#09060a' } },
 ];
 
 // WCAG 2 relative luminance and contrast ratio.
