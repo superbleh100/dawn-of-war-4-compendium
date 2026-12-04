@@ -615,3 +615,50 @@ tr.me .muted { color: var(--text-2); }
 .sw { display: inline-flex; flex: none; border: 1px solid var(--line-2); }
 .sw i { display: block; width: 10px; height: 18px; }
 @media (pointer: coarse) { .pal-btn { width: 44px; height: 44px; } .pal-menu button { min-height: 44px; } }
+
+/* gauntlet: faction-page */
+.fx-h1[data-fac] { border-left: 5px solid var(--fac); padding-left: 12px; }
+.fx-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); border: 1px solid var(--line-2); margin: 16px 0 8px; background: var(--panel); }
+.fx-tile { display: flex; flex-direction: column; padding: 10px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; color: var(--text); }
+.fx-tile:hover { background: var(--hover); text-decoration: none; color: var(--text); }
+.fx-n { font-family: 'Source Serif 4', Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fx-l { font-weight: 600; color: var(--brass); }
+.fx-s { font-size: 13px; color: var(--text-3); }
+.fx-jump { margin: 0 0 8px; line-height: 1.9; }
+.fx-cnt { font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif; font-size: 14px; font-weight: 400; }
+.fx-res { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.fx-r { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--brass); padding: 10px 12px; }
+.fx-r p { margin: 0; color: var(--text-2); }
+.fx-r li { color: var(--text-2); }
+.fx-h { margin: 18px 0 4px; }
+.fx-ladder { border: 1px solid var(--line-2); }
+.fx-step { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.fx-step + .fx-step { border-top: 1px solid var(--line-2); }
+.fx-gate { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--th); border-right: 1px solid var(--line-2); }
+.fx-what { padding: 8px 12px; background: var(--panel-2); min-width: 0; }
+.fx-part { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; padding: 3px 0; }
+.fx-pl { font-size: 13px; color: var(--text-3); padding-top: 2px; }
+.fx-part .chips img { margin-right: 6px; }
+.fx-need { color: var(--text-3); font-style: italic; }
+.fx-fam { margin-bottom: 14px; }
+.fx-fam > h3 { margin: 14px 0 8px; }
+.fx-units { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 8px; }
+ul.plain.fx-units li + li { margin-top: 0; }
+.fx-u { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 10px; align-items: start; padding: 8px 10px; background: var(--panel-2); border: 1px solid var(--line); }
+.fx-u > div { display: flex; flex-direction: column; min-width: 0; }
+.fx-u > div > a { font-weight: 600; }
+.fx-soon { border-style: dashed; }
+tr.fx-grp th { background: var(--panel); font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; }
+tbody[id] { scroll-margin-top: 12px; }
+/* Square corners on the tech tree, as DESIGN.md asks. */
+.tt-lane, .tt-node { border-radius: 2px; }
+.tt-key i { border-radius: 0; }
+@media (max-width: 640px) {
+  .fx-step { grid-template-columns: 1fr; }
+  .fx-gate { border-right: 0; border-bottom: 1px solid var(--line); }
+  .fx-part { grid-template-columns: 1fr; gap: 2px; }
+  .fx-n { font-size: 28px; }
+  .fx-tiles { grid-template-columns: repeat(3, 1fr); }
+  .fx-tile:last-child:nth-child(3n + 2) { grid-column: span 2; }
+  .fx-tile { padding: 8px 10px; }
+}

@@ -164,7 +164,6 @@ ${keys.length ? `<div class="table-wrap"><table class="rc-table"><thead><tr><th>
 
 const statusNote = (missing, soon = []) => { const left = (missing || []).filter((x) => !soon.some((s) => s.name === x)); return left.length ? `<p class="small muted">Coming soon: ${esc(left.join(', '))}.</p>` : ''; };
 const SOON = '<span class="soon">Coming soon</span>';
-const cmdTable = (cmd, link, haveSome, strats = []) => `<h3>Stratagems by Commander</h3><div class="table-wrap"><table><thead><tr><th>Commander</th><th>Stratagems</th></tr></thead><tbody>${cmd.map((c) => { const mine = strats.filter((x) => (x.commanders || []).includes(c.id)); return `<tr><td>${link(c)}</td><td>${mine.length ? mine.map((x) => `${esc(x.key)} ${esc(x.name)}`).join(' · ') : haveSome && c.recorded ? 'In the table above' : SOON}</td></tr>`; }).join('')}</tbody></table></div>`;
 // Stratagems one Commander gives (Space Marines).
 export const stratsFor = (m, id) => (m.faction.stratagems || []).filter((x) => (x.commanders || []).includes(id));
 const soonList = (items, what) => (items.length ? `<div class="soon-box"><h3>Coming soon</h3><p class="small muted">These ${what} are in the game. Their data is coming soon.</p><ul class="soon-list">${items.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a>${x.role && x.role !== 'Not known yet' ? ` <span class="muted">· ${esc(x.role)}</span>` : ''}</li>`).join('')}</ul></div>` : '');
@@ -234,42 +233,135 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
 <div class="tt">${lanes}</div></section>`;
   const cmd = m.commanders;
   const cmdLink = (c) => `<a href="${m.base}units/${c.id}/">${esc(c.name)}</a>`;
+  const S = m.faction.stratagems || [];
+  const n = (k, one, many = one + 's') => `${k} ${k === 1 ? one : many}`;
+
+  // What gates each unit, building and research: a resource (Waaagh!), a building level (Tomb Citadel II),
+  // Network Strength, or a building upgrade. Read from our own data and text, so it stays in step with it.
+  const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
+  const upNames = m.buildings.map((b) => b.text.upgrade?.name).filter(Boolean);
+  const rank = (g) => { if (!g) return 0; const x = g.match(/ (\d+|[IVX]+)$/); if (x) return +x[1] || ROMAN[x[1]]; const i = upNames.indexOf(g); return i >= 0 ? 100 + i : 200; };
+  const fromText = (t) => ((t?.about || '').match(/Needs ([^.]+?)(?: to build)?\./) || [])[1] || '';
+  const bGate = (b) => (b ? fromText(b.text) : '');
+  const uGate = (u) => {
+    const own = m.needs[u.id] ? m.B[m.needs[u.id]]?.text.upgrade?.name || '' : fromText(u.text);
+    const viaB = bGate(m.B[u.built_at]);
+    return rank(viaB) > rank(own) ? viaB : own;
+  };
+  const rGate = (r) => r.text.needs || bGate(m.B[r.building]);
+  const gates = [...new Set([...m.units.map(uGate), ...m.buildings.map(bGate), ...m.research.map(rGate)])].sort((a, b) => rank(a) - rank(b));
+  const gateUp = (g) => m.buildings.find((b) => b.text.upgrade?.name === g);
+  const linkList = (xs, kind) => xs.map((x) => `<a href="${x.url}">${I(m, kind, x, 20)}${esc(x.name)}</a>`).join('');
+  const ladder = gates.length > 1 ? `<div class="fx-ladder">${gates.map((g) => {
+    const us = m.units.filter((u) => uGate(u) === g), bs = m.buildings.filter((b) => bGate(b) === g), rs = m.research.filter((r) => rGate(r) === g);
+    const ub = gateUp(g);
+    const part = (label, xs, kind) => (xs.length ? `<div class="fx-part"><span class="fx-pl">${label} (${xs.length})</span><span class="chips">${linkList(xs, kind)}</span></div>` : '');
+    return `<div class="fx-step"><div class="fx-gate"><strong>${g ? `Needs ${esc(g)}` : 'From the start'}</strong>${ub ? `<span class="small muted">Upgrade at the <a href="${ub.url}">${esc(ub.name)}</a> · ${esc(ub.text.upgrade.cost)}</span>` : ''}</div><div class="fx-what">${part('Units', us, 'u')}${part('Buildings', bs, 'b')}${part('Research', rs, 'r')}</div></div>`;
+  }).join('')}</div>` : '';
+
+  // The resources this faction spends, from the shared resource list.
+  const RES = content.resources || [];
+  const myRes = m.one ? RES.filter((r) => r.name === m.faction.currency) : [...RES.filter((r) => r.who === 'All factions'), ...RES.filter((r) => r.who === m.name)];
+  const ups = m.buildings.filter((b) => b.text.upgrade);
+  const gateWord = gates.filter(Boolean);
+  // Other places the faction's own mechanic shows up in our text (not the "Needs ..." lines, which are in the steps below).
+  const key = ((gateWord[0] || '').match(/^(Waaagh!|Tomb Citadel|Network Strength)/) || [])[1] || '';
+  const sayOf = (t) => (t || '').split(/(?<=\.)\s+/).filter((x) => x.includes(key) && !/^Needs |read at/i.test(x)).join(' ');
+  const ties = !key ? [] : [
+    ...m.units.map((x) => ({ ...x, kind: 'unit', say: sayOf(x.text.about) })),
+    ...m.buildings.map((x) => ({ ...x, kind: 'building', say: sayOf(x.text.about) })),
+    ...S.map((x) => ({ name: `${x.key} ${x.name}`, url: '#stratagems', kind: 'stratagem', say: (x.name + ' ' + x.about).includes(key) ? x.about : '' })),
+  ].filter((x) => x.say);
+  const mech = `<section class="section" id="mechanic" aria-labelledby="h-mx"><h2 id="h-mx">What makes ${esc(m.name)} different</h2>
+<div class="fx-res">${myRes.map((r) => `<div class="fx-r"><h3>${esc(r.name)}</h3><p class="small">${esc(r.about)}</p></div>`).join('')}${ups.length ? `<div class="fx-r"><h3>Building upgrades (${ups.length})</h3><ul class="plain small">${ups.map((b) => `<li><strong>${esc(b.text.upgrade.name)}</strong> at the <a href="${b.url}">${esc(b.name)}</a>: unlocks ${esc(b.text.upgrade.unlocks)}.</li>`).join('')}</ul></div>` : ''}</div>
+${ties.length ? `<h3 class="fx-h">Other things tied to ${esc(key)} (${ties.length})</h3><ul class="plain small fx-ties">${ties.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a> <span class="muted">${x.kind}</span>: ${esc(x.say)}</li>`).join('')}</ul>` : ''}
+${ladder ? `<h3 class="fx-h">How the army unlocks</h3><p class="small muted">${gateWord.length === 1 ? `${n(m.units.filter((u) => uGate(u)).length, 'unit')}, ${n(m.buildings.filter((b) => bGate(b)).length, 'building')} and ${m.research.filter((r) => rGate(r)).length} research need ${esc(gateWord[0])}.` : gateWord.every((g) => rank(g) < 100) ? `Each step needs the one before it. A unit made at a locked building needs that building's step.` : `Each step opens when you buy that upgrade. A unit made at a locked building needs that building's step.`}</p>${ladder}` : ''}
+</section>`;
+
+  // Roster by role: each unit's role, grouped into a few kinds.
+  const FAM = [['Commanders', /^Commander$/], ['Infantry', /Infantry/], ['Walkers and vehicles', /Walker|Vehicle/], ['Constructs', /Construct/], ['Beasts and monsters', /Beast|Monster/]];
+  const fam = (role) => (FAM.find(([, re]) => re.test(role || '')) || ['Role not known yet'])[0];
+  const famNames = [...FAM.map(([f]) => f), 'Role not known yet'];
+  const ucard = (u) => {
+    const s = u.stats_base || {}, c = cost(u.cost), g = uGate(u);
+    return `<li class="fx-u">${I(m, 'u', u, 36) || '<span></span>'}<div><a href="${u.url}">${esc(u.name)}</a><span class="small muted">${esc(u.role)}</span><span class="small">${c ? esc(c) : '<span class="muted">Cost coming soon</span>'}${v(s.hp) != null ? ` · HP ${fmt(v(s.hp))}${u.onlyAfter ? '†' : ''}` : ''}${v(s.models) != null ? ` · ${n(v(s.models), 'model')}` : ''}</span>${g ? `<span class="small fx-need">Needs ${esc(g)}</span>` : ''}</div></li>`;
+  };
+  const scard = (x) => `<li class="fx-u fx-soon"><span></span><div><a href="${x.url}">${esc(x.name)}</a>${x.role && x.role !== 'Not known yet' ? `<span class="small muted">${esc(x.role)}</span>` : ''}<span class="small soon">Data coming soon</span></div></li>`;
+  const roster = famNames.map((f) => {
+    const us = m.units.filter((u) => fam(u.role) === f), ss = m.soonUnits.filter((x) => fam(x.role) === f);
+    if (!us.length && !ss.length) return '';
+    return `<div class="fx-fam"><h3>${f} <span class="muted fx-cnt">${us.length ? us.length : ''}${ss.length ? `${us.length ? ' + ' : ''}${ss.length} coming soon` : ''}</span></h3><ul class="plain fx-units">${us.map(ucard).join('')}${ss.map(scard).join('')}</ul></div>`;
+  }).join('');
+
+  // Counts, all from the data.
+  const cmdRec = cmd.filter((c) => c.recorded !== false).length;
+  const tile = (href, num, label, sub = '') => `<a class="fx-tile" href="${href}"><span class="fx-n">${num}</span><span class="fx-l">${label}</span>${sub ? `<span class="fx-s">${sub}</span>` : ''}</a>`;
+  const tiles = `<nav class="fx-tiles" aria-label="On this page">
+${tile('#units', m.units.length, m.units.length === 1 ? 'Unit' : 'Units', m.soonUnits.length ? `+ ${m.soonUnits.length} coming soon` : 'Commanders included')}
+${tile('#commanders', cmd.length, cmd.length === 1 ? 'Commander' : 'Commanders', cmd.length - cmdRec ? `${cmd.length - cmdRec} coming soon` : '')}
+${tile('#buildings', m.buildings.length, m.buildings.length === 1 ? 'Building' : 'Buildings', m.soonBuildings.length ? `+ ${m.soonBuildings.length} coming soon` : '')}
+${tile('#research', m.research.length, 'Research', `at ${n(new Set(m.research.map((r) => r.building)).size, 'building')}`)}
+${tile('#stratagems', S.length, S.length === 1 ? 'Stratagem' : 'Stratagems', S.length ? '' : 'coming soon')}
+</nav>
+<p class="fx-jump small"><span class="muted">Jump to:</span> <a href="#mechanic">What makes them different</a> · <a href="#units">Roster</a> · <a href="#unit-stats">Unit stats</a> · <a href="#commanders">Commanders</a> · <a href="#tech">Tech tree</a> · <a href="#buildings">Buildings</a> · <a href="#research">Research</a> · <a href="#stratagems">Stratagems</a></p>`;
+
+  // Commanders, with what each one brings.
+  const cp = S.some((x) => x.cp != null);
+  const stratOf = (c) => (cp ? S.filter((x) => (x.commanders || []).includes(c.id)) : c.recorded !== false ? S : []);
+  const cmdRows = cmd.map((c) => {
+    const u = m.U[c.id], s = u?.stats_base || {}, mine = stratOf(c);
+    return `<tr><td class="has-ico">${u ? I(m, 'u', u, 28) : ''}${cmdLink(c)}</td><td class="n">${u && cost(u.cost) ? esc(cost(u.cost)) : '<span class="muted">—</span>'}</td><td class="n">${v(s.hp) != null ? fmt(v(s.hp)) + (u.onlyAfter ? '†' : '') : '<span class="muted">—</span>'}</td><td>${mine.length ? mine.map((x) => `${esc(x.key)} ${esc(x.name)}`).join(' · ') : SOON}</td></tr>`;
+  }).join('');
+  const commanders = `<section class="section" id="commanders" aria-labelledby="h-c"><h2 id="h-c">Commanders</h2>
+<p class="small muted">The Commander you pick decides your stratagems. ${cmd.length - cmdRec ? `${n(cmdRec, 'Commander')} recorded so far, ${cmd.length - cmdRec} coming soon.` : `All ${cmd.length} recorded.`} — = coming soon.${m.units.some((u) => u.onlyAfter && cmd.some((c) => c.id === u.id)) ? ' † = after all research.' : ''}</p>
+<div class="table-wrap"><table><thead><tr><th>Commander</th><th class="n">Cost</th><th class="n">HP</th><th>Stratagems</th></tr></thead><tbody>${cmdRows}</tbody></table></div></section>`;
+
+  const resB = [...new Set(m.research.map((r) => r.building))];
   const body = `${banner(`faction-${m.id}`, `${m.name} army in battle`)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/factions/">Factions</a> / ${esc(m.name)}</nav>
 <div class="eyebrow">Faction</div>
-<h1>${esc(m.faction.name)}</h1>
+<h1 class="fx-h1" data-fac="${m.id}">${esc(m.faction.name)}</h1>
 <p class="lead">${esc(m.faction.about)}</p>
-<nav class="tabs" aria-label="On this page" style="margin:18px 0 28px"><a class="tab" href="#tech" style="text-decoration:none;color:inherit">Tech tree</a><a class="tab" href="#buildings" style="text-decoration:none;color:inherit">Buildings</a><a class="tab" href="#units" style="text-decoration:none;color:inherit">Units</a><a class="tab" href="#research" style="text-decoration:none;color:inherit">Research</a><a class="tab" href="#stratagems" style="text-decoration:none;color:inherit">Stratagems</a></nav>
-
-${tree}
-<section class="section" id="buildings" aria-labelledby="h-b">
-<h2 id="h-b">Buildings</h2>
-<p class="small muted">Each building, what it makes${m.sm ? ', its upgrade' : ''} and its research. ★ = ${m.sm ? 'needs an upgrade first (see the unit or research page)' : esc(m.faction.star_note || 'needs Waaagh! first')}.</p>
-${groups.map((g) => `<div class="bgroup"><h3>${g}</h3><div class="grid" style="--min:330px">${m.buildings.filter((b) => b.text.group === g).map(bcard).join('')}</div></div>`).join('')}
-${soonList(m.soonBuildings, 'buildings')}
-${statusNote(m.faction.not_recorded_buildings, m.soonBuildings)}
-</section>
+${tiles}
+${mech}
 
 <section class="section" id="units" aria-labelledby="h-u">
-<h2 id="h-u">Units</h2>
+<h2 id="h-u">Roster by role</h2>
+<p class="small muted">Costs are build costs (${m.one ? `D = ${esc(m.faction.currency)}` : 'R = Requisition, P = Power'}). ${m.units.some((u) => u.onlyAfter) ? '† = HP after all research. ' : ''}</p>
+${roster}
+${statusNote(m.faction.not_recorded_units, m.soonUnits)}
+</section>
+
+<section class="section" id="unit-stats" aria-labelledby="h-us">
+<h2 id="h-us">Unit stats</h2>
 <p class="small muted">${m.sm ? 'Base stats, before research.' : `${esc(m.faction.stats_note || '')} † = after all research.`} Click a column to sort. — = coming soon.</p>
 <div class="table-wrap"><table data-sort>
 <thead><tr><th aria-sort="none"><button type="button">Unit</button></th><th aria-sort="none"><button type="button">Role</button></th><th aria-sort="none"><button type="button">Built at</button></th><th class="n" aria-sort="none"><button type="button">${m.h1}</button></th><th class="n" aria-sort="none"><button type="button">${m.h2}</button></th><th class="n" aria-sort="none"><button type="button">HP</button></th><th class="n" aria-sort="none"><button type="button">Models</button></th><th class="n" aria-sort="none"><button type="button">Armour</button></th><th class="n" aria-sort="none"><button type="button">AP</button></th></tr></thead>
 <tbody>${rows.join('')}</tbody></table></div>
-${soonList(m.soonUnits, 'units')}
-${statusNote(m.faction.not_recorded_units, m.soonUnits)}
+</section>
+
+${commanders}
+
+${tree}
+<section class="section" id="buildings" aria-labelledby="h-b">
+<h2 id="h-b">Buildings</h2>
+<p class="small muted">Each building, what it makes${ups.length ? ', its upgrade' : ''} and its research. ★ = ${m.sm ? 'needs an upgrade first (see the unit or research page)' : esc(m.faction.star_note || 'needs Waaagh! first')}.</p>
+${groups.map((g) => { const bs = m.buildings.filter((b) => b.text.group === g); return bs.length ? `<div class="bgroup"><h3>${g} <span class="muted fx-cnt">${bs.length}</span></h3><div class="grid" style="--min:330px">${bs.map(bcard).join('')}</div></div>` : ''; }).join('')}
+${soonList(m.soonBuildings, 'buildings')}
+${statusNote(m.faction.not_recorded_buildings, m.soonBuildings)}
 </section>
 
 <section class="section" id="research" aria-labelledby="h-r">
 <h2 id="h-r">Research</h2>
-<div class="table-wrap"><table><thead><tr><th>Research</th><th>Building</th><th>Effect</th><th class="n">Time</th></tr></thead><tbody>
-${m.research.map((r) => `<tr><td class="has-ico">${I(m, 'r', r, 28)}<a href="${r.url}">${esc(r.name)}</a></td><td><a href="${m.B[r.building].url}">${esc(m.B[r.building].name)}</a></td><td style="color:var(--text-2)">${esc(r.text.effect || '')}${r.text.needs ? ` <span class="muted">Needs: ${esc(r.text.needs)}.</span>` : ''}</td><td class="n">${v(r.time_s)} s</td></tr>`).join('')}
-</tbody></table></div>
+<p class="small muted">${resB.map((id) => `<a href="#rb-${id}">${esc(m.B[id].name)}</a> ${m.research.filter((r) => r.building === id).length}`).join(' · ')}</p>
+<div class="table-wrap"><table><thead><tr><th>Research</th><th>Effect</th><th class="n">Time</th></tr></thead>
+${resB.map((id) => `<tbody id="rb-${id}"><tr class="fx-grp"><th colspan="3" scope="colgroup"><a href="${m.B[id].url}">${esc(m.B[id].name)}</a> <span class="fx-cnt">${n(m.research.filter((r) => r.building === id).length, 'research', 'research')}</span></th></tr>${m.research.filter((r) => r.building === id).map((r) => `<tr><td class="has-ico">${I(m, 'r', r, 28)}<a href="${r.url}">${esc(r.name)}</a></td><td style="color:var(--text-2)">${esc(r.text.effect || '')}${r.text.needs ? ` <span class="fx-need">Needs ${esc(r.text.needs)}.</span>` : ''}</td><td class="n">${v(r.time_s) != null ? `${v(r.time_s)} s` : '—'}</td></tr>`).join('')}</tbody>`).join('')}
+</table></div>
 <p class="small muted">Research cost in Requisition and Power: coming soon.</p>
 </section>
+
 <section class="section" id="stratagems" aria-labelledby="h-s">
 <h2 id="h-s">Stratagems</h2>
-${m.faction.stratagems ? (() => { const S = m.faction.stratagems, cp = S.some((x) => x.cp != null); return `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th>${cp ? '<th class="n">CP</th><th class="n">Cooldown</th><th>Commanders</th>' : '<th class="n">Time</th>'}</tr></thead><tbody>${S.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td>${cp ? `<td class="n">${x.cp ?? '—'}</td><td class="n">${x.time} s</td><td>${x.commanders.length === cmd.length ? 'All' : x.commanders.map((id) => { const c = cmd.find((y) => y.id === id); return c ? cmdLink(c) : esc(id); }).join(', ')}</td>` : `<td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td>`}</tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')}</p>${cmdTable(cmd, cmdLink, true, cp ? S : [])}`; })() : `<div class="panel gap"><p style="margin:0 0 8px;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get.</p>
-</div>${cmdTable(cmd, cmdLink, !!m.faction.stratagems)}`}
+${S.length ? `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th>${cp ? '<th class="n">CP</th><th class="n">Cooldown</th><th>Commanders</th>' : '<th class="n">Time</th>'}</tr></thead><tbody>${S.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td>${cp ? `<td class="n">${x.cp ?? '—'}</td><td class="n">${x.time} s</td><td>${x.commanders.length === cmd.length ? 'All' : x.commanders.map((id) => { const c = cmd.find((y) => y.id === id); return c ? cmdLink(c) : esc(id); }).join(', ')}</td>` : `<td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td>`}</tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')}</p>` : `<div class="panel gap"><p style="margin:0;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get. ${SOON}</p></div>`}
 </section>`;
   return body;
 }
