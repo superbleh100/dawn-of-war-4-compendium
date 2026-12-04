@@ -3,21 +3,36 @@
   "all": [
     "Speed, weapon range and sight range of every unit",
     "Ability cooldowns, energy cost and range",
-    "Veterancy level 2 and higher: hit points and extra damage at each level, and the top level",
-    "Research cost in Requisition and Power"
+    "Veterancy level 2 and higher: hit points and extra damage at each level, and the top level"
   ],
   "factions": {
     "space-marines": [
-      "More research at the Chapel Barracks and other buildings",
+      "Four research items at the Chapel Barracks and two at the Sanctum",
       "Real names of the default weapons for 8 units",
       "Build time of every building except the Sanctum"
     ],
     "orks": [
-      "How Orks gain and spend Waaagh!"
+      "How much Waaagh! a Waaagh! Banner gives"
     ],
     "necrons": [
-      "How Necrons gain Dominion"
+      "How much Dominion the Dominion building gives"
     ],
     "adeptus-mechanicus": []
-  }
+  },
+  "groups_after": [
+    [
+      "Last Stand",
+      [
+        "The gear items in each slot (Weaponry, Armour, Wargear, Command items, Companion units) for each of the 5 Commanders",
+        "XP needed for each Commander level, and what each level unlocks",
+        "Waves: which enemies come, and when",
+        "What Deployment Points buy, and how you earn them",
+        "What Medicae Supplies heal, and where they appear",
+        "The wave multiplier: what raises it, and what it changes",
+        "Doppelgangers: when they appear, and what they drop",
+        "Convergences of Dominion: when they start, and what happens if one finishes",
+        "How an incapacitated Commander comes back"
+      ]
+    ]
+  ]
 }

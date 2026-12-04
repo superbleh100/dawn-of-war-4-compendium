@@ -34,21 +34,21 @@ The Notes column says when research or a building upgrade changes the cost or ti
 | Unit | Requisition | Power | Time | Upkeep | Invuln. save | Base stats | Notes |
 |---|---|---|---|---|---|---|---|
 | Captain | 350 | 30 | 30 s | 28/min | none shown | have | Armour penetration: card shows 4, data has 7. Check. |
-| Chief Librarian | **MISSING** | **MISSING** | **MISSING** | **MISSING** | none shown | have |  |
-| Company Master | **MISSING** | **MISSING** | **MISSING** | **MISSING** | 15% | have |  |
-| Chaplain | **MISSING** | **MISSING** | **MISSING** | **MISSING** | 20% | have |  |
+| Chief Librarian | 350 | 50 | 30 s | 36/min | none shown | have |  |
+| Company Master | 450 | 50 | 40 s | 40/min | 15% | have |  |
+| Chaplain | 550 | 40 | 40 s | 40/min | 20% | have |  |
 | Intercessor Squad | 400 | none | 15 s | 32/min | none shown | have |  |
-| Assault Intercessor Squad | **MISSING** | **MISSING** | **MISSING** | **MISSING** | none shown | have |  |
-| Infiltrator Squad | 350 | none | 10 s | 24/min | none shown | have | Armour: base data has 3, the unit card at Veterancy 1 after all research shows 4. Check the base value. |
-| Outrider Squad | 450 | 15 | 20 s | 36/min | none shown | have | Which building makes it is MISSING. |
+| Assault Intercessor Squad | 400 | none | 15 s | 32/min | none shown | have |  |
+| Infiltrator Squad | 350 | none | 10 s | 24/min | none shown | have | 15 s when built at the Chapter Keep. Armour: base data has 3, the unit card at Veterancy 1 after all research shows 4. Check the base value. |
+| Outrider Squad | 450 | 15 | 20 s | 36/min | none shown | have | Built at the Armoury. |
 | Eliminator Squad | 450 | none | 20 s | 36/min | none shown | have |  |
-| Invictor Tactical Warsuit | **MISSING** | **MISSING** | **MISSING** | **MISSING** | none shown | have |  |
+| Invictor Tactical Warsuit | 470 | 40 | 20 s | 38/min | none shown | have |  |
 | Bladeguard Veteran Squad | 500 | 20 | 25 s | 40/min | 50% | have |  |
 | Eradicator Squad | 450 | 20 | 25 s | 36/min | none shown | have |  |
-| Terminator Squad | **MISSING** | **MISSING** | **MISSING** | **MISSING** | 15% | have | Read the time **before** Fury of the First Company. That research halves Terminator build time. |
+| Terminator Squad | 550 | 40 | 30 s | 44/min | 15% | have | Time read before Fury of the First Company (it halves Terminator build time). |
 | Redemptor Dreadnought | 550 | 55 | 30 s | 50/min | 0 base (15% after Armoured Spearhead) | have |  |
 | Gladiator Reaper | 600 | 65 | 30 s | 48/min | 0 base (15% after Armoured Spearhead) | have |  |
-| Repulsor Executioner | **MISSING** | **MISSING** | **MISSING** | **MISSING** | 0 base (15% after Armoured Spearhead) | have |  |
+| Repulsor Executioner | 700 | 85 | 45 s | 80/min | 0 base (15% after Armoured Spearhead) | have |  |
 | Drop Pod | **MISSING** | **MISSING** | **MISSING** | **MISSING** | none shown | 1000 HP, Armour 4 (Storm Bolter Drop Pod) | How you call it in, its cost and its weapon damage are MISSING. |
 | Thunderhawk | **MISSING** | **MISSING** | **MISSING** | **MISSING** | **MISSING** | **MISSING** | The Drop Pod video shows it fly in, but no tooltip. Hover it or its button. |
 
@@ -58,9 +58,7 @@ Research that changes cost or time: only Fury of the First Company (Terminator b
 ### Other gaps, by screen
 
 **Build menu**
-- [ ] The extra unit the Armoury makes. The site says "1 more unit".
 - [ ] Build time of every building except the Sanctum.
-- [ ] Strategium build time. The note says 260 s, but it was not clear.
 - [ ] Auspex Shrine: everything (cost, time, HP, Armour, what it does).
 - [ ] Drop Pod and Thunderhawk: how you get them (unit, stratagem or building).
 
@@ -73,8 +71,8 @@ Research that changes cost or time: only Fury of the First Company (Terminator b
 - [ ] Captain: name of the third loadout (rifle and ability).
 
 **Research tooltips**
-- [ ] Research cost in Requisition and Power, if any. Only the time was seen.
-- [ ] Research we do not have. The Chapel Barracks research menu shows 5 items; the site has 1 (Take And Hold). Hover every research at every building.
+- [ ] Research cost: Space Marine research tooltips show only a time, no Requisition or Power. Confirm research is free.
+- [ ] Research we do not have. The Chapel Barracks shows 5 research items; the site has 1 (Take And Hold). The Sanctum shows 4; the site has 2. Hover every research at the Chapel Barracks and the Sanctum. (Strategium is done.)
 - [ ] HP research we cannot explain yet: after all research, Eliminators, Infiltrators and Outriders have +10% HP, the Redemptor +15% more than Reinforced Bulwarks gives, and the Invictor +35%. One of the missing research items likely causes it.
 
 **Veterancy (one short match)**
@@ -250,8 +248,8 @@ Do these during each faction session. The site has none of them yet.
 - [ ] Veterancy: for each unit, the stats at each veterancy level (HP, Armour, damage, and anything else that changes). Select the unit at level 0, then again at each new level. Note how many levels there are and what XP each needs.
 - [ ] Veterancy and research: keep veterancy and research apart. A unit at level 1 after research shows both changes at once. Space Marines: the every-research video shows all units at level 1.
 - [ ] Upkeep change: does upkeep go up when you have more of the same unit? (Seen on the Canoptek Spyder.)
-- [ ] Waaagh!: how Orks gain and spend it.
-- [ ] Dominion: how Necrons gain it.
+- [ ] Waaagh!: how much a Waaagh! Banner gives. (Orks gain Waaagh! by fighting and from Waaagh! Banners.)
+- [ ] Dominion: how much the Dominion building gives. (Necrons gain Dominion from that one building.)
 
 ---
 
@@ -268,9 +266,11 @@ Do these during each faction session. The site has none of them yet.
 - [ ] Rules text for Domination, Maelstrom and Defence.
 
 **Last Stand**
+Everything about Last Stand is missing except the menu screens. Record a full run.
 - [ ] Gear items in each slot, for each of the 5 Commanders.
-- [ ] XP needed for each level.
+- [ ] XP needed for each level, and what each level unlocks.
 - [ ] Waves: what comes, and when.
+- [ ] Deployment Points, Medicae Supplies, wave multiplier, doppelgangers, Convergences of Dominion, and how an incapacitated Commander comes back.
 
 **Multiplayer**
 - [ ] Ranked rules.
@@ -288,4 +288,3 @@ These need no recording. Claude adds them from notes already taken.
 
 - Captain stratagems (Battle Honours, Orbital Bombardment, Thunderhawk Cluster Bombs). The Glossary still says "coming soon" (notes: `space-marines/notes-addendum.md`).
 - Chaplain, Chief Librarian and Company Master stratagems (same notes).
-- Resources page: Waaagh! belongs to Orks and Dominion to Necrons. The page still says "not known yet".
