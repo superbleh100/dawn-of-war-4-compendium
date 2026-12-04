@@ -305,14 +305,21 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
   const keyWord = key.split(' ')[0];
   const aboutKey = key ? sents(m.faction.about).filter((x) => x.includes(keyWord)) : [];
   const unitUps = ups.filter((b) => m.units.some((u) => m.needs[u.id] === b.id));
-  const fuel = myRes[0] ? [myRes[0].name, sents(myRes[0].about)[0]]
+  const fuel = myRes[0] ? [myRes[0].name, myRes[0].about]
     : aboutKey[0] ? [key, aboutKey[0]]
     : ['Requisition and Power', 'The two resources every faction uses. No extra faction resource.'];
   const tieGroups = {};
   ties.filter((x) => x.kind === 'unit').forEach((x) => { (tieGroups[x.say] ||= []).push(`<a href="${x.url}">${esc(x.name)}</a>`); });
-  const keyStrat = key ? S.filter((x) => x.name.includes(key)) : [];
-  const payoff = Object.keys(tieGroups).length || keyStrat.length
-    ? [...Object.entries(tieGroups).map(([say, us]) => `${andList(us)}: ${esc(lc1(say))}`), ...keyStrat.map((x) => `<a href="#stratagems">${esc(x.key)} ${esc(x.name)}</a>: ${esc(lc1(x.about))}`)].join(' ')
+  // What the mechanic does: only text that says it needs the mechanic or works at its maximum.
+  const payUnits = Object.entries(tieGroups).filter(([say]) => /at its maximum/i.test(say));
+  const needStrat = key ? S.filter((x) => x.about.includes(`Needs ${key}.`)) : [];
+  const nameStrat = key ? S.filter((x) => x.name.includes(key) && !x.about.includes(`Needs ${key}.`)) : [];
+  const stratWho = esc((m.faction.stratagem_note || '').replace(/^With the /, '').replace(/\.$/, ''));
+  const keySay = (x) => sents(x.about).filter((y) => y.includes(keyWord)).map((y) => lc1(y.replace(/\.$/, ''))).join(', ');
+  const payoff = payUnits.length || needStrat.length
+    ? [...payUnits.map(([say, us]) => `${andList(us)}: ${esc(lc1(say))}`),
+      ...needStrat.map((x) => `Stratagem <a href="#stratagems">${esc(x.key)} ${esc(x.name)}</a> needs ${esc(key)}.`),
+      ...nameStrat.map((x) => `<a href="#stratagems">${esc(x.key)} ${esc(x.name)}</a> is a ${stratWho ? `${stratWho} ` : ''}stratagem${keySay(x) ? `, ${esc(keySay(x))}` : ''}.`)].join(' ')
     : aboutKey[1] ? esc(aboutKey[1])
     : m.one ? `It pays for everything: every unit, building and research costs ${esc(m.faction.currency)}.`
     : unitUps.length ? `Buy the upgrade at the ${andList(unitUps.map((b) => `<a href="${b.url}">${esc(b.name)}</a>`), 'or')} to make more of that building's units.` : '';
@@ -324,21 +331,36 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
     gR.length ? `${gR.length} research` : '',
   ].filter(Boolean))}.` : '';
   const SPEC = byBest.filter(([k]) => k !== 'All targets'), allT = byBest.find(([k]) => k === 'All targets')[1].length;
-  const hi = Math.max(...SPEC.map(([, us]) => us.length)), lo = Math.min(...SPEC.map(([, us]) => us.length));
+  const hi = Math.max(...SPEC.map(([, us]) => us.length));
   const pick = (c) => SPEC.filter(([, us]) => us.length === c).map(([k]) => k);
-  const hiK = pick(hi), loK = pick(lo), loU = SPEC.filter(([, us]) => us.length === lo).flatMap(([, us]) => us);
+  const hiK = pick(hi);
   const strength = hi ? `${andList(hiK.map((k, i) => (i ? k.toLowerCase() : k)))}. ${hiK.length > 1 ? `${hi} of ${m.units.length} units each` : `${hi} of ${m.units.length} units`} hit them hardest${allT ? `, plus ${allT} that ${allT === 1 ? 'hits' : 'hit'} all targets well` : ''}.` : '';
-  const weakness = hi > lo ? `${andList(loK.map((k, i) => (i ? k.toLowerCase() : k)))}. ${lo ? `Only ${lo} of ${m.units.length} units${loK.length > 1 ? ' each' : ''} hit${lo === 1 && loK.length === 1 ? 's' : ''} them hardest (${uLinks(loU)})` : 'No unit hits them hardest'}.` : '';
+  // Weakness: each target's damage as a share of that unit's best damage, averaged over units.
+  // The lowest average is the weakness, only if it is clearly behind the next one.
+  const TGT = [['light', 'Light infantry'], ['heavy', 'Heavy infantry'], ['vehicle', 'Vehicles']];
+  const shares = m.units.map((u) => {
+    const w = (u.wargear || []).find((x) => x.default) || (u.wargear || [])[0];
+    const d = TGT.map(([k]) => mid(w?.damage?.[k]));
+    if (d.some((x) => x == null)) return null;
+    const top = Math.max(...d);
+    return top > 0 ? { u, s: d.map((x) => x / top) } : null;
+  }).filter(Boolean);
+  const avg = TGT.map((t, i) => [t[1], i, shares.length ? shares.reduce((a, x) => a + x.s[i], 0) / shares.length : 1]).sort((a, b) => a[2] - b[2]);
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const [weak, next] = avg;
+  const weakOk = shares.length >= 3 && weak[2] <= 0.85 && next[2] - weak[2] >= 0.1;
+  const answer = weakOk ? shares.filter((x) => x.s[weak[1]] >= 0.95).map((x) => x.u) : [];
+  const weakness = weakOk ? `${weak[0]}. Against them, units do ${pct(weak[2])} of their best damage on average (${next[0].toLowerCase()}: ${pct(next[2])}).${answer.length ? ` Units that still hit them at full strength: ${uLinks(answer)}.` : ''}` : '';
   const how = `<div class="fx-how"><h3>How ${esc(m.name)} play</h3><dl>
 <dt>${esc(fuel[0])}</dt><dd>${esc(fuel[1])}</dd>
 ${payoff ? `<dt>What it does</dt><dd>${payoff}</dd>` : ''}
 ${unlocks ? `<dt>What it unlocks</dt><dd>${unlocks}</dd>` : ''}
 ${strength ? `<dt>Strength</dt><dd>${strength}</dd>` : ''}
 ${weakness ? `<dt>Weakness</dt><dd>${weakness}</dd>` : ''}
-</dl><p class="small muted fx-rule">Strength and weakness: the target types the most and fewest units hit hardest with their default weapons.</p></div>`;
+</dl><p class="small muted fx-rule">From default weapons. Strength: the target type most units hit hardest. Weakness: the target type with the lowest damage as a share of each unit's best, shown only when it is clearly behind.</p></div>`;
   const mech = `<section class="section" id="mechanic" aria-labelledby="h-mx"><h2 id="h-mx">What makes ${esc(m.name)} different</h2>
 ${how}
-<div class="fx-res">${myRes.map((r) => `<div class="fx-r"><h3>${esc(r.name)}</h3><p class="small">${esc(r.about)}</p></div>`).join('')}${ups.length ? `<div class="fx-r"><h3>Building upgrades (${ups.length})</h3><ul class="plain small">${ups.map((b) => `<li><strong>${esc(b.text.upgrade.name)}</strong> at the <a href="${b.url}">${esc(b.name)}</a>: unlocks ${esc(b.text.upgrade.unlocks)}.</li>`).join('')}</ul></div>` : ''}${kills}</div>
+<div class="fx-res">${myRes.slice(1).map((r) => `<div class="fx-r"><h3>${esc(r.name)}</h3><p class="small">${esc(r.about)}</p></div>`).join('')}${ups.length ? `<div class="fx-r"><h3>Building upgrades (${ups.length})</h3><ul class="plain small">${ups.map((b) => `<li><strong>${esc(b.text.upgrade.name)}</strong> at the <a href="${b.url}">${esc(b.name)}</a>: unlocks ${esc(b.text.upgrade.unlocks)}.</li>`).join('')}</ul></div>` : ''}${kills}</div>
 ${ties.length ? `<h3 class="fx-h">Other things tied to ${esc(key)} (${ties.length})</h3><ul class="plain small fx-ties">${ties.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a> <span class="muted">${x.kind}</span>: ${esc(x.say)}</li>`).join('')}</ul>` : ''}
 ${ladder ? `<h3 class="fx-h">How the army unlocks</h3><p class="small muted">${gateWord.length === 1 ? `${n(m.units.filter((u) => uGate(u)).length, 'unit')}, ${n(m.buildings.filter((b) => bGate(b)).length, 'building')} and ${m.research.filter((r) => rGate(r)).length} research need ${esc(gateWord[0])}.` : gateWord.every((g) => rank(g) < 100) ? `Each step needs the one before it. A unit made at a locked building needs that building's step.` : `Each step opens when you buy that upgrade. A unit made at a locked building needs that building's step.`}</p>${ladder}` : ''}
 </section>`;
