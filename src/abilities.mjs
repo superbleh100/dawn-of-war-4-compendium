@@ -12,6 +12,9 @@ const row = (f, u, p, kind) => {
   if (/^Equipment\.\s*/.test(about)) { type = 'equipment'; about = about.replace(/^Equipment\.\s*/, ''); }
   const un = about.match(/\s*Costs ([^.]*?R[^.]*?) to unlock\.?/);
   if (un) { about = about.replace(un[0], '').trim(); cost = un[1]; }
+  // Dominion factions write the unlock cost as "Costs 15, 20 s." (Dominion, then time).
+  const dn = !un && about.match(/\s*Costs (\d+, \d+ s)\.?/);
+  if (dn) { about = about.replace(dn[0], '').trim(); cost = cost || dn[1]; }
   const always = /^always on$/i.test(cost);
   return { f, u, name: p.name, type, about, cost: always ? '' : cost.replace(/,\s*/g, ' · '), always, id: `ab-${f.id}-${u.id}-${slug(p.name)}` };
 };
@@ -33,31 +36,22 @@ const abIcon = (f, u, name, type) => {
   const p = existsSync('.' + own) ? own : existsSync('.' + all) ? all : '';
   return p ? `<img class="ab-ico" src="${p}" width="36" height="36" alt="" loading="lazy" decoding="async">` : `<span class="ab-ico ab-ico-gi">${gi(TYPE_ICON[type])}</span>`;
 };
-// What an active ability does, in short facts taken from its own text and the unit's Wargear layout: what you aim it at, who gets the effect, the wargear it needs, how you get it, and the upgrades that change it.
-const aimOf = (t) => /random building/i.test(t) ? 'none, works on itself'
-  : /target spot|to a point|target location|target area|on an area/i.test(t) ? 'a spot you pick'
-  : /vehicle or building/i.test(t) ? 'a vehicle or building'
-  : /target unit gets/i.test(t) ? 'one of your units'
-  : /one enemy|target enemy|at a target\b/i.test(t) ? 'one enemy'
-  : /nearby|around the|all vehicles in range|near the/i.test(t) ? 'none, works around itself'
-  : /\b(he|it) stops|this unit|becomes invulnerable|cannot move|switches the/i.test(t) ? 'none, works on itself' : '';
-const whoOf = (t) => /enemy units nearby/i.test(t) ? 'enemies nearby'
-  : /him and his unit/i.test(t) ? 'itself and the squad it leads'
-  : /he and units nearby/i.test(t) ? 'itself and your units nearby'
-  : /units nearby/i.test(t) ? 'your units nearby'
-  : /target unit gets/i.test(t) ? 'the unit you pick'
-  : /slows every unit except/i.test(t) ? 'every unit nearby but the Commander and its unit'
-  : /damages all vehicles/i.test(t) ? 'enemy vehicles in range'
-  : /area|explodes/i.test(t) ? 'every enemy in the area' : '';
+// Facts about an active ability, all from our data: how you get it (the unit's Wargear layout), what it needs (its own "Needs ..." sentence) and the passives that change it. Shown as one line.
 const needsRe = /\s*Needs (?:the )?([^.]+)\.\s*/;
+const wgName = (u, id) => { const w = (u.wargear || []).find((x) => x.id === id); return w && w.name_confidence !== 'GUESS' ? w.name.replace(/ \(name not recorded\)/, '') : ''; };
+const howToGet = (u, name) => {
+  const L = u.text.wargear_layout;
+  if (!L) return '';
+  const g = Object.entries(L.grants || {}).find(([, n]) => n === name), cg = Object.entries(L.colGrants || {}).find(([, n]) => n === name);
+  if (g) return wgName(u, g[0]) ? `comes with the ${wgName(u, g[0])} loadout` : 'comes with a weapon loadout';
+  if (cg) return wgName(u, cg[0]) ? `comes with the ${wgName(u, cg[0])} Wargear pick` : 'comes with a Wargear pick';
+  const cols = (L.columns || []).flatMap((c) => (Array.isArray(c) ? c : c.items || []));
+  return cols.includes(name) ? 'a Wargear pick' : 'comes with the unit';
+};
 const activeFacts = (a) => {
-  const t = a.about || '', wl = a.u && a.u.text && a.u.text.wargear_layout, out = [];
-  const aim = aimOf(t), who = whoOf(t), need = t.match(needsRe);
-  if (aim) out.push(['Aim', aim]);
-  if (who) out.push(['Affects', who]);
+  const t = a.about || '', out = [], need = t.match(needsRe), how = a.u ? howToGet(a.u, a.name) : '';
+  if (how) out.push(['How to get', how]);
   if (need) out.push(['Needs', need[1]]);
-  if (wl && (wl.fixed || []).includes(a.name)) out.push(['How to get', 'comes with the unit']);
-  else if (wl && (wl.columns || []).flat().includes(a.name)) out.push(['How to get', 'a Wargear pick']);
   const ups = a.u ? (a.u.text.passives || []).filter((p) => (p.about || '').includes(a.name)).map((p) => p.name) : [];
   if (ups.length) out.push(['Upgraded by', ups.join(', ')]);
   return out;
@@ -65,7 +59,7 @@ const activeFacts = (a) => {
 const factsHtml = (a) => {
   if (a.type !== 'active') return '';
   const xs = activeFacts(a);
-  return xs.length ? `<dl class="ab-facts">${xs.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
+  return xs.length ? `<p class="ab-facts">${xs.map(([k, v]) => `<span><span class="ab-fk">${k}:</span> ${esc(v)}</span>`).join(' · ')}</p>` : '';
 };
 // Effect text without the "Needs ..." sentence when that moves into the facts.
 const aboutText = (a) => (a.type === 'active' ? (a.about || '').replace(needsRe, ' ').trim() : a.about);
