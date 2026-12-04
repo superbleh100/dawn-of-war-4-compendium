@@ -10,6 +10,8 @@ How new game numbers get from a gameplay video to the live site.
 
 ## Steps for new data
 
+What to record next is in `MISSING-DATA.md`. Remove a line there when its data is on the site.
+
 1. Bob records a short video of the in-game tooltips (hover each unit, building, research and weapon) and puts it in his videos folder.
 2. Claude reads the frames and writes the raw readings to the project notes (for example `orks/notes-u.md`), with video and time for each number.
 3. Claude edits the faction data file directly (`data/<faction>.json`). Do not run the old scripts (`scripts/make-orks.py`, `make-necrons.py`, `make-admech.py`): later changes went straight into the JSON files, and the scripts write over them.
