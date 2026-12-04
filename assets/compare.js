@@ -97,8 +97,14 @@
     if (tA === Infinity && tB === Infinity) return null;
     const w = winner || (tA <= tB ? A : B);
     const left = w === A ? (tB === Infinity ? 1 : Math.max(0, 1 - tA / tB)) : (tA === Infinity ? 1 : Math.max(0, 1 - tB / tA));
-    return { w, left, a: w === A ? left : 0, b: w === B ? left : 0, vol: Math.ceil(Math.min(tA, tB)) };
+    // Fire-rate flip: how many times as often the other side must fire to win instead.
+    // A's time to win is tA ÷ (A's rate), so the result turns when the rates differ by tA ÷ tB.
+    const flip = w === A ? (tA === 0 ? Infinity : tB / tA) : (tB === 0 ? Infinity : tA / tB);
+    return { w, left, a: w === A ? left : 0, b: w === B ? left : 0, vol: Math.ceil(Math.min(tA, tB)), flip };
   }
+  // The flip ratio, rounded so it does not look more exact than the model.
+  const times = (x) => (x < 10 ? (Math.round(x * 10) / 10).toFixed(1) : String(Math.round(x)));
+  const NEAR = 1.5;
 
   // The answer first: who wins, how much is left, at what spend, and what the numbers are.
   function top(D, s) {
@@ -107,7 +113,13 @@
     const { A, B, na, nb, winner, at, sq } = d;
     const h = hpLeft(d);
     const pct = (x) => (x >= 0.995 ? 'all' : x > 0 && x < 0.05 ? 'almost none' : `about ${Math.round(x * 100)}%`);
+    const lw = h && (h.w === A ? B : A), wq = h && sq(h.w === A ? na : nb, h.w), lq = h && sq(h.w === A ? nb : na, lw);
+    const near = h && h.flip < NEAR;
+    const flipTxt = !h ? '' : h.flip === Infinity ? `${lq} cannot damage ${wq} with this loadout, so rate of fire does not change who wins.`
+      : `This assumes both sides fire at the same rate. ${lq} would win if they fired about ${times(h.flip)} times as often as ${wq}${near ? ', so the answer turns on rate of fire, which is not on the site yet' : ''}.`;
     const head = !h ? `Neither side can damage the other with these loadouts.`
+      : near && winner ? `<strong>${sq(winner === A ? na : nb, winner)}</strong> should win at the same rate of fire, but only just.`
+      : near ? `Too close to call: ${sq(na, A)} against ${sq(nb, B)}. At the middle of the damage ranges the last side standing is ${wq}, but the ranges overlap, so either side could win.`
       : winner ? `<strong>${sq(winner === A ? na : nb, winner)}</strong> should win, with ${pct(h.left)} of their hit points left.`
       : `Too close to call: ${sq(na, A)} against ${sq(nb, B)}. ${h.left > 0 ? `At the middle of the damage ranges the last side standing is ${sq(h.w === A ? na : nb, h.w)}, with ${pct(h.left)} of their hit points left` : 'At the middle of the damage ranges both sides are destroyed at about the same time'}, but the ranges overlap, so either side could win.`;
     const hpBar = (u, n, x) => `<div class="duel-hp" data-fac="${u.f}"><span class="duel-hp-n">${sq(n, u)}</span><div class="duel-track" aria-hidden="true"><div class="duel-lo" style="width:${(x * 100).toFixed(1)}%"></div></div><span class="duel-hp-v">${x <= 0 ? 'destroyed' : `${pct(x).replace('about ', '')} left`}</span></div>`;
@@ -117,7 +129,8 @@
     return `<section class="panel accent duel-top" aria-labelledby="h-top" aria-live="polite">
 <h2 id="h-top">Who should win</h2>
 <p class="duel-verdict">${head}</p>
-${h ? hpBar(A, na, h.a) + hpBar(B, nb, h.b) : ''}
+${h && !near ? hpBar(A, na, h.a) + hpBar(B, nb, h.b) : ''}
+${h ? `<p class="duel-flip">${flipTxt}</p>` : ''}
 <p class="small muted duel-top-note">${at}.${h ? ` Over about ${num(h.vol)} volley${h.vol === 1 ? '' : 's'}.` : ''}${stage} An estimate: <a href="#h-how">how it is worked out</a>.</p>
 </section>`;
   }
@@ -188,7 +201,7 @@ ${duelLine(A, na, B, nb, va)}${duelLine(B, nb, A, na, vb)}
 <p class="small muted">▲ marks the better number. Damage is per hit, as a range, for the loadout picked above; ranges are compared by their middle. * Target type is our estimate from the unit’s role and Armour.${sameCur && !A.res ? ' Hit points per 100 R does not count Power.' : ''}${sameCur ? '' : ' Dominion and Requisition cannot be compared, so cost has no ▲.'}</p>${notes}
 </section>
 <section class="section" aria-labelledby="h-how"><h2 id="h-how">How the estimate is worked out</h2>
-<p class="small">Hits to destroy = the target’s hit points ÷ the damage per hit that gets through. Volleys = all targets’ hit points ÷ (damage that gets through × members firing). The fewest hits use the top of the damage range, the most hits use the bottom. ${armOn ? 'Armour and the Invulnerable save are applied with the <a href="/rules/#armour">Armour rule</a>.' : 'Armour and the Invulnerable save are switched off.'}</p>
+<p class="small">Hits to destroy = the target’s hit points ÷ the damage per hit that gets through. Volleys = all targets’ hit points ÷ (damage that gets through × members firing). The fewest hits use the top of the damage range, the most hits use the bottom. The rate of fire that turns the result is one side’s volleys to win ÷ the other side’s, at the middle of the damage ranges; when it is under 1.5 we do not give hit points left. ${armOn ? 'Armour and the Invulnerable save are applied with the <a href="/rules/#armour">Armour rule</a>.' : 'Armour and the Invulnerable save are switched off.'}</p>
 <div class="table-wrap"><table class="duel-table"><thead><tr><th scope="col">Input</th><th scope="col" class="n">${nm(A)} hits ${nm(B)}</th><th scope="col" class="n">${nm(B)} hits ${nm(A)}</th></tr></thead><tbody>
 ${inRow('Target type (our estimate)', (r, x, y) => TYPES[y.tt])}
 ${inRow('Damage per hit against it', (r) => rng(r.d))}
