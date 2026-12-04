@@ -93,7 +93,21 @@ ${sorted.map((mp) => { const tw = twin(mp, maps); return `<a class="mcard" href=
 
 const twin = (mp, maps) => maps.find((x) => x.id !== mp.id && (x.name === mp.same || x.same === mp.name));
 
-export function mapPage(mp, maps) {
+// Split a traced layout path into its rings, and sort them into open ground and blocked areas.
+// A ring inside an odd number of other rings is a hole (ground units cannot use).
+const rings = (d) => d.split('M').map((r) => r.replace(/Z/g, '').trim()).filter(Boolean).map((r) => r.split(/\s+/).map((pt) => pt.split(',').map(Number)));
+const inside = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
+const ringArea = (poly) => Math.abs(poly.reduce((a, [x, y], i) => { const [x2, y2] = poly[(i + 1) % poly.length]; return a + x * y2 - x2 * y; }, 0)) / 2;
+export const mapLayers = (mp) => {
+  const rs = rings(mp.path);
+  const holes = [], ground = [];
+  rs.forEach((r, i) => ((rs.filter((o, j) => j !== i && inside(r[0], o)).length % 2 ? holes : ground).push(r)));
+  const area = ground.reduce((a, r) => a + ringArea(r), 0) - holes.reduce((a, r) => a + ringArea(r), 0);
+  const d = (list) => list.map((r) => 'M' + r.map((p) => p.join(',')).join(' ') + 'Z').join(' ');
+  return { holes: holes.length, pieces: ground.length, share: Math.round((area / (262 * 266)) * 100), holePath: d(holes) };
+};
+
+export function mapPage(mp, maps, modes) {
   const tw = twin(mp, maps);
   const sorted = [...maps].sort((a, b) => a.name.localeCompare(b.name));
   const i = sorted.findIndex((x) => x.id === mp.id);
@@ -103,23 +117,44 @@ export function mapPage(mp, maps) {
   const near = (p) => mp.starts.filter((q) => q !== p).reduce((a, q) => (dist(p, q) < dist(p, a) ? q : a));
   const far = (p) => mp.starts.filter((q) => q !== p).reduce((a, q) => (dist(p, q) > dist(p, a) ? q : a));
   const diag = Math.hypot(262, 266);
+  const pct = (p, q) => Math.round((dist(p, q) / diag) * 100);
   const starts = [...mp.starts].sort((a, b) => a[0].localeCompare(b[0]));
+  const L = mapLayers(mp);
+  const shot = has(mapShot(mp));
+  // Modes whose match types include this map's type.
+  const playedIn = (modes?.modes || []).filter((m) => m.match_types === true && (m.facts.find((f) => f[0] === 'Match types')?.[1] || '').includes(mp.type));
+  const modeLinks = playedIn.map((m) => `<a href="/modes/${m.id}/">${esc(m.name)}</a>`).join(' and ');
+  const box = (id, on, label) => `<input type="checkbox" id="ly-${id}" class="ly-in"${on ? ' checked' : ''}><label for="ly-${id}" class="ly-row">${label}</label>`;
+  const soonRow = (sw, label) => `<li class="ly-row ly-soon"><span class="ly-sw ${sw}" aria-hidden="true"></span><span>${label}</span><span class="soon">Coming soon</span></li>`;
+  const layers = `<fieldset class="ly-set"><legend>Layers</legend>
+${box('st', true, `<span class="ly-sw sw-st" aria-hidden="true"></span><span>Start positions</span><span class="ly-n">${mp.starts.length}</span>`)}
+${box('gr', true, `<span class="ly-sw sw-gr" aria-hidden="true"></span><span>Open ground</span><span class="ly-n">${L.share}%</span>`)}
+${L.holes ? box('bl', false, `<span class="ly-sw sw-bl" aria-hidden="true"></span><span>Blocked areas</span><span class="ly-n">${L.holes}</span>`) : ''}
+${shot ? box('pv', true, `<span class="ly-sw sw-pv" aria-hidden="true" style="background-image:url(${mapShot(mp)})"></span><span>Game preview</span><span class="ly-n"></span>`) : ''}
+<ul class="plain ly-more">${soonRow('sw-rq', 'Requisition points')}${soonRow('sw-pw', 'Power nodes')}</ul>
+<p class="small muted ly-note">Open ground is the share of the square that units can walk on. Blocked areas are cliffs, buildings or pits inside it.</p></fieldset>`;
+  const view = `<div class="mapview mapbox big${shot ? ' has-pv' : ''}">${shot ? `<img class="ly-pv" src="${mapShot(mp)}" width="269" height="268" alt="" decoding="async">` : ''}<svg viewBox="0 0 262 266" preserveAspectRatio="none" role="img" aria-label="Layout drawing of ${esc(mp.name)} with ${mp.starts.length} start positions"><path class="ly-gr" d="${mp.path}"/>${L.holes ? `<path class="ly-bl" d="${L.holePath}"/>` : ''}</svg>${mp.starts.map(([l, x, y]) => `<span class="st" style="left:${((x / 262) * 100).toFixed(1)}%;top:${((y / 266) * 100).toFixed(1)}%">${l}</span>`).join('')}</div>`;
+  const startInfo = mp.starts.length === 2
+    ? `<p style="margin:0">${starts.map((p) => `<span class="mono" style="color:var(--brass)">${p[0]}</span> ${compass(p[1], p[2])}`).join(', ')}. The two starts are ${pct(starts[0], starts[1])}% of the map's corner-to-corner length apart.</p>`
+    : `<div class="table-wrap"><table><thead><tr><th>Start</th><th>Where</th><th>Nearest</th><th>Farthest</th></tr></thead><tbody>${starts.map((p) => { const n = near(p), f = far(p); return `<tr><td class="mono" style="color:var(--brass)">${p[0]}</td><td>${compass(p[1], p[2])}</td><td>${n[0]} <span class="muted">${pct(p, n)}%</span></td><td>${f[0]} <span class="muted">${pct(p, f)}%</span></td></tr>`; }).join('')}</tbody></table></div><p class="small muted" style="margin:8px 0 0">Distance is a percent of the map's corner-to-corner length. The game does not show which starts are allies.</p>`;
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/maps/">Maps</a> / ${esc(mp.name)}</nav>
-<div class="title-row"><div><div class="eyebrow">${mp.type} · ${mp.players} players</div><h1>${esc(mp.name)}</h1></div>
+<div class="title-row"><div><div class="eyebrow">${TEAM[mp.players]} map · ${mp.type}</div><h1>${esc(mp.name)}</h1></div>
 <nav class="small" aria-label="Other maps"><a href="/maps/${prev.id}/">← ${esc(prev.name)}</a> · <a href="/maps/${next.id}/">${esc(next.name)} →</a></nav></div>
-<div class="cols"><div class="main" style="flex-basis:420px;max-width:560px">${has(mapShot(mp)) ? `<figure class="mapfig"><img class="mapshot" src="${mapShot(mp)}" width="269" height="268" alt="${esc(mp.name)}: the map preview from the game, with the start positions"><figcaption class="small muted">The map as the game shows it</figcaption></figure><figure class="mapfig">${mapSvg(mp, true)}<figcaption class="small muted">Our layout drawing: grey is open ground</figcaption></figure>` : mapSvg(mp, true)}</div>
-<aside class="side"><section class="panel"><dl class="facts">
-<dt>Match type</dt><dd>${modeIco(mp.type, 20)}<a href="/modes/${mp.type.toLowerCase()}/">${mp.type}</a></dd>
+<p class="lead map-lead">${esc(mp.name)} is a ${TEAM[mp.players]} map for ${mp.players} players, with ${mp.starts.length} start positions. It is played as ${esc(mp.type)}${modeLinks ? ` in ${modeLinks}` : ''}.${tw ? ` The same layout is played as ${esc(tw.type)} on <a href="/maps/${tw.id}/">${esc(tw.name)}</a>.` : ''}</p>
+<div class="mapwrap">
+${view}
+<aside class="map-side">${layers}<section class="panel"><dl class="facts">
 <dt>Players</dt><dd>${mp.players} (${TEAM[mp.players]})</dd>
-<dt>Biome</dt><dd class="muted">Coming soon</dd>
+<dt>Match type</dt><dd>${modeIco(mp.type, 20)}<a href="/modes/${mp.type.toLowerCase()}/">${mp.type}</a></dd>
+<dt>Played in</dt><dd>${modeLinks || '<span class="muted">Coming soon</span>'}</dd>
 <dt>Same layout as</dt><dd>${tw ? `<a href="/maps/${tw.id}/">${esc(tw.name)}</a> (${tw.type})` : 'None'}</dd>
-
+<dt>Biome</dt><dd class="muted">Coming soon</dd>
+<dt>Size</dt><dd class="muted">Coming soon</dd>
 </dl></section>
-<section class="panel"><h2 style="font-size:22px">Start positions</h2><div class="table-wrap"><table><thead><tr><th>Start</th><th>Where</th><th>Nearest</th><th>Farthest</th></tr></thead><tbody>${starts.map((p) => { const n = near(p), f = far(p); return `<tr><td class="mono" style="color:var(--brass)">${p[0]}</td><td>${compass(p[1], p[2])}</td><td>${n[0]} <span class="muted">${Math.round((dist(p, n) / diag) * 100)}%</span></td><td>${f[0]} <span class="muted">${Math.round((dist(p, f) / diag) * 100)}%</span></td></tr>`; }).join('')}</tbody></table></div><p class="small muted" style="margin:8px 0 0">Distance is a percent of the map's corner-to-corner length. The game does not show which starts are allies.</p></section>
-
+<section class="panel"><h2 style="font-size:22px">Start positions</h2>${startInfo}</section>
 </aside></div>
 ${tw ? `<section class="section" style="margin-top:28px"><h2>Same layout, other match type</h2><div class="grid" style="--min:180px;max-width:420px"><a class="mcard" href="/maps/${tw.id}/">${mapThumb(tw)}<div class="t"><div style="font-weight:600">${esc(tw.name)}</div><div class="small muted">${tw.type} · ${tw.players} players</div></div></a></div></section>` : ''}
-${alike.length ? `<section class="section" style="margin-top:28px"><h2>Similar maps</h2><p class="small muted">${mp.players} players, ${esc(mp.type)} first.</p><div class="grid" style="--min:180px">${alike.map((x) => `<a class="mcard" href="/maps/${x.id}/">${mapThumb(x)}<div class="t"><div style="font-weight:600">${esc(x.name)}</div><div class="small muted">${x.type} · ${x.players} players</div></div></a>`).join('')}</div><p class="small" style="margin-top:8px"><a href="/maps/?players=${mp.players}">All ${mp.players}-player maps</a></p></section>` : ''}`;
+${alike.length ? `<section class="section" style="margin-top:28px"><h2>Other ${TEAM[mp.players]} maps</h2><p class="small muted">${esc(mp.type)} first.</p><div class="grid maps-grid" style="--min:180px">${alike.map((x) => `<a class="mcard" href="/maps/${x.id}/">${mapThumb(x)}<div class="t"><div style="font-weight:600">${esc(x.name)}</div><div class="small muted">${x.type} · ${x.players} players</div></div></a>`).join('')}</div><p class="small" style="margin-top:8px"><a href="/maps/?players=${mp.players}">All ${mp.players}-player maps</a></p></section>` : ''}`;
 }
 
 export function badgesPage(content) {
