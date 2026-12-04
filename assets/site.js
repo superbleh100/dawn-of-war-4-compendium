@@ -238,9 +238,18 @@
         el.hidden = !ok; if (ok) n++;
       });
       if (count) count.textContent = `${n} of ${items.length}`;
+      const empty = $(`[data-f-empty="${key}"]`); if (empty) empty.hidden = n > 0;
+      // Keep the choices in the address, so a filtered list can be shared.
+      if (bar.hasAttribute('data-f-url')) { const p = new URLSearchParams(location.search); Object.entries(state).forEach(([k, val]) => (val ? p.set(k, val) : p.delete(k))); q ? p.set('q', q) : p.delete('q'); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); }
     };
     const groups = {};
-    $$('[data-f]', bar).forEach((b) => (groups[b.dataset.f] ||= []).push(b));
+    $$('select[data-f]', bar).forEach((sel) => {
+      const k = sel.dataset.f, pre = params.get(k);
+      if (pre && [...sel.options].some((o) => o.value === pre)) { sel.value = pre; state[k] = pre; }
+      sel.addEventListener('change', () => { state[k] = sel.value; apply(); });
+    });
+    if (text && params.get('q') && bar.hasAttribute('data-f-url')) text.value = params.get('q');
+    $$('button[data-f]', bar).forEach((b) => (groups[b.dataset.f] ||= []).push(b));
     Object.entries(groups).forEach(([k, btns]) => {
       btns.forEach((b) => b.addEventListener('click', () => { press(btns, b); state[k] = b.dataset.val; apply(); }));
       const pre = params.get(k);

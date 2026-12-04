@@ -32,6 +32,7 @@ const wipBar = (path) => (MISSING.list ? `<div class="wip"><div class="in"><span
 
 const NAV = [
   ['factions', 'Factions', '/factions/'],
+  ['units', 'All units', '/units/'],
   ['modes', 'Game modes', '/modes/'],
   ['maps', 'Maps', '/maps/'],
   ['badges', 'Badges', '/badges/'],
