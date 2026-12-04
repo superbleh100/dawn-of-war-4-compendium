@@ -927,7 +927,7 @@ details.ar-more .table-wrap { margin-top: 8px; }
 table.cp-table { font-size: 14px; }
 table.cp-table th[scope="row"] { font-weight: 400; white-space: normal; min-width: 150px; }
 table.cp-table tr.me th[scope="row"], table.cp-table tr.me td { background: var(--me); }
-table.cp-table td.cp-c { white-space: nowrap; }
+table.cp-table td.cp-c, table.cp-table [data-ph] { white-space: nowrap; }
 @media (max-width: 640px) {
   /* One block per unit: the name, then label and value pairs. */
   table.cp-table, table.cp-table tbody, table.cp-table tr, table.cp-table th, table.cp-table td { display: block; }

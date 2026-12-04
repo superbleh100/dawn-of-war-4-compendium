@@ -460,11 +460,13 @@ ${rc.base.inv || rc.mods.some((x) => x.inv) ? st1('Invuln. save', `${K('inv', no
     const pct = (x) => ((x / scale) * 100).toFixed(1);
     const cell = (w, k, isTop) => { const [a, b] = w.d[k];
       return `<td class="dm${isTop ? ' top' : ''}" data-l="${TYPES[k][1]}" data-d="${a},${b}"><span class="dv">${a}–${b}</span><span class="track" aria-hidden="true"><span class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></span></span>${isTop ? '<span class="best">Most</span>' : ''}</td>`; };
+    // A slot where one choice swaps the whole unit's weapons: every whole-unit weapon in that slot replaces the loadout too (Auto Bolt like Stalker).
+    const swapsAll = (g, w) => !g.req && !/member/i.test(w.note) && g.ids.some((id) => /for the unit/i.test(W[id].note));
     const row = (g, w) => {
       // "Most" compares choices in the same slot only, so a one-model weapon is never ranked against a whole-squad weapon.
       const top = TYPES.map((_, k) => g.ids.length > 1 && mid(w.d[k]) === Math.max(...g.ids.map((id) => mid(W[id].d[k]))));
       const [c1, c2] = w.def ? [0, 0] : pc(w.swap);
-      return `<tr data-wpick="${g.key}" data-hid="w:${esc(w.id)}"${g.req ? ' data-req' : ''} data-pid="${w.id}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(w.name)}"${!g.req && /for the unit/i.test(w.note) ? ' data-swaps' : ''}${w.def ? ' class="me picked"' : ''}><th scope="row"><span class="wn">${esc(w.name)}</span>${w.def ? ' <span class="pk-state small">(picked)</span>' : ''}${w.likely ? `<br><span class="small muted">Name not shown in game, likely ${esc(w.likely)}</span>` : ''}${w.note ? `<br><span class="small" style="color:var(--text-2)">${esc(w.note)}</span>` : ''}</th>${TYPES.map((_, k) => cell(w, k, top[k])).join('')}<td class="dm-c" data-l="Cost">${w.def ? '<span class="muted">Included</span>' : w.swap ? esc(w.swap) : '<span class="soon">Coming soon</span>'}</td></tr>`;
+      return `<tr data-wpick="${g.key}" data-hid="w:${esc(w.id)}"${g.req ? ' data-req' : ''} data-pid="${w.id}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(w.name)}"${swapsAll(g, w) ? ' data-swaps' : ''}${w.def ? ' class="me picked"' : ''}><th scope="row"><span class="wn">${esc(w.name)}</span>${w.def ? ' <span class="pk-state small">(picked)</span>' : ''}${w.likely ? `<br><span class="small muted">Name not shown in game, likely ${esc(w.likely)}</span>` : ''}${w.note ? `<br><span class="small" style="color:var(--text-2)">${esc(w.note)}</span>` : ''}</th>${TYPES.map((_, k) => cell(w, k, top[k])).join('')}<td class="dm-c" data-l="Cost">${w.def ? '<span class="muted">Included</span>' : w.swap ? esc(w.swap) : '<span class="soon">Coming soon</span>'}</td></tr>`;
     };
     const d0 = wgData.find((w) => w.def) || W[lo[0]];
     return `<section aria-labelledby="h-wg">
@@ -612,6 +614,14 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
   // Against the enemy: each other faction's units, with base Armour/AP where known, else after all research (†).
   const cut = (armX, apX) => Math.min(100, Math.max(0, armX - apX) * 8);
   const cutTxt = (c) => (c ? `${c}% less` : 'full');
+  // Damage per hit after Armour, from the picked weapon's Light column: data/ has no target class per unit, so infantry roles use Light.
+  // assets/unit-page.js rewrites [data-ph] and [data-hk] when the pick changes. Without JS they show the default loadout.
+  const infRole = (x) => /infantry/i.test(x?.role || '');
+  const dW = wgData.find((w) => w.def) || wgData[0];
+  const afterA = (c, d) => d.map((x) => Math.round(x * (1 - c / 100)));
+  const ph = (c) => { const [a, b] = afterA(c, dW.d[0]); return `<span data-ph="${c}">${a}–${b}</span>`; };
+  const hk = (c, mhp) => { const [a, b] = afterA(c, dW.d[0]); if (!mhp || !a) return null; const h1 = Math.ceil(mhp / b), h2 = Math.ceil(mhp / a); return `<span data-hk="${c}" data-mhp="${mhp}">${h1 === h2 ? h1 : `${h1}–${h2}`}</span>`; };
+  const andList = (l) => (l.length > 4 ? `${l.slice(0, 3).join(', ')} and ${l.length - 3} more` : l.length < 3 ? l.join(' and ') : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`);
   const foes = facs.filter((f) => f.id !== m.id).map((f) => ({ f, us: f.units.map((x) => {
     const sb = x.stats_base || {}, sa = x.stats_after_all_research || {};
     const useB = v(sb.armour) != null && v(sb.armour_penetration) != null;
@@ -626,12 +636,14 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
       if (myAp != null) {
         const full = us.filter((r) => r.ea <= myAp).length;
         const top = us.reduce((p, r) => (r.ea > p.ea ? r : p), us[0]);
-        parts.push(`its AP ${myAp} does full damage to ${full}${top.ea > myAp ? `; it is cut most against the ${nm(top)} (Armour ${top.ea}, <strong>${cutTxt(cut(top.ea, myAp))}</strong>)` : ''}`);
+        const tops = us.filter((r) => r.ea === top.ea), c = cut(top.ea, myAp);
+        const perHit = dW && tops.every((r) => infRole(r.x)) ? `, ${ph(c)} per hit with <span data-ph-name>${esc(dW.name)}</span>` : '';
+        parts.push(`its AP ${myAp} does full damage to ${full}${top.ea > myAp ? `; it is cut most against ${andList(tops.map((r) => `the ${nm(r)}`))} (Armour ${top.ea}, <strong>${cutTxt(c)}</strong>${perHit})` : ''}`);
       }
       if (arm != null) {
         const thru = us.filter((r) => r.ep >= arm);
         const low = us.reduce((p, r) => (r.ep < p.ep ? r : p), us[0]);
-        parts.push(`${thru.length} have AP ${arm} or more and get through its Armour ${arm} at full damage${low.ep < arm ? `; lowest is the ${nm(low)} (AP ${low.ep}): <strong>${cutTxt(cut(arm, low.ep))}</strong>` : ''}`);
+        parts.push(`${thru.length} have AP ${arm} or more and get through its Armour ${arm} at full damage${low.ep < arm ? `; lowest is ${andList(us.filter((r) => r.ep === low.ep).map((r) => `the ${nm(r)}`))} (AP ${low.ep}): <strong>${cutTxt(cut(arm, low.ep))}</strong>` : ''}`);
       }
       return `<li><strong>${esc(f.name)}</strong> <span class="muted">(${us.length} units)</span>: ${parts.join('. ')}.</li>`;
     }).join('');
@@ -653,22 +665,32 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
     const me = { f: m, x: u, ea: arm, ep: myAp, after: !!u.onlyAfter, self: true };
     const td = (l, val, dv, cls = 'n') => `<td class="${cls}" data-l="${l}"${dv != null ? ` data-v="${dv}"` : ''}>${val == null ? '<span class="muted">—</span>' : `<span>${val}</span>`}</td>`;
     const cutCell = (c) => (c == null ? null : c ? `${c}% less` : '<strong>full</strong>');
+    const usePh = !!dW && infRole(u);
+    const mhpOf = (r) => { const hp = r.self ? hpB : hpOf(r), n = v(r.x.stats_base?.models); return hp != null && n ? Math.round(hp / n) : null; };
+    const phCell = (r, c) => (r.self || c == null ? null : usePh && infRole(r.x) ? `${ph(c)} <span class="small muted">(${cutTxt(c)})</span>` : cutCell(c));
     const rowsCp = [me, ...cps].map((r) => {
       const hp = r.self ? hpB : hpOf(r), p = per100(r.f, r.x, hp), nMx = v(r.x.stats_base?.models);
       const c1 = r.self ? null : cut(r.ea, myAp), c2 = r.self ? null : cut(arm, r.ep);
-      return `<tr${r.self ? ' class="me"' : ''}><th scope="row">${r.self ? `<strong>${esc(u.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${r.x.url}">${esc(r.x.name)}</a>${r.after ? '<span class="muted" title="After all research">†</span>' : ''}`}<br><span class="small muted">${esc(r.f.name)}</span></th>${td('Cost', costOf(r.f, r.x), r.f.c1(r.x), 'cp-c')}${td('HP', hp == null ? null : `${fmt(hp)}${nMx ? ` <span class="small muted">(${nMx} models)</span>` : ''}`, hp)}${td('HP per 100 Req.', p == null ? null : fmt(p), p)}${td('Armour', fmt(r.ea), r.ea)}${td('AP', fmt(r.ep), r.ep)}${td(`Its AP ${myAp} does`, cutCell(c1), c1, r.self ? 'n cp-x' : 'n')}${td(`Their AP on its Armour ${arm}`, cutCell(c2), c2, r.self ? 'n cp-x' : 'n')}</tr>`;
+      return `<tr${r.self ? ' class="me"' : ''}><th scope="row">${r.self ? `<strong>${esc(u.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${r.x.url}">${esc(r.x.name)}</a>${r.after ? '<span class="muted" title="After all research">†</span>' : ''}`}<br><span class="small muted">${esc(r.f.name)}</span></th>${td('Cost', costOf(r.f, r.x), r.f.c1(r.x), 'cp-c')}${td('HP', hp == null ? null : `${fmt(hp)}${nMx ? ` <span class="small muted">(${nMx} models)</span>` : ''}`, hp)}${td(usePh ? 'Per hit after Armour' : `Its AP ${myAp} does`, phCell(r, c1), c1, r.self ? 'n cp-x' : 'n')}${usePh ? td('Hits to drop one model', r.self || !infRole(r.x) ? null : hk(c1, mhpOf(r)), mhpOf(r), r.self ? 'n cp-x' : 'n') : ''}${td('HP per 100 Req.', p == null ? null : fmt(p), p)}${td('Armour', fmt(r.ea), r.ea)}${td('AP', fmt(r.ep), r.ep)}${td(`Their AP on its Armour ${arm}`, cutCell(c2), c2, r.self ? 'n cp-x' : 'n')}</tr>`;
     }).join('');
     const myP = per100(m, u, hpB);
     const thru = cps.filter((r) => r.ea <= myAp).length, inn = cps.filter((r) => r.ep >= arm).length;
     const tough = cps.filter((r) => per100(r.f, r.x, hpOf(r)) != null).sort((x, y) => per100(y.f, y.x, hpOf(y)) - per100(x.f, x.x, hpOf(x)))[0];
+    const toughs = tough ? cps.filter((r) => per100(r.f, r.x, hpOf(r)) === per100(tough.f, tough.x, hpOf(tough))) : [];
+    // Hits needed per model, ranked by model HP over the share of damage left after Armour: the order does not depend on the pick.
+    const hitRank = (r) => mhpOf(r) / (1 - cut(r.ea, myAp) / 100);
+    const hard = usePh ? cps.filter((r) => infRole(r.x) && mhpOf(r) && cut(r.ea, myAp) < 100) : [];
+    const hardMax = hard.length ? Math.max(...hard.map(hitRank)) : 0, hardMin = hard.length ? Math.min(...hard.map(hitRank)) : 0;
+    const hardest = hard.filter((r) => hitRank(r) === hardMax), easiest = hard.filter((r) => hitRank(r) === hardMin);
     const sum = [
-      myP != null && tough ? `It has <strong>${fmt(myP)} HP per 100 Req.</strong>, against ${fmt(per100(tough.f, tough.x, hpOf(tough)))} for the ${esc(tough.x.name)}, the most here.` : '',
+      myP != null && tough ? `It has <strong>${fmt(myP)} HP per 100 Req.</strong>, against ${fmt(per100(tough.f, tough.x, hpOf(tough)))} for ${andList(toughs.map((r) => `the ${esc(r.x.name)}`))}, the most here.` : '',
+      hard.length > 1 ? `With <span data-ph-name>${esc(dW.name)}</span>, hits needed to drop one model after Armour: <strong>${hk(cut(easiest[0].ea, myAp), mhpOf(easiest[0]))}</strong> for ${andList(easiest.map((r) => `the ${esc(r.x.name)}`))}, up to <strong>${hk(cut(hardest[0].ea, myAp), mhpOf(hardest[0]))}</strong> for ${andList(hardest.map((r) => `the ${esc(r.x.name)}`))}.` : '',
       `Its AP ${myAp} does full damage to ${thru} of ${cps.length}; ${inn} of ${cps.length} have the AP to do full damage to its Armour ${arm}.`,
     ].filter(Boolean).join(' ');
     cpBox = `<section aria-labelledby="h-cp"><h2 id="h-cp">Against its counterparts</h2>
 <p class="ug-lead">The other factions' ${esc(u.role)}. ${sum}</p>
-<div class="table-wrap"><table class="cp-table"><thead><tr><th scope="col">Unit</th><th scope="col">Cost</th><th scope="col" class="n">HP</th><th scope="col" class="n">HP per 100 R</th><th scope="col" class="n">Armour</th><th scope="col" class="n">AP</th><th scope="col" class="n">Its AP ${myAp} does</th><th scope="col" class="n">Their AP on its Armour ${arm}</th></tr></thead><tbody>${rowsCp}</tbody></table></div>
-<p class="small muted" style="margin:6px 0 0">Base values. HP per 100 Req. does not count Power; Dominion cannot be compared with Req., so Necron units show —. Damage cut from the Armour rule, before Invulnerable saves.${cps.some((r) => r.after) ? ' † = after all research; base values coming soon.' : ''}</p>
+<div class="table-wrap"><table class="cp-table"><thead><tr><th scope="col">Unit</th><th scope="col">Cost</th><th scope="col" class="n">HP</th>${usePh ? '<th scope="col" class="n">Per hit after Armour<br><span class="small muted">(<span data-ph-name>' + esc(dW.name) + '</span>, Light)</span></th><th scope="col" class="n">Hits to drop one model</th>' : `<th scope="col" class="n">Its AP ${myAp} does</th>`}<th scope="col" class="n">HP per 100 R</th><th scope="col" class="n">Armour</th><th scope="col" class="n">AP</th><th scope="col" class="n">Their AP on its Armour ${arm}</th></tr></thead><tbody>${rowsCp}</tbody></table></div>
+<p class="small muted" style="margin:6px 0 0">Base values. HP per 100 Req. does not count Power; Dominion cannot be compared with Req., so Necron units show —. Damage cut from the Armour rule, before Invulnerable saves.${usePh ? ' Per hit uses the Light column of the weapon picked under Wargear, since these are all infantry; hits to drop one model = model HP divided by that, rounded up.' : ''}${cps.some((r) => r.after) ? ' † = after all research; base values coming soon.' : ''}</p>
 </section>`;
   }
   // One Armour panel: what this unit's Armour stops, then what its own AP does to other units.

@@ -75,6 +75,16 @@
         lead.innerHTML = `This loadout hits hardest against <strong>${E(top.l)}</strong> targets. Best pick per target: ${per.map((x) => `${E(x.l)} ${x.r} (${E(x.w.dataset.name)})`).join(' · ')}.`;
       }
     }
+    // Counterparts: damage per hit after Armour and hits to drop one model follow the squad's main weapon (Light column).
+    const main = picked.find((x) => x.tagName === 'TR' && x.hasAttribute('data-swaps')) || picked.find((x) => x.tagName === 'TR' && x.hasAttribute('data-req'));
+    const lt = main && $('td[data-d] .dv', main);
+    if (lt) {
+      const [a, b] = lt.textContent.split('–').map(Number);
+      const after = (c) => [a, b].map((x) => Math.round(x * (1 - c / 100)));
+      $$('[data-ph]').forEach((el) => { const [p, q] = after(+el.dataset.ph); el.textContent = `${p}–${q}`; });
+      $$('[data-hk]').forEach((el) => { const [p, q] = after(+el.dataset.hk), h = +el.dataset.mhp; if (!p) return; const h1 = Math.ceil(h / q), h2 = Math.ceil(h / p); el.textContent = h1 === h2 ? String(h1) : `${h1}–${h2}`; });
+      $$('[data-ph-name]').forEach((el) => { el.textContent = main.dataset.name; });
+    }
     if (total) {
       const c1 = picked.reduce((t, x) => t + Number(x.dataset.c1 || 0), 0), c2 = picked.reduce((t, x) => t + Number(x.dataset.c2 || 0), 0);
       total.hidden = !(c1 || c2);
