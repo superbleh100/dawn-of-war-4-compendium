@@ -752,8 +752,18 @@ span.ab-uico { display: inline-flex; align-items: center; justify-content: cente
 .fx-r p { margin: 0; color: var(--text-2); }
 .fx-r li { color: var(--text-2); }
 .fx-h { margin: 18px 0 4px; }
-.fx-kill { grid-column: 1 / -1; }
-.fx-kill li + li { margin-top: 4px; }
+.fx-vs { grid-column: 1 / -1; }
+.fx-vt { width: 100%; border-collapse: collapse; font-size: 14px; }
+.fx-vt th, .fx-vt td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.fx-vt thead th { color: var(--text-3); font-weight: 600; }
+.fx-vt tbody th { font-weight: 600; color: var(--text); }
+.fx-vt td { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.fx-vt .n { text-align: right; }
+.fx-vt td:last-child { font-weight: 700; color: var(--text); }
+.fx-vn { display: block; font-size: 12px; color: var(--text-3); }
+.fx-vw { overflow-x: auto; }
+.fx-vt th, .fx-vt td { white-space: normal; }
+@media (max-width: 560px) { .fx-vt { font-size: 13px; } .fx-vt th, .fx-vt td { padding: 4px 5px; } }
 .fx-rule { margin: 6px 0 0 !important; }
 .fx-bestline { margin: 0 0 4px; }
 .fx-ladder { border: 1px solid var(--line-2); }

@@ -192,7 +192,31 @@ ${isUnit ? `<li>Cost, hit points, Armour and members</li><li>Weapons and damage 
 }
 
 /* ---------- Faction page ---------- */
-export function factionPage(m, content) {
+// Army-wide numbers for the cross-faction block: medians over units that have the value, from base stats.
+const median = (xs) => { const a = xs.filter((x) => x != null && !Number.isNaN(x)).sort((p, q) => p - q); if (!a.length) return null; const h = a.length >> 1; return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2; };
+const midOf = (d) => { const x = v(d); return x == null ? null : typeof x === 'object' ? (x.min + x.max) / 2 : x; };
+export const bestAgainst = (u) => {
+  const w = (u.wargear || []).find((x) => x.default) || (u.wargear || [])[0];
+  if (!w?.damage) return null;
+  const L = midOf(w.damage.light), H = midOf(w.damage.heavy), V = midOf(w.damage.vehicle);
+  if (L == null || H == null || V == null) return null;
+  return V >= L ? 'Vehicles' : H >= L ? 'Heavy infantry' : V >= 0.6 * L ? 'All targets' : 'Light infantry';
+};
+// Each value is [number, units counted]; fewer than 3 units counted gives no value.
+function armyNums(f) {
+  const base = f.units.filter((u) => !u.onlyAfter);
+  const req = (u) => (f.one ? null : v(u.cost?.requisition));
+  const med = (xs) => { const a = xs.filter((x) => x != null); return a.length >= 3 ? [median(a), a.length] : null; };
+  const rated = f.units.filter((u) => bestAgainst(u));
+  return {
+    cost: med(f.units.map(req)),
+    hpPer: med(base.map((u) => { const c = req(u), h = v(u.stats_base?.hp); return c && h != null ? (h / c) * 100 : null; })),
+    armour: med(base.map((u) => v(u.stats_base?.armour))),
+    vs: rated.length >= 3 ? [rated.filter((u) => bestAgainst(u) === 'Vehicles').length / rated.length, rated.length] : null,
+  };
+}
+
+export function factionPage(m, content, all = []) {
   const groups = ['Headquarters', 'Production', 'Utility', 'Defence'];
   const bcard = (b) => {
     const units = m.units.filter((u) => u.built_at === b.id);
@@ -220,13 +244,7 @@ ${res.length ? `<ul class="plain small">${res.map((r) => `<li class="has-ico">${
   const statCell = (x) => (x.val == null ? `<td class="n muted" data-v="">—</td>` : `<td class="n" data-v="${x.to ?? x.val}">${statHtml(x)}</td>`);
   // Best against: the target type the default weapons hit hardest, from the damage we have (midpoint of each range).
   const mid = (d) => { const x = v(d); return x == null ? null : typeof x === 'object' ? (x.min + x.max) / 2 : x; };
-  const best = (u) => {
-    const w = (u.wargear || []).find((x) => x.default) || (u.wargear || [])[0];
-    if (!w?.damage) return null;
-    const L = mid(w.damage.light), H = mid(w.damage.heavy), V = mid(w.damage.vehicle);
-    if (L == null || H == null || V == null) return null;
-    return V >= L ? 'Vehicles' : H >= L ? 'Heavy infantry' : V >= 0.6 * L ? 'All targets' : 'Light infantry';
-  };
+  const best = bestAgainst;
   const rows = m.units.map((u) => {
     const s = u.stats_base || {};
     const b = m.B[u.built_at];
@@ -286,7 +304,24 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
   const byBest = BEST.map((k) => [k, m.units.filter((u) => best(u) === k)]);
   const noBest = m.units.filter((u) => !best(u));
   const uLinks = (us) => us.map((u) => `<a href="${u.url}">${esc(u.name)}</a>`).join(', ');
-  const kills = `<div class="fx-r fx-kill"><h3>What the army hits hardest</h3><ul class="plain small">${byBest.map(([k, us]) => `<li><strong>${k}: ${us.length} of ${m.units.length}</strong>${us.length ? ` · ${uLinks(us)}` : ` · <span class="muted">no unit</span>`}</li>`).join('')}${noBest.length ? `<li class="muted">No damage data yet: ${uLinks(noBest)}</li>` : ''}</ul><p class="small muted fx-rule">From each unit's default weapons: the target type they hit hardest. All targets = vehicle damage is at least 60% of light infantry damage.</p></div>`;
+  // The army against the other three: each row is our value, the range across the others and a one-word read.
+  const others = all.filter((f) => f.id !== m.id);
+  const me = armyNums(m), them = others.map((f) => [f, armyNums(f)]);
+  const one = others.filter((f) => f.one).map((f) => f.name);
+  const ROWS = [
+    ['cost', 'Median unit cost', (x) => `${fmt(Math.round(x))} Req.`, ['Cheap', 'Average', 'Costly']],
+    ['hpPer', 'Median HP per 100 Req.', (x) => fmt(Math.round(x)), ['Fragile', 'Average', 'Tough']],
+    ['armour', 'Median Armour', (x) => fmt(Math.round(x * 10) / 10), ['Light', 'Average', 'Heavy']],
+    ['vs', 'Units best against vehicles', (x) => `${Math.round(x * 100)}%`, ['Few', 'Average', 'Many']],
+  ];
+  const vsRows = ROWS.map(([k, label, f, words]) => {
+    const mine = me[k], xs = them.filter(([, t]) => t[k]);
+    if (!mine || !xs.length) return '';
+    const vals = xs.map(([, t]) => t[k][0]), lo = Math.min(...vals), hi = Math.max(...vals);
+    const word = mine[0] < lo ? words[0] : mine[0] > hi ? words[2] : words[1];
+    return `<tr><th scope="row">${label}</th><td class="n">${f(mine[0])} <span class="fx-vn">${mine[1]} units</span></td><td class="n">${lo === hi ? f(lo) : `${f(lo)} to ${f(hi)}`} <span class="fx-vn">${xs.map(([o]) => esc(o.name)).join(', ')}</span></td><td>${word}</td></tr>`;
+  }).filter(Boolean);
+  const kills = vsRows.length ? `<div class="fx-r fx-vs"><h3>${esc(m.name)} against the other armies</h3><div class="fx-vw"><table class="fx-vt"><thead><tr><th scope="col"><span class="sr">Measure</span></th><th scope="col" class="n">${esc(m.name)}</th><th scope="col" class="n">Other armies</th><th scope="col">Read</th></tr></thead><tbody>${vsRows.join('')}</tbody></table></div><p class="small muted fx-rule">Medians over units we have the number for. HP and Armour are base stats, before research. An army with fewer than 3 such units is left out of that row. Read: below, inside or above the range of the other armies.${one.length ? ` ${one.join(' and ')} pay in ${esc(others.find((f) => f.one).faction.currency)}, not Requisition.` : ''} Best against vehicles comes from default weapons.</p></div>` : '';
   const ups = m.buildings.filter((b) => b.text.upgrade);
   const gateWord = gates.filter(Boolean);
   // Other places the faction's own mechanic shows up in our text (not the "Needs ..." lines, which are in the steps below).
