@@ -43,8 +43,9 @@ export function comparePage(facs) {
   const json = JSON.stringify(D).replace(/</g, '\\u003c');
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Compare units</nav>
 <h1>Compare two units</h1>
-<p class="lead">Pick any two units, from any faction. Squad counts start at about equal spend. See who should win, who costs less, who is tougher and who does more damage per hit.</p>
+<p class="lead">Pick any two units from any faction. Squad counts start at about equal spend.</p>
 <p class="panel small" data-duel-nojs>This is an example: ${esc(D.units.find((u) => u.id === D.def[0]).n)} against ${esc(D.units.find((u) => u.id === D.def[1]).n)}. Turn on JavaScript to pick other units, or open a unit below to see all its numbers.</p>
+<div data-duel-top>${globalThis.DowCompare.top(D, { a: D.def[0], b: D.def[1], wa: 0, wb: 0, arm: true })}</div>
 <form class="duel-pick panel" data-duel-form hidden aria-label="Pick two units">
 ${side('a', D.def[0])}
 <button type="button" class="duel-swap" data-duel-swap>Swap</button>
