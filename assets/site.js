@@ -260,6 +260,25 @@
     apply();
   });
 
+  // Units table: pick the target type for the damage column, then re-sort if it is sorted.
+  const dmgPick = $('[data-dmg-pick]');
+  if (dmgPick) {
+    const sel = $('select', dmgPick), lab = $('[data-dmg-label]'), th = lab.closest('th');
+    dmgPick.hidden = false;
+    const show = () => {
+      const k = sel.value;
+      lab.textContent = k;
+      $$('td.u-dmg').forEach((td) => {
+        const r = (td.dataset[k] || '').split(' ').map(Number), ok = r.length === 2 && r.every((x) => !isNaN(x));
+        td.dataset.v = ok ? (r[0] + r[1]) / 2 : ''; const f = (x) => x.toLocaleString('en-US').replace(/,/g, ' '); td.textContent = ok ? (r[0] === r[1] ? f(r[0]) : `${f(r[0])}–${f(r[1])}`) : '—'; td.classList.toggle('muted', !ok);
+      });
+      const dir = th.getAttribute('aria-sort');
+      if (dir !== 'none') { th.setAttribute('aria-sort', dir === 'ascending' ? 'descending' : 'ascending'); $('button', th).click(); }
+    };
+    sel.addEventListener('change', show);
+    if (sel.value !== 'light') show();
+  }
+
   // Armour calculator.
   const calc = $('[data-calc]');
   if (calc) {
