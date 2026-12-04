@@ -108,6 +108,12 @@ export function applyMods(b, t) {
     req: p(b.req, 'cost'), pow: p(b.pow, 'cost'), res: p(b.res, 'cost'), time: p(b.time, 'time'), upkeep: p(b.upkeep, 'upkeep'),
   };
 }
+// Base HP, Armour, AP, Inv. save and damage factor for a unit, as its unit page shows them (calculated back for after-research units).
+export function unitBase(m, u) {
+  const res = m.research.filter((r) => m.applies[r.id] === '*' || (m.applies[r.id] || []).includes(u.id));
+  const rc = calcData(m, u, res);
+  return { ...rc.base, f0: rc.f0, calc: rc.calc };
+}
 function calcData(m, u, res) {
   const s = u.stats_base || {}, a = u.stats_after_all_research || {};
   const rec = { hp: v(s.hp), armour: v(s.armour), ap: v(s.armour_penetration), inv: v(s.invulnerable_save_pct) || 0, req: v(u.cost?.requisition), pow: v(u.cost?.power), res: v(u.cost?.resource), time: v(u.cost?.time_s), upkeep: v(u.supply_per_min) };
@@ -164,7 +170,6 @@ ${keys.length ? `<div class="table-wrap"><table class="rc-table"><thead><tr><th>
 
 const statusNote = (missing, soon = []) => { const left = (missing || []).filter((x) => !soon.some((s) => s.name === x)); return left.length ? `<p class="small muted">Coming soon: ${esc(left.join(', '))}.</p>` : ''; };
 const SOON = '<span class="soon">Coming soon</span>';
-const cmdTable = (cmd, link, haveSome, strats = []) => `<h3>Stratagems by Commander</h3><div class="table-wrap"><table><thead><tr><th>Commander</th><th>Stratagems</th></tr></thead><tbody>${cmd.map((c) => { const mine = strats.filter((x) => (x.commanders || []).includes(c.id)); return `<tr><td>${link(c)}</td><td>${mine.length ? mine.map((x) => `${esc(x.key)} ${esc(x.name)}`).join(' · ') : haveSome && c.recorded ? 'In the table above' : SOON}</td></tr>`; }).join('')}</tbody></table></div>`;
 // Stratagems one Commander gives (Space Marines).
 export const stratsFor = (m, id) => (m.faction.stratagems || []).filter((x) => (x.commanders || []).includes(id));
 const soonList = (items, what) => (items.length ? `<div class="soon-box"><h3>Coming soon</h3><p class="small muted">These ${what} are in the game. Their data is coming soon.</p><ul class="soon-list">${items.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a>${x.role && x.role !== 'Not known yet' ? ` <span class="muted">· ${esc(x.role)}</span>` : ''}</li>`).join('')}</ul></div>` : '');
@@ -193,7 +198,34 @@ ${isUnit ? `<li>Cost, hit points, Armour and members</li><li>Weapons and damage 
 }
 
 /* ---------- Faction page ---------- */
-export function factionPage(m, content) {
+// Army-wide numbers for the cross-faction block: medians over units that have the value, from base stats.
+const median = (xs) => { const a = xs.filter((x) => x != null && !Number.isNaN(x)).sort((p, q) => p - q); if (!a.length) return null; const h = a.length >> 1; return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2; };
+const midOf = (d) => { const x = v(d); return x == null ? null : typeof x === 'object' ? (x.min + x.max) / 2 : x; };
+export const bestAgainst = (u) => {
+  const w = (u.wargear || []).find((x) => x.default) || (u.wargear || [])[0];
+  if (!w?.damage) return null;
+  const L = midOf(w.damage.light), H = midOf(w.damage.heavy), V = midOf(w.damage.vehicle);
+  if (L == null || H == null || V == null) return null;
+  return V >= L ? 'Vehicles' : H >= L ? 'Heavy infantry' : V >= 0.6 * L ? 'All targets' : 'Light infantry';
+};
+// Each value is [number, units counted]; fewer than 3 units counted gives no value.
+function armyNums(f) {
+  const base = f.units.filter((u) => !u.onlyAfter);
+  const req = (u) => (f.one ? null : v(u.cost?.requisition));
+  const med = (xs) => { const a = xs.filter((x) => x != null); return a.length >= 3 ? [median(a), a.length] : null; };
+  const rated = f.units.filter((u) => bestAgainst(u));
+  return {
+    cost: med(f.units.map(req)),
+    hpPer: med(base.map((u) => { const c = req(u), h = v(u.stats_base?.hp); return c && h != null ? (h / c) * 100 : null; })),
+    armour: med(base.map((u) => v(u.stats_base?.armour))),
+    // The same two after all research: we have these for many more units than the base values.
+    hpPerA: med(f.units.map((u) => { const c = req(u), h = v(u.stats_after_all_research?.hp); return c && h != null ? (h / c) * 100 : null; })),
+    armourA: med(f.units.map((u) => v(u.stats_after_all_research?.armour))),
+    vs: rated.length >= 3 ? [rated.filter((u) => bestAgainst(u) === 'Vehicles').length / rated.length, rated.length] : null,
+  };
+}
+
+export function factionPage(m, content, all = []) {
   const groups = ['Headquarters', 'Production', 'Utility', 'Defence'];
   const bcard = (b) => {
     const units = m.units.filter((u) => u.built_at === b.id);
@@ -209,11 +241,24 @@ ${up ? `<div class="upbox"><strong>Upgrade: ${esc(up.name)}</strong> · <span cl
 ${res.length ? `<ul class="plain small">${res.map((r) => `<li class="has-ico">${I(m, 'r', r, 22)}<span><a href="${r.url}">${esc(r.name)}</a>${r.text.needs ? ' ★' : ''} <span class="muted">· ${esc(r.text.effect || '')}</span></span></li>`).join('')}</ul>` : ''}
 </article>`;
   };
+  // Base and after-all-research values. Space Marine pages show base stats only.
+  const KEY = { hp: 'hp', models: 'models', armour: 'armour', ap: 'armour_penetration' };
+  const stat = (u, k) => {
+    const b = v(u.stats_base?.[KEY[k]]), a = v(u.stats_after_all_research?.[KEY[k]]);
+    if (u.onlyAfter) return { val: b, after: true };
+    if (!m.sm && a != null && b != null && a !== b) return { val: b, to: a };
+    return { val: b };
+  };
+  const statHtml = (x) => (x.val == null ? null : x.to != null ? `${fmt(x.val)} → ${fmt(x.to)}†` : `${fmt(x.val)}${x.after ? '†' : ''}`);
+  const statCell = (x) => (x.val == null ? `<td class="n muted" data-v="">—</td>` : `<td class="n" data-v="${x.to ?? x.val}">${statHtml(x)}</td>`);
+  // Best against: the target type the default weapons hit hardest, from the damage we have (midpoint of each range).
+  const mid = (d) => { const x = v(d); return x == null ? null : typeof x === 'object' ? (x.min + x.max) / 2 : x; };
+  const best = bestAgainst;
   const rows = m.units.map((u) => {
     const s = u.stats_base || {};
     const b = m.B[u.built_at];
     const cell = (x, sort) => (x == null ? `<td class="n muted" data-v="">—</td>` : `<td class="n" data-v="${sort ?? x}">${fmt(x)}</td>`);
-    return `<tr><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}` : '<span class="soon">Coming soon</span>'}</td>${cell(m.c1(u))}${cell(m.c2(u))}${cell(v(s.hp))}${cell(v(s.models))}${cell(v(s.armour))}${cell(v(s.armour_penetration))}</tr>`;
+    return `<tr><td class="has-ico">${I(m, 'u', u, 32)}<a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td><td>${esc(u.role)}</td><td>${b ? `<a href="${b.url}">${esc(b.name)}</a>${m.needs[u.id] ? ' ★' : ''}` : '<span class="soon">Coming soon</span>'}</td>${cell(m.c1(u))}${cell(m.one ? m.c2(u) : v(u.cost?.power))}<td>${best(u) || '<span class="muted">—</span>'}</td>${statCell(stat(u, 'hp'))}${statCell(stat(u, 'models'))}${statCell(stat(u, 'armour'))}${statCell(stat(u, 'ap'))}</tr>`;
   });
   // Tech tree: one lane per building. Building → what it makes now → its upgrade → what the upgrade unlocks.
   const chip = (x, kind) => `<a href="${x.url}" class="tt-${kind}">${icon(m.id, kind, x.id, 20)}${esc(x.name)}</a>`;
@@ -234,48 +279,235 @@ ${up ? `<div class="tt-node up"><strong>${esc(up.name)}</strong><span class="sma
 <div class="tt">${lanes}</div></section>`;
   const cmd = m.commanders;
   const cmdLink = (c) => `<a href="${m.base}units/${c.id}/">${esc(c.name)}</a>`;
+  const S = m.faction.stratagems || [];
+  const n = (k, one, many = one + 's') => `${k} ${k === 1 ? one : many}`;
+
+  // What gates each unit, building and research: a resource (Waaagh!), a building level (Tomb Citadel II),
+  // Network Strength, or a building upgrade. Read from our own data and text, so it stays in step with it.
+  const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
+  const upNames = m.buildings.map((b) => b.text.upgrade?.name).filter(Boolean);
+  const rank = (g) => { if (!g) return 0; const x = g.match(/ (\d+|[IVX]+)$/); if (x) return +x[1] || ROMAN[x[1]]; const i = upNames.indexOf(g); return i >= 0 ? 100 + i : 200; };
+  const fromText = (t) => ((t?.about || '').match(/Needs ([^.]+?)(?: to build)?\./) || [])[1] || '';
+  const bGate = (b) => (b ? fromText(b.text) : '');
+  const uGate = (u) => {
+    const own = m.needs[u.id] ? m.B[m.needs[u.id]]?.text.upgrade?.name || '' : fromText(u.text);
+    const viaB = bGate(m.B[u.built_at]);
+    return rank(viaB) > rank(own) ? viaB : own;
+  };
+  const rGate = (r) => r.text.needs || bGate(m.B[r.building]);
+  const gates = [...new Set([...m.units.map(uGate), ...m.buildings.map(bGate), ...m.research.map(rGate)])].sort((a, b) => rank(a) - rank(b));
+  const gateUp = (g) => m.buildings.find((b) => b.text.upgrade?.name === g);
+  const linkList = (xs, kind) => xs.map((x) => `<a href="${x.url}">${I(m, kind, x, 20)}${esc(x.name)}</a>`).join('');
+  const ladder = gates.length > 1 ? `<div class="fx-ladder">${gates.map((g) => {
+    const us = m.units.filter((u) => uGate(u) === g), bs = m.buildings.filter((b) => bGate(b) === g), rs = m.research.filter((r) => rGate(r) === g);
+    const ub = gateUp(g);
+    const part = (label, xs, kind) => (xs.length ? `<div class="fx-part"><span class="fx-pl">${label} (${xs.length})</span><span class="chips">${linkList(xs, kind)}</span></div>` : '');
+    return `<div class="fx-step"><div class="fx-gate"><strong>${g ? `Needs ${esc(g)}` : 'From the start'}</strong>${ub ? `<span class="small muted">Upgrade at the <a href="${ub.url}">${esc(ub.name)}</a> · ${esc(ub.text.upgrade.cost)}</span>` : ''}</div><div class="fx-what">${part('Units', us, 'u')}${part('Buildings', bs, 'b')}${part('Research', rs, 'r')}</div></div>`;
+  }).join('')}</div>` : '';
+
+  // The resources this faction spends, from the shared resource list.
+  const RES = content.resources || [];
+  const myRes = m.one ? RES.filter((r) => r.name === m.faction.currency) : RES.filter((r) => r.who === m.name);
+  // What the army hits hardest, counted from the Best against column.
+  const BEST = ['Light infantry', 'Heavy infantry', 'All targets', 'Vehicles'];
+  const byBest = BEST.map((k) => [k, m.units.filter((u) => best(u) === k)]);
+  const noBest = m.units.filter((u) => !best(u));
+  const uLinks = (us) => us.map((u) => `<a href="${u.url}">${esc(u.name)}</a>`).join(', ');
+  // The army against the other three: each row is our value, the range across the others and a one-word read.
+  const others = all.filter((f) => f.id !== m.id);
+  const me = armyNums(m), them = others.map((f) => [f, armyNums(f)]);
+  const one = others.filter((f) => f.one).map((f) => f.name);
+  const ROWS = [
+    ['cost', 'Median unit cost', (x) => `${fmt(Math.round(x))} Req.`, ['Cheap', 'Average', 'Costly']],
+    ['hpPer', 'Median HP per 100 Req.', (x) => fmt(Math.round(x)), ['Fragile', 'Average', 'Tough']],
+    ['armour', 'Median Armour', (x) => fmt(Math.round(x * 10) / 10), ['Light', 'Average', 'Heavy']],
+    ['vs', 'Units best against vehicles', (x) => `${Math.round(x * 100)}%`, ['Few', 'Average', 'Many']],
+  ];
+  // HP and Armour: compare after-research values when we and at least one other army have them, else base values.
+  const AFTER = { hpPer: 'hpPerA', armour: 'armourA' };
+  const usedAfter = new Set(), usedBase = new Set();
+  const said = (xs, verb) => (xs.size ? `${[...xs].join(' and ')} ${xs.size > 1 ? 'are' : 'is'} ${verb}.` : '');
+  const vsRows = ROWS.map(([k0, label0, f, words]) => {
+    const kA = AFTER[k0], useA = kA && me[kA] && them.some(([, t]) => t[kA]);
+    const k = useA ? kA : k0;
+    if (kA && me[k] && them.some(([, t]) => t[k])) (useA ? usedAfter : usedBase).add(k0 === 'hpPer' ? 'HP' : 'Armour');
+    const label = kA ? `${label0}${useA ? ' after all research' : ', base'}` : label0;
+    const mine = me[k], xs = them.filter(([, t]) => t[k]);
+    if (!mine || !xs.length) return '';
+    const vals = xs.map(([, t]) => t[k][0]), lo = Math.min(...vals), hi = Math.max(...vals);
+    const word = mine[0] < lo ? words[0] : mine[0] > hi ? words[2] : words[1];
+    return `<tr><th scope="row">${label}</th><td class="n">${f(mine[0])} <span class="fx-vn">${mine[1]} units</span></td><td class="n">${lo === hi ? f(lo) : `${f(lo)} to ${f(hi)}`} <span class="fx-vn">${xs.map(([o]) => esc(o.name)).join(', ')}</span></td><td>${word}</td></tr>`;
+  }).filter(Boolean);
+  const kills = vsRows.length ? `<div class="fx-r fx-vs"><h3>${esc(m.name)} against the other armies</h3><div class="fx-vw"><table class="fx-vt"><thead><tr><th scope="col"><span class="sr">Measure</span></th><th scope="col" class="n">${esc(m.name)}</th><th scope="col" class="n">Other armies</th><th scope="col">Read</th></tr></thead><tbody>${vsRows.join('')}</tbody></table></div><p class="small muted fx-rule">Medians over units we have the number for. ${[said(usedAfter, 'after all research'), said(usedBase, 'base, before research')].filter(Boolean).join(' ')} An army with fewer than 3 such units is left out of that row. Read: below, inside or above the range of the other armies.${one.length ? ` ${one.join(' and ')} pay in ${esc(others.find((f) => f.one).faction.currency)}, not Requisition.` : ''} Best against vehicles comes from default weapons.</p></div>` : '';
+  const ups = m.buildings.filter((b) => b.text.upgrade);
+  const gateWord = gates.filter(Boolean);
+  // Other places the faction's own mechanic shows up in our text (not the "Needs ..." lines, which are in the steps below).
+  const key = ((gateWord[0] || '').match(/^(Waaagh!|Tomb Citadel|Network Strength)/) || [])[1] || '';
+  const sayOf = (t) => (t || '').split(/(?<=\.)\s+/).filter((x) => x.includes(key) && !/^Needs |read at/i.test(x)).join(' ');
+  const ties = !key ? [] : [
+    ...m.units.map((x) => ({ ...x, kind: 'unit', say: sayOf(x.text.about) })),
+    ...m.buildings.map((x) => ({ ...x, kind: 'building', say: sayOf(x.text.about) })),
+    ...S.map((x) => ({ name: `${x.key} ${x.name}`, url: '#stratagems', kind: 'stratagem', say: (x.name + ' ' + x.about).includes(key) ? x.about : '' })),
+  ].filter((x) => x.say);
+  // How the faction plays, in a few lines: what fills its mechanic, what that pays off, what it unlocks,
+  // then one strength and one weakness from the Best against tally. All from our own data and text.
+  const sents = (t) => (t || '').split(/(?<=\.)\s+/).filter(Boolean);
+  const andList = (xs, w = 'and') => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${w} ${xs[xs.length - 1]}`);
+  const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  const keyWord = key.split(' ')[0];
+  const aboutKey = key ? sents(m.faction.about).filter((x) => x.includes(keyWord)) : [];
+  const unitUps = ups.filter((b) => m.units.some((u) => m.needs[u.id] === b.id));
+  const fuel = myRes[0] ? [myRes[0].name, myRes[0].about]
+    : aboutKey[0] ? [key, aboutKey[0]]
+    : ['Requisition and Power', 'The two resources every faction uses. No extra faction resource.'];
+  const tieGroups = {};
+  ties.filter((x) => x.kind === 'unit').forEach((x) => { (tieGroups[x.say] ||= []).push(`<a href="${x.url}">${esc(x.name)}</a>`); });
+  // What the mechanic does: only text that says it needs the mechanic or works at its maximum.
+  const payUnits = Object.entries(tieGroups).filter(([say]) => /at its maximum/i.test(say));
+  const needStrat = key ? S.filter((x) => x.about.includes(`Needs ${key}.`)) : [];
+  const nameStrat = key ? S.filter((x) => x.name.includes(key) && !x.about.includes(`Needs ${key}.`)) : [];
+  const stratWho = esc((m.faction.stratagem_note || '').replace(/^With the /, '').replace(/\.$/, ''));
+  const keySay = (x) => sents(x.about).filter((y) => y.includes(keyWord)).map((y) => lc1(y.replace(/\.$/, ''))).join(', ');
+  const payoff = payUnits.length || needStrat.length
+    ? [...payUnits.map(([say, us]) => `${andList(us)}: ${esc(lc1(say))}`),
+      ...needStrat.map((x) => `Stratagem <a href="#stratagems">${esc(x.key)} ${esc(x.name)}</a> needs ${esc(key)}.`),
+      ...nameStrat.map((x) => `<a href="#stratagems">${esc(x.key)} ${esc(x.name)}</a> is a ${stratWho ? `${stratWho} ` : ''}stratagem${keySay(x) ? `, ${esc(keySay(x))}` : ''}.`)].join(' ')
+    : aboutKey[1] ? esc(aboutKey[1])
+    : m.one ? `It pays for everything: every unit, building and research costs ${esc(m.faction.currency)}.`
+    : unitUps.length ? `Buy the upgrade at the ${andList(unitUps.map((b) => `<a href="${b.url}">${esc(b.name)}</a>`), 'or')} to make more of that building's units.` : '';
+  const gU = m.units.filter((u) => uGate(u)), gB = m.buildings.filter((b) => bGate(b)), gR = m.research.filter((r) => rGate(r));
+  const gateName = gateWord.length === 1 ? esc(gateWord[0]) : gateWord.every((g) => rank(g) < 100) ? `${esc(gateWord[0])} to ${esc(gateWord[gateWord.length - 1].split(' ').pop())}` : 'The building upgrades';
+  const unlocks = gateWord.length ? `${gateName} ${gateWord.length === 1 || gateWord.every((g) => rank(g) < 100) ? 'unlocks' : 'unlock'} ${andList([
+    gU.length ? `${n(gU.length, 'unit')} (${gU.map((u) => `<a href="${u.url}">${esc(u.name)}</a>`).join(', ')})` : '',
+    gB.length ? `${n(gB.length, 'building')} (${gB.map((b) => `<a href="${b.url}">${esc(b.name)}</a>`).join(', ')})` : '',
+    gR.length ? `${gR.length} research` : '',
+  ].filter(Boolean))}.` : '';
+  const SPEC = byBest.filter(([k]) => k !== 'All targets'), allT = byBest.find(([k]) => k === 'All targets')[1].length;
+  const hi = Math.max(...SPEC.map(([, us]) => us.length));
+  const pick = (c) => SPEC.filter(([, us]) => us.length === c).map(([k]) => k);
+  const hiK = pick(hi);
+  const strength = hi ? `${andList(hiK.map((k, i) => (i ? k.toLowerCase() : k)))}. ${hiK.length > 1 ? `${hi} of ${m.units.length} units each` : `${hi} of ${m.units.length} units`} hit them hardest${allT ? `, plus ${allT} that ${allT === 1 ? 'hits' : 'hit'} all targets well` : ''}.` : '';
+  // Weakness: each target's damage as a share of that unit's best damage, averaged over units.
+  // The lowest average is the weakness, only if it is clearly behind the next one.
+  const TGT = [['light', 'Light infantry'], ['heavy', 'Heavy infantry'], ['vehicle', 'Vehicles']];
+  const shares = m.units.map((u) => {
+    const w = (u.wargear || []).find((x) => x.default) || (u.wargear || [])[0];
+    const d = TGT.map(([k]) => mid(w?.damage?.[k]));
+    if (d.some((x) => x == null)) return null;
+    const top = Math.max(...d);
+    return top > 0 ? { u, s: d.map((x) => x / top) } : null;
+  }).filter(Boolean);
+  const avg = TGT.map((t, i) => [t[1], i, shares.length ? shares.reduce((a, x) => a + x.s[i], 0) / shares.length : 1]).sort((a, b) => a[2] - b[2]);
+  const pct = (x) => `${Math.round(x * 100)}%`;
+  const [weak, next] = avg;
+  const weakOk = shares.length >= 3 && weak[2] <= 0.85 && next[2] - weak[2] >= 0.1;
+  const answer = weakOk ? shares.filter((x) => x.s[weak[1]] >= 0.95).map((x) => x.u) : [];
+  const weakness = weakOk ? `${weak[0]}. Against them, units do ${pct(weak[2])} of their best damage on average (${next[0].toLowerCase()}: ${pct(next[2])}).${answer.length ? ` Units that still hit them at full strength: ${uLinks(answer)}.` : ''}` : '';
+  const how = `<div class="fx-how"><h3>How ${esc(m.name)} play</h3><dl>
+<dt>${esc(fuel[0])}</dt><dd>${esc(fuel[1])}</dd>
+${payoff ? `<dt>What it does</dt><dd>${payoff}</dd>` : ''}
+${unlocks ? `<dt>What it unlocks</dt><dd>${unlocks}</dd>` : ''}
+${strength ? `<dt>Strength</dt><dd>${strength}</dd>` : ''}
+${weakness ? `<dt>Weakness</dt><dd>${weakness}</dd>` : ''}
+</dl><p class="small muted fx-rule">From default weapons. Strength: the target type most units hit hardest. Weakness: the target type with the lowest damage as a share of each unit's best, shown only when it is clearly behind.</p></div>`;
+  const mech = `<section class="section" id="mechanic" aria-labelledby="h-mx"><h2 id="h-mx">What makes ${esc(m.name)} different</h2>
+${how}
+<div class="fx-res">${myRes.slice(1).map((r) => `<div class="fx-r"><h3>${esc(r.name)}</h3><p class="small">${esc(r.about)}</p></div>`).join('')}${ups.length ? `<div class="fx-r"><h3>Building upgrades (${ups.length})</h3><ul class="plain small">${ups.map((b) => `<li><strong>${esc(b.text.upgrade.name)}</strong> at the <a href="${b.url}">${esc(b.name)}</a>: unlocks ${esc(b.text.upgrade.unlocks)}.</li>`).join('')}</ul></div>` : ''}${kills}</div>
+${ties.length ? `<h3 class="fx-h">Other things tied to ${esc(key)} (${ties.length})</h3><ul class="plain small fx-ties">${ties.map((x) => `<li><a href="${x.url}">${esc(x.name)}</a> <span class="muted">${x.kind}</span>: ${esc(x.say)}</li>`).join('')}</ul>` : ''}
+${ladder ? `<h3 class="fx-h">How the army unlocks</h3><p class="small muted">${gateWord.length === 1 ? `${n(m.units.filter((u) => uGate(u)).length, 'unit')}, ${n(m.buildings.filter((b) => bGate(b)).length, 'building')} and ${m.research.filter((r) => rGate(r)).length} research need ${esc(gateWord[0])}.` : gateWord.every((g) => rank(g) < 100) ? `Each step needs the one before it. A unit made at a locked building needs that building's step.` : `Each step opens when you buy that upgrade. A unit made at a locked building needs that building's step.`}</p>${ladder}` : ''}
+</section>`;
+
+  // Roster by role: each unit's role, grouped into a few kinds.
+  const FAM = [['Commanders', /^Commander$/], ['Infantry', /Infantry/], ['Walkers and vehicles', /Walker|Vehicle/], ['Constructs', /Construct/], ['Beasts and monsters', /Beast|Monster/]];
+  const fam = (role) => (FAM.find(([, re]) => re.test(role || '')) || ['Role not known yet'])[0];
+  const famNames = [...FAM.map(([f]) => f), 'Role not known yet'];
+  const ucard = (u) => {
+    const s = u.stats_base || {}, c = cost(u.cost), g = uGate(u);
+    return `<li class="fx-u">${I(m, 'u', u, 36) || '<span></span>'}<div><a href="${u.url}">${esc(u.name)}</a><span class="small muted">${esc(u.role)}${best(u) ? ` · best against ${best(u).toLowerCase()}` : ''}</span><span class="small">${c ? esc(c) : '<span class="muted">Cost coming soon</span>'}${statHtml(stat(u, 'hp')) ? ` · HP ${statHtml(stat(u, 'hp'))}` : ''}${v(s.models) != null ? ` · ${n(v(s.models), 'model')}` : ''}</span>${g ? `<span class="small fx-need">Needs ${esc(g)}</span>` : ''}</div></li>`;
+  };
+  const scard = (x) => `<li class="fx-u fx-soon"><span></span><div><a href="${x.url}">${esc(x.name)}</a>${x.role && x.role !== 'Not known yet' ? `<span class="small muted">${esc(x.role)}</span>` : ''}<span class="small soon">Data coming soon</span></div></li>`;
+  const roster = famNames.map((f) => {
+    const us = m.units.filter((u) => fam(u.role) === f), ss = m.soonUnits.filter((x) => fam(x.role) === f);
+    if (!us.length && !ss.length) return '';
+    return `<div class="fx-fam"><h3>${f} <span class="muted fx-cnt">${us.length ? us.length : ''}${ss.length ? `${us.length ? ' + ' : ''}${ss.length} coming soon` : ''}</span></h3><ul class="plain fx-units">${us.map(ucard).join('')}${ss.map(scard).join('')}</ul></div>`;
+  }).join('');
+
+  // Counts, all from the data.
+  const cmdRec = cmd.filter((c) => c.recorded !== false).length;
+  const tile = (href, num, label, sub = '') => `<a class="fx-tile" href="${href}"><span class="fx-n">${num}</span><span class="fx-l">${label}</span>${sub ? `<span class="fx-s">${sub}</span>` : ''}</a>`;
+  const tiles = `<nav class="fx-tiles" aria-label="On this page">
+${tile('#units', m.units.length, m.units.length === 1 ? 'Unit' : 'Units', m.soonUnits.length ? `+ ${m.soonUnits.length} coming soon` : 'Commanders included')}
+${tile('#commanders', cmd.length, cmd.length === 1 ? 'Commander' : 'Commanders', cmd.length - cmdRec ? `${cmd.length - cmdRec} coming soon` : '')}
+${tile('#buildings', m.buildings.length, m.buildings.length === 1 ? 'Building' : 'Buildings', m.soonBuildings.length ? `+ ${m.soonBuildings.length} coming soon` : '')}
+${tile('#research', m.research.length, 'Research', `at ${n(new Set(m.research.map((r) => r.building)).size, 'building')}`)}
+${tile('#stratagems', S.length, S.length === 1 ? 'Stratagem' : 'Stratagems', S.length ? '' : 'coming soon')}
+</nav>
+<p class="fx-jump small"><span class="muted">Jump to:</span> <a href="#mechanic">What makes them different</a> · <a href="#units">Roster</a> · <a href="#unit-stats">Unit stats</a> · <a href="#commanders">Commanders</a> · <a href="#tech">Tech tree</a> · <a href="#buildings">Buildings</a> · <a href="#research">Research</a> · <a href="#stratagems">Stratagems</a></p>`;
+
+  // Commanders, with what each one brings.
+  const cp = S.some((x) => x.cp != null);
+  const stratOf = (c) => (cp ? S.filter((x) => (x.commanders || []).includes(c.id)) : c.recorded !== false ? S : []);
+  const cmdRows = cmd.map((c) => {
+    const u = m.U[c.id], s = u?.stats_base || {}, mine = stratOf(c);
+    return `<tr><td class="has-ico">${u ? I(m, 'u', u, 28) : ''}${cmdLink(c)}</td><td class="n">${u && cost(u.cost) ? esc(cost(u.cost)) : '<span class="muted">—</span>'}</td><td class="n">${v(s.hp) != null ? fmt(v(s.hp)) + (u.onlyAfter ? '†' : '') : '<span class="muted">—</span>'}</td><td>${mine.length ? mine.map((x) => `${esc(x.key)} ${esc(x.name)}`).join(' · ') : SOON}</td></tr>`;
+  }).join('');
+  const commanders = `<section class="section" id="commanders" aria-labelledby="h-c"><h2 id="h-c">Commanders</h2>
+<p class="small muted">The Commander you pick decides your stratagems. ${cmd.length - cmdRec ? `${n(cmdRec, 'Commander')} recorded so far, ${cmd.length - cmdRec} coming soon.` : `All ${cmd.length} recorded.`} — = coming soon.${m.units.some((u) => u.onlyAfter && cmd.some((c) => c.id === u.id)) ? ' † = after all research.' : ''}</p>
+<div class="table-wrap"><table><thead><tr><th>Commander</th><th class="n">Cost</th><th class="n">HP</th><th>Stratagems</th></tr></thead><tbody>${cmdRows}</tbody></table></div></section>`;
+
+  const resB = [...new Set(m.research.map((r) => r.building))];
   const body = `${banner(`faction-${m.id}`, `${m.name} army in battle`)}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/factions/">Factions</a> / ${esc(m.name)}</nav>
 <div class="eyebrow">Faction</div>
-<h1>${esc(m.faction.name)}</h1>
+<h1 class="fx-h1" data-fac="${m.id}">${esc(m.faction.name)}</h1>
 <p class="lead">${esc(m.faction.about)}</p>
-<nav class="tabs" aria-label="On this page" style="margin:18px 0 28px"><a class="tab" href="#tech" style="text-decoration:none;color:inherit">Tech tree</a><a class="tab" href="#buildings" style="text-decoration:none;color:inherit">Buildings</a><a class="tab" href="#units" style="text-decoration:none;color:inherit">Units</a><a class="tab" href="#research" style="text-decoration:none;color:inherit">Research</a><a class="tab" href="#stratagems" style="text-decoration:none;color:inherit">Stratagems</a></nav>
+${tiles}
+${mech}
+
+<section class="section" id="units" aria-labelledby="h-u">
+<h2 id="h-u">Roster by role</h2>
+<p class="small muted">Costs are build costs (${m.one ? `D = ${esc(m.faction.currency)}` : 'R = Requisition, P = Power'}). ${m.sm ? '' : '† = HP after all research; base → after where we saw both. '}</p>
+<p class="small fx-bestline"><span class="muted">Best against:</span> ${byBest.filter(([, us]) => us.length).map(([k, us]) => `${k.toLowerCase()} ${us.length}`).join(' · ')}${noBest.length ? ` · not known yet ${noBest.length}` : ''}</p>
+${roster}
+${statusNote(m.faction.not_recorded_units, m.soonUnits)}
+</section>
+
+<section class="section" id="unit-stats" aria-labelledby="h-us">
+<h2 id="h-us">Unit stats</h2>
+<p class="small muted">${m.sm ? 'Base stats, before research.' : `${esc(m.faction.stats_note || '')} † = after all research. Where we saw both, the cell shows base → after all research†, and sorting uses the after-research value.`} Best against: the target type the default weapons hit hardest. Click a column to sort. — = coming soon.</p>
+<div class="table-wrap"><table data-sort>
+<thead><tr><th aria-sort="none"><button type="button">Unit</button></th><th aria-sort="none"><button type="button">Role</button></th><th aria-sort="none"><button type="button">Built at</button></th><th class="n" aria-sort="none"><button type="button">${m.h1}</button></th><th class="n" aria-sort="none"><button type="button">${m.h2}</button></th><th aria-sort="none"><button type="button">Best against</button></th><th class="n" aria-sort="none"><button type="button">HP</button></th><th class="n" aria-sort="none"><button type="button">Models</button></th><th class="n" aria-sort="none"><button type="button">Armour</button></th><th class="n" aria-sort="none"><button type="button">AP</button></th></tr></thead>
+<tbody>${rows.join('')}</tbody></table></div>
+</section>
+
+${commanders}
 
 ${tree}
 <section class="section" id="buildings" aria-labelledby="h-b">
 <h2 id="h-b">Buildings</h2>
-<p class="small muted">Each building, what it makes${m.sm ? ', its upgrade' : ''} and its research. ★ = ${m.sm ? 'needs an upgrade first (see the unit or research page)' : esc(m.faction.star_note || 'needs Waaagh! first')}.</p>
-${groups.map((g) => `<div class="bgroup"><h3>${g}</h3><div class="grid" style="--min:330px">${m.buildings.filter((b) => b.text.group === g).map(bcard).join('')}</div></div>`).join('')}
+<p class="small muted">Each building, what it makes${ups.length ? ', its upgrade' : ''} and its research. ★ = ${m.sm ? 'needs an upgrade first (see the unit or research page)' : esc(m.faction.star_note || 'needs Waaagh! first')}.</p>
+${groups.map((g) => { const bs = m.buildings.filter((b) => b.text.group === g); return bs.length ? `<div class="bgroup"><h3>${g} <span class="muted fx-cnt">${bs.length}</span></h3><div class="grid" style="--min:330px">${bs.map(bcard).join('')}</div></div>` : ''; }).join('')}
 ${soonList(m.soonBuildings, 'buildings')}
 ${statusNote(m.faction.not_recorded_buildings, m.soonBuildings)}
 </section>
 
-<section class="section" id="units" aria-labelledby="h-u">
-<h2 id="h-u">Units</h2>
-<p class="small muted">${m.sm ? 'Base stats, before research.' : `${esc(m.faction.stats_note || '')} † = after all research.`} Click a column to sort. — = coming soon.</p>
-<div class="table-wrap"><table data-sort>
-<thead><tr><th aria-sort="none"><button type="button">Unit</button></th><th aria-sort="none"><button type="button">Role</button></th><th aria-sort="none"><button type="button">Built at</button></th><th class="n" aria-sort="none"><button type="button">${m.h1}</button></th><th class="n" aria-sort="none"><button type="button">${m.h2}</button></th><th class="n" aria-sort="none"><button type="button">HP</button></th><th class="n" aria-sort="none"><button type="button">Models</button></th><th class="n" aria-sort="none"><button type="button">Armour</button></th><th class="n" aria-sort="none"><button type="button">AP</button></th></tr></thead>
-<tbody>${rows.join('')}</tbody></table></div>
-${soonList(m.soonUnits, 'units')}
-${statusNote(m.faction.not_recorded_units, m.soonUnits)}
-</section>
-
 <section class="section" id="research" aria-labelledby="h-r">
 <h2 id="h-r">Research</h2>
-<div class="table-wrap"><table><thead><tr><th>Research</th><th>Building</th><th>Effect</th><th class="n">Time</th></tr></thead><tbody>
-${m.research.map((r) => `<tr><td class="has-ico">${I(m, 'r', r, 28)}<a href="${r.url}">${esc(r.name)}</a></td><td><a href="${m.B[r.building].url}">${esc(m.B[r.building].name)}</a></td><td style="color:var(--text-2)">${esc(r.text.effect || '')}${r.text.needs ? ` <span class="muted">Needs: ${esc(r.text.needs)}.</span>` : ''}</td><td class="n">${v(r.time_s)} s</td></tr>`).join('')}
-</tbody></table></div>
+<p class="small muted">${resB.map((id) => `<a href="#rb-${id}">${esc(m.B[id].name)}</a> ${m.research.filter((r) => r.building === id).length}`).join(' · ')}</p>
+<div class="table-wrap"><table><thead><tr><th>Research</th><th>Effect</th><th class="n">Time</th></tr></thead>
+${resB.map((id) => `<tbody id="rb-${id}"><tr class="fx-grp"><th colspan="3" scope="colgroup"><a href="${m.B[id].url}">${esc(m.B[id].name)}</a> <span class="fx-cnt">${n(m.research.filter((r) => r.building === id).length, 'research', 'research')}</span></th></tr>${m.research.filter((r) => r.building === id).map((r) => `<tr><td class="has-ico">${I(m, 'r', r, 28)}<a href="${r.url}">${esc(r.name)}</a></td><td style="color:var(--text-2)">${esc(r.text.effect || '')}${r.text.needs ? ` <span class="fx-need">Needs ${esc(r.text.needs)}.</span>` : ''}</td><td class="n">${v(r.time_s) != null ? `${v(r.time_s)} s` : '—'}</td></tr>`).join('')}</tbody>`).join('')}
+</table></div>
 <p class="small muted">Research cost in Requisition and Power: coming soon.</p>
 </section>
+
 <section class="section" id="stratagems" aria-labelledby="h-s">
 <h2 id="h-s">Stratagems</h2>
-${m.faction.stratagems ? (() => { const S = m.faction.stratagems, cp = S.some((x) => x.cp != null); return `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th>${cp ? '<th class="n">CP</th><th class="n">Cooldown</th><th>Commanders</th>' : '<th class="n">Time</th>'}</tr></thead><tbody>${S.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td>${cp ? `<td class="n">${x.cp ?? '—'}</td><td class="n">${x.time} s</td><td>${x.commanders.length === cmd.length ? 'All' : x.commanders.map((id) => { const c = cmd.find((y) => y.id === id); return c ? cmdLink(c) : esc(id); }).join(', ')}</td>` : `<td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td>`}</tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')}</p>${cmdTable(cmd, cmdLink, true, cp ? S : [])}`; })() : `<div class="panel gap"><p style="margin:0 0 8px;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get.</p>
-</div>${cmdTable(cmd, cmdLink, !!m.faction.stratagems)}`}
+${S.length ? `<div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th>${cp ? '<th class="n">CP</th><th class="n">Cooldown</th><th>Commanders</th>' : '<th class="n">Time</th>'}</tr></thead><tbody>${S.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td>${cp ? `<td class="n">${x.cp ?? '—'}</td><td class="n">${x.time} s</td><td>${x.commanders.length === cmd.length ? 'All' : x.commanders.map((id) => { const c = cmd.find((y) => y.id === id); return c ? cmdLink(c) : esc(id); }).join(', ')}</td>` : `<td class="n">${typeof x.time === 'number' ? `${x.time} s` : '<span class="muted">Not shown</span>'}</td>`}</tr>`).join('')}</tbody></table></div><p class="small muted">${esc(m.faction.stratagem_note || '')}</p>` : `<div class="panel gap"><p style="margin:0;color:var(--text-2)">Stratagems are strong one-off powers on keys F1 to F3, paid for with Command Points. The Commander you choose decides which three you get. ${SOON}</p></div>`}
 </section>`;
   return body;
 }
 
 /* ---------- Unit page ---------- */
-export function unitPage(m, u) {
+export function unitPage(m, u, facs = []) {
   const s = u.stats_base || {}, a = u.stats_after_all_research || {};
   const b = m.B[u.built_at];
   const hasAfter = a.hp && v(a.hp) !== v(s.hp);
@@ -284,17 +516,31 @@ export function unitPage(m, u) {
   const rc = calcData(m, u, res);
   const K = (k, x) => (x == null ? null : `<span data-k="${k}">${fmt(x)}</span>`);
   const now = rc.now;
+  // Infobox: what the unit is and where it comes from. The numbers are in the strip under the title.
+  const nu0 = needsUp(m, u.id);
   const tiles = [
-    m.one ? tile('Cost', now.res != null ? `${K('res', now.res)}<span class="small"> Dominion</span>` : null, srcText(u.cost?.resource)) : tile('Requisition', K('req', now.req), srcText(u.cost?.requisition)),
-    m.one ? '' : tile('Power', now.pow != null ? K('pow', now.pow) : u.cost?.requisition ? '0' : null, srcText(u.cost?.power) || srcText(u.cost?.requisition)),
-    tile('Build time', now.time != null ? `${K('time', now.time)} s` : null, srcText(u.cost?.time_s)),
-    tile('Upkeep', now.upkeep != null ? `${K('upkeep', now.upkeep)}<span class="small"> ${m.one ? 'D' : 'R'}/min</span>` : null, srcText(u.supply_per_min)),
-    tile('Hit points', K('hp', now.hp), srcText(s.hp)),
-    tile('Models', fmt(v(s.models)), srcText(s.models)),
-    tile('Armour', K('armour', now.armour), srcText(s.armour)),
-    tile('Armour pen.', K('ap', now.ap), srcText(s.armour_penetration)),
-    rc.base.inv || rc.mods.some((x) => x.inv) ? tile('Invuln. save', `${K('inv', now.inv)}%`, srcText(s.invulnerable_save_pct)) : '',
+    tile('Faction', `<a href="${m.base}">${esc(m.name)}</a>`),
+    tile('Role', u.role ? esc(u.role) : null),
+    tile('Built at', b ? `<a href="${b.url}">${esc(b.name)}</a>` : null),
+    nu0 ? tile('Needs', `${esc(nu0.up.name)}${nu0.b.id === b?.id ? '' : ` <span class="small">(${esc(nu0.b.name)})</span>`}`) : '',
+    tile('Models', fmt(v(s.models))),
   ].join('');
+  // Key stats strip under the title: the numbers a player checks first, in one row.
+  const nM = v(s.models);
+  const per = now.hp != null && nM > 1 ? `<div class="sub">${nM} models, <span data-hpper="${nM}">${fmt(Math.round(now.hp / nM))}</span> each</div>` : nM === 1 ? '<div class="sub">1 model</div>' : '';
+  const st1 = (label, val, sub = '') => `<div class="tile"><div class="l">${label}</div>${val == null ? '<div class="v na"><span class="soon">Coming soon</span></div>' : `<div class="v">${val}</div>`}${sub}</div>`;
+  const costV = m.one ? (now.res != null ? `${K('res', now.res)}<span class="u"> Dominion</span>` : null)
+    : now.req != null ? `${K('req', now.req)}<span class="u"> Req.</span>` : null;
+  const costSub = !m.one && now.req != null ? `<div class="sub">and ${now.pow != null ? K('pow', now.pow) : '0'} Power</div>` : '';
+  const glance = `<section class="ug-stats" aria-label="Key stats">
+${st1('Cost', costV, costSub + `<div class="sub wg-total" data-wg-total data-u1="${m.one ? 'Dominion' : 'Req.'}" hidden></div>`)}
+${st1('Build time', now.time != null ? `${K('time', now.time)}<span class="u"> s</span>` : null)}
+${st1('Upkeep', now.upkeep != null ? `${K('upkeep', now.upkeep)}<span class="u"> ${m.one ? 'D' : 'R'}/min</span>` : null)}
+${st1('Hit points', K('hp', now.hp), per)}
+${st1('Armour', K('armour', now.armour))}
+${st1('Armour pen.', K('ap', now.ap))}
+${rc.base.inv || rc.mods.some((x) => x.inv) ? st1('Invuln. save', `${K('inv', now.inv)}%`) : ''}
+</section>`;
 
   const wg = (u.wargear || []).filter((w) => w.damage);
   const wgData = wg.map((w) => ({
@@ -304,22 +550,77 @@ export function unitPage(m, u) {
   }));
   const max = Math.max(1, ...wgData.flatMap((w) => w.d.map((x) => x[1]))) * (1 + rc.mods.reduce((t, x) => t + (x.dmg || 0), 0) / 100) / rc.f0;
   const scale = Math.ceil(max / 50) * 50;
-  const wargear = wgData.length ? `<section aria-labelledby="h-wg">
+  // Damage at a glance: every weapon choice against every target type in one table, grouped the way the Wargear menu groups them.
+  // Wargear picker and damage: every weapon choice against every target type, grouped the way the Wargear menu groups them.
+  // Without JS it shows the default loadout picked. assets/unit-page.js lets the reader pick one item per slot; the cost in the
+  // key stats strip and the "hits hardest" line follow the picks.
+  const L = u.text.wargear_layout || {};
+  const cols = (L.columns || []).map((c) => (Array.isArray(c) ? c : c.items));
+  const W = Object.fromEntries(wgData.map((w) => [w.id, w]));
+  const pc = (str) => { const g = (re) => +((String(str || '').match(re) || [])[1] || 0); return m.one ? [g(/(\d+)\s*D\b/) || g(/(\d+)\s*R\b/), 0] : [g(/(\d+)\s*R\b/), g(/(\d+)\s*P\b/)]; };
+  const mid = (x) => (x[0] + x[1]) / 2;
+  const hardest = (w) => { const ms = w.d.map(mid); const kb = ms.indexOf(Math.max(...ms)), kw = ms.indexOf(Math.min(...ms)); return `<strong>${esc(w.name)}</strong> hits hardest against <strong>${TYPES[kb][1]}</strong> targets (${w.d[kb][0]}–${w.d[kb][1]} per hit) and weakest against <strong>${TYPES[kw][1]}</strong> (${w.d[kw][0]}–${w.d[kw][1]}).`; };
+  const wargear = wgData.length ? (() => {
+    const inCol = new Set(cols.flat().filter((x) => x.startsWith('w:')).map((x) => x.slice(2)));
+    let lo = (L.loadouts || []).filter((id) => W[id]);
+    if (!lo.length) lo = wgData.filter((w) => !inCol.has(w.id)).map((w) => w.id);
+    const rest = wgData.filter((w) => !lo.includes(w.id) && !inCol.has(w.id)).map((w) => w.id);
+    const member = (ids) => ids.some((id) => /member/i.test(W[id].note));
+    const groups = [
+      { key: 'lo', req: true, label: lo.length > 1 ? 'Loadout: pick one' : 'Default loadout', ids: lo },
+      ...cols.map((c, i) => { const ids = c.filter((x) => x.startsWith('w:') && W[x.slice(2)]).map((x) => x.slice(2)); return { key: `s${i + 1}`, label: `Wargear slot ${i + 1}${member(ids) ? ": one model's weapon" : ''}${ids.length > 1 ? ', pick one' : ', optional'}`, ids }; }),
+      ...(rest.length ? [{ key: 'x', label: 'Other weapon choices', ids: rest }] : []),
+    ].filter((g) => g.ids.length);
+    const pct = (x) => ((x / scale) * 100).toFixed(1);
+    const cell = (w, k, isTop) => { const [a, b] = w.d[k];
+      return `<td class="dm${isTop ? ' top' : ''}" data-l="${TYPES[k][1]}" data-d="${a},${b}"><span class="dv">${a}–${b}</span><span class="track" aria-hidden="true"><span class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></span></span>${isTop ? '<span class="best">Most</span>' : ''}</td>`; };
+    // A slot where one choice swaps the whole unit's weapons: every whole-unit weapon in that slot replaces the loadout too (Auto Bolt like Stalker).
+    const swapsAll = (g, w) => !g.req && !/member/i.test(w.note) && g.ids.some((id) => /for the unit/i.test(W[id].note));
+    const row = (g, w) => {
+      // "Most" compares choices in the same slot only, so a one-model weapon is never ranked against a whole-squad weapon.
+      const top = TYPES.map((_, k) => g.ids.length > 1 && mid(w.d[k]) === Math.max(...g.ids.map((id) => mid(W[id].d[k]))));
+      const [c1, c2] = w.def ? [0, 0] : pc(w.swap);
+      return `<tr data-wpick="${g.key}" data-hid="w:${esc(w.id)}"${g.req ? ' data-req' : ''} data-pid="${w.id}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(w.name)}"${swapsAll(g, w) ? ' data-swaps' : ''}${w.def ? ' class="me picked"' : ''}><th scope="row"><span class="wn">${esc(w.name)}</span>${w.def ? ' <span class="pk-state small">(picked)</span>' : ''}${w.likely ? `<br><span class="small muted">Name not shown in game, likely ${esc(w.likely)}</span>` : ''}${w.note ? `<br><span class="small" style="color:var(--text-2)">${esc(w.note)}</span>` : ''}</th>${TYPES.map((_, k) => cell(w, k, top[k])).join('')}<td class="dm-c" data-l="Cost">${w.def ? '<span class="muted">Included</span>' : w.swap ? esc(w.swap) : '<span class="soon">Coming soon</span>'}</td></tr>`;
+    };
+    const d0 = wgData.find((w) => w.def) || W[lo[0]];
+    return `<section aria-labelledby="h-wg">
 <h2 id="h-wg">Wargear and damage</h2>
-<p class="small muted">Damage for one hit, as a range, against each target type. ${wgData.length > 1 ? 'Pick a loadout. The grey bar shows another loadout so you can compare.' : ''}</p>
-${wgData.length > 1 ? `<div class="tabs" role="group" aria-label="Loadout" data-lo-tabs>${wgData.map((w, i) => `<button class="tab" type="button" aria-pressed="${i === 0}" data-lo="${i}">${esc(w.name)}</button>`).join('')}</div>
-${wgData.length > 2 ? `<div class="filters" role="group" aria-label="Compare with" data-cmp-tabs><span class="small muted">Compare with</span>${wgData.map((w, i) => `<button class="chip" type="button" aria-pressed="${i === 1}" data-cmp="${i}"${i === 0 ? ' hidden' : ''}>${esc(w.name)}</button>`).join('')}</div>` : ''}` : ''}
-<div class="panel" data-wargear data-scale="${scale}" data-f0="${rc.f0}">
-${renderLoadout(wgData, 0, wgData.length > 1 ? 1 : -1, scale)}
-</div>
-<script type="application/json" data-wargear-json>${JSON.stringify(wgData).replace(/</g, '\\u003c')}</script>
-</section>` : `<section class="panel gap"><h2>Wargear and damage</h2><p class="muted" style="margin:0">Coming soon.</p></section>`;
+<p class="ug-lead" data-hardest>${hardest(d0)}</p>
+<p class="small muted" data-pick-help>Default loadout shown. ${groups.length > 1 || lo.length > 1 ? '<span class="best">Most</span> marks the choice in each slot that hits hardest against a target type.' : ''}</p>
+<div class="table-wrap"><table class="dmx" data-dmx data-scale="${scale}" data-f0="${rc.f0}"><thead><tr><th scope="col">Weapon choice</th>${TYPES.map(([k, l]) => `<th scope="col" class="n">${gi(k)} ${l}</th>`).join('')}<th scope="col">Cost to equip</th></tr></thead>
+${groups.map((g) => `<tbody><tr class="grp"><th colspan="6" scope="colgroup">${esc(g.label)}</th></tr>${g.ids.map((id) => row(g, W[id])).join('')}</tbody>`).join('')}
+</table></div>
+<p class="small muted" style="margin:6px 0 0">Damage for one hit, as a low to high range. Bars share one scale, 0 to ${scale}.${rc.mods.some((x) => x.dmg) ? ' Ticks in the research calculator change these numbers.' : ''}</p>
+<script type="application/json" data-hardest-json>${JSON.stringify(Object.fromEntries(wgData.map((w) => [w.id, hardest(w)]))).replace(/</g, '\\u003c')}</script>
+</section>`;
+  })() : `<section class="panel gap" aria-labelledby="h-wg"><h2 id="h-wg">Damage by target type</h2><p class="muted" style="margin:0">Coming soon.</p></section>`;
 
   const passives = u.text.passives || [], abil = u.text.abilities || [];
-  const extra = passives.length || abil.length ? `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2><div class="grid" style="--min:240px">
-${passives.map((p) => `<div class="card"><div class="meta">Passive upgrade</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${esc(p.cost)}</div></div>`).join('')}
-${abil.map((p) => `<div class="card"><div class="meta">Ability</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p><div class="meta">${srcLink(p.src)}</div></div>`).join('')}
-</div><p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon.</p></section>` : '';
+  // Abilities and upgrades, grouped like the Wargear menu: always there, comes with a weapon, or one pick per slot.
+  const extra = passives.length || abil.length ? (() => {
+    const all = [...passives.map((p) => ({ ...p, kind: 'Passive upgrade' })), ...abil.map((p) => ({ ...p, kind: 'Ability' }))].map((p) => {
+      let about = p.about || '', kind = p.kind, c = p.cost || '';
+      if (/^Equipment\.\s*/.test(about)) { kind = 'Equipment'; about = about.replace(/^Equipment\.\s*/, ''); }
+      const un = about.match(/\s*Costs ([^.]*?R[^.]*?) to unlock\.?/);
+      if (un) { about = about.replace(un[0], '').trim(); c = un[1]; }
+      return { ...p, about, kind, c };
+    });
+    const by = Object.fromEntries(all.map((p) => [p.name, p]));
+    const grant = {};
+    for (const [wid, n] of Object.entries({ ...(L.grants || {}), ...(L.colGrants || {}) })) if (by[n]) grant[n] = W[wid]?.name || wid;
+    const slots = cols.map((c, i) => ({ key: `s${i + 1}`, i, names: c.filter((x) => !x.startsWith('w:') && by[x] && !grant[x]) })).filter((g) => g.names.length);
+    const inSlot = new Set(slots.flatMap((g) => g.names));
+    const card = (p, key) => { const [c1, c2] = key ? pc(p.c) : [0, 0];
+      return `<div class="card"${key ? ` data-wpick="${key}" data-hid="a:${esc(p.name)}" data-pid="${esc(slug(p.name))}" data-c1="${c1}" data-c2="${c2}" data-name="${esc(p.name)}"` : ''}><div class="meta">${esc(p.kind)}</div><h3>${esc(p.name)}</h3><p class="small" style="color:var(--text-2);margin:0 0 6px">${esc(p.about)}</p>${grant[p.name] ? `<div class="meta">Comes with ${esc(grant[p.name])}</div>` : ''}${p.c ? `<div class="meta">${esc(p.c)}</div>` : ''}</div>`; };
+    const always = all.filter((p) => !inSlot.has(p.name) && !grant[p.name]);
+    const withW = all.filter((p) => grant[p.name]);
+    const grp = (title, items, key) => (items.length ? `<h3 class="ab-grp">${esc(title)}</h3><div class="grid" style="--min:220px">${items.map((p) => card(p, key)).join('')}</div>` : '');
+    return `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2>
+${slots.length || withW.length ? grp('Always has', always) : `<div class="grid" style="--min:220px">${always.map((p) => card(p)).join('')}</div>`}
+${grp('Comes with a weapon choice', withW)}
+${slots.map((g) => grp(`Wargear slot ${g.i + 1}: ${g.names.length > 1 ? 'pick one' : 'optional'}`, g.names.map((n) => by[n]), g.key)).join('')}
+<p class="small" style="margin-top:8px"><a href="/abilities/#${m.id}">All ${esc(m.adj)} abilities</a></p></section>`;
+  })() : '';
 
   const st = stratsFor(m, u.id);
   // In-game unit panel, laid out like the game's unit panel and WARGEAR menu.
@@ -381,14 +682,11 @@ ${now.hp != null ? `<div class="hud-hp"><div class="hud-hpbar"></div><span>${K('
 ${order.map((id) => `<template data-card="${esc(id)}">${items[id].card}</template>`).join('')}
 </div></section>`;
   })();
+  // In-game unit panel, laid out like the game's unit panel and WARGEAR menu.
+  // Loadouts: pick one. Each column of the WARGEAR menu feeds one slot: pick one item per column.
 
   const stBox = st.length ? `<section aria-labelledby="h-st"><h2 id="h-st">Stratagems</h2><p class="small muted">Choosing the ${esc(u.name)} as your Commander gives these three stratagems. You pay for them with Command Points (CP).</p><div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">CP</th><th class="n">Cooldown</th></tr></thead><tbody>${st.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${x.cp}</td><td class="n">${x.time} s</td></tr>`).join('')}</tbody></table></div></section>` : '';
   const arm = v(s.armour);
-  const armourBox = arm != null ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar" style="font-size:22px">Armour ${arm} means</h2>
-<p class="small" style="color:var(--text-2)">Each point of Armour above the attacker's AP cuts damage by 8%. Attacks against it:</p>
-<ul class="plain small">${[...new Set([1, Math.ceil(arm / 2), arm])].map((ap) => `<li>AP ${ap}: ${arm - ap > 0 ? `takes <strong>${(arm - ap) * 8}% less</strong> damage` : 'does <strong>full</strong> damage'}</li>`).join('')}</ul>
-<p class="small" style="margin:8px 0 0"><a href="/rules/#armour">Try the Armour calculator</a></p></section>` : '';
-
 
   const nu = needsUp(m, u.id);
   const up = nu?.up;
@@ -416,14 +714,7 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
 <ul class="plain small"><li>Base HP: <strong>${fmt(hpB)}</strong> ${srcLink(srcText(s.hp))}</li>${lines.join('')}${inRange ? '' : `<li><span class="tag inf">Open question</span> <span class="muted">${hr.length ? `The game number is ${hpA < lo ? 'lower' : 'higher'} than the research alone gives. The reason is coming soon.` : 'No listed research adds HP to this unit. The reason for the change is coming soon.'} ${(() => { const k = hpA / hpB; return Math.abs(k * 100 - Math.round(k * 100)) < 0.01 ? `The after value is exactly ${fmt(hpB)} × ${(Math.round(k * 100) / 100).toFixed(2)}, so a percent bonus such as veterancy may cause it (guess).` : ''; })()}</span></li>`}<li>Game shows after all research: <strong>${fmt(hpA)}</strong> ${srcLink(srcText(a.hp) || srcText(s.hp))}</li></ul></section>`;
   }
 
-  // Best target type, from the default loadout.
-  const d0 = wgData.find((w) => w.def) || wgData[0];
-  let best = '';
-  if (d0) {
-    const mids = d0.d.map(([x, y]) => (x + y) / 2);
-    const k = mids.indexOf(Math.max(...mids)), lo = mids.indexOf(Math.min(...mids));
-    best = `<p class="small" style="margin:0 0 6px">With <strong>${esc(d0.name)}</strong> it is best against <strong>${TYPES[k][1]}</strong> targets (middle ${Math.round(mids[k])} per hit) and weakest against <strong>${TYPES[lo][1]}</strong> (middle ${Math.round(mids[lo])}). ${srcLink(d0.src)}</p>`;
-  }
+  const best = '';
   const myAp = v(s.armour_penetration);
   let apLine = '';
   if (myAp != null) {
@@ -433,15 +724,107 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
     const g = v(top.stats_base.armour) - myAp;
     apLine = `<p class="small" style="margin:0">Its AP ${myAp} does full damage to ${full.length} of ${others.length} other ${esc(m.adj)} units. Against the <a href="${top.url}">${esc(top.name)}</a> (Armour ${v(top.stats_base.armour)}) it does ${g > 0 ? `${g * 8}% less` : 'full'} damage. <span class="muted">(calculation from the Armour rule)</span></p>`;
   }
-  const bestBox = best || apLine ? `<section class="panel" aria-labelledby="h-be"><h2 id="h-be" style="font-size:20px">What it is good against</h2>${best}${apLine}</section>` : '';
+  const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
+  // Against the enemy: each other faction's units, with base Armour/AP where known, else after all research (†).
+  const cut = (armX, apX) => Math.min(100, Math.max(0, armX - apX) * 8);
+  const cutTxt = (c) => (c ? `${c}% less` : 'full');
+  // Damage per hit after Armour, from the picked weapon's Light column: data/ has no target class per unit, so infantry roles use Light.
+  // assets/unit-page.js rewrites [data-ph] and [data-hk] when the pick changes. Without JS they show the default loadout.
+  const infRole = (x) => /infantry/i.test(x?.role || '');
+  const dW = wgData.find((w) => w.def) || wgData[0];
+  const afterA = (c, d) => d.map((x) => Math.round(x * (1 - c / 100)));
+  const ph = (c) => { const [a, b] = afterA(c, dW.d[0]); return `<span data-ph="${c}">${a}–${b}</span>`; };
+  const hk = (c, mhp) => { const [a, b] = afterA(c, dW.d[0]); if (!mhp || !a) return null; const h1 = Math.ceil(mhp / b), h2 = Math.ceil(mhp / a); return `<span data-hk="${c}" data-mhp="${mhp}">${h1 === h2 ? h1 : `${h1}–${h2}`}</span>`; };
+  const andList = (l) => (l.length > 4 ? `${l.slice(0, 3).join(', ')} and ${l.length - 3} more` : l.length < 3 ? l.join(' and ') : `${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`);
+  const foes = facs.filter((f) => f.id !== m.id).map((f) => ({ f, us: f.units.map((x) => {
+    const sb = x.stats_base || {}, sa = x.stats_after_all_research || {};
+    const useB = v(sb.armour) != null && v(sb.armour_penetration) != null;
+    const ea = v(useB ? sb.armour : sa.armour), ep = v(useB ? sb.armour_penetration : sa.armour_penetration);
+    return ea == null || ep == null ? null : { x, ea, ep, after: !!x.onlyAfter || !useB };
+  }).filter(Boolean) })).filter((g) => g.us.length);
+  let foeBox = '';
+  if (foes.length && (arm != null || myAp != null)) {
+    const nm = (r) => `<a href="${r.x.url}">${esc(r.x.name)}</a>${r.after ? '<span class="muted" title="After all research">†</span>' : ''}`;
+    const lines = foes.map(({ f, us }) => {
+      const parts = [];
+      if (myAp != null) {
+        const full = us.filter((r) => r.ea <= myAp).length;
+        const top = us.reduce((p, r) => (r.ea > p.ea ? r : p), us[0]);
+        const tops = us.filter((r) => r.ea === top.ea), c = cut(top.ea, myAp);
+        const perHit = dW && tops.every((r) => infRole(r.x)) ? `, ${ph(c)} per hit with <span data-ph-name>${esc(dW.name)}</span>` : '';
+        parts.push(`its AP ${myAp} does full damage to ${full}${top.ea > myAp ? `; it is cut most against ${andList(tops.map((r) => `the ${nm(r)}`))} (Armour ${top.ea}, <strong>${cutTxt(c)}</strong>${perHit})` : ''}`);
+      }
+      if (arm != null) {
+        const thru = us.filter((r) => r.ep >= arm);
+        const low = us.reduce((p, r) => (r.ep < p.ep ? r : p), us[0]);
+        parts.push(`${thru.length} have AP ${arm} or more and get through its Armour ${arm} at full damage${low.ep < arm ? `; lowest is ${andList(us.filter((r) => r.ep === low.ep).map((r) => `the ${nm(r)}`))} (AP ${low.ep}): <strong>${cutTxt(cut(arm, low.ep))}</strong>` : ''}`);
+      }
+      return `<li><strong>${esc(f.name)}</strong> <span class="muted">(${us.length} units)</span>: ${parts.join('. ')}.</li>`;
+    }).join('');
+    const rows = foes.flatMap(({ f, us }) => us.map((r) => { const c1 = myAp == null ? null : cut(r.ea, myAp), c2 = arm == null ? null : cut(arm, r.ep);
+      return `<tr><td>${nm(r)}</td><td>${esc(f.name)}</td><td class="n" data-v="${r.ea}">${r.ea}</td>${myAp != null ? `<td class="n" data-v="${c1}">${c1 ? `${c1}% less` : '<strong>full</strong>'}</td>` : ''}<td class="n" data-v="${r.ep}">${r.ep}</td>${arm != null ? `<td class="n" data-v="${c2}">${c2 ? `${c2}% less` : '<strong>full</strong>'}</td>` : ''}</tr>`; })).join('');
+    const anyAfter = foes.some((g) => g.us.some((r) => r.after));
+    foeBox = `<h3 class="ar-h">Against the other factions</h3><ul class="plain small ar-foes">${lines}</ul>
+<details class="ar-more"><summary class="small">Every enemy unit (${foes.reduce((n, g) => n + g.us.length, 0)})</summary><div class="table-wrap"><table data-sort class="ar-table"><thead><tr>${th('Unit')}${th('Faction')}${th('Armour', 1)}${myAp != null ? th(`Its AP ${myAp} does`, 1) : ''}${th('AP', 1)}${arm != null ? th(`Against its Armour ${arm}`, 1) : ''}</tr></thead><tbody>${rows}</tbody></table></div></details>
+<p class="small muted" style="margin:6px 0 0">Calculation from the Armour rule, before Invulnerable saves.${anyAfter ? ' † = after all research; base values coming soon.' : ''}</p>`;
+  }
+  // Against its counterparts: the other factions' units with the same role, side by side with this one.
+  // Cost, HP, HP per 100 Req. (Power not counted), Armour, AP, and the Armour cut both ways.
+  let cpBox = '';
+  const cps = u.role ? foes.flatMap(({ f, us }) => us.filter((r) => r.x.role === u.role).map((r) => ({ f, ...r }))) : [];
+  if (cps.length && arm != null && myAp != null) {
+    const hpOf = (r) => v((r.after ? r.x.stats_after_all_research : r.x.stats_base)?.hp) ?? v(r.x.stats_base?.hp);
+    const costOf = (f, x) => { const c1 = f.c1(x), c2 = f.c2(x); return c1 == null ? null : f.one ? `${fmt(c1)} Dominion` : `${fmt(c1)} Req.${c2 ? ` + ${fmt(c2)} Power` : ''}`; };
+    const per100 = (f, x, hp) => (f.one || hp == null || !f.c1(x) ? null : Math.round((hp / f.c1(x)) * 100));
+    const me = { f: m, x: u, ea: arm, ep: myAp, after: !!u.onlyAfter, self: true };
+    const td = (l, val, dv, cls = 'n') => `<td class="${cls}" data-l="${l}"${dv != null ? ` data-v="${dv}"` : ''}>${val == null ? '<span class="muted">—</span>' : `<span>${val}</span>`}</td>`;
+    const cutCell = (c) => (c == null ? null : c ? `${c}% less` : '<strong>full</strong>');
+    const usePh = !!dW && infRole(u);
+    const mhpOf = (r) => { const hp = r.self ? hpB : hpOf(r), n = v(r.x.stats_base?.models); return hp != null && n ? Math.round(hp / n) : null; };
+    const phCell = (r, c) => (r.self || c == null ? null : usePh && infRole(r.x) ? `${ph(c)} <span class="small muted">(${cutTxt(c)})</span>` : cutCell(c));
+    const rowsCp = [me, ...cps].map((r) => {
+      const hp = r.self ? hpB : hpOf(r), p = per100(r.f, r.x, hp), nMx = v(r.x.stats_base?.models);
+      const c1 = r.self ? null : cut(r.ea, myAp), c2 = r.self ? null : cut(arm, r.ep);
+      return `<tr${r.self ? ' class="me"' : ''}><th scope="row">${r.self ? `<strong>${esc(u.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${r.x.url}">${esc(r.x.name)}</a>${r.after ? '<span class="muted" title="After all research">†</span>' : ''}`}<br><span class="small muted">${esc(r.f.name)}</span></th>${td('Cost', costOf(r.f, r.x), r.f.c1(r.x), 'cp-c')}${td('HP', hp == null ? null : `${fmt(hp)}${nMx ? ` <span class="small muted">(${nMx} models)</span>` : ''}`, hp)}${td(usePh ? 'Per hit after Armour' : `Its AP ${myAp} does`, phCell(r, c1), c1, r.self ? 'n cp-x' : 'n')}${usePh ? td('Hits to drop one model', r.self || !infRole(r.x) ? null : hk(c1, mhpOf(r)), mhpOf(r), r.self ? 'n cp-x' : 'n') : ''}${td('HP per 100 Req.', p == null ? null : fmt(p), p)}${td('Armour', fmt(r.ea), r.ea)}${td('AP', fmt(r.ep), r.ep)}${td(`Their AP on its Armour ${arm}`, cutCell(c2), c2, r.self ? 'n cp-x' : 'n')}</tr>`;
+    }).join('');
+    const myP = per100(m, u, hpB);
+    const thru = cps.filter((r) => r.ea <= myAp).length, inn = cps.filter((r) => r.ep >= arm).length;
+    const tough = cps.filter((r) => per100(r.f, r.x, hpOf(r)) != null).sort((x, y) => per100(y.f, y.x, hpOf(y)) - per100(x.f, x.x, hpOf(x)))[0];
+    const toughs = tough ? cps.filter((r) => per100(r.f, r.x, hpOf(r)) === per100(tough.f, tough.x, hpOf(tough))) : [];
+    // Hits needed per model, ranked by model HP over the share of damage left after Armour: the order does not depend on the pick.
+    const hitRank = (r) => mhpOf(r) / (1 - cut(r.ea, myAp) / 100);
+    const hard = usePh ? cps.filter((r) => infRole(r.x) && mhpOf(r) && cut(r.ea, myAp) < 100) : [];
+    const hardMax = hard.length ? Math.max(...hard.map(hitRank)) : 0, hardMin = hard.length ? Math.min(...hard.map(hitRank)) : 0;
+    const hardest = hard.filter((r) => hitRank(r) === hardMax), easiest = hard.filter((r) => hitRank(r) === hardMin);
+    const sum = [
+      myP != null && tough ? `It has <strong>${fmt(myP)} HP per 100 Req.</strong>, against ${fmt(per100(tough.f, tough.x, hpOf(tough)))} for ${andList(toughs.map((r) => `the ${esc(r.x.name)}`))}, the most here.` : '',
+      hard.length > 1 ? `With <span data-ph-name>${esc(dW.name)}</span>, hits needed to drop one model after Armour: <strong>${hk(cut(easiest[0].ea, myAp), mhpOf(easiest[0]))}</strong> for ${andList(easiest.map((r) => `the ${esc(r.x.name)}`))}, up to <strong>${hk(cut(hardest[0].ea, myAp), mhpOf(hardest[0]))}</strong> for ${andList(hardest.map((r) => `the ${esc(r.x.name)}`))}.` : '',
+      `Its AP ${myAp} does full damage to ${thru} of ${cps.length}; ${inn} of ${cps.length} have the AP to do full damage to its Armour ${arm}.`,
+    ].filter(Boolean).join(' ');
+    cpBox = `<section aria-labelledby="h-cp"><h2 id="h-cp">Against its counterparts</h2>
+<p class="ug-lead">The other factions' ${esc(u.role)}. ${sum}</p>
+<div class="table-wrap"><table class="cp-table"><thead><tr><th scope="col">Unit</th><th scope="col">Cost</th><th scope="col" class="n">HP</th>${usePh ? '<th scope="col" class="n">Per hit after Armour<br><span class="small muted">(<span data-ph-name>' + esc(dW.name) + '</span>, Light)</span></th><th scope="col" class="n">Hits to drop one model</th>' : `<th scope="col" class="n">Its AP ${myAp} does</th>`}<th scope="col" class="n">HP per 100 R</th><th scope="col" class="n">Armour</th><th scope="col" class="n">AP</th><th scope="col" class="n">Their AP on its Armour ${arm}</th></tr></thead><tbody>${rowsCp}</tbody></table></div>
+<p class="small muted" style="margin:6px 0 0">Base values. HP per 100 Req. does not count Power; Dominion cannot be compared with Req., so Necron units show —. Damage cut from the Armour rule, before Invulnerable saves.${usePh ? ' Per hit uses the Light column of the weapon picked under Wargear, since these are all infantry; hits to drop one model = model HP divided by that, rounded up.' : ''}${cps.some((r) => r.after) ? ' † = after all research; base values coming soon.' : ''}</p>
+</section>`;
+  }
+  // One Armour panel: what this unit's Armour stops, then what its own AP does to other units.
+  const bestBox = arm != null || apLine ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar">Armour and AP</h2>
+${arm != null ? `<p class="small" style="margin:0 0 6px">Armour ${arm}: each point above the attacker's AP cuts damage by 8%. ${[...new Set([1, Math.ceil(arm / 2), arm])].map((ap) => `AP ${ap} ${arm - ap > 0 ? `does <strong>${(arm - ap) * 8}% less</strong>` : 'does <strong>full</strong> damage'}`).join(', ')}. <a href="/rules/#armour">Armour calculator</a></p>` : ''}${best}${apLine}${foeBox}</section>` : '';
 
   // Similar units: same class (infantry or vehicle).
   const isInf = (x) => m.infantry.includes(x.id);
   const sim = m.units.filter((x) => isInf(x) === isInf(u));
   const sc = (x) => (x == null ? '<td class="n muted" data-v="">—</td>' : `<td class="n" data-v="${x}">${fmt(x)}</td>`);
-  const th = (l, n) => `<th${n ? ' class="n"' : ''} aria-sort="none"><button type="button">${l}</button></th>`;
-  const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base values coming soon)' : ''}. Click a column to sort.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th(m.h1, 1)}${th(m.h2, 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(m.c1(x))}${sc(m.c2(x))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
+  const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base values coming soon)' : ''}. Click a column to sort. <a href="/compare/?a=${u.id}">Compare it with any unit</a>.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th(m.h1, 1)}${th(m.h2, 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(m.c1(x))}${sc(m.c2(x))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
 
+  // Jump links to each part of the page, in page order.
+  // Research calculator and similar units fold away under their headings, so the page leads with stats, damage and abilities.
+  const fold = (id, html, note) => { const h = (html.match(new RegExp(`<h2 id="${id}"[^>]*>[\\s\\S]*?</h2>`)) || [])[0]; return h ? `<details class="ug-more" data-fold><summary>${h.replace('</h2>', ` <span class="small muted">${note}</span></h2>`)}</summary>${html.replace(h, '')}</details>` : html; };
+  const rcRaw = rcBox(m, u, rc);
+  const rcHtml = rcRaw && fold('h-rc', rcRaw, `${rc.mods.length + rc.other.length} research change this unit`);
+  const toc = `<nav class="ug-toc" aria-label="On this page"><span class="muted">On this page:</span> ${[
+    ['h-wg', 'Wargear and damage'], cpBox && ['h-cp', 'Counterparts'], bestBox && ['h-ar', 'Armour'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], hud && ['h-hud', 'In-game panel'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
+  ].filter(Boolean).map(([id, l]) => `<a href="#${id}">${l}</a>`).join(' · ')}</nav>`;
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
 <div class="eyebrow">${esc(u.role)}${b ? ' · ' + esc(b.name) : ''}</div>
@@ -449,32 +832,13 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
 <p class="lead" style="margin:0">${esc(u.text.about || '')}</p>
 </div>
 ${vetCtl}</div>
-<section class="tiles" aria-label="Cost and core stats">${tiles}</section>
+${glance}
+<section class="tiles" aria-label="Key facts">${tiles}</section>
 ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The research calculator shows the base values.</span></p>' : ''}
-<p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
-<div class="cols"><div class="main">${hud}${rcBox(m, u, rc)}${vetOn && !rcBox(m, u, rc) ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${wargear}${bestBox}${extra}${stBox}${simBox}</div>
-<aside class="side">${vetBox}${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id));
-}
-
-// Same markup is made in the browser by site.js when the loadout changes.
-export function renderLoadout(W, i, j, scale) {
-  const c = W[i], o = j >= 0 ? W[j] : null;
-  const pct = (x) => ((x / scale) * 100).toFixed(1);
-  const rows = TYPES.map(([, label], k) => {
-    const [a, b] = c.d[k];
-    let delta = '';
-    if (o) {
-      const diff = Math.round((a + b) / 2 - (o.d[k][0] + o.d[k][1]) / 2);
-      delta = `<span class="delta ${diff >= 0 ? 'up' : 'down'}" title="Change in the middle value against ${esc(o.name)}">${diff >= 0 ? '+' : '−'}${Math.abs(diff)}</span>`;
-    }
-    return `<div class="dmg-row"><div class="t">${label}</div><div class="track" role="img" aria-label="${label}: ${a} to ${b}">${o ? `<div class="obar" style="left:${pct(o.d[k][0])}%;width:${pct(o.d[k][1] - o.d[k][0])}%"></div>` : ''}<div class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></div></div><div class="r">${a}–${b}${delta}</div></div>`;
-  }).join('');
-  return `<h3>${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">Name not shown · likely ${esc(c.likely)}</span>` : ''}</h3>
-${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}
-<div class="dmg">${rows}</div>
-<div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div>
-<p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale}</p>`;
+${toc}
+<div class="cols"><div class="main">${wargear}${cpBox}${bestBox}${extra}${stBox}${hud}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${fold('h-sim', simBox, `${sim.length - 1} other ${isInf(u) ? 'infantry' : 'vehicles'}`)}</div>
+<aside class="side">${vetBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id)).replace('<section class="infobox"', '<section class="infobox ib-unit"');
 }
 
 /* ---------- Building page ---------- */

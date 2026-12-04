@@ -5,7 +5,7 @@ import { PALETTES } from './palettes.mjs';
 
 // A short hash of each file, added to its link, so browsers fetch the new file after each update.
 const ver = (f) => createHash('sha1').update(readFileSync(new URL(`../assets/${f}`, import.meta.url))).digest('hex').slice(0, 8);
-const CSS_V = ver('site.css'), JS_V = ver('site.js'), PAL_V = ver('palette.js');
+const CSS_V = ver('site.css'), JS_V = ver('site.js'), PAL_V = ver('palette.js'), UP_V = ver('unit-page.js');
 
 // The palette picker. assets/palette.js applies the stored choice before the page paints.
 const palettePick = `<div class="pal" data-pal>
@@ -32,8 +32,11 @@ const wipBar = (path) => (MISSING.list ? `<div class="wip"><div class="in"><span
 
 const NAV = [
   ['factions', 'Factions', '/factions/'],
+  ['units', 'All units', '/units/'],
+  ['compare', 'Compare units', '/compare/'],
   ['modes', 'Game modes', '/modes/'],
   ['maps', 'Maps', '/maps/'],
+  ['abilities', 'Abilities and stratagems', '/abilities/'],
   ['badges', 'Badges', '/badges/'],
   ['rules', 'Rules and glossary', '/rules/'],
 ];
@@ -69,7 +72,7 @@ ${path === '/404.html' || path === '/report/sent/' ? '<meta name="robots" conten
 <script src="/assets/palette.js?v=${PAL_V}"></script>
 <link rel="stylesheet" href="/assets/site.css?v=${CSS_V}">
 <script src="/assets/site.js?v=${JS_V}" defer></script>
-</head>
+${body.includes('data-wpick=') ? `<script src="/assets/unit-page.js?v=${UP_V}" defer></script>\n` : ''}</head>
 <body>
 ${body.includes('#gi-') ? giSprite : ''}
 <a class="skip" href="#main">Skip to content</a>

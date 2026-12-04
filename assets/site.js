@@ -48,41 +48,20 @@
     if (hit) show(hit);
   });
 
-  // Wargear loadouts.
-  const wg = $('[data-wargear]');
-  if (wg) {
-    const W = JSON.parse($('[data-wargear-json]').textContent);
-    const scale = +wg.dataset.scale;
-    const D0 = W.map((w) => w.d.map((x) => x.slice()));
-    // The research calculator sends a damage factor; recorded damage already holds f0.
-    const f0 = +wg.dataset.f0 || 1;
+  // Damage table on unit pages: the research calculator sends a damage factor; recorded damage already holds f0.
+  const dmx = $('[data-dmx]');
+  if (dmx) {
+    const scale = +dmx.dataset.scale, f0 = +dmx.dataset.f0 || 1;
+    const cells = $$('td[data-d]', dmx).map((td) => ({ td, d: td.dataset.d.split(',').map(Number) }));
     document.addEventListener('rcalc:dmg', (e) => {
       const k = e.detail / f0;
-      W.forEach((w, n) => { w.d = D0[n].map(([a, b]) => [Math.round(a * k), Math.round(b * k)]); });
-      render();
+      cells.forEach(({ td, d }) => {
+        const [a, b] = d.map((x) => Math.round(x * k));
+        $('.dv', td).textContent = `${a}–${b}`;
+        const bar = $('.bar', td);
+        bar.style.left = `${((a / scale) * 100).toFixed(1)}%`; bar.style.width = `${(((b - a) / scale) * 100).toFixed(1)}%`;
+      });
     });
-    let i = 0, j = W.length > 1 ? 1 : -1;
-    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const T = ['Light', 'Heavy', 'Vehicle', 'Structure'];
-    const pct = (x) => ((x / scale) * 100).toFixed(1);
-    const render = () => {
-      const c = W[i], o = j >= 0 ? W[j] : null;
-      const rows = T.map((label, k) => {
-        const [a, b] = c.d[k];
-        let delta = '';
-        if (o) { const diff = Math.round((a + b) / 2 - (o.d[k][0] + o.d[k][1]) / 2); delta = `<span class="delta ${diff >= 0 ? 'up' : 'down'}" title="Change in the middle value against ${esc(o.name)}">${diff >= 0 ? '+' : '−'}${Math.abs(diff)}</span>`; }
-        return `<div class="dmg-row"><div class="t">${label}</div><div class="track" role="img" aria-label="${label}: ${a} to ${b}">${o ? `<div class="obar" style="left:${pct(o.d[k][0])}%;width:${pct(o.d[k][1] - o.d[k][0])}%"></div>` : ''}<div class="bar" style="left:${pct(a)}%;width:${pct(b - a)}%"></div></div><div class="r">${a}–${b}${delta}</div></div>`;
-      }).join('');
-      wg.innerHTML = `<h3>${esc(c.name)}${c.likely ? ` <span class="tag inf" title="The game showed the numbers, not the weapon name">Name not shown · likely ${esc(c.likely)}</span>` : ''}</h3>${c.note ? `<p class="small" style="color:var(--text-2)">${esc(c.note)}.</p>` : ''}<div class="dmg">${rows}</div><div class="legend"><span><i style="background:var(--brass)"></i>${esc(c.name)} (selected)</span>${o ? `<span><i style="background:rgba(185,181,172,0.35)"></i>${esc(o.name)} (for comparison)</span><span>± = change in the middle value</span>` : ''}</div><p class="small muted" style="margin:12px 0 0">${c.def ? 'Default loadout' : `Swap cost: ${esc(c.swap || 'coming soon')}`} · Scale 0–${scale}</p>`;
-    };
-    const lo = $$('[data-lo]'), cmp = $$('[data-cmp]');
-    const sync = () => {
-      press(lo, lo[i]);
-      cmp.forEach((b, k) => { b.hidden = k === i; b.setAttribute('aria-pressed', String(k === j)); });
-      render();
-    };
-    lo.forEach((b, k) => b.addEventListener('click', () => { i = k; if (j === i) j = W.findIndex((_, x) => x !== i); sync(); }));
-    cmp.forEach((b, k) => b.addEventListener('click', () => { j = k; sync(); }));
   }
 
   // In-game unit panel with a WARGEAR menu like the game's.
@@ -132,7 +111,17 @@
       if (b.dataset.tog != null) { shown = b.dataset.id; show(shown); open(menu.hidden); return; }
       if (b.dataset.loI != null) { cur = +b.dataset.loI; tab(D.loIdx[cur]); }
       else if (b.dataset.pick != null) { const k = +b.dataset.pick; pick[k] = pick[k] === b.dataset.id ? null : b.dataset.id; tab(pick[k] && D.wIdx[pick[k]] != null ? D.wIdx[pick[k]] : D.loIdx[cur]); }
+      if (b.dataset.loI != null || b.dataset.pick != null) document.dispatchEvent(new CustomEvent('wg:set', { detail: { src: 'hud', ids: [D.lo[cur], ...pick].filter(Boolean) } }));
       if (b.dataset.id) { shown = b.dataset.id; render(); card(shown); }
+    });
+    // The damage table (assets/unit-page.js) shares the same picks: one loadout for the whole page.
+    document.addEventListener('wg:set', (e) => {
+      if (e.detail.src === 'hud') return;
+      const ids = e.detail.ids, i = D.lo.findIndex((id) => ids.includes(id));
+      if (i >= 0) cur = i;
+      const used = new Set();
+      D.cols.forEach((c, k) => { const id = c.find((x) => ids.includes(x) && !used.has(x)); pick[k] = id || null; if (id) used.add(id); });
+      render(); card(shown);
     });
     hud.addEventListener('mouseover', (e) => { const b = e.target.closest('[data-id]'); if (b) card(b.dataset.id); });
     hud.addEventListener('mouseleave', () => card(shown));
@@ -191,6 +180,7 @@
           el.classList.toggle('rc-up', String(x) !== el.dataset.b);
         });
       }
+      $$('[data-hpper]').forEach((el) => { if (now.hp != null) el.textContent = fmt(Math.round(now.hp / Number(el.dataset.hpper))); });
       $$('[data-vet-row]').forEach((r) => r.classList.toggle('me', Number(r.dataset.vetRow) === vetLv));
       document.dispatchEvent(new CustomEvent('rcalc:dmg', { detail: now.dmg / 100 }));
     };
@@ -238,9 +228,18 @@
         el.hidden = !ok; if (ok) n++;
       });
       if (count) count.textContent = `${n} of ${items.length}`;
+      const empty = $(`[data-f-empty="${key}"]`); if (empty) empty.hidden = n > 0;
+      // Keep the choices in the address, so a filtered list can be shared.
+      if (bar.hasAttribute('data-f-url')) { const p = new URLSearchParams(location.search); Object.entries(state).forEach(([k, val]) => (val ? p.set(k, val) : p.delete(k))); q ? p.set('q', q) : p.delete('q'); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); }
     };
     const groups = {};
-    $$('[data-f]', bar).forEach((b) => (groups[b.dataset.f] ||= []).push(b));
+    $$('select[data-f]', bar).forEach((sel) => {
+      const k = sel.dataset.f, pre = params.get(k);
+      if (pre && [...sel.options].some((o) => o.value === pre)) { sel.value = pre; state[k] = pre; }
+      sel.addEventListener('change', () => { state[k] = sel.value; apply(); });
+    });
+    if (text && params.get('q') && bar.hasAttribute('data-f-url')) text.value = params.get('q');
+    $$('button[data-f]', bar).forEach((b) => (groups[b.dataset.f] ||= []).push(b));
     Object.entries(groups).forEach(([k, btns]) => {
       btns.forEach((b) => b.addEventListener('click', () => { press(btns, b); state[k] = b.dataset.val; apply(); }));
       const pre = params.get(k);
@@ -250,6 +249,34 @@
     text?.addEventListener('input', apply);
     apply();
   });
+
+  // Units table: pick the target type for the damage column, then re-sort if it is sorted.
+  const dmgPick = $('[data-dmg-pick]');
+  if (dmgPick) {
+    const sel = $('select', dmgPick), lab = $('[data-dmg-label]'), th = lab.closest('th');
+    dmgPick.hidden = false;
+    const show = () => {
+      const k = sel.value;
+      lab.textContent = k;
+      $$('td.u-dmg').forEach((td) => {
+        const r = (td.dataset[k] || '').split(' ').map(Number), ok = r.length === 2 && r.every((x) => !isNaN(x));
+        td.dataset.v = ok ? (r[0] + r[1]) / 2 : ''; const f = (x) => x.toLocaleString('en-US').replace(/,/g, ' '); td.textContent = ok ? (r[0] === r[1] ? f(r[0]) : `${f(r[0])}–${f(r[1])}`) : '—';
+        if (ok && td.hasAttribute('data-approx')) { const ax = document.createElement('span'); ax.className = 'u'; ax.title = 'Calculated back from the research text'; ax.textContent = '≈'; td.prepend(ax); } td.classList.toggle('muted', !ok);
+      });
+      const dir = th.getAttribute('aria-sort');
+      if (dir !== 'none') { th.setAttribute('aria-sort', dir === 'ascending' ? 'descending' : 'ascending'); $('button', th).click(); }
+    };
+    // Keep the pick in the address (?dmg=heavy), next to the filters, so the view can be shared.
+    const pre = new URLSearchParams(location.search).get('dmg');
+    if (pre && [...sel.options].some((o) => o.value === pre)) sel.value = pre;
+    sel.addEventListener('change', () => {
+      show();
+      const p = new URLSearchParams(location.search);
+      sel.value !== 'light' ? p.set('dmg', sel.value) : p.delete('dmg');
+      history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
+    });
+    if (sel.value !== 'light') show();
+  }
 
   // Armour calculator.
   const calc = $('[data-calc]');
