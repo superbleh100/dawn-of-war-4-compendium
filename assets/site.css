@@ -648,11 +648,10 @@ label.ly-row::before { content: ''; width: 16px; height: 16px; border: 1px solid
 .sw-gr { background: var(--map); border: 2px solid var(--brass); }
 .sw-bl { background: var(--well); border: 1.5px solid var(--bad); }
 .sw-pv { background: var(--img-bg) center / cover; border: 1px solid var(--line-2); }
-.sw-rq, .sw-pw { border: 1px dashed var(--line-2); border-radius: 50%; }
-.ly-more { margin: 0; padding: 0; display: contents; }
-.ly-soon { cursor: default; color: var(--text-3); }
-.ly-soon::before { content: ''; grid-column: 1; }
-.ly-soon .soon { grid-column: 4; font-size: 13px; }
+.sw-rt { background: linear-gradient(var(--text), var(--text)) center / 100% 3px no-repeat, var(--bg); border: 1px solid var(--line-2); }
+.mapview polyline.ly-rt { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 5 3; vector-effect: non-scaling-stroke; }
+.mapview polyline.ly-rt-c { stroke: var(--bg); stroke-width: 5; stroke-dasharray: none; }
+.mapwrap:has(#ly-rt:not(:checked)) .mapview polyline.ly-rt { display: none; }
 .ly-note { margin: 4px 0 0; flex-basis: 100%; }
 .ly-n { padding-left: 2px; }
 /* Over the game preview, our start discs are sized to cover the game's own start icons, so each start has one marker. */
