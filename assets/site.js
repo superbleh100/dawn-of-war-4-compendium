@@ -265,7 +265,15 @@
       const dir = th.getAttribute('aria-sort');
       if (dir !== 'none') { th.setAttribute('aria-sort', dir === 'ascending' ? 'descending' : 'ascending'); $('button', th).click(); }
     };
-    sel.addEventListener('change', show);
+    // Keep the pick in the address (?dmg=heavy), next to the filters, so the view can be shared.
+    const pre = new URLSearchParams(location.search).get('dmg');
+    if (pre && [...sel.options].some((o) => o.value === pre)) sel.value = pre;
+    sel.addEventListener('change', () => {
+      show();
+      const p = new URLSearchParams(location.search);
+      sel.value !== 'light' ? p.set('dmg', sel.value) : p.delete('dmg');
+      history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
+    });
     if (sel.value !== 'light') show();
   }
 

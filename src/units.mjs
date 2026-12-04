@@ -1,5 +1,6 @@
 // The /units/ page: every unit of every faction in one table, with filters and sorting from site.js.
 import { esc, v, fmt, icon } from './lib.mjs';
+import { compareData } from './compare.mjs';
 
 // The body type from the game role: "Anti-Infantry Walker" -> Walker.
 const TYPES = [['commander', 'Commander', /^Commander$/], ['infantry', 'Infantry', /Infantry$/], ['walker', 'Walker', /Walker$/], ['vehicle', 'Vehicle', /Vehicle$/], ['construct', 'Construct', /Constructs?$/], ['beast', 'Beast or monster', /(Beasts?|Monster)$/]];
@@ -20,6 +21,8 @@ export function unitsPage(facs) {
     for (const u of m.soonUnits) all.push({ m, u, soon: true });
   }
   const live = all.filter((x) => !x.soon);
+  // Units the compare tool can load: the row gets a Compare link that opens it with this unit as A.
+  const cmp = new Set(compareData(facs).units.map((x) => x.id));
   const cell = (x, suf = '', sort) => (x == null ? '<td class="n muted" data-v="">—</td>' : `<td class="n" data-v="${sort ?? x}">${fmt(x)}${suf ? `<span class="u"> ${suf}</span>` : ''}</td>`);
   const blank = '<td class="n" data-v=""></td>';
   for (const { m, u, soon } of all) {
@@ -27,7 +30,7 @@ export function unitsPage(facs) {
     const type = typeOf(role), job = jobOf(role);
     const b = !soon && m.B[u.built_at];
     const ico = icon(m.id, 'u', u.id, 28);
-    const name = `<td class="u-name"><div class="u-cell">${ico}<div><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="HP, Armour, AP and damage after all research">†</span>' : ''}<div class="u-sub">${role ? esc(role) : 'Coming soon'} · ${esc(m.name)}</div></div></div></td>`;
+    const name = `<td class="u-name"><div class="u-cell">${ico}<div><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="HP, Armour, AP and damage after all research">†</span>' : ''}<div class="u-sub">${role ? esc(role) : 'Coming soon'} · ${esc(m.name)}${!soon && cmp.has(u.id) ? ` · <a class="u-cmp" href="/compare/?a=${encodeURIComponent(u.id)}" aria-label="Compare ${esc(u.name)}">Compare</a>` : ''}</div></div></div></td>`;
     let stats;
     if (soon) stats = '<td class="n muted" data-v="">—</td>'.repeat(11) + '<td class="muted">—</td>';
     else {
@@ -36,9 +39,9 @@ export function unitsPage(facs) {
       const up = v(u.supply_per_min), inv = v(s.invulnerable_save_pct);
       const dm = dmgOf(u), l = dm?.light;
       const dmgCell = `<td class="n u-dmg${l ? '' : ' muted'}" data-v="${l ? (l[0] + l[1]) / 2 : ''}"${dm ? DMG.map(([k]) => (dm[k] ? ` data-${k}="${dm[k].join(' ')}"` : '')).join('') : ''}>${dmgText(l)}</td>`;
-      stats = cell(v(s.hp)) + cell(v(s.models)) + cell(v(s.armour)) + cell(v(s.armour_penetration)) + dmgCell
+      stats = (m.one ? blank + blank + cell(dom) : cell(req) + cell(pow) + blank)
+        + cell(v(s.hp)) + cell(v(s.models)) + cell(v(s.armour)) + cell(v(s.armour_penetration)) + dmgCell
         + (inv ? cell(inv, '%') : blank)
-        + (m.one ? blank + blank + cell(dom) : cell(req) + cell(pow) + blank)
         + cell(v(u.cost?.time_s), 's') + cell(up, up == null ? '' : m.one ? 'D' : 'R')
         + `<td>${b ? `<a href="${b.url}">${esc(b.name)}</a>` : '<span class="muted">—</span>'}</td>`;
     }
@@ -50,7 +53,7 @@ export function unitsPage(facs) {
   const th = (l, n, title) => `<th${n ? ' class="n"' : ''} aria-sort="none"${title ? ` title="${title}"` : ''}><button type="button">${l}</button></th>`;
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / All units</nav>
 <h1>All units</h1>
-<p class="lead">Every unit of the four factions in one table: ${live.length} units with stats, and ${all.length - live.length} more that are in the game with stats coming soon. Filter by faction, type and role, search by name, and click a column heading to sort. Click a unit for its weapons, abilities and research.</p>
+<p class="lead">Every unit of the four factions in one table: ${live.length} units with stats, and ${all.length - live.length} more that are in the game with stats coming soon. Filter by faction, type and role, search by name, and click a column heading to sort. Click a unit for its weapons, abilities and research, or Compare to set it against another unit.</p>
 <div class="filters u-filters" data-filter="units" data-f-url>
 <label class="field u-search"><span class="small muted">Search</span><input type="search" data-f-text placeholder="Unit name or role" aria-label="Search units by name or role"></label>
 <div class="u-row" role="group" aria-label="Faction"><span class="small muted u-lab">Faction</span>${chip('fac', '', `All (${all.length})`, true)}${facs.map((m) => chip('fac', m.id, `${esc(m.name)} (${count('fac', m.id)})`, false, ` data-fac="${m.id}"`)).join('')}</div>
@@ -61,7 +64,7 @@ export function unitsPage(facs) {
 </div>
 <p class="small muted u-key">† marks the ${live.filter((x) => x.u.onlyAfter).length} units for which we only have HP, Armour, AP and damage after all research, not base stats yet. Unmarked rows show base stats.</p>
 <div class="table-wrap u-wrap"><table data-sort class="u-table">
-<thead><tr>${th('Unit')}${th('HP', 1, 'Hit points of the whole squad')}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1, 'Armour penetration')}<th class="n" aria-sort="none" title="Damage per hit of the default weapon, lowest to highest. Sorts by the middle value."><button type="button">Damage vs <span data-dmg-label>light</span></button></th>${th('Inv. save', 1, 'Invulnerable save')}${th('Req.', 1, 'Requisition')}${th('Power', 1)}${th('Dominion', 1, 'Dominion, the one Necron resource')}${th('Build time', 1)}${th('Upkeep /min', 1, 'Upkeep per minute: R = Requisition, D = Dominion')}${th('Built at')}</tr></thead>
+<thead><tr>${th('Unit')}${th('Req.', 1, 'Requisition')}${th('Power', 1)}${th('Dominion', 1, 'Dominion, the one Necron resource')}${th('HP', 1, 'Hit points of the whole squad')}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1, 'Armour penetration')}<th class="n" aria-sort="none" title="Damage per hit of the default weapon, lowest to highest. Sorts by the middle value."><button type="button">Damage vs <span data-dmg-label>light</span></button></th>${th('Inv. save', 1, 'Invulnerable save')}${th('Build time', 1)}${th('Upkeep /min', 1, 'Upkeep per minute: R = Requisition, D = Dominion')}${th('Built at')}</tr></thead>
 <tbody data-f-list="units">${rows.join('\n')}</tbody></table></div>
 <p class="small muted u-empty" data-f-empty="units" hidden>No unit matches. Clear the search or pick All.</p>
 <section class="section u-notes" aria-labelledby="h-un"><h2 id="h-un">How to read the table</h2>
