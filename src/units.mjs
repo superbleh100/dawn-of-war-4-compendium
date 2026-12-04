@@ -30,20 +30,24 @@ export function unitsPage(facs) {
     const type = typeOf(role), job = jobOf(role);
     const b = !soon && m.B[u.built_at];
     const ico = icon(m.id, 'u', u.id, 28);
-    const name = `<td class="u-name"><div class="u-cell">${ico}<div><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="HP, Armour, AP and damage after all research">†</span>' : ''}<div class="u-sub">${role ? esc(role) : 'Coming soon'} · ${esc(m.name)}${!soon && cmp.has(u.id) ? ` · <a class="u-cmp" href="/compare/?a=${encodeURIComponent(u.id)}" aria-label="Compare ${esc(u.name)}">Compare</a>` : ''}</div></div></div></td>`;
+    const name = `<td class="u-name"><div class="u-cell">${ico}<div><a href="${u.url}">${esc(u.name)}</a>${u.onlyAfter ? ' <span class="muted" title="HP, Armour, AP and damage after all research">†</span>' : ''}<div class="u-sub">${role ? esc(role) : 'Coming soon'} · ${esc(m.name)}</div></div></div></td>`;
     let stats;
-    if (soon) stats = '<td class="n muted" data-v="">—</td>'.repeat(11) + '<td class="muted">—</td>';
+    if (soon) stats = '<td class="n muted" data-v="">—</td>'.repeat(9) + '<td class="muted">—</td><td></td>';
     else {
       const s = u.stats_base || {};
-      const req = m.one ? null : v(u.cost?.requisition), pow = m.one ? null : m.c2(u), dom = m.one ? v(u.cost?.resource) : null;
+      // One cost cell: "450 R · 50 P", or "45 D" for Necrons. Power shows only when data/ has it. Sorts by Requisition or Dominion.
+      const req = m.one ? null : v(u.cost?.requisition), pow = m.one ? null : v(u.cost?.power), dom = m.one ? v(u.cost?.resource) : null;
+      const cp = [[req, 'R', 'Requisition'], [pow, 'P', 'Power'], [dom, 'D', 'Dominion']].filter(([x]) => x != null && (x !== 0 || x === req || x === dom));
+      const costCell = cp.length ? `<td class="n u-cost" data-v="${req ?? dom ?? ''}">${cp.map(([x, k, t]) => `${fmt(x)}<abbr class="u" title="${t}"> ${k}</abbr>`).join('<span class="u"> · </span>')}</td>` : '<td class="n muted" data-v="">—</td>';
       const up = v(u.supply_per_min), inv = v(s.invulnerable_save_pct);
       const dm = dmgOf(u), l = dm?.light;
       const dmgCell = `<td class="n u-dmg${l ? '' : ' muted'}" data-v="${l ? (l[0] + l[1]) / 2 : ''}"${dm ? DMG.map(([k]) => (dm[k] ? ` data-${k}="${dm[k].join(' ')}"` : '')).join('') : ''}>${dmgText(l)}</td>`;
-      stats = (m.one ? blank + blank + cell(dom) : cell(req) + cell(pow) + blank)
+      stats = costCell
         + cell(v(s.hp)) + cell(v(s.models)) + cell(v(s.armour)) + cell(v(s.armour_penetration)) + dmgCell
         + (inv ? cell(inv, '%') : blank)
         + cell(v(u.cost?.time_s), 's') + cell(up, up == null ? '' : m.one ? 'D' : 'R')
-        + `<td>${b ? `<a href="${b.url}">${esc(b.name)}</a>` : '<span class="muted">—</span>'}</td>`;
+        + `<td>${b ? `<a href="${b.url}">${esc(b.name)}</a>` : '<span class="muted">—</span>'}</td>`
+        + `<td>${cmp.has(u.id) ? `<a class="u-cmp" href="/compare/?a=${encodeURIComponent(u.id)}" aria-label="Compare ${esc(u.name)}">Compare</a>` : ''}</td>`;
     }
     rows.push(`<tr data-fac="${m.id}" data-type="${type}" data-job="${esc(job.toLowerCase())}" data-name="${esc(`${u.name} ${role} ${m.name}`.toLowerCase())}">${name}${stats}</tr>`);
   }
@@ -64,14 +68,14 @@ export function unitsPage(facs) {
 </div>
 <p class="small muted u-key">† marks the ${live.filter((x) => x.u.onlyAfter).length} units for which we only have HP, Armour, AP and damage after all research, not base stats yet. Unmarked rows show base stats.</p>
 <div class="table-wrap u-wrap"><table data-sort class="u-table">
-<thead><tr>${th('Unit')}${th('Req.', 1, 'Requisition')}${th('Power', 1)}${th('Dominion', 1, 'Dominion, the one Necron resource')}${th('HP', 1, 'Hit points of the whole squad')}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1, 'Armour penetration')}<th class="n" aria-sort="none" title="Damage per hit of the default weapon, lowest to highest. Sorts by the middle value."><button type="button">Damage vs <span data-dmg-label>light</span></button></th>${th('Inv. save', 1, 'Invulnerable save')}${th('Build time', 1)}${th('Upkeep /min', 1, 'Upkeep per minute: R = Requisition, D = Dominion')}${th('Built at')}</tr></thead>
+<thead><tr>${th('Unit')}${th('Cost', 1, 'R = Requisition, P = Power, D = Dominion (Necrons). Sorts by Requisition or Dominion.')}${th('HP', 1, 'Hit points of the whole squad')}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1, 'Armour penetration')}<th class="n" aria-sort="none" title="Damage per hit of the default weapon, lowest to highest. Sorts by the middle value."><button type="button">Damage vs <span data-dmg-label>light</span></button></th>${th('Inv. save', 1, 'Invulnerable save')}${th('Build time', 1)}${th('Upkeep /min', 1, 'Upkeep per minute: R = Requisition, D = Dominion')}${th('Built at')}<th aria-label="Compare"></th></tr></thead>
 <tbody data-f-list="units">${rows.join('\n')}</tbody></table></div>
 <p class="small muted u-empty" data-f-empty="units" hidden>No unit matches. Clear the search or pick All.</p>
 <section class="section u-notes" aria-labelledby="h-un"><h2 id="h-un">How to read the table</h2>
 <ul class="small">
 <li>Stats are base stats, before research and Veterancy. † = HP, Armour, AP and damage are after all research, as we have only those stats for this unit so far. Sorting mixes them with the base stats of other units. Its page shows the base values calculated back.</li>
 <li>— = coming soon. Inv. save is blank when the unit has none.</li>
-<li>Necrons pay in Dominion and have no Requisition or Power, so they sort apart from the other factions in the cost columns. Upkeep is per minute: R = Requisition, D = Dominion.</li>
+<li>Cost is R = Requisition and P = Power, or D = Dominion for Necrons, who have no Requisition or Power. Sorting by Cost uses Requisition, or Dominion for Necrons, so Necrons sort among the cheapest. Upkeep is per minute: R = Requisition, D = Dominion.</li>
 <li>Damage is per hit of the unit's default weapon, lowest to highest, against the target type you pick (Light without JavaScript). It is not damage per second. Each unit page has all its weapons.</li>
 <li>HP is for the whole squad. Armour cuts damage by 8% for each point above the attacker's AP: see <a href="/rules/#armour">how Armour works</a>.</li>
 <li>Speed, weapon range and sight range are coming soon.</li>
