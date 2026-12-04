@@ -500,10 +500,10 @@ ${groups.map((g) => `<tbody><tr class="grp"><th colspan="6" scope="colgroup">${e
     const withW = all.filter((p) => grant[p.name]);
     const grp = (title, items, key) => (items.length ? `<h3 class="ab-grp">${esc(title)}</h3><div class="grid" style="--min:220px">${items.map((p) => card(p, key)).join('')}</div>` : '');
     return `<section aria-labelledby="h-ab"><h2 id="h-ab">Abilities and upgrades</h2>
-${grp(slots.length || withW.length ? 'Always has' : 'Abilities and upgrades', always)}
+${slots.length || withW.length ? grp('Always has', always) : `<div class="grid" style="--min:220px">${always.map((p) => card(p)).join('')}</div>`}
 ${grp('Comes with a weapon choice', withW)}
 ${slots.map((g) => grp(`Wargear slot ${g.i + 1}: ${g.names.length > 1 ? 'pick one' : 'optional'}`, g.names.map((n) => by[n]), g.key)).join('')}
-<p class="small muted" style="margin-top:8px">Cooldowns, energy and range: coming soon. <a href="/abilities/#${m.id}">All ${esc(m.adj)} abilities</a></p></section>`;
+<p class="small" style="margin-top:8px"><a href="/abilities/#${m.id}">All ${esc(m.adj)} abilities</a></p></section>`;
   })() : '';
 
   const st = stratsFor(m, u.id);
@@ -571,11 +571,6 @@ ${order.map((id) => `<template data-card="${esc(id)}">${items[id].card}</templat
 
   const stBox = st.length ? `<section aria-labelledby="h-st"><h2 id="h-st">Stratagems</h2><p class="small muted">Choosing the ${esc(u.name)} as your Commander gives these three stratagems. You pay for them with Command Points (CP).</p><div class="table-wrap"><table><thead><tr><th>Key</th><th>Stratagem</th><th>What it does</th><th class="n">CP</th><th class="n">Cooldown</th></tr></thead><tbody>${st.map((x) => `<tr><td class="mono">${esc(x.key)}</td><td>${esc(x.name)}</td><td style="color:var(--text-2)">${esc(x.about)}</td><td class="n">${x.cp}</td><td class="n">${x.time} s</td></tr>`).join('')}</tbody></table></div></section>` : '';
   const arm = v(s.armour);
-  const armourBox = arm != null ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar" style="font-size:22px">Armour ${arm} means</h2>
-<p class="small" style="color:var(--text-2)">Each point of Armour above the attacker's AP cuts damage by 8%. Attacks against it:</p>
-<ul class="plain small">${[...new Set([1, Math.ceil(arm / 2), arm])].map((ap) => `<li>AP ${ap}: ${arm - ap > 0 ? `takes <strong>${(arm - ap) * 8}% less</strong> damage` : 'does <strong>full</strong> damage'}</li>`).join('')}</ul>
-<p class="small" style="margin:8px 0 0"><a href="/rules/#armour">Try the Armour calculator</a></p></section>` : '';
-
 
   const nu = needsUp(m, u.id);
   const up = nu?.up;
@@ -613,7 +608,9 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
     const g = v(top.stats_base.armour) - myAp;
     apLine = `<p class="small" style="margin:0">Its AP ${myAp} does full damage to ${full.length} of ${others.length} other ${esc(m.adj)} units. Against the <a href="${top.url}">${esc(top.name)}</a> (Armour ${v(top.stats_base.armour)}) it does ${g > 0 ? `${g * 8}% less` : 'full'} damage. <span class="muted">(calculation from the Armour rule)</span></p>`;
   }
-  const bestBox = best || apLine ? `<section class="panel" aria-labelledby="h-be"><h2 id="h-be" style="font-size:20px">Against other armour</h2>${best}${apLine}</section>` : '';
+  // One Armour panel: what this unit's Armour stops, then what its own AP does to other units.
+  const bestBox = arm != null || apLine ? `<section class="panel" aria-labelledby="h-ar"><h2 id="h-ar">Armour and AP</h2>
+${arm != null ? `<p class="small" style="margin:0 0 6px">Armour ${arm}: each point above the attacker's AP cuts damage by 8%. ${[...new Set([1, Math.ceil(arm / 2), arm])].map((ap) => `AP ${ap} ${arm - ap > 0 ? `does <strong>${(arm - ap) * 8}% less</strong>` : 'does <strong>full</strong> damage'}`).join(', ')}. <a href="/rules/#armour">Armour calculator</a></p>` : ''}${best}${apLine}</section>` : '';
 
   // Similar units: same class (infantry or vehicle).
   const isInf = (x) => m.infantry.includes(x.id);
@@ -623,9 +620,12 @@ ${vetUnlocks.length ? `<p class="small" style="margin:8px 0 0">${vetUnlocks.map(
   const simBox = `<section aria-labelledby="h-sim"><h2 id="h-sim">Compared with similar units</h2><p class="small muted">Other ${esc(m.adj)} ${isInf(u) ? 'infantry' : 'vehicles and walkers'}, base stats${sim.some((x) => x.onlyAfter) ? ' († = after all research; base values coming soon)' : ''}. Click a column to sort. <a href="/compare/?a=${u.id}">Compare it with any unit</a>.</p><div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th(m.h1, 1)}${th(m.h2, 1)}${th('HP', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${sim.map((x) => `<tr${x.id === u.id ? ' class="me"' : ''}><td>${x.id === u.id ? `<strong>${esc(x.name)}</strong> <span class="muted small">(this unit)</span>` : `<a href="${x.url}">${esc(x.name)}</a>`}${x.onlyAfter ? ' <span class="muted" title="After all research">†</span>' : ''}</td>${sc(m.c1(x))}${sc(m.c2(x))}${sc(v(x.stats_base?.hp))}${sc(v(x.stats_base?.armour))}${sc(v(x.stats_base?.armour_penetration))}</tr>`).join('')}</tbody></table></div></section>`;
 
   // Jump links to each part of the page, in page order.
-  const rcHtml = rcBox(m, u, rc);
+  // Research calculator and similar units fold away under their headings, so the page leads with stats, damage and abilities.
+  const fold = (id, html, note) => { const h = (html.match(new RegExp(`<h2 id="${id}"[^>]*>[\\s\\S]*?</h2>`)) || [])[0]; return h ? `<details class="ug-more" data-fold><summary>${h.replace('</h2>', ` <span class="small muted">${note}</span></h2>`)}</summary>${html.replace(h, '')}</details>` : html; };
+  const rcRaw = rcBox(m, u, rc);
+  const rcHtml = rcRaw && fold('h-rc', rcRaw, `${rc.mods.length + rc.other.length} research change this unit`);
   const toc = `<nav class="ug-toc" aria-label="On this page"><span class="muted">On this page:</span> ${[
-    ['h-wg', 'Wargear and damage'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], hud && ['h-hud', 'In-game panel'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
+    ['h-wg', 'Wargear and damage'], bestBox && ['h-ar', 'Armour'], extra && ['h-ab', 'Abilities'], stBox && ['h-st', 'Stratagems'], hud && ['h-hud', 'In-game panel'], rcHtml && ['h-rc', 'Research'], ['h-sim', 'Similar units'], vetOn && ['h-vet', 'Veterancy'], ['h-how', 'How to get it'],
   ].filter(Boolean).map(([id, l]) => `<a href="#${id}">${l}</a>`).join(' · ')}</nav>`;
   return infobox(`<nav class="crumbs" aria-label="Breadcrumb"><a href="${m.base}">${esc(m.name)}</a> / <a href="${m.base}#units">Units</a> / ${esc(u.name)}</nav>
 <div class="title-row"><div>
@@ -637,11 +637,10 @@ ${vetCtl}</div>
 ${glance}
 <section class="tiles" aria-label="Key facts">${tiles}</section>
 ${u.onlyAfter ? '<p class="small" style="margin:-16px 0 8px"><span class="tag inf">After all research</span> <span class="muted">These stats and the damage below are after all research. The research calculator shows the base values.</span></p>' : ''}
-<p class="small muted" style="margin:${u.onlyAfter ? '0' : '-16px'} 0 24px">Coming soon: speed, weapon range and sight range${u.cost?.requisition || u.cost?.resource ? '' : ', build cost'}.</p>
 ${hpBox}
 ${toc}
-<div class="cols"><div class="main">${wargear}${bestBox}${extra}${stBox}${hud}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${simBox}</div>
-<aside class="side">${vetBox}${armourBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id)).replace('<section class="infobox"', '<section class="infobox ib-unit"');
+<div class="cols"><div class="main">${wargear}${bestBox}${extra}${stBox}${hud}${rcHtml}${vetOn && !rcHtml ? `<script type="application/json" data-rcalc-json>${JSON.stringify({ base: rc.base, mods: [], f0: rc.f0 }).replace(/</g, '\\u003c')}</script>` : ''}${fold('h-sim', simBox, `${sim.length - 1} other ${isInf(u) ? 'infantry' : 'vehicles'}`)}</div>
+<aside class="side">${vetBox}${how}</aside></div>`, u.name, artPath(m.id, "units", u.id)).replace('<section class="infobox"', '<section class="infobox ib-unit"');
 }
 
 /* ---------- Building page ---------- */

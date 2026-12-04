@@ -79,3 +79,9 @@
   document.addEventListener('rcalc:dmg', () => setTimeout(update, 0));
   update();
 })();
+// Folded sections open when a link (or the address) points into them.
+(function () {
+  const open = () => { const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest('details[data-fold]'); if (d) { d.open = true; t.scrollIntoView(); } };
+  window.addEventListener('hashchange', open);
+  open();
+})();

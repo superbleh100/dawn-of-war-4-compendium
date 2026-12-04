@@ -899,3 +899,18 @@ td.top .track .bar { background: var(--brass-2); }
 .ab-grp { margin: 14px 0 8px; }
 .wg-total b { color: var(--text); }
 @media (pointer: coarse) { .pk-btn { min-height: 36px; } }
+/* Folded deep-dive sections: the heading is the summary, with a plus/minus sign. */
+details.ug-more { margin-top: 26px; }
+details.ug-more > summary { list-style: none; cursor: pointer; }
+details.ug-more > summary::-webkit-details-marker { display: none; }
+details.ug-more > summary h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; }
+details.ug-more > summary h2::before { content: "+"; font-family: var(--body); color: var(--brass); width: 14px; flex: none; }
+details.ug-more[open] > summary h2::before { content: "\2212"; }
+details.ug-more > summary h2 .small { font-family: var(--body); font-weight: 400; }
+details.ug-more > summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+@media (max-width: 640px) {
+  /* "Most" sits beside the number, not on its own line. */
+  table.dmx td.dm { grid-template-columns: 70px 76px 40px minmax(0, 1fr); }
+  table.dmx td.dm .best { grid-column: 3; grid-row: 1; margin: 0; }
+  table.dmx td.dm .track { grid-column: 4; }
+}
