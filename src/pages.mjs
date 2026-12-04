@@ -57,6 +57,7 @@ ${box('h-st', 'New to the game?', `<ul><li><a href="/rules/#armour">How Armour w
 <a class="roadmap" href="/assets/art/roadmap.webp"><img src="/assets/art/roadmap.webp" alt="Official Dawn of War IV roadmap for the first year after launch" loading="lazy" decoding="async"></a>
 </section>
 <section class="section" aria-labelledby="h-ro"><h2 id="h-ro">All units</h2>
+<p>To filter by faction, type and role, and see build time and upkeep, open the <a href="/units/">All units</a> table.</p>
 <p class="small muted">Base stats, before research. † = only the after-research stats are recorded so far. D = Dominion, the one Necron resource; it is not sorted with Requisition. Click a column to sort. — = coming soon.</p>
 <div class="table-wrap"><table data-sort><thead><tr>${th('Unit')}${th('Faction')}${th('Role')}${th('Req.', 1)}${th('Power', 1)}${th('HP', 1)}${th('Models', 1)}${th('Armour', 1)}${th('AP', 1)}</tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }

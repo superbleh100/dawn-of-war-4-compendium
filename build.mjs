@@ -5,6 +5,7 @@ import { layout, SITE_URL, setMissing } from './src/layout.mjs';
 import { modesHub, skirmishPage, multiplayerPage, lastStandPage, matchTypePage, modeUrl } from './src/modes.mjs';
 import { banner, v } from './src/lib.mjs';
 import { model, factionPage, unitPage, buildingPage, researchPage, soonPage, artPath } from './src/faction.mjs';
+import { unitsPage } from './src/units.mjs';
 import { factionsPage, homePage, mapsPage, mapPage, badgesPage, rulesPage, aboutPage, privacyPage, reportPage, reportSentPage, notFound, missingList, missingAsk, missingPage } from './src/pages.mjs';
 
 const OUT = 'dist';
@@ -43,6 +44,7 @@ for (const f of facs) {
   for (const x of f.soonBuildings) page(x.url, { title: `${x.name} (${f.name} building)`, desc: `${x.name}: a ${f.adj} building in Dawn of War IV. Stats coming soon.`, nav: 'factions', body: strip(f) + soonPage(f, x, 'building') });
   for (const r of f.research) page(r.url, { title: `${r.name} (${f.name} research)`, desc: `${r.name}: ${r.text.effect || ''}`, nav: 'factions', body: strip(f) + researchPage(f, r) });
 }
+page('/units/', { title: 'All units', desc: 'Every Dawn of War IV unit of all four factions in one table: cost, build time, upkeep, HP, models, Armour and AP. Filter by faction, type and role, and sort by any stat.', nav: 'units', body: unitsPage(facs) });
 page('/modes/', { title: 'Game modes', desc: 'Skirmish, Last Stand and Multiplayer in Dawn of War IV: what each mode uses, the four match types, the Campaign and resources.', nav: 'modes', body: modesHub(modes, content, maps) });
 page(modeUrl('skirmish'), { title: 'Skirmish', desc: 'Dawn of War IV Skirmish against AI: how to set up a match, every match setting, match types and maps.', nav: 'modes', body: skirmishPage(modes, maps) });
 page(modeUrl('multiplayer'), { title: 'Multiplayer', desc: 'Dawn of War IV Multiplayer: custom lobbies, ranked matchmaking, team sizes, match types and the leaderboard.', nav: 'modes', body: multiplayerPage(modes, maps) });
@@ -76,6 +78,7 @@ const index = [
   ...modes.modes.map((md) => ({ n: md.name, k: 'Game mode', u: modeUrl(md.id), x: md.short })),
   ...modes.match_types.map((t) => ({ n: t.name, k: 'Match type', u: modeUrl(t.id), x: 'skirmish multiplayer' })),
   { n: 'Campaign', k: 'Game mode', u: '/modes/#campaign', x: 'story missions' },
+  { n: 'All units', k: 'Page', u: '/units/', x: 'unit table list stats compare sort filter hp armour cost' },
   { n: 'Factions', k: 'Page', u: '/factions/', x: 'orks necrons adeptus mechanicus space marines' },
   ...content.other_factions.filter((f) => !facs.some((x) => x.id === f.id)).map((f) => ({ n: f.name, k: 'Faction · stats later', u: '/factions/#h-' + f.id, x: [...f.units, ...f.buildings].join(' ') })),
   { n: 'Badges', k: 'Page', u: '/badges/', x: 'achievements' },

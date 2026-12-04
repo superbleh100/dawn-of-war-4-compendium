@@ -238,9 +238,18 @@
         el.hidden = !ok; if (ok) n++;
       });
       if (count) count.textContent = `${n} of ${items.length}`;
+      const empty = $(`[data-f-empty="${key}"]`); if (empty) empty.hidden = n > 0;
+      // Keep the choices in the address, so a filtered list can be shared.
+      if (bar.hasAttribute('data-f-url')) { const p = new URLSearchParams(location.search); Object.entries(state).forEach(([k, val]) => (val ? p.set(k, val) : p.delete(k))); q ? p.set('q', q) : p.delete('q'); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash); }
     };
     const groups = {};
-    $$('[data-f]', bar).forEach((b) => (groups[b.dataset.f] ||= []).push(b));
+    $$('select[data-f]', bar).forEach((sel) => {
+      const k = sel.dataset.f, pre = params.get(k);
+      if (pre && [...sel.options].some((o) => o.value === pre)) { sel.value = pre; state[k] = pre; }
+      sel.addEventListener('change', () => { state[k] = sel.value; apply(); });
+    });
+    if (text && params.get('q') && bar.hasAttribute('data-f-url')) text.value = params.get('q');
+    $$('button[data-f]', bar).forEach((b) => (groups[b.dataset.f] ||= []).push(b));
     Object.entries(groups).forEach(([k, btns]) => {
       btns.forEach((b) => b.addEventListener('click', () => { press(btns, b); state[k] = b.dataset.val; apply(); }));
       const pre = params.get(k);
@@ -250,6 +259,25 @@
     text?.addEventListener('input', apply);
     apply();
   });
+
+  // Units table: pick the target type for the damage column, then re-sort if it is sorted.
+  const dmgPick = $('[data-dmg-pick]');
+  if (dmgPick) {
+    const sel = $('select', dmgPick), lab = $('[data-dmg-label]'), th = lab.closest('th');
+    dmgPick.hidden = false;
+    const show = () => {
+      const k = sel.value;
+      lab.textContent = k;
+      $$('td.u-dmg').forEach((td) => {
+        const r = (td.dataset[k] || '').split(' ').map(Number), ok = r.length === 2 && r.every((x) => !isNaN(x));
+        td.dataset.v = ok ? (r[0] + r[1]) / 2 : ''; const f = (x) => x.toLocaleString('en-US').replace(/,/g, ' '); td.textContent = ok ? (r[0] === r[1] ? f(r[0]) : `${f(r[0])}–${f(r[1])}`) : '—'; td.classList.toggle('muted', !ok);
+      });
+      const dir = th.getAttribute('aria-sort');
+      if (dir !== 'none') { th.setAttribute('aria-sort', dir === 'ascending' ? 'descending' : 'ascending'); $('button', th).click(); }
+    };
+    sel.addEventListener('change', show);
+    if (sel.value !== 'light') show();
+  }
 
   // Armour calculator.
   const calc = $('[data-calc]');

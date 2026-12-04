@@ -657,3 +657,37 @@ label.ly-row::before { content: ''; width: 16px; height: 16px; border: 1px solid
 .ly-n { padding-left: 2px; }
 /* Over the game preview, our start discs are sized to cover the game's own start icons, so each start has one marker. */
 .mapwrap:has(#ly-pv:checked) .mapview .st { width: 11.5cqw; height: 11.5cqw; font-size: 5.5cqw; line-height: 11.5cqw; box-shadow: 0 0 0 1.6cqw var(--bg); }
+/* gauntlet: unit-table */
+.u-filters { display: grid; gap: 8px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+.u-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.u-lab { flex: none; width: 56px; }
+.u-search { max-width: 420px; }
+.u-filters .chip[data-fac] { border-left: 5px solid var(--fac); }
+.u-select { background: var(--well); color: var(--text); border: 1px solid var(--line-2); border-radius: var(--r); font: inherit; font-size: 14px; padding: 5px 8px; min-height: 32px; }
+.u-count { margin-left: auto; }
+.u-dmgpick { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; }
+.u-dmgpick[hidden] { display: none; }
+.u-table td.u-name { border-left: 5px solid var(--fac); }
+.u-table .u { color: var(--text-3); font-size: 12px; }
+.u-table td { white-space: nowrap; }
+.u-table td { vertical-align: middle; }
+.u-cell { display: flex; align-items: center; gap: 10px; }
+.u-table .ico { width: 28px; height: 28px; }
+.u-cell > div:only-child { margin-left: 38px; }
+.u-sub { font-size: 13px; color: var(--text-3); }
+.u-empty { margin: 8px 0 0; }
+.u-notes ul { padding-left: 20px; color: var(--text-2); }
+@media (max-width: 640px) {
+  .u-lab { width: 100%; }
+  .u-row[role="group"] { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+  .u-row[role="group"] .u-lab { display: none; }
+  .u-row .chip { flex: none; }
+  .u-cell > div:only-child { margin-left: 0; }
+  .u-filters { padding: 10px; }
+  .u-count { margin-left: 0; }
+  .u-dmgpick { margin-left: 0; }
+  .u-filters .chip { min-height: 36px; }
+  .u-table td.u-name { white-space: normal; min-width: 130px; }
+  .u-table .ico { display: none; }
+  .u-table td.u-name { max-width: 160px; }
+}
