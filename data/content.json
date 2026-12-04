@@ -72,6 +72,12 @@
       "file": "SM-Droppod-Thunderhawk.mp4",
       "length": "0:41",
       "what": "A Thunderhawk and a Storm Bolter Drop Pod; one Intercessor Squad at Veterancy 0 and 1."
+    },
+    "S": {
+      "title": "Space Marine start of a match",
+      "file": "SM-Initial-Setup.mp4",
+      "length": "3:10",
+      "what": "Build menu, every unit's build tooltip, Strategium research, the Chief Librarian's wargear."
     }
   },
   "faction": {
@@ -364,7 +370,7 @@
       }
     },
     "outrider-squad": {
-      "about": "Very fast melee bikes, good against infantry. Their building: coming soon.",
+      "about": "Very fast melee bikes, good against infantry. Built at the Armoury.",
       "src": "V1 2:59"
     },
     "eliminator-squad": {
@@ -529,7 +535,7 @@
         {
           "name": "Emperor's Wrath",
           "about": "Equipment. Turns Smite into Emperor's Wrath, with a larger area.",
-          "cost": "200 R, 10 P, 10 s"
+          "cost": "450 R, 80 P, 10 s"
         }
       ],
       "abilities": [
@@ -707,7 +713,7 @@
     "chapter-keep": {
       "group": "Headquarters",
       "about": "Your main base. It builds your Commander and makes nearby buildings build faster. You start the match with it.",
-      "builds_more": "1 more unit that we did not record",
+      "builds_more": "the Infiltrator Squad (15 s to build there, 10 s at the Chapel Barracks)",
       "src": "V1 0:02, 0:16"
     },
     "chapel-barracks": {
@@ -735,7 +741,6 @@
     "armoury": {
       "group": "Production",
       "about": "Your vehicle factory. It builds the Redemptor Dreadnought once the Sanctum has its Heavy Elites Attachment. Upgrade the Armoury itself to unlock the heavier vehicles.",
-      "builds_more": "1 more unit, whose data is coming soon",
       "src": "V1 0:07, 2:17",
       "upgrade": {
         "name": "Heavy Armour Attachment",
@@ -821,6 +826,11 @@
       "effect": "+1 seat in the Thunderhawk Relay.",
       "needs": "",
       "src": "V2 0:42"
+    },
+    "battle-drill-recall": {
+      "effect": "Units from the Chapel Barracks and Sanctum start at Veterancy 1. Not the Redemptor Dreadnought.",
+      "needs": "",
+      "src": "S 2:11"
     }
   },
   "rules": [
@@ -945,14 +955,14 @@
     },
     {
       "name": "Waaagh!",
-      "who": "Not known yet",
-      "about": "Has a start value and a growth rate in the Skirmish settings.",
+      "who": "Orks",
+      "about": "Orks gain it by fighting and from Waaagh! Banners. It also has a start value and a growth rate in the Skirmish settings.",
       "src": "T 2:22"
     },
     {
       "name": "Dominion",
-      "who": "Not known yet",
-      "about": "Has a start value and an income rate in the Skirmish settings.",
+      "who": "Necrons",
+      "about": "Necrons gain it from the one building that makes Dominion. It also has a start value and an income rate in the Skirmish settings.",
       "src": "T 2:22"
     }
   ],

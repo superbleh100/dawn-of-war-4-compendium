@@ -504,7 +504,44 @@
    "name": "Chief Librarian",
    "role": "Commander",
    "built_at": "chapter-keep",
-   "cost": {},
+   "cost": {
+    "requisition": {
+     "value": 350,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 50,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 30,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "0:02",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
    "stats_base": {
     "hp": {
      "value": 2000,
@@ -664,6 +701,18 @@
      ],
      "confidence": "FACT"
     }
+   },
+   "supply_per_min": {
+    "value": 36,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "SM-Initial-Setup.mp4",
+      "time": "0:02",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
    }
   },
   {
@@ -671,7 +720,44 @@
    "name": "Company Master",
    "role": "Commander",
    "built_at": "chapter-keep",
-   "cost": {},
+   "cost": {
+    "requisition": {
+     "value": 450,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Bob screenshot 2026-12-04",
+       "time": "Company Master build tooltip",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 50,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Bob screenshot 2026-12-04",
+       "time": "Company Master build tooltip",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Bob screenshot 2026-12-04",
+       "time": "Company Master build tooltip",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
    "stats_base": {
     "hp": {
      "value": 3000,
@@ -1019,14 +1105,63 @@
       }
      }
     }
-   ]
+   ],
+   "supply_per_min": {
+    "value": 40,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Bob screenshot 2026-12-04",
+      "time": "Company Master build tooltip",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   }
   },
   {
    "id": "chaplain",
    "name": "Chaplain",
    "role": "Commander",
    "built_at": "chapter-keep",
-   "cost": {},
+   "cost": {
+    "requisition": {
+     "value": 550,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Bob screenshot 2026-12-04",
+       "time": "Chaplain build tooltip",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Bob screenshot 2026-12-04",
+       "time": "Chaplain build tooltip",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "Bob screenshot 2026-12-04",
+       "time": "Chaplain build tooltip",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
    "stats_base": {
     "hp": {
      "value": 1600,
@@ -1160,7 +1295,19 @@
       }
      }
     }
-   ]
+   ],
+   "supply_per_min": {
+    "value": 40,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "Bob screenshot 2026-12-04",
+      "time": "Chaplain build tooltip",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   }
   },
   {
    "id": "intercessor-squad",
@@ -1905,8 +2052,44 @@
    "name": "Assault Intercessor Squad",
    "role": "Melee Infantry",
    "built_at": "chapel-barracks",
-   "cost": {},
-   "supply_per_min": null,
+   "cost": {
+    "requisition": {
+     "value": 400,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "1:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 15,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "1:22",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 32,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "SM-Initial-Setup.mp4",
+      "time": "1:22",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
    "stats_base": {
     "hp": {
      "value": 1700,
@@ -2627,7 +2810,7 @@
    "id": "outrider-squad",
    "name": "Outrider Squad",
    "role": "Melee Infantry",
-   "built_at": null,
+   "built_at": "armoury",
    "cost": {
     "requisition": {
      "value": 450,
@@ -3279,8 +3462,56 @@
    "name": "Invictor Tactical Warsuit",
    "role": "Anti-Infantry Walker",
    "built_at": "chapel-barracks",
-   "cost": {},
-   "supply_per_min": null,
+   "cost": {
+    "requisition": {
+     "value": 470,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "3:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "3:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 20,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "3:05",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 38,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "SM-Initial-Setup.mp4",
+      "time": "3:05",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
    "stats_base": {
     "hp": {
      "value": 3800,
@@ -4172,8 +4403,56 @@
    "name": "Terminator Squad",
    "role": "Elite Infantry",
    "built_at": "sanctum",
-   "cost": {},
-   "supply_per_min": null,
+   "cost": {
+    "requisition": {
+     "value": 550,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "1:39",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 40,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "1:39",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 30,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "1:39",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 44,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "SM-Initial-Setup.mp4",
+      "time": "1:39",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
    "stats_base": {
     "hp": {
      "value": 3100,
@@ -5315,8 +5594,56 @@
    "name": "Repulsor Executioner",
    "role": "Super-Heavy Vehicle",
    "built_at": "armoury",
-   "cost": {},
-   "supply_per_min": null,
+   "cost": {
+    "requisition": {
+     "value": 700,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "1:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "power": {
+     "value": 85,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "1:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    },
+    "time_s": {
+     "value": 45,
+     "patch": "1.0.3",
+     "source": [
+      {
+       "video": "SM-Initial-Setup.mp4",
+       "time": "1:09",
+       "method": "in-game tooltip"
+      }
+     ],
+     "confidence": "FACT"
+    }
+   },
+   "supply_per_min": {
+    "value": 80,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "SM-Initial-Setup.mp4",
+      "time": "1:09",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   },
    "stats_base": {
     "hp": {
      "value": 9500,
@@ -6338,6 +6665,23 @@
      {
       "video": "SM-Building-Enhancements.mp4",
       "time": "0:42",
+      "method": "in-game tooltip"
+     }
+    ],
+    "confidence": "FACT"
+   }
+  },
+  {
+   "id": "battle-drill-recall",
+   "name": "Battle Drill Recall",
+   "building": "strategium",
+   "time_s": {
+    "value": 150,
+    "patch": "1.0.3",
+    "source": [
+     {
+      "video": "SM-Initial-Setup.mp4",
+      "time": "2:11",
       "method": "in-game tooltip"
      }
     ],

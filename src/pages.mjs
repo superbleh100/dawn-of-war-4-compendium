@@ -241,7 +241,7 @@ export function missingList(facs, md) {
       after.length ? `Stats before research for ${after.length} units` : '',
       ...(md.factions?.[f.id] || []),
     ].filter(Boolean)];
-  })].filter(([, xs]) => xs.length);
+  }), ...(md.groups_after || [])].filter(([, xs]) => xs.length);
   return groups.map(([h, xs]) => `<h3>${esc(h)}</h3><ul>${xs.map(li).join('')}</ul>`).join('');
 }
 export const missingAsk = (from) => `<p class="small" style="margin:8px 0 0">Do you have any of these numbers from the game? <a href="/report/?from=${encodeURIComponent(from)}&amp;kind=missing&amp;topic=${encodeURIComponent('Missing data: ')}">Send them to us</a>. Something else wrong? <a href="/report/?from=${encodeURIComponent(from)}">Report a problem</a>.</p>`;
