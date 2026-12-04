@@ -159,7 +159,13 @@
         req: p(b.req, 'cost'), pow: p(b.pow, 'cost'), res: p(b.res, 'cost'), time: p(b.time, 'time'), upkeep: p(b.upkeep, 'upkeep'),
       };
     };
+    const setVet = (btn) => { press(vetBtns, btn); vetLv = Number(btn.dataset.lv); vetHp = Number(btn.dataset.hp) || 0; };
     const calc = () => {
+      // Research such as Armoured Wrath starts the unit at a Veterancy level: never show it below that level.
+      const min = Math.max(0, ...boxes.filter((b) => b.checked && b.dataset.vetMin).map((b) => Number(b.dataset.vetMin)));
+      const vb = vetBtns.find((b) => Number(b.dataset.lv) === min && !b.disabled);
+      if (vetLv < min && vb) setVet(vb);
+      vetBtns.forEach((b) => { if (b.dataset.hp !== '') b.disabled = Number(b.dataset.lv) < min; });
       const on = boxes.filter((b) => b.checked).map((b) => b.value);
       const t = {};
       C.mods.filter((x) => on.includes(x.id)).forEach((x) => { for (const k in x) if (typeof x[k] === 'number') t[k] = (t[k] || 0) + x[k]; });
@@ -193,7 +199,7 @@
     const applyBase = (k) => (k in base0 ? base0[k] : null);
     boxes.forEach((b) => b.addEventListener('change', calc));
     if (rc) $$('[data-rc-all]', rc).forEach((btn) => btn.addEventListener('click', () => { boxes.forEach((b) => { b.checked = btn.dataset.rcAll === '1'; }); calc(); }));
-    vetBtns.forEach((b) => b.addEventListener('click', () => { press(vetBtns, b); vetLv = Number(b.dataset.lv); vetHp = Number(b.dataset.hp) || 0; calc(); }));
+    vetBtns.forEach((b) => b.addEventListener('click', () => { setVet(b); calc(); }));
     calc();
   }
 
@@ -347,5 +353,13 @@
     if (m) { const box = $('#report-msg'); box.textContent = m; box.hidden = false; }
     rf.t.value = String(Date.now());
     rf.addEventListener('submit', () => { const b = $('.send', rf); setTimeout(() => { b.disabled = true; b.textContent = 'Sending…'; }, 0); });
+  }
+
+  // Work-in-progress banner: open the missing-data list as a pop-up. Without JavaScript the link opens the /missing/ page.
+  const dlg = $('[data-missing-dlg]');
+  if (dlg && dlg.showModal) {
+    $$('[data-missing-open]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); dlg.showModal(); }));
+    $$('[data-missing-close]', dlg).forEach((b) => b.addEventListener('click', () => dlg.close()));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   }
 })();

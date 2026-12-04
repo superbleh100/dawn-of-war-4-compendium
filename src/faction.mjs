@@ -140,7 +140,9 @@ function rcBox(m, u, rc) {
   const b0 = applyMods(rc.base, {});
   const show = (k, x, suf = '') => (x == null ? '—' : k === 'dmg' ? `${x}%` : `${fmt(x)}${suf}`);
   const rows = keys.map(([k, label, suf]) => `<tr><td>${label}</td><td class="n">${rc.calc && ['hp', 'armour', 'ap', 'inv'].includes(k) ? '≈ ' : ''}${show(k, b0[k], suf)}</td><td class="n" data-rk="${k}" data-b="${b0[k]}">${show(k, rc.now[k], suf)}</td>${rc.seen ? `<td class="n">${rc.seen[k] != null ? show(k, rc.seen[k], suf) : ''}</td>` : ''}</tr>`).join('');
-  const box = (x) => `<li><label class="rc-item"><input type="checkbox" value="${x.id}"${rc.on.includes(x.id) ? ' checked' : ''}>${I(m, 'r', x, 28)}<span><span class="rc-name">${esc(x.name)}</span><br><span class="muted small">${esc(x.effect)}</span></span></label></li>`;
+  // Research that starts units at a Veterancy level moves the level picker. Research with no number to change is still a tick box, so every research for the unit is in one list.
+  const startVet = (x) => +((x.effect.match(/start(?:s)? at Veterancy (\d+)/i) || [])[1] || 0);
+  const box = (x, num) => `<li><label class="rc-item"><input type="checkbox" value="${x.id}"${rc.on.includes(x.id) ? ' checked' : ''}${startVet(x) && m.vet.length > 1 ? ` data-vet-min="${startVet(x)}"` : ''}>${I(m, 'r', x, 28)}<span><span class="rc-name">${esc(x.name)}</span><br><span class="muted small">${esc(x.effect)}</span>${num ? '' : `<br><span class="small" style="color:var(--text-3)">${startVet(x) && m.vet.length > 1 ? 'Sets the Veterancy level at the top of the page.' : 'No number on this page changes.'}</span>`}</span></label></li>`;
   const notes = [
     rc.calc ? 'We saw this unit only after all research. Its base combat values (≈) are calculated back from the research text. Costs and times are shown as we saw them.' : '',
     t.hpFlat && t.hpPct ? 'Hit points: we add the flat HP first, then the percent. The game does not say which comes first.' : '',
@@ -150,12 +152,11 @@ function rcBox(m, u, rc) {
   const json = { base: rc.base, mods: rc.mods.map(({ id, name, url, effect, ...x }) => ({ id, ...x })), f0: rc.f0 };
   return `<section class="panel rcalc" aria-labelledby="h-rc" data-rcalc>
 <h2 id="h-rc">Research calculator</h2>
-${rc.mods.length ? `<p class="small" style="color:var(--text-2);margin:0 0 10px">Tick research to see how it changes this unit. ${t.dmg && u.wargear?.length ? "The key facts box and the damage bars change too." : "The key facts box changes too."}</p>
+${rc.mods.length || rc.other.length ? `<p class="small" style="color:var(--text-2);margin:0 0 10px">Every research that changes this unit is here. Tick one to see what it changes. ${t.dmg && u.wargear?.length ? "The key facts box and the damage bars change too." : "The key facts box changes too."}</p>
 <div class="rc-btns" role="group" aria-label="Pick all or none"><button type="button" class="chip" data-rc-all="1">All research</button><button type="button" class="chip" data-rc-all="0">None</button></div>
-<ul class="plain rc-list">${rc.mods.map(box).join('')}</ul>
+<ul class="plain rc-list">${rc.mods.map((x) => box(x, true)).join('')}${rc.other.map((x) => box(x, false)).join('')}</ul>
 ${keys.length ? `<div class="table-wrap"><table class="rc-table"><thead><tr><th>Stat</th><th class="n">Base</th><th class="n">With research</th>${rc.seen ? '<th class="n">In game</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}
 <p class="small muted" style="margin:8px 0 0">${notes.join(' ')}</p>` : ''}
-${rc.other.length ? `<p class="small" style="margin:10px 0 0"><span class="muted">Also changes this unit, with no number to calculate:</span> ${rc.other.map((x) => `<a href="${x.url}">${esc(x.name)}</a>`).join(', ')}.</p>` : ''}
 <script type="application/json" data-rcalc-json>${JSON.stringify(json).replace(/</g, '\\u003c')}</script>
 </section>`;
 }

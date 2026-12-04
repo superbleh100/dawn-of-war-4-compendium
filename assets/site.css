@@ -576,3 +576,16 @@ tr.me .muted { color: var(--text-2); }
 .vet-ctl .seg button:disabled { color: var(--text-3); cursor: not-allowed; }
 .vet-table tr.me td { background: rgba(214, 173, 92, 0.10); }
 .vet-table { width: 100%; }
+
+/* Work-in-progress banner and the missing-data pop-up. */
+.wip { background: var(--panel-2); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--text-2); }
+.wip .in { max-width: 1320px; margin: 0 auto; padding: 8px 20px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.wip a { font-weight: 600; }
+.missing-dlg { background: var(--page); color: var(--text); border: 1px solid var(--line-2); border-radius: 2px; padding: 20px 24px; width: min(640px, calc(100vw - 24px)); max-height: calc(100vh - 48px); overflow: auto; }
+.missing-dlg::backdrop { background: rgba(0, 0, 0, 0.6); }
+.md-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.md-head h2 { margin: 0; font-size: 23px; border: 0; }
+.md-x { background: var(--panel); border: 1px solid var(--line-2); border-radius: 2px; color: var(--text); font-size: 22px; line-height: 1; width: 40px; height: 40px; }
+.missing-list h3 { margin: 14px 0 4px; }
+.missing-list ul { margin: 0; padding-left: 20px; color: var(--text-2); }
+.missing-list li { margin: 2px 0; }

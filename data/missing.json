@@ -1,0 +1,23 @@
+{
+  "_note": "Site text for the 'missing data' banner pop-up and the /missing/ page. Build adds the parts it can work out from the data (units with no cost, coming soon items, units with only after-research stats). Keep this list in step with docs/MISSING-DATA.md, in plain words for visitors.",
+  "all": [
+    "Speed, weapon range and sight range of every unit",
+    "Ability cooldowns, energy cost and range",
+    "Veterancy level 2 and higher: hit points and extra damage at each level, and the top level",
+    "Research cost in Requisition and Power"
+  ],
+  "factions": {
+    "space-marines": [
+      "More research at the Chapel Barracks and other buildings",
+      "Real names of the default weapons for 8 units",
+      "Build time of every building except the Sanctum"
+    ],
+    "orks": [
+      "How Orks gain and spend Waaagh!"
+    ],
+    "necrons": [
+      "How Necrons gain Dominion"
+    ],
+    "adeptus-mechanicus": []
+  }
+}
