@@ -631,6 +631,10 @@ tr.me .muted { color: var(--text-2); }
 .fx-r p { margin: 0; color: var(--text-2); }
 .fx-r li { color: var(--text-2); }
 .fx-h { margin: 18px 0 4px; }
+.fx-kill { grid-column: 1 / -1; }
+.fx-kill li + li { margin-top: 4px; }
+.fx-rule { margin: 6px 0 0 !important; }
+.fx-bestline { margin: 0 0 4px; }
 .fx-ladder { border: 1px solid var(--line-2); }
 .fx-step { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
 .fx-step + .fx-step { border-top: 1px solid var(--line-2); }
